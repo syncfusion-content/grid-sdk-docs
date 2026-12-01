@@ -7,7 +7,7 @@ System.config({
         jsx: 'react'
     },
     paths: {
-        'syncfusion:': 'https://cdn.syncfusion.com/ej2/35.2.13/'
+        'syncfusion:': 'https://cdn.syncfusion.com/ej2/35.2.15/'
     },
     map: {
         app: 'app',
