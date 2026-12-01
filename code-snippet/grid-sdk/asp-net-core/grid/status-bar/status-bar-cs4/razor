@@ -6,24 +6,40 @@
     col.Field("PurchasePrice").HeaderText("Purchase Price").Width("140").Format("C2").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add();
     col.Field("SellingPrice").HeaderText("Selling Price").Width("140").Format("C2").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add();
     col.Field("AvailableStock").HeaderText("Available Stock").Width("150").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add();
-}).AllowFiltering().FilterSettings(filter => filter.Type(Syncfusion.EJ2.Grids.FilterType.Excel)).AllowSorting().Render()
+}).AllowFiltering().FilterSettings(filter => filter.Type(Syncfusion.EJ2.Grids.FilterType.Excel)).AllowSorting().AllowSelection(true).SelectionSettings(select => select.Mode(Syncfusion.EJ2.Grids.SelectionMode.Row).Type(Syncfusion.EJ2.Grids.SelectionType.Multiple)).Render()
 
 <script>
     var grid = document.getElementById("Grid").ej2_instances[0];
     grid.enableStatusBar = true;
     grid.statusBarSettings = {
-        items: [{
-            key: "custom",
-            type: "Custom",
-            position: "Right",
-            statusPanelParams: {
-                template: function (context) {
-                    var panel = document.createElement("div");
-                    panel.textContent = "Total Revenue: " + context.totalCount;
-                    return panel;
+        items: [
+            {
+                key: "custom",
+                type: "Custom",
+                position: "Right",
+                statusPanelParams: {
+                    template: function (context) {
+                        var panel = document.createElement("div");
+                        panel.textContent = "Total Data Count: " + context.totalCount;
+                        panel.style.color = "#2563eb";
+                        return panel;
+                    }
+                }
+            },
+            {
+                key: "selectionCount",
+                type: "Custom",
+                position: "Center",
+                statusPanelParams: {
+                    template: function (context) {
+                        var panel = document.createElement("div");
+                        panel.textContent = "Selected Rows: " + context.selectedCount;
+                        panel.style.color = "#ef4444";
+                        return panel;
+                    }
                 }
             }
-        }]
+        ]
     };
     grid.dataBind();
 </script>

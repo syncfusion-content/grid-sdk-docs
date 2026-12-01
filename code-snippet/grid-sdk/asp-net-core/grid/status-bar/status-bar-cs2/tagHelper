@@ -1,6 +1,6 @@
-<ejs-grid id="Grid" dataSource="@(ViewBag.DataSource)" height="320" allowFiltering="true" allowSorting="true" allowSelection="true" created="created">
+<ejs-grid id="Grid" dataSource="@(ViewBag.DataSource)" height="320" allowFiltering="true" allowSorting="true" allowPaging="true" allowSelection="true" created="created">
     <e-grid-filterSettings type="Excel"></e-grid-filterSettings>
-    <e-grid-selectionsettings mode="Cell" type="Multiple"></e-grid-selectionsettings>
+    <e-grid-selectionsettings mode="Cell" type="Multiple" cellSelectionMode="Box"></e-grid-selectionsettings>
     <e-grid-columns>
         <e-grid-column field="ProductID" headerText="Product ID" width="120" textAlign="Right" isPrimaryKey="true"></e-grid-column>
         <e-grid-column field="ProductName" headerText="Product Name" width="160"></e-grid-column>
@@ -19,9 +19,10 @@
             items: [{
                 key: "selectedAgg",
                 type: "SelectedCellAggregates",
-                position: "Right",
-                statusPanelParams: { aggregateFunctions: ["Avg", "Sum", "Max"] }
-            }]
+                position: "Center",
+                statusPanelParams: { aggregateFunctions: ["Avg", "Max", "Max"] }
+                },
+                { key: "totalRows", type: "TotalRowCount", position: "Right" }]
         };
         grid.dataBind();
     }

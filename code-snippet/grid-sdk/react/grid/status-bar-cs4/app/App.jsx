@@ -1,9 +1,10 @@
-import { ColumnDirective, ColumnsDirective, Filter, GridComponent, Inject, Sort, StatusBar } from '@syncfusion/ej2-react-grids';
+import { ColumnDirective, ColumnsDirective, Filter, GridComponent, Inject, Selection, Sort, StatusBar } from '@syncfusion/ej2-react-grids';
 import * as React from 'react';
 import { data } from './datasource';
 
 function App() {
   const filterSettings = { type: 'Excel' };
+  const selectionSettings = { mode: 'Row', type: 'Multiple' };
   const statusBarSettings = {
     items: [
       {
@@ -13,7 +14,21 @@ function App() {
         statusPanelParams: {
           template: (context) => {
             const panel = document.createElement('div');
-            panel.textContent = 'Total Revenue: ' + context.totalCount;
+            panel.textContent = 'Total Data Count: ' + context.totalCount;
+            panel.style.color = '#2563eb';
+            return panel;
+          }
+        }
+      },
+      {
+        key: 'selectionCount',
+        type: 'Custom',
+        position: 'Center',
+        statusPanelParams: {
+          template: (context) => {
+            const panel = document.createElement('div');
+            panel.textContent = 'Selected Rows: ' + context.selectedCount;
+            panel.style.color = '#ef4444';
             return panel;
           }
         }
@@ -29,6 +44,8 @@ function App() {
         allowFiltering={true}
         filterSettings={filterSettings}
         allowSorting={true}
+        allowSelection={true}
+        selectionSettings={selectionSettings}
         enableStatusBar={true}
         statusBarSettings={statusBarSettings}
       >
@@ -40,7 +57,7 @@ function App() {
           <ColumnDirective field='SellingPrice' headerText='Selling Price' width='140' format='C2' textAlign='Right' />
           <ColumnDirective field='AvailableStock' headerText='Available Stock' width='150' textAlign='Right' />
         </ColumnsDirective>
-        <Inject services={[Filter, Sort, StatusBar]} />
+        <Inject services={[Filter, Selection, Sort, StatusBar]} />
       </GridComponent>
     </div>
   );

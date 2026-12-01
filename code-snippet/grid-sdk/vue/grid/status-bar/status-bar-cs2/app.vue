@@ -1,7 +1,7 @@
 <template>
   <div id="app">
     <ejs-grid :dataSource="data" :allowFiltering="true" :filterSettings="filterSettings"
-      :allowSorting="true" :allowSelection="true" :selectionSettings="selectionSettings"
+      :allowSorting="true" :allowPaging="true" :allowSelection="true" :selectionSettings="selectionSettings"
       :enableStatusBar="true" :statusBarSettings="statusBarSettings" height="320px">
       <e-columns>
         <e-column field="ProductID" headerText="Product ID" width="120" textAlign="Right" :isPrimaryKey="true"></e-column>
@@ -20,6 +20,7 @@ import {
   ColumnsDirective,
   ColumnDirective,
   Filter,
+  Page,
   Selection,
   Sort,
   StatusBar
@@ -37,21 +38,22 @@ export default {
     return {
       data: products,
       filterSettings: { type: "Excel" },
-      selectionSettings: { mode: "Cell", type: "Multiple" },
+      selectionSettings: { mode: "Cell", type: "Multiple", cellSelectionMode: "Box" },
       statusBarSettings: {
         items: [
           {
             key: "selectedAgg",
             type: "SelectedCellAggregates",
-            position: "Right",
-            statusPanelParams: { aggregateFunctions: ["Avg", "Sum", "Max"] }
-          }
+            position: "Center",
+            statusPanelParams: { aggregateFunctions: ["Avg", "Max", "Max"] }
+          },
+          { key: "totalRows", type: "TotalRowCount", position: "Right" }
         ]
       }
     };
   },
   provide: {
-    grid: [Filter, Selection, Sort, StatusBar]
+    grid: [Filter, Selection, Sort, Page, StatusBar]
   }
 };
 </script>

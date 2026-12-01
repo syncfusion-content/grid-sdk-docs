@@ -1,15 +1,15 @@
 import { Component } from '@angular/core';
-import { FilterService, StatusBarService, FilterSettingsModel, GridModule, SelectionService, SortService } from '@syncfusion/ej2-angular-grids';
+import { FilterService, StatusBarService, FilterSettingsModel, GridModule, PageService, SelectionService, SortService } from '@syncfusion/ej2-angular-grids';
 import { groceryProducts } from './datasource';
 
 @Component({
   imports: [GridModule],
-  providers: [FilterService, StatusBarService, SelectionService, SortService],
+  providers: [FilterService, StatusBarService, PageService, SelectionService, SortService],
   standalone: true,
   selector: 'app-root',
   template: `
     <ejs-grid [dataSource]='data' [enableStatusBar]='true' [statusBarSettings]='statusBarSettings'
-      [allowFiltering]='true' [filterSettings]='filterSettings' [allowSorting]='true'
+      [allowFiltering]='true' [filterSettings]='filterSettings' [allowSorting]='true' [allowPaging]='true'
       [allowSelection]='true' [selectionSettings]='selectionSettings' height='320px'>
       <e-columns>
         <e-column field='ProductID' headerText='Product ID' width='120' textAlign='Right' isPrimaryKey='true'></e-column>
@@ -25,15 +25,16 @@ import { groceryProducts } from './datasource';
 export class AppComponent {
   public data = groceryProducts;
   public filterSettings: FilterSettingsModel = { type: 'Excel' };
-  public selectionSettings = { mode: 'Cell', type: 'Multiple' };
+  public selectionSettings = { mode: 'Cell', type: 'Multiple', cellSelectionMode: 'Box' };
   public statusBarSettings = {
     items: [
       {
         key: 'selectedAgg',
         type: 'SelectedCellAggregates',
-        position: 'Right',
-        statusPanelParams: { aggregateFunctions: ['Avg', 'Sum', 'Max'] }
-      }
+        position: 'Center',
+        statusPanelParams: { aggregateFunctions: ['Avg', 'Max', 'Max'] }
+      },
+      { key: 'totalRows', type: 'TotalRowCount', position: 'Right' }
     ]
   };
 }
