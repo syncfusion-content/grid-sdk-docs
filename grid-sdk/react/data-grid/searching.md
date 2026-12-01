@@ -261,7 +261,7 @@ The following example searches only the "Customer ID", "Freight", and "Ship Coun
 
 ## Search Modes
 
-Search Modes lets you choose how the Grid applies search results. Use this section to switch between the two supported modes at runtime:
+Search Modes lets you choose how the Data Grid applies search results. Use this section to switch between the two supported modes at runtime:
 
 - **Default Mode**: Search is executed only when the user presses the <kbd>Enter</kbd> key or clicking a button.
 - **Immediate Mode**: Search is executed automatically while typing based on the configured `immediateModeDelay`.
@@ -271,13 +271,19 @@ Search Modes lets you choose how the Grid applies search results. Use this secti
 | `searchSettings.mode` | `Default`, `Immediate` | Controls whether search waits for <kbd>Enter</kbd> or runs automatically while typing. |
 | `searchSettings.immediateModeDelay` | Number in milliseconds | Sets the delay before search is triggered in `Immediate` mode. |
 
-The example below uses a dropdown to switch between the two modes at runtime. When **Immediate** is selected, the Grid updates `searchSettings.mode` to `Immediate` and sets `immediateModeDelay` to `1500`. When **Default** is selected, the Grid updates `searchSettings.mode` to `Default`.
+The example below uses a dropdown to switch between the two modes at runtime. When **Immediate** is selected, the Data Grid updates `searchSettings.mode` to `Immediate` and sets `immediateModeDelay` to `1500`. When **Default** is selected, the Data Grid updates `searchSettings.mode` to `Default`.
 
 {% tabs %}
-{% highlight tsx tabtitle="App.tsx" %}
+{% highlight js tabtitle="App.jsx" %}
+{% include code-snippet/grid-sdk/react/grid/searching-cs6/app/App.jsx %}
+{% endhighlight %}
+{% highlight ts tabtitle="App.tsx" %}
 {% include code-snippet/grid-sdk/react/grid/searching-cs6/app/App.tsx %}
 {% endhighlight %}
-{% highlight tsx tabtitle="datasource.tsx" %}
+{% highlight js tabtitle="datasource.jsx" %}
+{% include code-snippet/grid-sdk/react/grid/searching-cs6/app/datasource.jsx %}
+{% endhighlight %}
+{% highlight ts tabtitle="datasource.tsx" %}
 {% include code-snippet/grid-sdk/react/grid/searching-cs6/app/datasource.tsx %}
 {% endhighlight %}
 {% endtabs %}
