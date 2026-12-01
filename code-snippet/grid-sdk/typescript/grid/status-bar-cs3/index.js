@@ -2,6 +2,7 @@ ej.grids.Grid.Inject(ej.grids.Filter, ej.grids.Selection, ej.grids.Sort, ej.grid
 
 var grid = new ej.grids.Grid({
   dataSource: data,
+  height: 320,
   allowFiltering: true,
   filterSettings: { type: 'Excel' },
   allowSorting: true,
@@ -16,7 +17,7 @@ var grid = new ej.grids.Grid({
         position: 'Left',
         statusPanelParams: {
           valueFormatter: function (params) {
-            return params.value.toLocaleString();
+            return params.value.toLocaleString() + ' K';
           }
         }
       },
@@ -24,12 +25,13 @@ var grid = new ej.grids.Grid({
     ]
   },
   columns: [
-    { field: 'ProductID', headerText: 'Product ID', textAlign: 'Right', width: 120 },
-    { field: 'ProductName', headerText: 'Product Name', width: 160 },
-    { field: 'Category', headerText: 'Category', width: 140 },
-    { field: 'PurchasePrice', headerText: 'Purchase Price', format: 'C2', textAlign: 'Right', width: 140 },
-    { field: 'SellingPrice', headerText: 'Selling Price', format: 'C2', textAlign: 'Right', width: 140 },
-    { field: 'AvailableStock', headerText: 'Available Stock', textAlign: 'Right', width: 150 }
+    { field: 'BookingID', headerText: 'Booking ID', width: 120, textAlign: 'Left', isPrimaryKey: true },
+    { field: 'CustomerName', headerText: 'Customer Name', width: 160 },
+    { field: 'PropertyArea', headerText: 'Property Area', width: 140 },
+    { field: 'BookingDate', headerText: 'Booking Date', width: 140, format: 'yMd', textAlign: 'Right' },
+    { field: 'Location', headerText: 'Location', width: 140 },
+    { field: 'PaymentAmount', headerText: 'Payment Amount', width: 140, format: 'C2', textAlign: 'Right' },
+    { field: 'PaymentStatus', headerText: 'Payment Status', width: 140 }
   ]
 });
 

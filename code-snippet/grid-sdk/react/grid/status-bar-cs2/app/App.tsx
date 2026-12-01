@@ -5,6 +5,7 @@ import {
   FilterSettingsModel,
   GridComponent,
   Inject,
+  Page,
   Selection,
   SelectionSettingsModel,
   Sort,
@@ -14,16 +15,17 @@ import * as React from 'react';
 import { data } from './datasource';
 
 function App() {
-  const selectionSettings: SelectionSettingsModel = { type: 'Multiple', mode: 'Cell' };
+  const selectionSettings: SelectionSettingsModel = { type: 'Multiple', mode: 'Cell', cellSelectionMode: 'Box' };
   const filterSettings: FilterSettingsModel = { type: 'Excel' };
   const statusBarSettings = {
     items: [
       {
         key: 'selectedAgg',
-        type: 'SelectedCellAggregates' as const,
-        position: 'Right' as const,
-        statusPanelParams: { aggregateFunctions: ['Avg', 'Sum', 'Max'] }
-      }
+        type: 'SelectedCellAggregates',
+        position: 'Center',
+        statusPanelParams: { aggregateFunctions: ['Avg', 'Max', 'Max'] }
+      },
+      { key: 'totalRows', type: 'TotalRowCount', position: 'Right' }
     ]
   };
 
@@ -35,6 +37,7 @@ function App() {
         allowFiltering={true}
         filterSettings={filterSettings}
         allowSorting={true}
+        allowPaging={true}
         allowSelection={true}
         selectionSettings={selectionSettings}
         enableStatusBar={true}
@@ -48,7 +51,7 @@ function App() {
           <ColumnDirective field='SellingPrice' headerText='Selling Price' width='140' format='C2' textAlign='Right' />
           <ColumnDirective field='AvailableStock' headerText='Available Stock' width='150' textAlign='Right' />
         </ColumnsDirective>
-        <Inject services={[Filter, Selection, Sort, StatusBar]} />
+        <Inject services={[Filter, Selection, Sort, Page, StatusBar]} />
       </GridComponent>
     </div>
   );
