@@ -333,26 +333,73 @@ public class OrderDetails
 
 ## Resizing modes
 
-The [ResizeMode](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html#Syncfusion_Blazor_Grids_SfGrid_1_ResizeMode) property of the Blazor DataGrid controls how available width is distributed across columns. It accepts the `ResizeMode` enum values **Normal** and **Auto**. The default mode is **Normal**.
+The [ResizeMode](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html#Syncfusion_Blazor_Grids_SfGrid_1_ResizeMode) property of the Blazor Data Grid determines how the available width is distributed across columns. It supports two values from the `ResizeMode` enum: **Normal** and **Auto**. The default value is **Normal**.
 
-1. **Normal mode**: Column widths are determined by their configured `Width` values or by content measurement when [AutoFit](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html#Syncfusion_Blazor_Grids_SfGrid_1_AutoFit) is enabled. The grid does not redistribute width between columns, so any unused space appears to the right of the last column. Manual resizing changes only the resized column.
+1. In **Normal** mode, column widths are determined by their configured `Width` values or by content measurement when [AutoFit](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html#Syncfusion_Blazor_Grids_SfGrid_1_AutoFit) is enabled. The Data Grid does not redistribute width among columns, so any remaining space is displayed to the right of the last column. When a column is resized manually, only that column's width is updated.
 
-2. **Auto mode**: The grid proportionally redistributes available width across eligible columns during initial layout, after AutoFit, and when a column is manually resized. On initial layout, configured column widths are used as proportional starting weights. After AutoFit, any surplus width is distributed based on the measured widths. During manual resizing, changes are balanced across other eligible columns to preserve grid occupancy where possible.
+2. In **Auto** mode, the Data Grid automatically distributes the available width among eligible columns during initial rendering, after AutoFit operations, and when a column is manually resized.
 
-The following example uses the `Orders` data source and `OrderDetails` model from the first example, and sets the `ResizeMode` property to **Auto**:
+    * During initial rendering, the configured column widths are used as proportional weights for width distribution.
+    * After AutoFit, any remaining space is distributed based on the measured column widths.
+    * During manual resizing, the width change is balanced across other eligible columns whenever possible, helping the Data Grid fully utilize the available space.
 
 {% tabs %}
 {% highlight razor tabtitle="Index.razor" %}
 @using Syncfusion.Blazor.Grids
 
-<SfGrid DataSource="@Orders" AllowResizing="true" ResizeMode="ResizeMode.Auto" Width="800">
+<SfGrid DataSource="@Orders" AllowResizing="true" Width="800">
     <GridColumns>
-        <GridColumn Field=@nameof(OrderDetails.OrderID) HeaderText="Order ID" Width="100"></GridColumn>
-        <GridColumn Field=@nameof(OrderDetails.CustomerID) HeaderText="Customer ID" Width="150"></GridColumn>
-        <GridColumn Field=@nameof(OrderDetails.ShipCity) HeaderText="Ship City" Width="200"></GridColumn>
-        <GridColumn Field=@nameof(OrderDetails.ShipCountry) HeaderText="Ship Country" Width="150"></GridColumn>
+        <GridColumn Field="@nameof(OrderDetails.OrderID)" HeaderText="Order ID" Width="100"></GridColumn>
+        <GridColumn Field="@nameof(OrderDetails.CustomerID)" HeaderText="Customer ID" Width="150"></GridColumn>
+        <GridColumn Field="@nameof(OrderDetails.ShipCity)" HeaderText="Ship City" Width="200"></GridColumn>
+        <GridColumn Field="@nameof(OrderDetails.ShipCountry)" HeaderText="Ship Country" Width="150"></GridColumn>
     </GridColumns>
 </SfGrid>
+
+@code {
+    public List<OrderDetails> Orders { get; set; }
+    protected override void OnInitialized()
+    {
+        Orders = OrderDetails.GetAllRecords();
+    }  
+}
+
+{% endhighlight %}
+{% highlight c# tabtitle="OrderDetails.cs" %}
+
+public class OrderDetails
+{
+    public static List<OrderDetails> order = new();
+
+    public OrderDetails(int orderID, string customerID, string shipCity,string shipCountry)
+    {
+        OrderID = orderID;
+        CustomerID = customerID;
+        ShipCity = shipCity;
+        ShipCountry = shipCountry;
+    }
+    public static List<OrderDetails> GetAllRecords()
+    {
+        if (order.Count == 0)
+        {
+            order.Add(new OrderDetails(10248, "VINET", "Reims", "France"));
+            order.Add(new OrderDetails(10249, "TOMSP", "Münster", "Germany"));
+            order.Add(new OrderDetails(10250, "HANAR", "Rio de Janeiro", "Brazil"));
+            order.Add(new OrderDetails(10251, "VICTE", "Lyon", "France"));
+            order.Add(new OrderDetails(10252, "SUPRD", "Charleroi", "Belgium"));
+            order.Add(new OrderDetails(10253, "HANAR", "Rio de Janeiro", "Brazil"));
+            order.Add(new OrderDetails(10254, "CHOPS", "Bern", "Switzerland"));
+            order.Add(new OrderDetails(10255, "RICSU", "Genève", "Switzerland"));
+        }
+        return order;
+    }
+        
+    public int OrderID { get; set; }
+    public string CustomerID { get; set; }
+    public string ShipCity { get; set; }
+    public string ShipCountry { get; set; }
+}
+
 {% endhighlight %}
 {% endtabs %}
 

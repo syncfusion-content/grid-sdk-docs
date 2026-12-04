@@ -7,29 +7,31 @@ control: DataGrid
 documentation: ug
 ---
 
-# Tool Panel in Blazor DataGrid
+# Tool Panel in Blazor Data Grid
 
-The Tool Panel is a sidebar docked to the left or right edge of the [Blazor DataGrid](https://www.syncfusion.com/blazor-components/blazor-datagrid). It provides built-in panels for managing column visibility, filtering columns, and editing selected rows, as well as a custom panel for application-defined content.
+The Tool Panel is a sidebar that can be docked to the left or right side of the [Blazor Data Grid](https://www.syncfusion.com/blazor-components/blazor-datagrid). It provides built-in panels for managing column visibility, filtering data, and editing selected rows, along with support for custom application-defined content.
 
-Each configured panel appears as a button in the sidebar. Select a button to open or switch panels. Select the active button to close the panel.
+Each configured panel is displayed as a button in the sidebar. Select a button to open or switch to a panel. Selecting the active button closes the panel.
 
 Key features of the Tool Panel:
 
-* **Built-in panels**: `Columns` shows or hides Grid columns, `Filters` filters eligible columns, and `Edit` edits selected rows.
-* **Custom panels**: Render application content using `GridToolPanelTemplate`.
-* **Flexible layout**: Set the sidebar position, pixel width, and whether it pushes or overlays the Grid.
-* **Runtime control**: Open, close, refresh, or toggle the sidebar using Grid methods.
+* **Built-in panels**: The `Columns` panel shows or hides Data Grid columns, the `Filters` panel filters eligible columns, and the `Edit` panel edits selected rows.
+* **Custom panels**: Render application-specific content using `GridToolPanelTemplate`.
+* **Flexible layout**: Configure the sidebar position, width, and display behavior (push or overlay).
+* **Runtime control**: Open, close, refresh, or toggle the sidebar programmatically using Data Grid methods.
 
 ## Enable the tool panel
 
-Set [EnableToolPanel](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html) to `true` and configure the sidebar with `GridToolPanelSettings`. Define panels either as nested `GridToolPanels` and `GridToolPanel` components or through the `ToolPanels` list. When no panels are configured, the built-in Columns panel is used.
+Set [EnableToolPanel](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html) to `true` and configure the sidebar through `GridToolPanelSettings`. Panels can be defined either by using nested `GridToolPanels` and `GridToolPanel` components or by populating the `ToolPanels` collection.
 
-```razor
+If no panels are configured, the built-in **Columns** panel is used by default.
+
+{% tabs %}
+{% highlight razor tabtitle="Index.razor" %}
 @using Syncfusion.Blazor.Grids
 
 <SfGrid TValue="Order" DataSource="@Orders" EnableToolPanel="true">
-    <GridToolPanelSettings Position="ToolPanelPosition.Right"
-                           Type="ToolPanelDisplayType.Push"
+    <GridToolPanelSettings Position="ToolPanelPosition.Right" Type="ToolPanelDisplayType.Push"
                            Width="280px"
                            DefaultToolPanel="columns">
         <GridToolPanels>
@@ -37,47 +39,86 @@ Set [EnableToolPanel](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Gr
             <GridToolPanel Id="filters" Type="ToolPanelType.Filters" />
         </GridToolPanels>
     </GridToolPanelSettings>
+
     <GridColumns>
-        <GridColumn Field="@nameof(Order.OrderID)" IsPrimaryKey="true" />
-        <GridColumn Field="@nameof(Order.CustomerID)" />
-        <GridColumn Field="@nameof(Order.ShipCity)" />
+        <GridColumn Field="@nameof(Order.OrderID)" IsPrimaryKey="true" HeaderText="Order ID" />
+        <GridColumn Field="@nameof(Order.CustomerID)" HeaderText="Customer ID" />
+        <GridColumn Field="@nameof(Order.ShipCity)" HeaderText="Ship City" />
     </GridColumns>
 </SfGrid>
-```
+@code {
+    public List<Order> Orders { get; set; }
 
-`Orders` is the Grid data source. The panel settings and panel types are defined in the `Syncfusion.Blazor.Grids` namespace.
+    protected override void OnInitialized()
+    {
+        Orders = Order.GetAllRecords();
+    }
+}
+{% endhighlight %}
+
+{% highlight c# tabtitle="Order.cs" %}
+public class Order
+{
+    public int OrderID { get; set; }
+    public string CustomerID { get; set; }
+    public string ShipCity { get; set; }
+
+    public static List<Order> GetAllRecords()
+    {
+        return new List<Order>
+        {
+            new() { OrderID = 10248, CustomerID = "VINET", ShipCity = "Reims" },
+            new() { OrderID = 10249, CustomerID = "TOMSP", ShipCity = "Münster" },
+            new() { OrderID = 10250, CustomerID = "HANAR", ShipCity = "Rio de Janeiro" },
+            new() { OrderID = 10251, CustomerID = "VICTE", ShipCity = "Lyon" },
+            new() { OrderID = 10252, CustomerID = "SUPRD", ShipCity = "Charleroi" },
+            new() { OrderID = 10253, CustomerID = "HANAR", ShipCity = "Rio de Janeiro" },
+            new() { OrderID = 10254, CustomerID = "CHOPS", ShipCity = "Bern" },
+            new() { OrderID = 10255, CustomerID = "RICSU", ShipCity = "Genève" },
+            new() { OrderID = 10256, CustomerID = "WELLI", ShipCity = "Resende" },
+            new() { OrderID = 10257, CustomerID = "HILAA", ShipCity = "San Cristóbal" }
+        };
+    }
+}
+{% endhighlight %}
+{% endtabs %}
 
 | Setting | Description |
 |---------|-------------|
-| `ToolPanels` | Panels shown in the sidebar, in button order. Use this list instead of nested `GridToolPanels` markup; a non-empty list takes precedence over nested panels. |
-| `Position` | Sidebar edge: `Left` or `Right`. The edge is mirrored in right-to-left layouts. Default: `Right`. |
-| `Type` | Sidebar layout: `Push` narrows the Grid content; `Over` overlays the Grid. Default: `Push`. |
-| `Width` | Sidebar width in pixels. Other units fall back to the default width. Default: `280px`. |
-| `DefaultToolPanel` | ID of the panel to open on the initial render. If not set, panels start closed unless `OpenByDefault` is `true`. |
-| `OpenByDefault` | Opens the first configured panel on the initial render when `DefaultToolPanel` does not identify a configured panel. Default: `false`. |
+| `ToolPanels` | Defines the panels displayed in the sidebar and their order. If this collection contains items, it takes precedence over nested `GridToolPanels` markup. |
+| `Position` | Specifies the sidebar position: `Left` or `Right`. The position is automatically mirrored in right-to-left layouts. Default: `Right`. |
+| `Type` | Determines how the sidebar is displayed. `Push` reduces the Data Grid content area, while `Over` overlays the Data Grid. Default: `Push`. |
+| `Width` | Specifies the sidebar width in pixels. Unsupported units fall back to the default value. Default: `280px`. |
+| `DefaultToolPanel` | Specifies the panel ID to open during initial rendering. If not set, all panels remain closed unless `OpenByDefault` is enabled. |
+| `OpenByDefault` | Opens the first configured panel during initial rendering when `DefaultToolPanel` does not resolve to a configured panel. Default: `false`. |
 | `HiddenByDefault` | Hides the entire sidebar initially. Use `ToggleSideBarAsync` to show or hide it at runtime. Default: `false`. |
-| `HideButtons` | Hides the sidebar button strip without closing the active panel. A panel can still be opened programmatically. Default: `false`. |
+| `HideButtons` | Hides the sidebar button strip without closing the currently active panel. Panels can still be opened programmatically. Default: `false`. |
 
 Each `GridToolPanel` supports the following settings:
 
 | Setting | Description |
 |---------|-------------|
-| `Id` | Panel ID, used by `DefaultToolPanel` and `OpenToolPanelAsync`. Built-in panels default to `columns`, `filters`, or `edit`; assign an ID to custom panels. |
-| `Type` | Panel content: `Columns`, `Filters`, `Edit`, or `Custom`. Default: `Custom`. |
-| `HeaderText` | Text shown on the sidebar button. Built-in panels use localized labels when omitted. |
-| `IconCss` | CSS class for the sidebar button icon. Built-in panels use their default icons when omitted. |
-| `Tooltip` | Tooltip for the sidebar button. Defaults to the panel header text. |
-| `Visible` | Whether the panel button is shown. Default: `true`. |
-| `Columns` | Field names included in the built-in `Filters` or `Edit` panel. `null` includes all eligible fields; an empty list includes none. |
-| `GridToolPanelTemplate` | Razor content rendered by a `Custom` panel. |
+| `Id` | Unique panel identifier used by `DefaultToolPanel` and `OpenToolPanelAsync`. Built-in panels use `columns`, `filters`, and `edit` by default. Custom panels should define an ID. |
+| `Type` | Specifies the panel type: `Columns`, `Filters`, `Edit`, or `Custom`. Default: `Custom`. |
+| `HeaderText` | Text displayed on the sidebar button. When omitted, built-in panels use localized default labels. |
+| `IconCss` | CSS class applied to the panel icon. Built-in panels use their default icons when not specified. |
+| `Tooltip` | Tooltip displayed for the sidebar button. Defaults to the panel header text. |
+| `Visible` | Indicates whether the panel button is visible. Default: `true`. |
+| `Columns` | Defines the fields available in the built-in `Filters` or `Edit` panels. `null` includes all eligible fields, while an empty collection includes none. |
+| `GridToolPanelTemplate` | Razor content rendered in a custom panel. |
 
 ## Columns and Filters panel
 
-The built-in Columns panel lists Grid columns and lets users show or hide them. The Filters panel provides filtering controls for eligible columns. Enable filtering on the Grid with `AllowFiltering="true"` and configure the desired filter behavior with `GridFilterSettings`. Columns with `AllowFiltering="false"` are not available in the Filters panel.
+The built-in Columns panel allows users to show or hide Data Grid columns. The Filters panel provides filtering controls for eligible columns.
+To use the Filters panel, enable filtering by setting `AllowFiltering="true"` and configure filtering through `GridFilterSettings`. Columns with `AllowFiltering="false"` are excluded from the Filters panel.
 
-Add the built-in panels to `GridToolPanels`:
+Add the built-in panels to GridToolPanels to enable these features.
 
-```razor
+{% tabs %}
+{% highlight razor tabtitle="Index.razor" %}
+
+@using Syncfusion.Blazor.Grids
+
 <SfGrid TValue="Order" DataSource="@Orders" EnableToolPanel="true" AllowFiltering="true">
     <GridToolPanelSettings DefaultToolPanel="filters">
         <GridToolPanels>
@@ -92,13 +133,53 @@ Add the built-in panels to `GridToolPanels`:
         <GridColumn Field="@nameof(Order.ShipCity)" />
     </GridColumns>
 </SfGrid>
-```
+@code {
+    public List<Order> Orders { get; set; }
+
+    protected override void OnInitialized()
+    {
+        Orders = Order.GetAllRecords();
+    }
+}
+{% endhighlight %}
+{% highlight c# tabtitle="Order.cs" %}
+public class Order
+{
+    public int OrderID { get; set; }
+    public string CustomerID { get; set; }
+    public string ShipCity { get; set; }
+
+    public static List<Order> GetAllRecords()
+    {
+        return new List<Order>
+        {
+            new() { OrderID = 10248, CustomerID = "VINET", ShipCity = "Reims" },
+            new() { OrderID = 10249, CustomerID = "TOMSP", ShipCity = "Münster" },
+            new() { OrderID = 10250, CustomerID = "HANAR", ShipCity = "Rio de Janeiro" },
+            new() { OrderID = 10251, CustomerID = "VICTE", ShipCity = "Lyon" },
+            new() { OrderID = 10252, CustomerID = "SUPRD", ShipCity = "Charleroi" },
+            new() { OrderID = 10253, CustomerID = "HANAR", ShipCity = "Rio de Janeiro" },
+            new() { OrderID = 10254, CustomerID = "CHOPS", ShipCity = "Bern" },
+            new() { OrderID = 10255, CustomerID = "RICSU", ShipCity = "Genève" },
+            new() { OrderID = 10256, CustomerID = "WELLI", ShipCity = "Resende" },
+            new() { OrderID = 10257, CustomerID = "HILAA", ShipCity = "San Cristóbal" }
+        };
+    }
+}
+{% endhighlight %}
+{% endtabs %}
 
 ## Edit panel
 
-The built-in Edit panel displays editable fields for the selected Grid row or rows. Enable row selection and editing on the Grid. Define a primary-key column when editing multiple selected rows.
+The built-in Edit panel displays editable fields for the currently selected row or rows. Enable row selection and editing in the Data Grid before using this panel. When editing multiple selected rows, define a primary-key column to identify records uniquely.
 
-```razor
+The Edit panel automatically respects the Data Grid edit settings, column edit configurations, edit templates, and validation rules. If no row is selected, there are no values available for editing.
+
+{% tabs %}
+{% highlight razor tabtitle="Index.razor" %}
+
+@using Syncfusion.Blazor.Grids
+
 <SfGrid TValue="Order" DataSource="@Orders" EnableToolPanel="true" AllowSelection="true">
     <GridToolPanelSettings DefaultToolPanel="edit">
         <GridToolPanels>
@@ -113,13 +194,49 @@ The built-in Edit panel displays editable fields for the selected Grid row or ro
         <GridColumn Field="@nameof(Order.ShipCity)" />
     </GridColumns>
 </SfGrid>
-```
+@code {
+    public List<Order> Orders { get; set; }
 
-The panel follows the Grid's edit settings, column edit configuration, templates, and validation rules. If no row is selected, there are no selected-row values to edit.
+    protected override void OnInitialized()
+    {
+        Orders = Order.GetAllRecords();
+    }
+}
+
+{% endhighlight %}
+{% highlight c# tabtitle="Order.cs" %}
+public class Order
+{
+    public int OrderID { get; set; }
+    public string CustomerID { get; set; }
+    public string ShipCity { get; set; }
+
+    public static List<Order> GetAllRecords()
+    {
+        return new List<Order>
+        {
+            new() { OrderID = 10248, CustomerID = "VINET", ShipCity = "Reims" },
+            new() { OrderID = 10249, CustomerID = "TOMSP", ShipCity = "Münster" },
+            new() { OrderID = 10250, CustomerID = "HANAR", ShipCity = "Rio de Janeiro" },
+            new() { OrderID = 10251, CustomerID = "VICTE", ShipCity = "Lyon" },
+            new() { OrderID = 10252, CustomerID = "SUPRD", ShipCity = "Charleroi" },
+            new() { OrderID = 10253, CustomerID = "HANAR", ShipCity = "Rio de Janeiro" },
+            new() { OrderID = 10254, CustomerID = "CHOPS", ShipCity = "Bern" },
+            new() { OrderID = 10255, CustomerID = "RICSU", ShipCity = "Genève" },
+            new() { OrderID = 10256, CustomerID = "WELLI", ShipCity = "Resende" },
+            new() { OrderID = 10257, CustomerID = "HILAA", ShipCity = "San Cristóbal" }
+        };
+    }
+}
+{% endhighlight %}
+{% endtabs %}
+
+The panel follows the Data Grid edit settings, column edit configuration, templates, and validation rules. If no row is selected, there are no selected-row values to edit.
 
 ## Custom panel
 
-Use a `GridToolPanel` with `Type="ToolPanelType.Custom"` (the default) and provide content through `GridToolPanelTemplate`. Assign an ID so the panel can be opened programmatically.
+Create a custom panel by using `GridToolPanel` with `Type="ToolPanelType.Custom"` (the default value) and supplying content through GridToolPanelTemplate.
+Assign a unique `Id` if the panel needs to be opened programmatically. Custom panels support any application-defined content, such as summaries, analytics, settings, or custom actions.
 
 ```razor
 <GridToolPanelSettings DefaultToolPanel="summary">
@@ -139,7 +256,16 @@ Use a `GridToolPanel` with `Type="ToolPanelType.Custom"` (the default) and provi
 
 ## Control the tool panel at runtime
 
-Use the Grid reference to open a configured panel, close the current panel, or toggle the sidebar:
+Use the Grid reference to manage the Tool Panel programmatically.
+You can:
+
+* Open a specific panel using `OpenToolPanelAsync`.
+* Close the active panel using `CloseToolPanelAsync`.
+* Show or hide the sidebar using `ToggleSideBarAsync`.
+* Change the sidebar position using `SetSideBarPositionAsync`.
+* Retrieve the currently opened panel ID using `GetOpenedToolPanel`.
+* Determine whether a panel is open using `IsToolPanelShowing`.
+* Refresh an open panel using `RefreshToolPanelAsync`.
 
 ```razor
 <button @onclick="OpenColumnsPanel">Show columns</button>
@@ -161,6 +287,10 @@ Use the Grid reference to open a configured panel, close the current panel, or t
 }
 ```
 
-Use `CloseToolPanelAsync` to close the active panel, `ToggleSideBarAsync` to show or hide the entire sidebar, and `SetSideBarPositionAsync` to change its docked edge. `GetOpenedToolPanel` returns the open panel ID or `null`, and `IsToolPanelShowing` reports whether a panel is open. `RefreshToolPanelAsync` re-renders an open panel.
+## Tool Panel events
 
-The `ToolPanelOpen` and `ToolPanelClose` events run before an operation and can cancel it by setting `args.Cancel` to `true`. `ToolPanelOpened` and `ToolPanelClosed` run after the corresponding state change. `ToolPanelCreated` runs the first time panel content is rendered.
+The Tool Panel provides the following events:
+
+* `ToolPanelOpen` and `ToolPanelClose` are triggered before the corresponding action occurs. The operation can be canceled by setting `args.Cancel = true`.
+* `ToolPanelOpened` and `ToolPanelClosed` are triggered after the panel state changes.
+* `ToolPanelCreated` is triggered the first time a panel's content is rendered.
