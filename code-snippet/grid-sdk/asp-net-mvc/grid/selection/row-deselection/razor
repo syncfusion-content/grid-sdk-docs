@@ -1,0 +1,59 @@
+<div style="padding: 10px 0px 20px 0px">
+   @Html.EJS().Button("buttonOne").CssClass("e-primary").Content("Deselect [1, 3]").Render()
+   @Html.EJS().Button("buttonTwo").CssClass("e-primary custom").Content("Deselect [0, 2]").Render()
+   @Html.EJS().Button("buttonThree").CssClass("e-primary custom").Content("Deselect [2, 4]").Render()
+   @Html.EJS().Button("buttonFour").CssClass("e-primary custom").Content("Deselect [0, 5]").Render()
+   @Html.EJS().Button("buttonFive").CssClass("e-primary custom").Content("Deselect [1, 6]").Render()
+</div>
+<div style="padding: 10px 0px 20px 0px">
+   @Html.EJS().Button("buttonSix").CssClass("e-primary custom").Content("Deselect [0, 7, 8]").Render()
+   @Html.EJS().Button("buttonSeven").CssClass("e-primary custom").Content("Deselect [1, 9, 10]").Render()
+   @Html.EJS().Button("buttonEight").CssClass("e-primary custom").Content("Deselect [4, 7, 12]").Render()
+   @Html.EJS().Button("buttonNine").CssClass("e-primary custom").Content("Deselect [2, 5, 6]").Render()
+</div>
+<div style="padding: 20px 0px 0px 0px">
+    @Html.EJS().Grid("grid").DataSource((IEnumerable<object>)ViewBag.dataSource).Height("348px").DataBound("dataBound").Columns(col =>
+{
+  col.Type("checkbox").Width("50").Add();
+  col.Field("OrderID").HeaderText("Order ID").Width("120").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add();
+  col.Field("CustomerID").HeaderText("Customer Name").Width("150").Add();
+  col.Field("OrderDate").HeaderText("Order Date").Width("130").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Format("yMd").Add();
+  col.Field("Freight").HeaderText("Freight").Width("120").Format("C2").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add();
+  col.Field("ShipCountry").HeaderText("Ship Country").Width("120").Add();
+}).SelectionSettings(select => select.Type(Syncfusion.EJ2.Grids.SelectionType.Multiple).Mode(Syncfusion.EJ2.Grids.SelectionMode.Row)).Render()
+</div>
+<script>
+  var initialSelectionSet = false;
+  function dataBound() {
+    if (initialSelectionSet) {
+      return;
+    }
+    initialSelectionSet = true;
+    var grid = document.getElementById("grid").ej2_instances[0];
+    var rowIndexes = Array.from({ length: grid.getCurrentViewRecords().length }, (_, index) => index);
+    grid.selectRows(rowIndexes);
+  }
+
+  var deselectionIndexes = {
+    buttonOne: [1, 3],
+    buttonTwo: [0, 2],
+    buttonThree: [2, 4],
+    buttonFour: [0, 5],
+    buttonFive: [1, 6],
+    buttonSix: [0, 7, 8],
+    buttonSeven: [1, 9, 10],
+    buttonEight: [4, 7, 12],
+    buttonNine: [2, 5, 6]
+  };
+  Object.keys(deselectionIndexes).forEach(function (buttonId) {
+    document.getElementById(buttonId).onclick = function () {
+      var grid = document.getElementById("grid").ej2_instances[0];
+      grid.selectionModule.deselectRows(deselectionIndexes[buttonId]);
+    };
+  });
+</script>
+<style>
+  .custom {
+    margin-left: 5px;
+  }
+</style>

@@ -16,6 +16,14 @@ Use the [CaptionTemplate](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazo
 - **HeaderText**: grouped column header text
 - **Key**: grouped value
 - **Count**: number of records in the group
+- **Level**: Specifies the position of the current group in the group hierarchy.
+- **GroupGuid**: Represents the unique identifier of the current group.
+- **ForeignKey**: Specifies the foreign key field associated with the grouped column.
+- **ForeignKeyValue**: Specifies the foreign key value of the current group.
+- **GroupAggregates**: Contains the aggregate values calculated for the current group.
+- **ParentGroups**: Contains the parent groups above the current group in the hierarchy.
+- **ChildGroups**: Contains the groups nested under the current group.
+- **ChildRecords**: Contains the records loaded for the current group.
 
 {% tabs %}
 {% highlight razor tabtitle="Index.razor" %}
@@ -97,6 +105,109 @@ public class OrderData
 {% endtabs %}
 
 {% previewsample "https://blazorplayground.syncfusion.com/embed/rtBzXMjlgozlWLsz?appbar=false&editor=false&result=true&errorlist=false&theme=bootstrap5" %}
+
+## Display parent and child groups in captions
+
+The Blazor DataGrid provides group hierarchy information in the [CaptionTemplate](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.GridGroupSettings.html#Syncfusion_Blazor_Grids_GridGroupSettings_CaptionTemplate), making it possible to display parent groups, child groups, and record counts within group captions. This is useful for providing additional context when data is grouped by multiple columns.
+
+For grids grouped by multiple columns, `ParentGroups` contains the groups above the current group in the hierarchy. `ChildGroups` contains nested groups, and `ChildRecords` contains the records loaded for the current group. These properties can be used in the `CaptionTemplate` to display hierarchical information and group statistics.
+
+The following example groups employees by **Region** and **Department**. Each group caption displays the parent group path, current group name, child group count, and loaded record count.
+
+{% tabs %}
+{% highlight razor tabtitle="Index.razor" %}
+
+@using Syncfusion.Blazor.Grids
+@using System.Collections.Generic
+@using System.Linq
+
+<SfGrid DataSource="@EmployeeData" AllowGrouping="true" Height="380">
+    <GridGroupSettings Columns="@GroupedColumns">
+        <CaptionTemplate Context="templateContext">
+            @{
+                var caption = (CaptionTemplateContext)templateContext;
+            }
+            <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
+                @foreach (var parent in caption.ParentGroups)
+                {
+                    <span style="color: #475569; font-size: 13px;">@parent.HeaderText: <strong>@parent.Key</strong></span>
+                    <span style="color: #94a3b8;">›</span>
+                }
+                <span style="color: #1d4ed8; font-weight: 600;">@caption.HeaderText: @caption.Key</span>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <span style="padding: 3px 8px; background-color: #e0e7ff; color: #3730a3; border-radius: 12px; font-size: 12px;">
+                    @caption.Count records
+                </span>
+                <span style="padding: 3px 8px; background-color: #dcfce7; color: #166534; border-radius: 12px; font-size: 12px;">
+                    @caption.ChildGroups.Count child groups
+                </span>
+                <span style="padding: 3px 8px; background-color: #fef3c7; color: #92400e; border-radius: 12px; font-size: 12px;">
+                    @(caption.ChildRecords.Cast<Employee>().Count()) loaded records
+                </span>
+            </div>
+        </CaptionTemplate>
+    </GridGroupSettings>
+    <GridColumns>
+        <GridColumn Field="@nameof(Employee.RegionName)" HeaderText="Region" Width="140"></GridColumn>
+        <GridColumn Field="@nameof(Employee.DepartmentName)" HeaderText="Department" Width="150"></GridColumn>
+        <GridColumn Field="@nameof(Employee.EmployeeName)" HeaderText="Employee" Width="160"></GridColumn>
+        <GridColumn Field="@nameof(Employee.Salary)" HeaderText="Salary" Format="C2" Width="130"></GridColumn>
+    </GridColumns>
+</SfGrid>
+
+@code {
+    private string[] GroupedColumns = new[]
+    {
+        nameof(Employee.RegionName),
+        nameof(Employee.DepartmentName)
+    };
+
+    public List<Employee> EmployeeData { get; set; }
+
+    protected override void OnInitialized()
+    {
+        EmployeeData = Employee.GetAllRecords();
+    }
+}
+
+{% endhighlight %}
+
+{% highlight c# tabtitle="Employee.cs" %}
+
+public class Employee
+{
+    public static List<Employee> Employees = new List<Employee>();
+    public Employee() {}
+    public Employee(string RegionName, string DepartmentName, string EmployeeName, decimal Salary)
+    {
+        this.RegionName = RegionName;
+        this.DepartmentName = DepartmentName;
+        this.EmployeeName = EmployeeName;
+        this.Salary = Salary;
+    }
+
+    public static List<Employee> GetAllRecords()
+    {
+        if (Employees.Count == 0)
+        {
+            Employees.Add(new Employee("North", "Sales", "Ava Patel", 72000));
+            Employees.Add(new Employee("North", "Sales", "Noah Kim", 68000));
+            Employees.Add(new Employee("North", "Support", "Mia Chen", 64000));
+            Employees.Add(new Employee("South", "Sales", "Liam Garcia", 70000));
+            Employees.Add(new Employee("South", "Support", "Ella Brown", 66000));
+        }
+        return Employees;
+    }
+
+    public string RegionName { get; set; }
+    public string DepartmentName { get; set; }
+    public string EmployeeName { get; set; }
+    public decimal Salary { get; set; }
+}
+
+{% endhighlight %}
+{% endtabs %}
 
 ## Adding custom text in group caption
 

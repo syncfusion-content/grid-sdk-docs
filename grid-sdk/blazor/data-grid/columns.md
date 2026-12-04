@@ -39,6 +39,17 @@ The Blazor DataGrid supports the following column types:
 | `TimeOnly` | Represents `TimeOnly` values (available in .NET 7 and later). |
 | `CheckBox` | Renders a checkbox within the column, primarily used for row selection. |
 
+> **Note**
+>
+> The Syncfusion Blazor DataGrid supports [NodaTime](https://nodatime.org/) data types and provides seamless integration with Grid features such as formatting, sorting, filtering, editing, and CRUD operations.
+>
+> The following NodaTime types are supported:
+>
+> * `Instant`
+> * `LocalDate`
+> * `LocalTime`
+> * `LocalDateTime`
+> * `OffsetDateTime`
 
 {% tabs %}
 {% highlight razor tabtitle="Index.razor" %}
@@ -2284,7 +2295,7 @@ await Grid.RefreshColumnsAsync();
 ```
 ## Responsive columns
 
-The Blazor DataGrid supports responsive column visibility using the [HideAtMedia](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.GridColumn.html#Syncfusion_Blazor_Grids_GridColumn_HideAtMedia) property. This property accepts valid CSS [Media Queries](http://cssmediaqueries.com/what-are-css-media-queries.html) and hides columns based on screen width conditions.
+The Blazor DataGrid supports responsive column visibility using the [HideAtMedia](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.GridColumn.html#Syncfusion_Blazor_Grids_GridColumn_HideAtMedia) property. This property accepts valid CSS [Media Queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using) and hides columns based on screen width conditions.
 
 Use `HideAtMedia` property to create responsive layouts where certain columns are hidden automatically on smaller screens, improving readability and reducing horizontal scrolling.
 

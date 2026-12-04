@@ -1,0 +1,61 @@
+<div style="padding: 10px 0px 20px 0px">
+    <ejs-button id="buttonOne" cssClass="e-primary" content="Deselect [1, 3]"></ejs-button>
+    <ejs-button id="buttonTwo" cssClass="e-primary custom" content="Deselect [0, 2]"></ejs-button>
+    <ejs-button id="buttonThree" cssClass="e-primary custom" content="Deselect [2, 4]"></ejs-button>
+    <ejs-button id="buttonFour" cssClass="e-primary custom" content="Deselect [0, 5]"></ejs-button>
+    <ejs-button id="buttonFive" cssClass="e-primary custom" content="Deselect [1, 6]"></ejs-button>
+</div>
+<div style="padding: 10px 0px 20px 0px">
+    <ejs-button id="buttonSix" cssClass="e-primary custom" content="Deselect [0, 7, 8]"></ejs-button>
+    <ejs-button id="buttonSeven" cssClass="e-primary custom" content="Deselect [1, 9, 10]"></ejs-button>
+    <ejs-button id="buttonEight" cssClass="e-primary custom" content="Deselect [4, 7, 12]"></ejs-button>
+    <ejs-button id="buttonNine" cssClass="e-primary custom" content="Deselect [2, 5, 6]"></ejs-button>
+</div>
+<div style="padding: 20px 0px 0px 0px">
+    <ejs-grid id="grid" dataSource="@ViewBag.dataSource" height="348px" dataBound="dataBound">
+        <e-grid-selectionsettings mode="Row" type="Multiple"></e-grid-selectionsettings>
+        <e-grid-columns>
+            <e-grid-column type="checkbox" width="50"></e-grid-column>
+            <e-grid-column field="OrderID" headerText="Order ID" width="120" textAlign="Right"></e-grid-column>
+            <e-grid-column field="CustomerID" headerText="Customer Name" width="150"></e-grid-column>
+            <e-grid-column field="OrderDate" headerText="Order Date" width="130" format="yMd" textAlign="Right"></e-grid-column>
+            <e-grid-column field="Freight" headerText="Freight" width="120" format="C2" textAlign="Right"></e-grid-column>
+            <e-grid-column field="ShipCountry" headerText="Ship Country" width="150"></e-grid-column>
+        </e-grid-columns>
+    </ejs-grid>
+</div>
+<script>
+    var initialSelectionSet = false;
+    function dataBound() {
+        if (initialSelectionSet) {
+            return;
+        }
+        initialSelectionSet = true;
+        var grid = document.getElementById("grid").ej2_instances[0];
+        var rowIndexes = Array.from({ length: grid.getCurrentViewRecords().length }, (_, index) => index);
+        grid.selectRows(rowIndexes);
+    }
+
+    var deselectionIndexes = {
+        buttonOne: [1, 3],
+        buttonTwo: [0, 2],
+        buttonThree: [2, 4],
+        buttonFour: [0, 5],
+        buttonFive: [1, 6],
+        buttonSix: [0, 7, 8],
+        buttonSeven: [1, 9, 10],
+        buttonEight: [4, 7, 12],
+        buttonNine: [2, 5, 6]
+    };
+    Object.keys(deselectionIndexes).forEach(function (buttonId) {
+        document.getElementById(buttonId).onclick = function () {
+            var grid = document.getElementById("grid").ej2_instances[0];
+            grid.selectionModule.deselectRows(deselectionIndexes[buttonId]);
+        };
+    });
+</script>
+<style>
+    .custom {
+        margin-left: 5px;
+    }
+</style>

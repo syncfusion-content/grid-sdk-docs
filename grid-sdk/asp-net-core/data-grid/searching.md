@@ -135,7 +135,7 @@ The following example demonstrates how to search specific columns such as **Cust
 
 ## Search Modes
 
-Search Modes lets you choose how the Grid applies search results. Use this section to switch between the two supported modes at runtime:
+Search Modes lets you choose how the Data Grid applies search results. Use this section to switch between the two supported modes at runtime:
 
 - **Default Mode**: Search is executed only when the user presses the <kbd>Enter</kbd> key or clicking a button.
 - **Immediate Mode**: Search is executed automatically while typing based on the configured `ImmediateModeDelay`.
@@ -145,7 +145,7 @@ Search Modes lets you choose how the Grid applies search results. Use this secti
 | `SearchSettings.Mode` | `Default`, `Immediate` | Controls whether search waits for <kbd>Enter</kbd> or runs automatically while typing. |
 | `SearchSettings.ImmediateModeDelay` | Number in milliseconds | Sets the delay before search is triggered in `Immediate` mode. |
 
-The example below uses a dropdown to switch between the two modes at runtime. When **Immediate** is selected, the Grid updates `SearchSettings.Mode` to `Immediate` and sets `ImmediateModeDelay` to `1500`. When **Default** is selected, the Grid updates `SearchSettings.Mode` to `Default`.
+The example below uses a dropdown to switch between the two modes at runtime. When **Immediate** is selected, the Data Grid updates `SearchSettings.Mode` to `Immediate` and sets `ImmediateModeDelay` to `1500`. When **Default** is selected, the Data Grid updates `SearchSettings.Mode` to `Default`.
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}
@@ -155,8 +155,6 @@ The example below uses a dropdown to switch between the two modes at runtime. Wh
 {% include code-snippet/grid-sdk/asp-net-core/grid/search/search-each-key/search-each-key.cs %}
 {% endhighlight %}
 {% endtabs %}
-
-{% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/asp-net-core/grid/search/search-each-key" %}
 
 ## Perform search based on column formatting
 

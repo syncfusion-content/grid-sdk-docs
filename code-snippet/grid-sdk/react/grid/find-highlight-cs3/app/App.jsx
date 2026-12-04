@@ -1,68 +1,56 @@
-import { ColumnDirective, ColumnsDirective, GridComponent } from '@syncfusion/ej2-react-grids';
-import { Inject, Find } from '@syncfusion/ej2-react-grids';
 import { ButtonComponent } from '@syncfusion/ej2-react-buttons';
-import * as React from 'react';
+import { ColumnDirective, ColumnsDirective, GridComponent, Inject, Find } from '@syncfusion/ej2-react-grids';
 import { data } from './datasource';
- 
+
 function App() {
-  let gridInstance = null;
-  const [findText, setFindText] = React.useState('');
-  const [hasSearched, setHasSearched] = React.useState(false);
- 
-  function find() {
-    if (gridInstance && findText.trim()) {
-      gridInstance.find(findText);
-      setHasSearched(true);
+  let grid = null;
+
+  const find = () => {
+    const searchText = document.querySelector('#findText')?.value.trim();
+    if (grid && searchText) {
+      grid.find(searchText);
     }
-  }
- 
-  function findNext() {
-    if (gridInstance && hasSearched) {
-      gridInstance.findNext();
+  };
+
+  const findNext = () => {
+    grid?.findNext();
+  };
+
+  const findPrevious = () => {
+    grid?.findPrevious();
+  };
+
+  const clearFind = () => {
+    grid?.clearFind();
+    const findInput = document.querySelector('#findText');
+    if (findInput) {
+      findInput.value = '';
     }
-  }
- 
-  function findPrevious() {
-    if (gridInstance && hasSearched) {
-      gridInstance.findPrevious();
-    }
-  }
- 
-  function clearFind() {
-    if (gridInstance) {
-      gridInstance.clearFind();
-    }
-    setFindText('');
-    setHasSearched(false);
-  }
- 
-  function handleFindTextChange(event) {
-    setFindText(event.target.value);
-    if (gridInstance) {
-      gridInstance.clearFind();
-    }
-    setHasSearched(false);
-  }
- 
+  };
+
+  const handleFindTextChange = () => {
+    grid?.clearFind();
+  };
+
   return (
     <div>
-      <div style={{ paddingBottom: '20px', textAlign: 'left' }}>
+      <div style={{ display: 'flex', gap: '8px', marginBottom: '12px' }}>
         <input
+          id="findText"
           type="text"
           className="e-input"
           placeholder="Enter text to find"
-          style={{ width: '220px', display: 'inline-block' }}
-          value={findText}
+          style={{ width: '240px' }}
           onChange={handleFindTextChange}
         />
-        <ButtonComponent content="Find" style={{ marginLeft: '10px' }} disabled={!findText.trim()} onClick={find} />
-        <ButtonComponent content="Next" style={{ marginLeft: '10px' }} disabled={!hasSearched} onClick={findNext} />
-        <ButtonComponent content="Previous" style={{ marginLeft: '10px' }} disabled={!hasSearched} onClick={findPrevious} />
-        <ButtonComponent content="Clear" style={{ marginLeft: '10px' }} disabled={!findText.trim() && !hasSearched} onClick={clearFind} />
+        <ButtonComponent content="Find" onClick={find} />
+        <ButtonComponent content="Next" onClick={findNext} />
+        <ButtonComponent content="Previous" onClick={findPrevious} />
+        <ButtonComponent content="Clear" onClick={clearFind} />
       </div>
       <GridComponent
-        ref={(grid) => {
-          gridInstance = grid;
+        ref={(instance) => {
+          grid = instance;
         }}
         dataSource={data}
         height={272}
@@ -79,4 +67,5 @@ function App() {
     </div>
   );
 }
+
 export default App;

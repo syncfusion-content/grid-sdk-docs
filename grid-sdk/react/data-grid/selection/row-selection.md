@@ -751,6 +751,50 @@ The following example demonstrates clearing row selection by calling the `clearR
 
  {% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/react/grid/selection-cs11" %}
 
+## Deselect rows programmatically
+
+The Grid provides methods to programmatically deselect rows without requiring user interaction. This is useful when implementing custom selection logic, clearing selections based on business rules, or responding to application events.
+
+### Deselect a single row
+
+To deselect a single row, use the [deselectRow](https://ej2.syncfusion.com/react/documentation/api/grid/selection#deselectrow) method and pass the row index as an argument.
+
+In the following example, all row checkboxes are selected when the Grid loads. Enter a row index and click the button to deselect that row using the `deselectRow` method:
+
+{% tabs %}
+{% highlight js tabtitle="App.jsx" %}
+{% include code-snippet/grid-sdk/react/grid/deselect-row-single/app/App.jsx %}
+{% endhighlight %}
+{% highlight ts tabtitle="App.tsx" %}
+{% include code-snippet/grid-sdk/react/grid/deselect-row-single/app/App.tsx %}
+{% endhighlight %}
+{% highlight ts tabtitle="datasource.tsx" %}
+{% include code-snippet/grid-sdk/react/grid/deselect-row-single/app/datasource.tsx %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/react/grid/deselect-row-single" %}
+
+### Deselect multiple rows
+
+To deselect multiple rows, use the [deselectRows](https://ej2.syncfusion.com/react/documentation/api/grid/selection#deselectrows) method and pass an array of row indexes as an argument.
+
+In the following example, all row checkboxes are selected when the Grid loads. Click a button to deselect the rows at the specified indexes using the `deselectRows` method:
+
+{% tabs %}
+{% highlight js tabtitle="App.jsx" %}
+{% include code-snippet/grid-sdk/react/grid/deselect-row-multiple/app/App.jsx %}
+{% endhighlight %}
+{% highlight ts tabtitle="App.tsx" %}
+{% include code-snippet/grid-sdk/react/grid/deselect-row-multiple/app/App.tsx %}
+{% endhighlight %}
+{% highlight ts tabtitle="datasource.tsx" %}
+{% include code-snippet/grid-sdk/react/grid/deselect-row-multiple/app/datasource.tsx %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/react/grid/deselect-row-multiple" %}
+
 ## Row selection events 
 
 The Grid provides several events related to row selection that allow responding to and customizing the behavior of row selection. These events provide control over various aspects of row selection. The following are the available row selection events:
