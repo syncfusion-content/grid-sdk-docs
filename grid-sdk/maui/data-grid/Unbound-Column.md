@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Unbound Column in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to create and customize unbound columns in Syncfusion® .NET MAUI Data Grid to display calculated, formatted, or custom data values.
+title: Unbound column in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to create and customize unbound columns in Syncfusion® .NET MAUI DataGrid to display calculated, formatted, or custom data values.
 platform: grid-sdk
 control: SfDataGrid
 documentation: UG
@@ -91,7 +91,7 @@ Data for the unbound column can be configured using one of two approaches:
 1. **Expression property** — for simple arithmetic and logical calculations
 2. **QueryUnboundColumnValue event** — for complex logic and custom data retrieval
 
-### Using Expression
+### Using expression
 
 The arithmetic or logical expression can be specified using the `Expression` property to compute the display value. By default, `DataGridUnboundColumn` evaluates expressions with case sensitivity. Disable case sensitivity by setting the [CaseSensitive](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridUnboundColumn.html#Syncfusion_Maui_DataGrid_DataGridUnboundColumn_CaseSensitiveProperty) property to `false`.
 
@@ -190,7 +190,7 @@ The [DataGridUnboundColumnEventArgs](https://help.syncfusion.com/cr/maui/Syncfus
 - **Column:** Gets the `DataGridColumn` of the cell that triggers this event.
 - **OriginalSender:** Gets the data grid instance raising the event.
 - **Record:** Gets the underlying row data object.
-- **UnboundAction:** Defines the action that triggered the event. 
+- **UnboundAction:** Defines the action that triggered the event.
 - **Value:** Gets or sets the value for the `DataGridUnboundColumn` cell based on the `UnboundAction`.
 
 Populate the data for the unbound column by handling the `QueryUnboundColumnValue` event, which allows customizing the value of the `DataGridUnboundColumn`. The `DataGridUnboundColumnEventArgs` exposes the `Value` property, allowing you to set values for unbound column cells based on the `UnboundAction`.

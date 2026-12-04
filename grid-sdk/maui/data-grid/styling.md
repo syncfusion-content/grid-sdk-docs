@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Styling in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to customize the appearance of Syncfusion® .NET MAUI Data Grid using styling options for rows, cells, headers, and other grid elements.
+title: Styling in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to customize the appearance of Syncfusion® .NET MAUI DataGrid using styling options for rows, cells, headers, and other grid elements.
 platform: grid-sdk
 control: SfDataGrid
 documentation: ug
@@ -61,7 +61,7 @@ You can write custom style for the properties in the `SfDataGrid.DefaultStyle` c
 {% highlight xaml tabtitle="App.xaml" %}
 <Application.Resources>
     <ResourceDictionary>
-        <syncfusion:DataGridStyle x:Key="customStyle" 
+        <syncfusion:DataGridStyle x:Key="customStyle"
                                   RowBackground="LightBlue"
                                   HeaderRowBackground="Blue"
                                   RowTextColor="Black"
@@ -102,7 +102,7 @@ You can write custom style for the properties in the `SfDataGrid.DefaultStyle` c
 ## Implicit styling
 The appearance of DataGrid (SfDataGrid) and its inner elements can be customized by the writing style of TargetType to those control. If the key is not specified, then the style will be applied to all the SfDataGrid in its scope. You can apply specific to [DataGridRow](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridRow.html) or [DataGridCell](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridCell.html) using various properties exposed.
 
-### Styling Record Cell
+### Styling record cell
 The record cells can be customized by writing a style for [DataGridCell](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridCell.html) TargetType. The underlying record serves as the DataContext for `DataGridCell`.
 
 
@@ -131,8 +131,8 @@ The record cells can be customized by writing a style for [DataGridCell](https:/
 
 <img alt="Record cell styling in .NET MAUI DataGrid" src="Images/styling/maui-datagrid-recordcell-style.png" width="404">
 
-### Styling Record Row
-The record row can be customized by writing a style for [DataGridRow](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridRow.html) TargetType. 
+### Styling record row
+The record row can be customized by writing a style for [DataGridRow](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridRow.html) TargetType.
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -153,7 +153,7 @@ The record row can be customized by writing a style for [DataGridRow](https://he
 
 <img alt="Record row styling in .NET MAUI DataGrid" src="Images/styling/maui-datagrid-recordrow-style.png" width="404">
 
-### Styling Header Cell
+### Styling header cell
 The header cells can be customized by writing a style for [DataGridHeaderCell](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridHeaderCell.html) TargetType.
 
 {% tabs %}
@@ -183,7 +183,7 @@ The header cells can be customized by writing a style for [DataGridHeaderCell](h
 
 <img alt="Header cell styling in .NET MAUI DataGrid" src="Images/styling/maui-datagrid-headercell-style.png" width="404">
 
-### Styling Header Row
+### Styling header row
 The header row can be customized by writing a style for [DataGridHeaderRow](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridHeaderRow.html) TargetType.
 
 {% tabs %}
@@ -203,7 +203,7 @@ The header row can be customized by writing a style for [DataGridHeaderRow](http
 
 <img alt="Header row styling in .NET MAUI DataGrid" src="Images/styling/maui-datagrid-headerrow-style.png" width="404">
 
-### Styling Table Summary Cell
+### Styling table summary cell
 The table summary cell can be customized by writing a style for [DataGridTableSummaryCell](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridTableSummaryCell.html) TargetType.
 
 {% tabs %}
@@ -229,7 +229,7 @@ The table summary cell can be customized by writing a style for [DataGridTableSu
 
 <img alt="Table summary cell styling in .NET MAUI DataGrid" src="Images/styling/maui-datagrid-table-summary-cell-style.png" width="404">
 
-### Styling Table Summary Row
+### Styling table summary row
 The table summary row can be customized by writing a style for [DataGridTableSummaryRowView](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridTableSummaryRowView.html) TargetType.
 
 {% tabs %}
@@ -247,7 +247,7 @@ The table summary row can be customized by writing a style for [DataGridTableSum
 
 <img alt="Table summary row styling in .NET MAUI DataGrid" src="Images/styling/maui-datagrid-table-summary-row-style.png" width="404">
 
-### Styling Caption Summary Cell
+### Styling caption summary cell
 The caption summary cell can be customized by writing a style for [DataGridCaptionSummaryCell](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridCaptionSummaryCell.html) TargetType.
 
 {% tabs %}
@@ -273,7 +273,7 @@ The caption summary cell can be customized by writing a style for [DataGridCapti
 
 <img alt="Caption summary cell styling in .NET MAUI DataGrid" src="Images/styling/maui-datagrid-caption-summary-cell-style.png" width="404">
 
-### Styling Caption Summary Row
+### Styling caption summary row
 The caption summary row can be customized by writing a style for [DataGridCaptionSummaryRowView](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridCaptionSummaryRowView.html) TargetType.
 
 {% tabs %}
@@ -291,7 +291,7 @@ The caption summary row can be customized by writing a style for [DataGridCaptio
 
 <img alt="Caption summary row styling in .NET MAUI DataGrid" src="Images/styling/maui-datagrid-caption-summary-row-style.png" width="404">
 
-### Styling Group Summary Cell
+### Styling group summary cell
 The group summary cell can be customized by writing a style for [DataGridGroupSummaryCell](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridGroupSummaryCell.html) TargetType.
 
 {% tabs %}
@@ -317,7 +317,7 @@ The group summary cell can be customized by writing a style for [DataGridGroupSu
 
 <img alt="Group summary cell styling in .NET MAUI DataGrid" src="Images/styling/maui-datagrid-group-summary-cell-style.png" width="404">
 
-### Styling Group Summary Row
+### Styling group summary row
 The group summary row can be customized by writing a style for [DataGridGroupSummaryRowView](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridGroupSummaryRowView.html) TargetType.
 
 {% tabs %}
@@ -335,7 +335,7 @@ The group summary row can be customized by writing a style for [DataGridGroupSum
 
 <img alt="Group summary row styling in .NET MAUI DataGrid" src="Images/styling/maui-datagrid-group-summary-row-style.png" width="404">
 
-### Styling Unbound Row Cell
+### Styling unbound row cell
 The unbound row cell can be customized by writing a style for [DataGridUnboundRowCell](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridUnboundRowCell.html) TargetType.
 
 {% tabs %}
@@ -361,7 +361,7 @@ The unbound row cell can be customized by writing a style for [DataGridUnboundRo
 
 <img alt="Unbound row cell styling in .NET MAUI DataGrid" src="Images/styling/maui-datagrid-unbound-row-cell-styling.png" width="404"/>
 
-### Styling Unbound Row
+### Styling unbound row
 The unbound row can be customized by writing a style for [DataGridUnboundRowView](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridUnboundRowView.html) TargetType.
 
 {% tabs %}
@@ -379,8 +379,8 @@ The unbound row can be customized by writing a style for [DataGridUnboundRowView
 
 <img alt="Unbound row styling in .NET MAUI DataGrid" src="Images/styling/maui-datagrid-unbound-row-styling.png" width="404"/>
 
-### Styling Row Header
-The row header can be customized by writing a style for `DataGridRowHeaderCell` TargetType. 
+### Styling row header
+The row header can be customized by writing a style for `DataGridRowHeaderCell` TargetType.
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -395,7 +395,7 @@ The row header can be customized by writing a style for `DataGridRowHeaderCell` 
 
 <img alt="Row header styling in .NET MAUI DataGrid" src="Images/styling/maui-datagrid-show-row-header.png" width="404"/>
 
-### Column Styling 
+### Column styling
 You can apply the style for a particular column by using [DataGridColumn.CellStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridColumn.html#Syncfusion_Maui_DataGrid_DataGridColumn_CellStyleProperty) and [DataGridColumn.HeaderStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridColumn.html#Syncfusion_Maui_DataGrid_DataGridColumn_HeaderStyleProperty) property.
 
 > **Note:** The column styling (explicit styling) takes higher priority than implicit styling, and implicit styling takes higher priority than default styling in SfDataGrid.
@@ -502,10 +502,10 @@ this.Content = dataGrid;
 
 <img alt="Changing the alternation row count in .NET MAUI DataGrid" src="Images/styling/maui-datagrid-Alternation-rowcount.png" width="404">
 
-## Applying Row Hover Background Color
- 
+## Applying row hover background color
+
 You can enable row hover highlighting effect by setting [AllowRowHoverHighlighting](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_AllowRowHoverHighlighting) property to `true`. The default value is `false`. You can change the mouse hover background color using the [RowHoveredBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridStyle.html#Syncfusion_Maui_DataGrid_DataGridStyle_RowHoveredBackground) property of [SfDataGrid.DefaultStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_DefaultStyleProperty).
- 
+
 {% tabs %}
 {% highlight xaml hl_lines="5 7" %}
 <ContentPage xmlns:syncfusion="http://schemas.syncfusion.com/maui">
@@ -530,7 +530,7 @@ this.Content = dataGrid;
 {% endhighlight %}
 {% endtabs %}
 
-## Applying Column Hover Background Color
+## Applying column hover background color
 
 The column hover highlighting feature in `SfDataGrid` allows you to visually highlight an entire column when the mouse pointer is placed over it.
 
@@ -564,7 +564,7 @@ this.Content = dataGrid;
 
 <img alt="Applying Column Hover Background Color in .NET MAUI DataGrid" src="Images/styling/maui-datagrid-column-hover-background.gif" width="404">
 
-## Applying Header Cell Hover Background Color
+## Applying header cell hover background color
 
 The header cell hover highlighting feature in `SfDataGrid` allows you to visually highlight a column header cell when the mouse pointer is placed over it.
 
@@ -713,7 +713,7 @@ this.Content = dataGrid;
 
 ## Changing the border width
 
-The grid line stroke thickness of column header and data row cells can be customized by setting [DataGridStyle.GridLineStrokeThickness](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridStyle.html#Syncfusion_Maui_DataGrid_DataGridStyle_GridLineStrokeThicknessProperty) and [DataGridStyle.HeaderGridLineStrokeThickness](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridStyle.html#Syncfusion_Maui_DataGrid_DataGridStyle_HeaderGridLineStrokeThickness) properties. 
+The grid line stroke thickness of column header and data row cells can be customized by setting [DataGridStyle.GridLineStrokeThickness](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridStyle.html#Syncfusion_Maui_DataGrid_DataGridStyle_GridLineStrokeThicknessProperty) and [DataGridStyle.HeaderGridLineStrokeThickness](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridStyle.html#Syncfusion_Maui_DataGrid_DataGridStyle_HeaderGridLineStrokeThickness) properties.
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -744,5 +744,3 @@ this.Content = dataGrid;
 {% endtabs %}
 
 <img alt="MAUI-DataGrid with border width customization" src="Images/styling/maui-datagrid-border-width.png" width="404"/>
-
-

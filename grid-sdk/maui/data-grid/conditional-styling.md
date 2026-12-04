@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Conditional Styling in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to apply conditional styling in Syncfusion® .NET MAUI Data Grid to dynamically customize cell and row appearances based on data values.
+title: Conditional styling in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to apply conditional styling in Syncfusion® .NET MAUI DataGrid to dynamically customize cell and row appearances based on data values.
 platform: grid-sdk
 control: SfDataGrid
 documentation: ug
@@ -9,8 +9,8 @@ keywords : maui datagrid, maui grid, grid maui, maui gridview, grid in maui, .ne
 appliesto: UI Component Suite, Grid SDK
 ---
 
-# Conditional Styling in .NET MAUI DataGrid (SfDataGrid)
-The [SfDataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.html) allows you to customize the style of the individual cells and rows based on the requirements. 
+# Conditional styling in .NET MAUI DataGrid (SfDataGrid)
+The [SfDataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.html) allows you to customize the style of the individual cells and rows based on the requirements.
 
 To get started quickly with applying conditional styling in [.NET MAUI DataGrid](https://www.syncfusion.com/maui-controls/maui-datagrid), you can check this video:
 
@@ -146,7 +146,7 @@ public class ColorConverter : IValueConverter
 
         var rowData = dataGridRow.DataRow.RowData;
         var viewModel = dataGridRow.DataGrid?.BindingContext as OrderInfoViewModel;
-        
+
         if (viewModel?.Orders != null && rowData == viewModel.Orders[5])
             return Colors.LightBlue;
         else
@@ -365,7 +365,7 @@ public class ColorConverter : IValueConverter
         var columnIndex = gridCell.DataColumn.ColumnIndex;
         var rowIndex = gridCell.DataColumn.RowIndex;
         var mappingName = gridCell.DataColumn.DataGridColumn.MappingName;
-        
+
         if (columnIndex == 0 && rowIndex % 3 == 1)
             return Colors.BlueViolet;
         else if (mappingName == "Country")
@@ -374,7 +374,7 @@ public class ColorConverter : IValueConverter
             return Colors.YellowGreen;
         else if (columnIndex == 2 && rowIndex % 2 == 1)
             return Colors.PaleVioletRed;
-        
+
         return Colors.White;
     }
 
@@ -401,7 +401,7 @@ public class ForeColorConverter : IValueConverter
         var columnIndex = gridCell.DataColumn.ColumnIndex;
         var rowIndex = gridCell.DataColumn.RowIndex;
         var mappingName = gridCell.DataColumn.DataGridColumn.MappingName;
-        
+
         if (columnIndex == 0 && rowIndex % 3 == 1)
             return Colors.Wheat;
         else if (mappingName == "Country")
@@ -461,10 +461,10 @@ public class ColorConverter : IValueConverter
 
         var columnIndex = gridCell.DataColumn.ColumnIndex;
         var rowIndex = gridCell.DataColumn.RowIndex;
-        
+
         if (columnIndex == 0 && rowIndex == 1)
             return Colors.BlueViolet;
-        
+
         return Colors.White;
     }
 
@@ -490,10 +490,10 @@ public class ForeColorConverter : IValueConverter
 
         var columnIndex = gridCell.DataColumn.ColumnIndex;
         var rowIndex = gridCell.DataColumn.RowIndex;
-        
+
         if (columnIndex == 0 && rowIndex == 1)
             return Colors.White;
-        
+
         return Colors.Black;
     }
 
@@ -638,7 +638,7 @@ public class ForeColorConverter : IValueConverter
 
 ### Conditional styling of caption summary cells using converter
 
-The appearance of caption summary cells can be customized conditionally based on the [SummaryValues](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Data.SummaryRecordEntry.html#Syncfusion_Maui_Data_SummaryRecordEntry_SummaryValues) property by using a converter that returns values based on summary aggregates. 
+The appearance of caption summary cells can be customized conditionally based on the [SummaryValues](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Data.SummaryRecordEntry.html#Syncfusion_Maui_Data_SummaryRecordEntry_SummaryValues) property by using a converter that returns values based on summary aggregates.
 
 {% tabs %}
 {% highlight xaml %}
@@ -807,7 +807,7 @@ Table summary cells can be customized conditionally by getting particular summar
 
 ### Conditional styling of table summary cells using converter
 
-The appearance of table summary cell can be customized conditionally based on summary value using `converter`, where converter returns the value based on summary value. 
+The appearance of table summary cell can be customized conditionally based on summary value using `converter`, where converter returns the value based on summary value.
 
 {% tabs %}
 {% highlight xaml %}
@@ -898,7 +898,7 @@ Unbound row cells can be customized based on various properties exposed in [Data
 
 ### Conditional styling of unbound row cell using converter
 
-The appearance of unbound row cells can be customized conditionally based on their properties using a converter that returns values based on various unbound row characteristics. 
+The appearance of unbound row cells can be customized conditionally based on their properties using a converter that returns values based on various unbound row characteristics.
 
 {% tabs %}
 {% highlight xaml %}

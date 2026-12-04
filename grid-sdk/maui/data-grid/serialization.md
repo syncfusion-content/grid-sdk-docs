@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Serialization and Deserialization in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to serialize and deserialize columns in Syncfusion® .NET MAUI Data Grid to save, restore, and persist column settings across sessions.
+title: Serialization and deserialization in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to serialize and deserialize columns in Syncfusion® .NET MAUI DataGrid to save, restore, and persist column settings across sessions.
 platform: grid-sdk
 control: SfDataGrid
 documentation: ug
@@ -9,7 +9,7 @@ keywords : maui datagrid, maui grid, grid maui, maui gridview, grid in maui, .ne
 appliesto: UI Component Suite, Grid SDK
 ---
 
-# Serialization and Deserialization in .NET MAUI DataGrid (SfDataGrid)
+# Serialization and deserialization in .NET MAUI DataGrid (SfDataGrid)
 
 SfDataGrid allows you to serialize and deserialize the SfDataGrid settings using [DataContractSerializer](https://learn.microsoft.com/en-us/dotnet/api/system.runtime.serialization.datacontractserializer?view=net-9.0&redirectedfrom=MSDN).
 
@@ -129,7 +129,7 @@ using (var file = File.Create(localPath))
 {% endhighlight %}
 {% endtabs %}
 
-### Serialize Details View
+### Serialize details view
 
 Disable DetailsViewDefinition serialization by setting [DataGridSerializationOptions.SerializeDetailsViewDefinition](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSerializationOptions.html#Syncfusion_Maui_DataGrid_DataGridSerializationOptions_SerializeDetailsViewDefinition) to `false`.
 
@@ -272,7 +272,7 @@ using (var file = File.Open(localPath, FileMode.Open))
 {% endhighlight %}
 {% endtabs %}
 
-### Deserialize Details View
+### Deserialize details view
 
 Disable DetailsViewDefinition restoration by setting [DataGridDeserializationOptions.DeserializeDetailsViewDefinition](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridDeserializationOptions.html#Syncfusion_Maui_DataGrid_DataGridDeserializationOptions_DeserializeDetailsViewDefinition) to `false`.
 
@@ -304,7 +304,7 @@ using (var file = File.Open(localPath, FileMode.Open))
 {% endhighlight %}
 {% endtabs %}
 
-## Customizing Serialization and Deserialization Operations
+## Customizing serialization and deserialization operations
 
 SfDataGrid allows you to customize the serialization and deserialization operations by deriving [DataGridSerializationController](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSerializationController.html) class and override the necessary virtual methods.
 
@@ -336,10 +336,10 @@ public class TextImageColumn : DataGridColumn
 
     public class CustomTextConverter : IValueConverter
     {
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture) 
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
             => value?.ToString();
 
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) 
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
             => value?.ToString();
     }
 }
@@ -356,7 +356,7 @@ In the below code snippet, the `TextImageColumn` is defined in SfDataGrid.
                         HeaderGridLinesVisibility="Both"
                         ItemsSource="{Binding Employees}">
         <syncfusion:SfDataGrid.Columns>
-            <local:TextImageColumn HeaderText="Title" 
+            <local:TextImageColumn HeaderText="Title"
                                    MappingName="Title" />
         </syncfusion:SfDataGrid.Columns>
 </syncfusion:SfDataGrid>
@@ -386,7 +386,7 @@ dataGrid.SerializationController = new SerializationControllerExt(dataGrid);
 
 public class SerializationControllerExt : DataGridSerializationController
 {
-    public SerializationControllerExt(SfDataGrid dataGrid) : base(dataGrid) 
+    public SerializationControllerExt(SfDataGrid dataGrid) : base(dataGrid)
     {
     }
 }
@@ -419,7 +419,7 @@ public class SerializationControllerExt : DataGridSerializationController
 {% highlight c# %}
 public class SerializationControllerExt : DataGridSerializationController
 {
-    public SerializationControllerExt(SfDataGrid dataGrid) : base(dataGrid) 
+    public SerializationControllerExt(SfDataGrid dataGrid) : base(dataGrid)
     {
     }
 
@@ -442,7 +442,7 @@ public class SerializationControllerExt : DataGridSerializationController
 {% highlight c# %}
 public class SerializationControllerExt : DataGridSerializationController
 {
-    public SerializationControllerExt(SfDataGrid dataGrid) : base(dataGrid) 
+    public SerializationControllerExt(SfDataGrid dataGrid) : base(dataGrid)
     {
     }
 
@@ -462,7 +462,7 @@ public class SerializationControllerExt : DataGridSerializationController
 {% highlight c# %}
 public class SerializationControllerExt : DataGridSerializationController
 {
-    public SerializationControllerExt(SfDataGrid dataGrid) : base(dataGrid) 
+    public SerializationControllerExt(SfDataGrid dataGrid) : base(dataGrid)
     {
     }
 
@@ -484,7 +484,7 @@ public class SerializationControllerExt : DataGridSerializationController
 {% highlight c# %}
 public class SerializationControllerExt : DataGridSerializationController
 {
-    public SerializationControllerExt(SfDataGrid dataGrid) : base(dataGrid) 
+    public SerializationControllerExt(SfDataGrid dataGrid) : base(dataGrid)
     {
     }
 
@@ -563,7 +563,7 @@ public class SerializationControllerExt : DataGridSerializationController
         if (column is DataGridTemplateColumn templateColumn &&
             string.Equals(templateColumn.MappingName, "Name", StringComparison.Ordinal))
         {
-            if (_pageResources != null && 
+            if (_pageResources != null &&
                 _pageResources.TryGetValue("cellTemplate", out var template) &&
                 template is DataTemplate dataTemplate)
             {

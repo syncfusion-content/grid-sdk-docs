@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Grouping in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to group data in Syncfusion® .NET MAUI Data Grid, including grouping options, customization features, and data organization techniques.
+title: Grouping in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to group data in Syncfusion® .NET MAUI DataGrid, including grouping options, customization features, and data organization techniques.
 platform: grid-sdk
 control: SfDataGrid
 documentation: UG
@@ -15,11 +15,11 @@ Grouping in a datagrid refers to the process of organizing and categorizing data
 
 <style>#MAUIDataGridVideoTutorial{width : 90% !important; height: 400px !important }</style> <iframe id='MAUIDataGridVideoTutorial' src="https://www.youtube.com/embed/OIwtE111xfk"></iframe>
 
-> **Note:** 
+> **Note:**
 * To update the grouping for the newly added row or column, set the `SfDataGrid.View.LiveDataUpdateMode` to `LiveDataUpdateMode.AllowDataShaping`.
 * When `BeginInit` method is called, it suspends all the updates until `EndInit` method is called.
 
-## UI Grouping
+## UI grouping
 
 You can enable data grouping in the SfDataGrid by setting the [SfDataGrid.AllowGrouping](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_AllowGrouping) property to `true`. This allows end users to group data by dragging and dropping columns into the GroupDropArea. When a column is grouped, all records with the same value in that column are organized together in a group.
 
@@ -201,7 +201,7 @@ this.Content = dataGrid;
 {% endhighlight %}
 {% endtabs %}
 
-## Programmatic Grouping
+## Programmatic grouping
 
 The SfDataGrid allows to perform grouping programmatically by adding the [GroupColumnDescription](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.GroupColumnDescription.html) object in the [SfDataGrid.GroupColumnDescriptions](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_GroupColumnDescriptionsProperty) collection. It groups the data based on the `GroupColumnDescription` object added to this collection.
 
@@ -225,7 +225,7 @@ To apply column grouping, please refer to the following code example:
 SfDataGrid dataGrid = new SfDataGrid();
 OrderInfoViewModel viewModel = new OrderInfoViewModel();
 dataGrid.ItemsSource = viewModel.Orders;
-dataGrid.GroupColumnDescriptions.Add (new GroupColumnDescription () 
+dataGrid.GroupColumnDescriptions.Add (new GroupColumnDescription ()
 {
     ColumnName = "Customer",
 });
@@ -249,13 +249,13 @@ dataGrid.GroupColumnDescriptions.Clear();
 //Removing the Group based on group item
 var groupColumn = dataGrid.GroupColumnDescriptions[1];
 dataGrid.GroupColumnDescriptions.Remove(groupColumn);
-    
+
 //Removing the Group based on group index
 dataGrid.GroupColumnDescriptions.RemoveAt(0);
-{% endhighlight%} 
+{% endhighlight%}
 {% endtabs %}
 
-## Multi Grouping
+## Multi grouping
 
 The SfDataGrid also allows to group the data against one or more columns using the [SfDataGrid.GroupingMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_GroupingModeProperty) property. When the `GroupingMode` is set as `GroupingMode.Multiple`, the data is organized into a hierarchical tree structure based on identical values of that column. The multi-grouping feature works similarly to the multi-sorting feature. Initially, the data is grouped according to the first column added in the `GroupColumnDescriptions` collection. When more columns are added to the `GroupColumnDescriptions`, the newly added column will be grouped in consideration of the previous group(s). This results in a tree-like hierarchy. Refer to the following code snippet to enable `MultiGrouping`:
 
@@ -264,7 +264,7 @@ The SfDataGrid also allows to group the data against one or more columns using t
 <syncfusion:SfDataGrid  x:Name="dataGrid"
                         ItemsSource="{Binding Orders}"
                         GroupingMode="Multiple">
-                        
+
     <syncfusion:SfDataGrid.GroupColumnDescriptions>
         <syncfusion:GroupColumnDescription ColumnName="Customer" />
         <syncfusion:GroupColumnDescription ColumnName="City" />
@@ -277,13 +277,13 @@ SfDataGrid dataGrid = new SfDataGrid();
 OrderInfoViewModel viewModel = new OrderInfoViewModel();
 dataGrid.ItemsSource = viewModel.Orders;
 dataGrid.GroupingMode = GroupingMode.Multiple;
-dataGrid.GroupColumnDescriptions.Add (new GroupColumnDescription () 
+dataGrid.GroupColumnDescriptions.Add (new GroupColumnDescription ()
 {
-    ColumnName = "Customer" 
+    ColumnName = "Customer"
 });
-dataGrid.GroupColumnDescriptions.Add (new GroupColumnDescription () 
+dataGrid.GroupColumnDescriptions.Add (new GroupColumnDescription ()
 {
-    ColumnName = "City" 
+    ColumnName = "City"
 });
 
 this.Content = dataGrid;
@@ -293,7 +293,7 @@ this.Content = dataGrid;
 The following screenshot shows the multi-grouping:
 <img alt="DataGrid with multi-column grouping" src="Images/Grouping/maui-datagrid-multiple-grouping.png" width="404"/>
 
-## Custom Grouping
+## Custom grouping
 
 The SfDataGrid allows to group a column based on custom logic when the standard grouping techniques do not meet the requirements. You can choose between two approaches:
 
@@ -332,18 +332,18 @@ To set a custom grouping converter for the group description that is added to gr
                                                Converter="{StaticResource groupConverter}" />
         </syncfusion:SfDataGrid.GroupColumnDescriptions>
     </syncfusion:SfDataGrid>
-</ContentPage> 
+</ContentPage>
 {% endhighlight %}
 
 {% highlight c# %}
 SfDataGrid dataGrid = new SfDataGrid();
 OrderInfoViewModel viewModel = new OrderInfoViewModel();
 dataGrid.ItemsSource = viewModel.Orders;
-dataGrid.GroupColumnDescriptions.Add (new GroupColumnDescription () 
+dataGrid.GroupColumnDescriptions.Add (new GroupColumnDescription ()
 {
     ColumnName = "Freight",
     Converter = new GroupConverter()
-}); 
+});
 
 this.Content = dataGrid;
 {% endhighlight %}
@@ -469,8 +469,8 @@ dataGrid.GroupColumnDescriptions.Add(new GroupColumnDescription()
     ColumnName = "Price",
     Converter = new PriceConverter(),
     SortGroupRecords = true
-});  
-			
+});
+
 public class GroupOrderNoConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
@@ -523,7 +523,7 @@ As you can see in the below screenshot, the records are sorted based on the `Ord
 
 ## Display based grouping using GroupMode property
 
-By default, column grouping occurs based on the value in the underlying collection thereby creating a new group for each new value of that column. However, a column can also be grouped based on the Display value by setting the [DataGridColumn.GroupMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridColumn.html#Syncfusion_Maui_DataGrid_DataGridColumn_GroupMode) property as `Display`. When `GroupMode` is set to `Display`, the data grid groups records by their formatted display values rather than the underlying values. In the following code example, set the [DataGridColumn.Format](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridColumn.html#Syncfusion_Maui_DataGrid_DataGridColumn_Format) property as "#" which displays only the rounded off value in the [DataGridCell](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridCell.html). For numeric values, common format strings include "0" (round to nearest integer), "0.0" (one decimal), and "C" (currency). Refer to .NET format string documentation for additional format options. 
+By default, column grouping occurs based on the value in the underlying collection thereby creating a new group for each new value of that column. However, a column can also be grouped based on the Display value by setting the [DataGridColumn.GroupMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridColumn.html#Syncfusion_Maui_DataGrid_DataGridColumn_GroupMode) property as `Display`. When `GroupMode` is set to `Display`, the data grid groups records by their formatted display values rather than the underlying values. In the following code example, set the [DataGridColumn.Format](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridColumn.html#Syncfusion_Maui_DataGrid_DataGridColumn_Format) property as "#" which displays only the rounded off value in the [DataGridCell](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridCell.html). For numeric values, common format strings include "0" (round to nearest integer), "0.0" (one decimal), and "C" (currency). Refer to .NET format string documentation for additional format options.
 
 {% tabs %}
 {% highlight xaml %}
@@ -538,7 +538,7 @@ DataGridTextColumn orderID = new DataGridTextColumn();
 orderID.MappingName = "OrderID";
 orderID.GroupMode = Syncfusion.Maui.Data.DataReflectionMode.Display;
 orderID.Format = "#";
-{% endhighlight%} 
+{% endhighlight%}
 {% endtabs %}
 
 The following screenshot shows a comparison between two group modes. `GroupMode.Value` on the Top and `GroupMode.Display` on the Bottom:
@@ -546,7 +546,7 @@ The following screenshot shows a comparison between two group modes. `GroupMode.
 <img alt="DataGrid with group mode value" src="Images/Grouping/maui-datagrid-mode-value.png" width="404"/>
 <img alt="DataGrid with group mode display" src="Images/Grouping/maui-datagrid-mode-display.png" width="404"/>
 
-## Expand and Collapse Groups
+## Expand and collapse groups
 
 To expand and collapse the groups at runtime, you can simply set the [SfDataGrid.AllowGroupExpandCollapse](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_AllowGroupExpandCollapseProperty) property to `true`. The groups will be in expanded state by default.
 
@@ -556,7 +556,7 @@ To expand and collapse the groups at runtime, you can simply set the [SfDataGrid
 <syncfusion:SfDataGrid  x:Name="dataGrid"
                         AllowGroupExpandCollapse="True"
                         ItemsSource="{Binding Orders}" />
-                       
+
 {% endhighlight %}
 {% highlight c# %}
 SfDataGrid dataGrid = new SfDataGrid();
@@ -621,13 +621,13 @@ this.dataGrid.CollapseGroup(group);
 ### GroupExpanding
 
 The GroupExpanding event occurs when a group is being expanded.
- 
+
 The [DataGridColumnGroupChangingEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridColumnGroupChangingEventArgs.html) of the `GroupExpanding` event provides information about the expanding group and has the following members:
 
  `Syncfusion.Data.Group`: Gets the expanding group. The Group object contains the Key property (grouping key value) and other properties like ItemsCount (number of records in the group) and IsExpanded (current expansion state).
 
  `Cancel`: Determines whether to cancel group expansion.
- 
+
 Cancel the group expansion by setting [DataGridColumnGroupChangingEventArgs.Cancel](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.canceleventargs.cancel?view=net-6.0) to `true`.
 
 {% tabs %}
@@ -636,9 +636,9 @@ this.dataGrid.GroupExpanding += dataGrid_GroupExpanding;
 
 void dataGrid_GroupExpanding(object sender, DataGridColumnGroupChangingEventArgs e)
 {
-    if (e.Group.Key.Equals(1001))    
-        e.Cancel = true;    
-}       
+    if (e.Group.Key.Equals(1001))
+        e.Cancel = true;
+}
 {% endhighlight %}
 {% endtabs %}
 
@@ -650,7 +650,7 @@ The [DataGridColumnGroupChangedEventArgs](https://help.syncfusion.com/cr/maui/Sy
 
  `Syncfusion.Data.Group`: Retrieves the expanded group.
 
-### GroupCollapsing event 
+### GroupCollapsing event
 
 The [SfDataGrid.GroupCollapsing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_GroupCollapsing) event occurs when group is being collapsed.
 
@@ -668,16 +668,16 @@ this.dataGrid.GroupCollapsing += dataGrid_GroupCollapsing;
 
 void dataGrid_GroupCollapsing(object sender, DataGridColumnGroupChangingEventArgs e)
 {
-    if (e.Group.Key.Equals(1001))    
-        e.Cancel = true;    
+    if (e.Group.Key.Equals(1001))
+        e.Cancel = true;
 }
 {% endhighlight %}
 {% endtabs %}
 
 ### GroupCollapsed event
- 
+
 The [SfDataGrid.GroupCollapsed](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_GroupCollapsed) event occurs after group collapsed.
- 
+
 The `DataGridColumnGroupChangedEventArgs` of the `GroupCollapsed` event provides the information about collapsed group and it contains the following member:
 
  `Syncfusion.Data.Group`: Gets the collapsed group.
@@ -708,7 +708,7 @@ this.Content = dataGrid;
 
 #### Customize indent column background color
 
-The indent columns can be customized by writing the implicit style for the [DataGridIndentCell](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridIndentCell.html). The indent cell is a container that appears to the left of grouped rows and displays the expand/collapse button. 
+The indent columns can be customized by writing the implicit style for the [DataGridIndentCell](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridIndentCell.html). The indent cell is a container that appears to the left of grouped rows and displays the expand/collapse button.
 
 The following code snippet shows how to apply a background color to the indent cell based on the row type (header, caption, or data row) by creating a converter that examines the parent row's data:
 
@@ -719,7 +719,7 @@ The following code snippet shows how to apply a background color to the indent c
         <local:CellStyleConverter x:Key="cellStyleConverter" />
         <Style TargetType="syncfusion:DataGridIndentCell">
             <Setter Property="Background"
-                    Value="{Binding Source={RelativeSource Mode=Self}, 
+                    Value="{Binding Source={RelativeSource Mode=Self},
                     Converter={StaticResource cellStyleConverter}}" />
         </Style>
     </ResourceDictionary>
@@ -730,7 +730,7 @@ The following code snippet shows how to apply a background color to the indent c
         <syncfusion:GroupColumnDescription ColumnName="Customer" />
         <syncfusion:GroupColumnDescription ColumnName="City" />
     </syncfusion:SfDataGrid.GroupColumnDescriptions>
-</syncfusion:SfDataGrid>   
+</syncfusion:SfDataGrid>
 {% endhighlight %}
 
 {% highlight c# %}
@@ -798,12 +798,12 @@ The SfDataGrid uses an icon to indicate the expand and collapse state of groups.
                 <Image Source="downward_icon.png"/>
             </DataTemplate>
         </syncfusion:SfDataGrid.GroupExpandCollapseTemplate>
-        
+
         <syncfusion:SfDataGrid.GroupColumnDescriptions>
             <syncfusion:GroupColumnDescription ColumnName="City" />
-            <syncfusion:GroupColumnDescription ColumnName="Customer" />            
+            <syncfusion:GroupColumnDescription ColumnName="Customer" />
         </syncfusion:SfDataGrid.GroupColumnDescriptions>
-</syncfusion:SfDataGrid>                           
+</syncfusion:SfDataGrid>
 {% endhighlight %}
 
 {% highlight c# %}
@@ -813,13 +813,13 @@ dataGrid.ItemsSource = viewModel.Orders;
 dataGrid.GroupingMode = GroupingMode.Multiple;
 dataGrid.AllowGroupExpandCollapse = true;
 dataGrid.AutoGenerateColumnsMode = None;
-dataGrid.GroupColumnDescriptions.Add (new GroupColumnDescription () 
+dataGrid.GroupColumnDescriptions.Add (new GroupColumnDescription ()
 {
-    ColumnName = "City" 
+    ColumnName = "City"
 });
-dataGrid.GroupColumnDescriptions.Add (new GroupColumnDescription () 
+dataGrid.GroupColumnDescriptions.Add (new GroupColumnDescription ()
 {
-    ColumnName = "Customer" 
+    ColumnName = "Customer"
 });
 dataGrid.GroupExpandCollapseTemplate = new DataTemplate(() =>
 {
@@ -843,7 +843,7 @@ When choosing a `GroupExpandCollapseTemplate` as a DataTemplateSelector, you hav
 {% tabs %}
 
 {% highlight xaml %}
-<syncfusion:SfDataGrid VerticalOptions="FillAndExpand"  
+<syncfusion:SfDataGrid VerticalOptions="FillAndExpand"
                        HorizontalOptions="FillAndExpand"
                        ItemsSource="{Binding Orders}"
                        x:Name="dataGrid"
@@ -854,12 +854,12 @@ When choosing a `GroupExpandCollapseTemplate` as a DataTemplateSelector, you hav
             <local:ExpandCollapseTemplate ExpandTemplate="{StaticResource ExpandIcon }"
                                           CollapseTemplate="{StaticResource CollapseIcon}" />
         </syncfusion:SfDataGrid.GroupExpandCollapseTemplate>
-        
+
         <syncfusion:SfDataGrid.GroupColumnDescriptions>
             <syncfusion:GroupColumnDescription ColumnName="City" />
-            <syncfusion:GroupColumnDescription ColumnName="Customer" />            
+            <syncfusion:GroupColumnDescription ColumnName="Customer" />
         </syncfusion:SfDataGrid.GroupColumnDescriptions>
-</syncfusion:SfDataGrid>                           
+</syncfusion:SfDataGrid>
 {% endhighlight %}
 
 {% highlight c# %}
@@ -908,12 +908,12 @@ The size of the group icon can be customized when the icon is loaded through `Gr
                 <Image Source="downward_icon.png" HeightRequest="20" WidthRequest="20"/>
             </DataTemplate>
         </syncfusion:SfDataGrid.GroupExpandCollapseTemplate>
-        
+
         <syncfusion:SfDataGrid.GroupColumnDescriptions>
             <syncfusion:GroupColumnDescription ColumnName="City" />
-            <syncfusion:GroupColumnDescription ColumnName="Customer" />            
+            <syncfusion:GroupColumnDescription ColumnName="Customer" />
         </syncfusion:SfDataGrid.GroupColumnDescriptions>
-</syncfusion:SfDataGrid>                           
+</syncfusion:SfDataGrid>
 {% endhighlight %}
 
 {% highlight c# %}
@@ -923,13 +923,13 @@ dataGrid.ItemsSource = viewModel.Orders;
 dataGrid.GroupingMode = GroupingMode.Multiple;
 dataGrid.AllowGroupExpandCollapse = true;
 dataGrid.AutoGenerateColumnsMode = None;
-dataGrid.GroupColumnDescriptions.Add (new GroupColumnDescription () 
+dataGrid.GroupColumnDescriptions.Add (new GroupColumnDescription ()
 {
-    ColumnName = "City" 
+    ColumnName = "City"
 });
-dataGrid.GroupColumnDescriptions.Add (new GroupColumnDescription () 
+dataGrid.GroupColumnDescriptions.Add (new GroupColumnDescription ()
 {
-    ColumnName = "Customer" 
+    ColumnName = "Customer"
 });
 
 dataGrid.GroupExpandCollapseTemplate = new DataTemplate(() =>

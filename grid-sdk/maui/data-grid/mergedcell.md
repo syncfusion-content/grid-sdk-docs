@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Merged Cells in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to merge cells in Syncfusion® .NET MAUI Data Grid to improve data presentation and create visually organized DataGrid layouts.
+title: Merged cells in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to merge cells in Syncfusion® .NET MAUI DataGrid to improve data presentation and create visually organized DataGrid layouts.
 platform: grid-sdk
 control: SfDataGrid
 documentation: ug
@@ -9,7 +9,7 @@ keywords : maui datagrid, maui grid, grid maui, maui gridview, grid in maui, .ne
 appliesto: UI Component Suite, Grid SDK
 ---
 
-# Merged Cells in .NET MAUI DataGrid (SfDataGrid)
+# Merged cells in .NET MAUI DataGrid (SfDataGrid)
 
 The [SfDataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html) control allows you to merge a range of adjacent cells using the [QueryCoveredRange](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html?tabs=tabid-1#Syncfusion_Maui_DataGrid_SfDataGrid_QueryCoveredRange) event to span multiple rows and columns. Merged cells can be exported to Excel and PDF.
 
@@ -44,7 +44,7 @@ private void dataGrid_QueryCoveredRange(object sender, DataGridQueryCoveredRange
 
 You can merge a range of adjacent cells by setting the `Range` property of [DataGridQueryCoveredRangeEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridQueryCoveredRangeEventArgs.html) to a [CoveredCellInfo](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.CoveredCellInfo.html) object within the `QueryCoveredRange` event handler.
 
-### CoveredCellInfo Parameters
+### CoveredCellInfo parameters
 
 The `CoveredCellInfo` constructor takes four parameters in the following order:
 
@@ -146,7 +146,7 @@ public partial class MainPage : ContentPage
         dataGrid.QueryCoveredRange += DataGrid_QueryCoveredRange;
         dataGrid.ItemsSourceChanged += DataGrid_ItemsSourceChanged;
     }
-    
+
     private void DataGrid_ItemsSourceChanged(object sender, DataGridItemsSourceChangedEventArgs e)
     {
         // Remove covered cells when the data source changes
@@ -269,7 +269,7 @@ public partial class MainPage : ContentPage
 
 <img alt="Merged cells based on content in .NET MAUI DataGrid" src="Images\mergedcell\maui-datagrid-merge-cells-based-on-content.png" width="404"/>
 
-## Merge cells in Master-Details view
+## Merge cells in master-details view
 
 In a Master-Details view, you can merge cells in the nested details grid by handling the `QueryCoveredRange` event of the [DetailsViewDataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DetailsViewDataGrid.html). Each details grid instance maintains its own merged cell collection independently from the parent grid.
 
@@ -323,7 +323,7 @@ private void dataGrid_QueryCoveredRange(object sender, DataGridQueryCoveredRange
     // CanMergeNextRows returns true only if the row can be safely merged vertically
     if (!dataGrid.CanMergeNextRows(e.Record))
         return; // Skip merging this row
-    
+
 }
 {% endhighlight %}
 {% endtabs %}
@@ -342,7 +342,7 @@ private void AddRange_Clicked(object sender, EventArgs e)
 {
     // Add a new merged range
     dataGrid.AddRange(new CoveredCellInfo(2, 3, 3, 3));
-    
+
     // Invalidate the layout to apply the change immediately
     dataGrid.GetVisualContainer().InvalidateMeasure();
 }
@@ -359,7 +359,7 @@ private void RemoveRange_Clicked(object sender, EventArgs e)
 {
     // Remove the merged range
     dataGrid.RemoveRange(new CoveredCellInfo(2, 3, 3, 3));
-    
+
     // Invalidate the layout to apply the change immediately
     dataGrid.GetVisualContainer().InvalidateMeasure();
 }
@@ -385,7 +385,7 @@ private void dataGrid_CurrentCellEndEdit(object sender, DataGridCurrentCellEndEd
     {
         // Remove the old range so QueryCoveredRange will be triggered for this cell
         dataGrid.RemoveRange(range);
-        
+
         // Invalidate the layout to recalculate the range
         dataGrid.GetVisualContainer().InvalidateMeasure();
     }

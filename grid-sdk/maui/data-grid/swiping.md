@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Swiping in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to enable and customize swiping in Syncfusion® .NET MAUI Data Grid to perform actions on rows using intuitive swipe gestures.
+title: Swiping in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to enable and customize swiping in Syncfusion® .NET MAUI DataGrid to perform actions on rows using intuitive swipe gestures.
 platform: grid-sdk
 control: SfDataGrid
 documentation: ug
@@ -25,7 +25,7 @@ The data grid allows for loading desired content using the [SfDataGrid.LeftSwipe
     <syncfusion:SfDataGrid.LeftSwipeTemplate>
         <DataTemplate>
             <Grid BackgroundColor="#6750A4"
-                  Padding="0" 
+                  Padding="0"
                   ColumnDefinitions="*,*">
                 <Label Grid.Column="0"
                        Text="EDIT"
@@ -108,7 +108,7 @@ public partial class MainPage : ContentPage
 
 > **Note:** Similarly, the desired content can be loaded using the [SfDataGrid.RightSwipeTemplate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_RightSwipeTemplate) when swiping to the left.
 
-> **Note:** 
+> **Note:**
 * The `DataTemplateSelector` can be directly assigned to both the `SfDataGrid.RightSwipeTemplate` and the `SfDataGrid.LeftSwipeTemplate`. You can load the appropriate template based on the RowData and the row element provided in the event arguments.
 
 * When using data template selector, performance issues occur as the conversion template views take time within the framework.
@@ -128,7 +128,7 @@ The swipe events provide the following properties in their arguments:
 * [SwipeDirection](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSwipingEventArgs.html#Syncfusion_Maui_DataGrid_DataGridSwipingEventArgs_SwipeDirection): Defines the swipe direction of the swiped row.
 * [SwipeOffset](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSwipingEventArgs.html#Syncfusion_Maui_DataGrid_DataGridSwipingEventArgs_SwipeOffset): Defines the current swipe offset of the row that is being swiped.
 
-By handling the swipe events, you can use the values of these properties from the arguments to perform any desired actions, such as deleting a row or editing the data, etc. 
+By handling the swipe events, you can use the values of these properties from the arguments to perform any desired actions, such as deleting a row or editing the data, etc.
 
 ## Loading multiple views as swipe template
 
@@ -147,12 +147,12 @@ The swipe templates can be customized by loading any view into the templates and
                     <TapGestureRecognizer NumberOfTapsRequired="1"
                                           Tapped="TapGestureRecognizer_InsertButtonTapped" />
                 </Grid.GestureRecognizers>
-                <Grid BackgroundColor="#009EDA" 
-                      ColumnDefinitions="4*,6*" 
+                <Grid BackgroundColor="#009EDA"
+                      ColumnDefinitions="4*,6*"
                       Grid.Column="0">
                     <Image Grid.Column="0"
                            HorizontalOptions="End"
-                           Source="insert.png" 
+                           Source="insert.png"
                            HeightRequest="18"
                            WidthRequest="18"
                            Margin="0,0,8,0" />
@@ -164,8 +164,8 @@ The swipe templates can be customized by loading any view into the templates and
                            HorizontalTextAlignment ="Start"
                            VerticalTextAlignment="Center" />
                 </Grid>
-                <Grid Grid.Column="1" 
-                      BackgroundColor="#DC595F" 
+                <Grid Grid.Column="1"
+                      BackgroundColor="#DC595F"
                       ColumnDefinitions="4*,6*">
                     <Grid.GestureRecognizers>
                         <TapGestureRecognizer NumberOfTapsRequired="1"
@@ -265,8 +265,8 @@ Operations such as deleting a row by swiping a data row from one extent to anoth
         <DataTemplate>
             <ContentView x:Name="leftTemplateView"
                          BackgroundColor="#1AAA87">
-                <Label FontSize="15"                     
-                       Text ="Deleted" 
+                <Label FontSize="15"
+                       Text ="Deleted"
                        TextColor ="White"
                        HorizontalTextAlignment ="Center"
                        VerticalTextAlignment ="Center" />
@@ -278,9 +278,9 @@ Operations such as deleting a row by swiping a data row from one extent to anoth
             <ContentView x:Name="rightTemplateView"
                          BackgroundColor="#1AAA87">
                 <Label FontSize="15"
-                       HorizontalTextAlignment ="Center" 
-                       Text ="Deleted" 
-                       TextColor ="White"                  
+                       HorizontalTextAlignment ="Center"
+                       Text ="Deleted"
+                       TextColor ="White"
                        VerticalTextAlignment ="Center" />
             </ContentView>
         </DataTemplate>
@@ -328,8 +328,8 @@ The datagrid allows you to swipe the data rows, even when we have a complex temp
                        MaxSwipeOffset="150">
     <syncfusion:SfDataGrid.LeftSwipeTemplate>
         <DataTemplate>
-            <Grid BackgroundColor="#6750A4" 
-                  Padding="0" 
+            <Grid BackgroundColor="#6750A4"
+                  Padding="0"
                   ColumnDefinitions="*,*">
                 <Label Grid.Column="0"
                        Text="EDIT"
@@ -349,48 +349,48 @@ The datagrid allows you to swipe the data rows, even when we have a complex temp
         </DataTemplate>
     </syncfusion:SfDataGrid.LeftSwipeTemplate>
     <syncfusion:SfDataGrid.Columns>
-        <syncfusion:DataGridTemplateColumn MappingName="Customer" 
-                                           HeaderText="Customer Details" 
+        <syncfusion:DataGridTemplateColumn MappingName="Customer"
+                                           HeaderText="Customer Details"
                                            Width="160">
             <syncfusion:DataGridTemplateColumn.CellTemplate>
                 <DataTemplate>
-                    <Grid InputTransparent="True" 
-                          ColumnSpacing="0" 
-                          RowSpacing="0" 
-                          HorizontalOptions="Fill" 
-                          Margin="0" 
+                    <Grid InputTransparent="True"
+                          ColumnSpacing="0"
+                          RowSpacing="0"
+                          HorizontalOptions="Fill"
+                          Margin="0"
                           ColumnDefinitions="*,*,*"
                           RowDefinitions="10,*,10">
-                        <StackLayout Margin="2" 
-                                     BackgroundColor="White" 
-                                     Orientation="Vertical" 
+                        <StackLayout Margin="2"
+                                     BackgroundColor="White"
+                                     Orientation="Vertical"
                                      HorizontalOptions="Fill"
                                      VerticalOptions="Fill"
                                      Grid.Column="0"
                                      Grid.ColumnSpan="3"
                                      Grid.Row="1">
-                            <StackLayout Orientation="Horizontal" 
+                            <StackLayout Orientation="Horizontal"
                                          HorizontalOptions="Fill" >
-                                <Label Text="Customer ID: " 
-                                       HorizontalTextAlignment="Start" 
-                                       FontSize="13" 
+                                <Label Text="Customer ID: "
+                                       HorizontalTextAlignment="Start"
+                                       FontSize="13"
                                        Padding="0,0,4,0" />
-                                <Label Text="{Binding Customer}" 
-                                       FontAttributes="Bold" 
-                                       TextColor="Black" 
-                                       FontSize="13" 
+                                <Label Text="{Binding Customer}"
+                                       FontAttributes="Bold"
+                                       TextColor="Black"
+                                       FontSize="13"
                                        HorizontalTextAlignment="Start" />
                             </StackLayout>
-                            <StackLayout Orientation="Horizontal" 
+                            <StackLayout Orientation="Horizontal"
                                          HorizontalOptions="Fill">
-                                <Label Text="Country:" 
-                                       HorizontalTextAlignment="Start" 
-                                       FontSize="13" 
+                                <Label Text="Country:"
+                                       HorizontalTextAlignment="Start"
+                                       FontSize="13"
                                        Padding="0,0,4,0" />
-                                <Label Text="{Binding Country}" 
-                                       FontAttributes="Bold" 
-                                       TextColor="Black" 
-                                       FontSize="13" 
+                                <Label Text="{Binding Country}"
+                                       FontAttributes="Bold"
+                                       TextColor="Black"
+                                       FontSize="13"
                                        HorizontalTextAlignment="Start" />
                             </StackLayout>
                         </StackLayout>
@@ -465,7 +465,7 @@ Users can restrict the max swipe offset of a row to the width of the content loa
                        SwipeOffsetMode="Auto">
     <syncfusion:SfDataGrid.LeftSwipeTemplate>
         <DataTemplate>
-            <Grid BackgroundColor="#48cae4" 
+            <Grid BackgroundColor="#48cae4"
                   Padding="9">
                 <Label Text ="Edit"
                        HorizontalTextAlignment="Center"

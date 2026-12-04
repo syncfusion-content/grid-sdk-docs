@@ -1,14 +1,14 @@
 ---
 layout: post
-title: Getting Started with .NET MAUI Tree Grid | Syncfusion®
-description: Learn how to get started with the Syncfusion® .NET MAUI Tree Grid control. Explore setup, features, examples, and customization options
+title: Getting started with .NET MAUI TreeGrid | Syncfusion®
+description: Learn how to get started with the Syncfusion® .NET MAUI TreeGrid control. Explore setup, features, examples, and customization options
 platform: MAUI
 control: SfTreeGrid
 documentation: ug
 keywords : maui tree grid, maui treegrid, maui grid, grid maui, maui gridview, grid in maui, .net maui treegrid, .net maui grid, .net grid maui
 ---
 
-# Getting Started with .NET MAUI Tree Grid
+# Getting started with .NET MAUI TreeGrid
 
 This section provides a quick overview of working with the [SfTreeGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.SfTreeGrid.html) for .NET MAUI. Follow the steps below to add a basic TreeGrid to your project.
 
@@ -22,13 +22,13 @@ Before proceeding, ensure the following are set up:
 1. Install [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) or later.
 2. Set up a .NET MAUI environment with Visual Studio 2022 v17.12 or later.
 
-## Step 1: Create a new .NET MAUI project
+## Step 1: create a new .NET MAUI project
 
 1. Go to **File > New > Project** and choose the **.NET MAUI App** template.
 2. Name the project and choose a location. Then, click **Next.**
 3. Select the .NET framework version and click **Create.**
 
-## Step 2: Install the Syncfusion<sup>®</sup> MAUI Tree Grid NuGet package
+## Step 2: install the Syncfusion<sup>®</sup> MAUI TreeGrid NuGet package
 
 1. In **Solution Explorer**, right-click the project and choose **Manage NuGet Packages**.
 2.  Search for [Syncfusion.Maui.TreeGrid](https://www.nuget.org/packages/Syncfusion.Maui.TreeGrid/) and install the latest version.
@@ -45,18 +45,18 @@ Before proceeding, ensure the following are set up:
 2. Set up a .NET MAUI environment with Visual Studio Code.
 3. Ensure that the .NET MAUI workloads are installed and configured as described [here](https://learn.microsoft.com/en-us/dotnet/maui/get-started/installation?view=net-maui-9.0&tabs=visual-studio-code).
 
-## Step 1: Create a new .NET MAUI project
+## Step 1: create a new .NET MAUI project
 
 1. Open the command palette by pressing `Ctrl+Shift+P` and type **.NET:New Project** and enter.
 2. Choose the **.NET MAUI App** template.
 3. Select the project location, type the project name and press **Enter.**
 4. Then choose **Create project.**
 
-## Step 2: Install the Syncfusion<sup>®</sup> MAUI Tree Grid NuGet package
+## Step 2: install the Syncfusion<sup>®</sup> MAUI TreeGrid NuGet package
 
 1. Press <kbd>Ctrl</kbd> + <kbd>`</kbd> (backtick) to open the integrated terminal in Visual Studio Code.
 2. Ensure that you are in the project root directory where your .csproj file is located.
-3. Run the command `dotnet add package Syncfusion.Maui.TreeGrid` to install the Syncfusion<sup>®</sup> .NET MAUI Tree Grid package.
+3. Run the command `dotnet add package Syncfusion.Maui.TreeGrid` to install the Syncfusion<sup>®</sup> .NET MAUI TreeGrid package.
 4. To ensure all dependencies are installed, run `dotnet restore`.
 
 {% endtabcontent %}
@@ -71,13 +71,13 @@ Before proceeding, ensure the following are set up:
 2. Set up a .NET MAUI environment with JetBrains Rider 2024.3 or later.
 3. Make sure the MAUI workloads are installed and configured as described [here](https://www.jetbrains.com/help/rider/MAUI.html#before-you-start).
 
-## Step 1: Create a new .NET MAUI project
+## Step 1: create a new .NET MAUI project
 
 1. Go to **File > New Solution**, select .NET (C#), and choose the .NET MAUI App template.
 2. Enter the Project Name, Solution Name, and Location.
 3. Select the .NET framework version and click **Create**.
 
-## Step 2: Install the Syncfusion<sup>®</sup> MAUI Tree Grid NuGet package
+## Step 2: install the Syncfusion<sup>®</sup> MAUI TreeGrid NuGet package
 
 1. In **Solution Explorer,** right-click the project and choose **Manage NuGet Packages.**
 2. Search for [Syncfusion.Maui.TreeGrid](https://www.nuget.org/packages/Syncfusion.Maui.TreeGrid/) and install the latest version.
@@ -86,27 +86,27 @@ Before proceeding, ensure the following are set up:
 {% endtabcontent %}
 {% endtabcontents %}
 
-## Step 3: Register Syncfusion handler
- 
+## Step 3: register Syncfusion handler
+
 To use Syncfusion controls, register the Syncfusion core handler in your application's startup configuration.
 
 In the `MauiProgram.cs` file (located at the root of your project), add the following namespace:
- 
+
 {% tabs %}
 {% highlight c# %}
 using Syncfusion.Maui.Core.Hosting;
 {% endhighlight %}
 {% endtabs %}
- 
+
 Then, register the Syncfusion core handler in the `CreateMauiApp` method:
- 
+
 {% tabs %}
 {% highlight c# %}
 builder.ConfigureSyncfusionCore();
 {% endhighlight %}
 {% endtabs %}
 
-## Step 4: Define Model and View Model
+## Step 4: define model and view model
 
 Create a simple data model as shown in the following code example, and save it as the `EmployeeInfo.cs` file:
 
@@ -288,7 +288,7 @@ public class EmployeeInfoViewModel
 {% endhighlight %}
 {% endtabs %}
 
-## Step 5: Import the TreeGrid namespace
+## Step 5: import the TreeGrid namespace
 
 Add the following namespace in your XAML or C#.
 
@@ -301,11 +301,11 @@ using Syncfusion.Maui.TreeGrid;
 {% endhighlight %}
 {% endtabs %}
 
-## Step 6: Add the TreeGrid component
+## Step 6: add the TreeGrid component
 
 Create a `ViewModel` instance and set it as the TreeGrid's `BindingContext`. This enables property binding from `ViewModel` class.
 
-To populate the `SfTreeGrid`, bind the item collection from its `BindingContext` to [SfTreeGrid.ItemsSource](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.SfTreeGrid.html#Syncfusion_Maui_TreeGrid_SfTreeGrid_ItemsSource) property. 
+To populate the `SfTreeGrid`, bind the item collection from its `BindingContext` to [SfTreeGrid.ItemsSource](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.SfTreeGrid.html#Syncfusion_Maui_TreeGrid_SfTreeGrid_ItemsSource) property.
 
 The following code example binds the collection created in the previous step to the `SfTreeGrid.ItemsSource` property:
 
@@ -313,7 +313,7 @@ The following code example binds the collection created in the previous step to 
 {% highlight xaml %}
 <syncfusion:SfTreeGrid x:Name = "treeGrid"
                        ItemsSource = "{Binding PersonDetails}"
-                       ChildPropertyName = "Children"> 
+                       ChildPropertyName = "Children">
     <syncfusion:SfTreeGrid.BindingContext>
         <local:EmployeeInfoViewModel />
     </syncfusion:SfTreeGrid.BindingContext>
@@ -330,7 +330,7 @@ treeGrid.ChildPropertyName = "Children";
 
 The following screenshot shows the TreeGrid populated with sample data:
 
-<img src="Images\getting-started\net-maui-treegrid-getting-started.png" alt="Getting started with .NET MAUI Tree Grid" width="567">
+<img src="Images\getting-started\net-maui-treegrid-getting-started.png" alt="Getting started with .NET MAUI TreeGrid" width="567">
 
 You can download the TreeGrid Getting Started sample from [GitHub]().
 

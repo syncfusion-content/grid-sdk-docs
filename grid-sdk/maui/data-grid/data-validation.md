@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Data Validation in .NET MAUI Data Grid | Syncfusion®
-description: Learn all about data validation in Syncfusion® .NET MAUI Data Grid, including validation rules, error handling, and data input customization.
+title: Data validation in .NET MAUI DataGrid | Syncfusion®
+description: Learn all about data validation in Syncfusion® .NET MAUI DataGrid, including validation rules, error handling, and data input customization.
 platform: grid-sdk
 control: SfDataGrid
 documentation: UG
@@ -9,11 +9,11 @@ keywords : maui datagrid, maui grid, grid maui, maui gridview, grid in maui, .ne
 appliesto: UI Component Suite, Grid SDK
 ---
 
-# Data Validation in MAUI DataGrid (SfDataGrid)
+# Data validation in MAUI DataGrid (SfDataGrid)
 
 [.NET MAUI DataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html) allows you to validate data and display hints when validation fails. When invalid data is detected, an error icon is displayed at the top right corner of the DataGridCell. When you hover over the error icon, error information is displayed in an error tip.
 
-## Built-in Validation
+## Built-in validation
 
 Built-in validations through `IDataErrorInfo` and `INotifyDataErrorInfo` can be enabled by setting [SfDataGrid.ValidationMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_ValidationMode) or [DataGridColumn.ValidationMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridColumn.html#Syncfusion_Maui_DataGrid_DataGridColumn_ValidationMode) properties. Column-level validation mode takes priority over grid-level validation mode.
 
@@ -96,7 +96,7 @@ dataGrid.AllowEditing = true;
 dataGrid.SelectionMode = DataGridSelectionMode.Single;
 dataGrid.NavigationMode = DataGridNavigationMode.Cell;
 dataGrid.ValidationMode = DataGridValidationMode.InView;
-this.Content = dataGrid;                  
+this.Content = dataGrid;
 {% endhighlight %}
 {% endtabs %}
 
@@ -117,7 +117,7 @@ public class OrderInfo : INotifyDataErrorInfo
 
     public int OrderID { get; set; }
     public string Customer { get; set; }
-    
+
     public string City
     {
         get { return city; }
@@ -139,7 +139,7 @@ public class OrderInfo : INotifyDataErrorInfo
         if (!propertyName.Equals("City"))
             return errors;
 
-        if (!string.IsNullOrEmpty(this.City) && 
+        if (!string.IsNullOrEmpty(this.City) &&
             (this.City.Contains("Berlin") || this.City.Contains("Madrid")))
         {
             errors.Add("Delivery not available for " + this.City);
@@ -186,9 +186,9 @@ this.Content = dataGrid;
 
 <img alt="data-validation-with-INotifyDataErrorInfo" src="Images\data-validation\maui-datagrid-datavalidation-inotifydataerrorinfo.png" width="464"/>
 
-## Built-in validation using Data Annotation
+## Built-in validation using data annotation
 
-You can validate data using **data annotation attributes** by setting 
+You can validate data using **data annotation attributes** by setting
 [SfDataGrid.ValidationMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_ValidationMode) or [DataGridColumn.ValidationMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridColumn.html#Syncfusion_Maui_DataGrid_DataGridColumn_ValidationMode) property to `InEdit` or `InView`. When validation fails, the ErrorMessage is displayed in the error tip.
 
 ### Using different annotations
@@ -277,7 +277,7 @@ public class OrderInfo
 {% endhighlight %}
 {% endtabs %}
 
-## Cell Validation
+## Cell validation
 
 Individual cells can be validated using the [CellValidating](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_CellValidating) event. This event occurs when an edited cell attempts to commit data or loses focus. If validation fails, the user cannot navigate to other cells until the validation error is resolved.
 
@@ -325,7 +325,7 @@ private void dataGrid_CellValidated(object sender, DataGridCellValidatedEventArg
 {% endhighlight %}
 {% endtabs %}
 
-## Row Validation
+## Row validation
 
 Entire rows can be validated using the [RowValidating](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_RowValidating) event. This event occurs after a cell loses focus or when the row data is committed. If validation fails, the user cannot navigate to other rows until the validation error is resolved.
 
@@ -373,9 +373,9 @@ private void dataGrid_RowValidated(object sender, DataGridRowValidatedEventArgs 
 {% endhighlight %}
 {% endtabs %}
 
-## Error Icon Customization
+## Error icon customization
 
-### Change Error Icon Color
+### Change error icon color
 
 The default error icon color can be customized by setting the [DataGridStyle.ErrorIconColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridStyle.html#Syncfusion_Maui_DataGrid_DataGridStyle_ErrorIconColor) property.
 
@@ -407,7 +407,7 @@ this.Content = dataGrid;
 
 <img alt="data-validation-error-icon-customization" src="Images\data-validation\maui-datagrid-datavalidation-erroriconcustomization.png" width="464"/>
 
-### Load Error Icon through Template
+### Load error icon through template
 
 The SfDataGrid uses an icon to indicate if a cell has an error. You can customize the error icon using the [SfDataGrid.ErrorIconTemplate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_ErrorIconTemplate) property. Image source should reference a file in the project's Resources folder or an embedded resource.
 
@@ -448,7 +448,7 @@ this.Content = dataGrid;
 
 <img alt="data-validation-error-icon-template" src="Images\data-validation\maui-datagrid-datavalidation-erroricontemplate.png" width="464"/>
 
-### Load Error Icon through Template Selector
+### Load error icon through template selector
 
 When choosing a ErrorIconTemplate as a DataTemplateSelector, you have the option to supply distinct templates for different invalid values.
 
@@ -503,9 +503,9 @@ public class ErrorIconTemplateSelector : Microsoft.Maui.Controls.DataTemplateSel
 
 <img alt="data-validation-error-icon-template-selector" src="Images\data-validation\maui-datagrid-datavalidation-erroricontemplateselector.png" width="464"/>
 
-## Error Tip Customization
+## Error tip customization
 
-### Change Error Tip Background and Text Color
+### Change error tip background and text color
 
 The background of the error tip can be changed by setting [DataGridStyle.ErrorTipBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridStyle.html#Syncfusion_Maui_DataGrid_DataGridStyle_ErrorTipBackground) property. The error tip text color can be changed by setting [DataGridStyle.ErrorTipTextColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridStyle.html#Syncfusion_Maui_DataGrid_DataGridStyle_ErrorTipTextColor) property.
 
@@ -539,7 +539,7 @@ this.Content = dataGrid;
 
 <img alt="data-validation-error-tip-customization" src="Images\data-validation\maui-datagrid-datavalidation-errortipcustomization.png" width="464"/>
 
-### Load Error Tip through Template
+### Load error tip through template
 
 The SfDataGrid uses a tool tip to showcase an error message if a cell has error. You can personalize the error tip by using the [SfDataGrid.ErrorTipTemplate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_ErrorTipTemplate) property.
 
@@ -586,7 +586,7 @@ this.Content = dataGrid;
 
 <img alt="data-validation-error-tip-template" src="Images\data-validation\maui-datagrid-datavalidation-errortiptemplate.gif" width="464"/>
 
-### Load Error Tip through Template Selector
+### Load error tip through template selector
 
 When choosing a ErrorTipTemplate as a DataTemplateSelector, you have the option to supply distinct templates for different invalid values.
 
@@ -647,7 +647,7 @@ public class ErrorTipTemplateSelector : Microsoft.Maui.Controls.DataTemplateSele
 
 <img alt="data-validation-error-tip-template-selector" src="Images\data-validation\maui-datagrid-datavalidation-errortiptemplateselector.gif" width="464"/>
 
-## Data Validation with Master-Details View
+## Data validation with master-details view
 
 Data validation in master-details grids works using the same built-in validation methods (IDataErrorInfo, INotifyDataErrorInfo, and Data Annotations) as well as custom event-based validation. Enable validation by setting the [ValidationMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_ValidationMode) property on [DataGridViewDefinition.DataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridViewDefinition.html).
 
@@ -733,7 +733,7 @@ private void dataGrid_AutoGeneratingRelations(object sender, AutoGeneratingRelat
 
 In addition to built-in validation, master-details grids support custom validation using the [CellValidating](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_CellValidating) and [RowValidating](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_RowValidating) events on the child grid. These work exactly like the standard validation events but are applied to nested grid instances.
 
-#### Cell Validation in Details Grid
+#### Cell validation in details grid
 
 Cells in the details (child) grid can be validated using the [CellValidating](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_CellValidating) event of [ViewDefinition.DataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.ViewDefinition.html). The event occurs when an edited cell attempts to commit data or loses focus.
 
@@ -890,7 +890,7 @@ private void FirstLevelNestedGrid_CellValidated(object sender, DataGridCellValid
 {% endhighlight %}
 {% endtabs %}
 
-#### Row Validation in Details Grid
+#### Row validation in details grid
 
 Rows in the details grid can be validated using the [RowValidating](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_RowValidating) event of [ViewDefinition.DataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.ViewDefinition.html). The event occurs after a cell loses focus or when the row data is committed.
 

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Master Details View in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to use Master Details View in Syncfusion® .NET MAUI Data Grid to display hierarchical data with expandable parent and child records.
+title: Master details view in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to use Master Details View in Syncfusion® .NET MAUI DataGrid to display hierarchical data with expandable parent and child records.
 platform: grid-sdk
 control: SfDataGrid
 documentation: UG
@@ -9,42 +9,42 @@ keywords : maui datagrid, maui grid, grid maui, maui gridview, grid in maui, .ne
 appliesto: UI Component Suite, Grid SDK
 ---
 
-# Master Details View in Maui DataGrid (SfDataGrid)
+# Master details view in MAUI DataGrid (SfDataGrid)
 The [SfDataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html) supports displaying hierarchical data using the `Master-Details View`, allowing you to represent parent-child relationships in a structured format. This feature enables the nesting of multiple levels of related data within the grid.
 
-## Key Features
+## Key features
    - Display hierarchical data in a structured format using nested tables.
    - Expand or collapse [DetailsViewDataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DetailsViewDataGrid.html) using an expander in a row or programmatically.
    - Support for unlimited nesting levels with relational data.
 
-<img alt="Master-Details-View" src="Images\master-details-view\maui-datagrid-detailsview-main.png" width="604"/>    
+<img alt="Master-Details-View" src="Images\master-details-view\maui-datagrid-detailsview-main.png" width="604"/>
 
-## Generating Master-Details View from IEnumerable
+## Generating master-details view from IEnumerable
 The `Master-Details View` can be generated using properties of type [IEnumerable](https://learn.microsoft.com/en-us/dotnet/api/system.collections.ienumerable?view=net-7.0) in the underlying data model.
 
-### Steps to Generate Master-Details View for IEnumerable Properties
+### Steps to generate master-details view for IEnumerable properties
 1. Create a Data Model with Relations
    - Define properties of type `IEnumerable` (such as ObservableCollection<T>) to establish hierarchical relationships.
 2. Define Relations in the `SfDataGrid`
    - **Auto-Generating Relations:** The `SfDataGrid` automatically detects relationships based on IEnumerable properties.
    - **Manually Defining Relations:** Explicitly specify the relationships to customize the hierarchy.
 
-### 1. Creating a Data Model with Relations
+### 1. Creating a data model with relations
 Define an `Employee` class with `Sales` and `Orders` properties, which use [ObservableCollection](https://learn.microsoft.com/en-us/dotnet/api/system.collections.objectmodel.observablecollection-1?view=net-7.0) to establish relations. These properties allow nesting of related data within the `SfDataGrid`.
 
 {% tabs %}
 {% highlight c# %}
 
-public class SalesInfo 
+public class SalesInfo
 {
-    public int OrderID { get; set; }      
-    public string SalesID { get; set; }         
+    public int OrderID { get; set; }
+    public string SalesID { get; set; }
     public string ProductName { get; set; }
 }
 
-public class OrderInfo 
+public class OrderInfo
 {
-    public int OrderID { get; set; }      
+    public int OrderID { get; set; }
     public int Quantity { get; set; }
 }
 
@@ -54,7 +54,7 @@ public class Employee
     public string Name { get; set; }
     public string City { get; set; }
     public string Country { get; set; }
-    
+
     // Establishing hierarchical relations
     public ObservableCollection<SalesInfo> Sales { get; set; }
     public ObservableCollection<OrderInfo> Orders { get; set; }
@@ -71,7 +71,7 @@ Create a `ViewModel` class with `Employees` property and it is initialized with 
 public class ViewModel
 {
     private ObservableCollection<Employee> _employees;
-    
+
     public ObservableCollection<Employee> Employees
     {
         get { return _employees; }
@@ -83,7 +83,7 @@ public class ViewModel
     private ObservableCollection<SalesInfo> Sales = new ObservableCollection<SalesInfo>();
 
     public ViewModel()
-    {        
+    {
         GenerateOrders();
         GenerateSales();
         _employees = GetEmployeesDetails();
@@ -110,7 +110,7 @@ public class ViewModel
         Orders.Add(new OrderInfo() { OrderID = "1004", Quantity = 70, Status = "Pending" });
         Orders.Add(new OrderInfo() { OrderID = "1005", Quantity = 20, Status = "Cancelled" });
     }
-    
+
     private ObservableCollection<OrderInfo> GetOrders(string orderID)
     {
         return new ObservableCollection<OrderInfo>(Orders.Where(o => o.OrderID == orderID));
@@ -123,7 +123,7 @@ public class ViewModel
         Sales.Add(new SalesInfo() { OrderID = "1003", SalesID = "A00003", ProductName = "Cycle", Discount = 15.0m, SaleDate = DateTime.Now.AddDays(-2) });
         Sales.Add(new SalesInfo() { OrderID = "1004", SalesID = "A00004", ProductName = "Auto", Discount = 20.0m, SaleDate = DateTime.Now.AddDays(-3) });
     }
-    
+
     private ObservableCollection<SalesInfo> GetSales(string orderID)
     {
         return new ObservableCollection<SalesInfo>(Sales.Where(s => s.OrderID == orderID));
@@ -132,8 +132,8 @@ public class ViewModel
 {% endhighlight %}
 {% endtabs %}
 
-### 2. Defining Relations
-#### Auto-Generating Relations vs Manual Definitions
+### 2. Defining relations
+#### Auto-generating relations vs manual definitions
 
 **Auto-Generating Relations** - Best for:
 - Quick prototyping and rapid development
@@ -146,7 +146,7 @@ public class ViewModel
 - Performance optimization (display only necessary relations)
 - Complex customization scenarios
 
-#### Auto-Generating Relations
+#### Auto-generating relations
 [SfDataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html) automatically generates master-details relationships for properties of type `IEnumerable` in the underlying data object. This can be enabled by setting the [SfDataGrid.AutoGenerateRelations](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_AutoGenerateRelations) property to `true`.
 
 Bind the collection created in the previous step to [SfDataGrid.ItemsSource](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_ItemsSourceProperty) and set the SfDataGrid.AutoGenerateRelations to true.
@@ -166,9 +166,9 @@ When relations are auto-generated, you can handle the [SfDataGrid.AutoGenerating
 
 Here, two relations are created from `Sales` and `Orders` collection property.
 
-<img alt="auto-relation" src="Images\master-details-view\maui-datagrid-auto-generate-relation.png" width="604"/>  
+<img alt="auto-relation" src="Images\master-details-view\maui-datagrid-auto-generate-relation.png" width="604"/>
 
-#### Manually Defining Relations
+#### Manually defining relations
 You can manually define the `Master-Details View` relation in `SfDataGrid` using [DetailsViewDefinition](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DetailsViewDefinition.html) when [AutoGenerateRelations](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html?tabs=tabid-1#Syncfusion_Maui_DataGrid_SfDataGrid_AutoGenerateRelations) is set to false. This approach provides greater control over the Master-Details structure and allows you to customize each relation separately.
 
  **To establish the relation:**
@@ -214,15 +214,15 @@ You can manually define the `Master-Details View` relation in `SfDataGrid` using
 {% endhighlight %}
 {% endtabs %}
 
- <img alt="manual-generate-relation" src="Images\master-details-view\maui-datagrid-manually-generate-relation.png" width="604" /> 
+ <img alt="manual-generate-relation" src="Images\master-details-view\maui-datagrid-manually-generate-relation.png" width="604" />
 
-### Multi-Level Nesting
+### Multi-level nesting
 You can define relations for first level nested grids by adding relations to the ViewDefinition.DataGrid of the first level nested grid. This allows you to create a deeper hierarchy with multiple nesting levels.
 
  {% tabs %}
 {% highlight xaml %}
 <syncfusion:SfDataGrid  x:Name="dataGrid"
-                        AutoGenerateRelations="False"                        
+                        AutoGenerateRelations="False"
                         ItemsSource="{Binding Employees}">
     <syncfusion:SfDataGrid.DetailsViewDefinition>
         <!--  FirstLevelNestedGrid is created here  -->
@@ -237,7 +237,7 @@ You can define relations for first level nested grids by adding relations to the
                                 <syncfusion:SfDataGrid  x:Name="SecondLevelNestedGrid"/>
                             </syncfusion:DataGridViewDefinition.DataGrid>
                         </syncfusion:DataGridViewDefinition>
-                    </syncfusion:SfDataGrid.DetailsViewDefinition>                   
+                    </syncfusion:SfDataGrid.DetailsViewDefinition>
                 </syncfusion:SfDataGrid>
             </syncfusion:DataGridViewDefinition.DataGrid>
         </syncfusion:DataGridViewDefinition>
@@ -265,12 +265,12 @@ dataGrid.DetailsViewDefinition.Add(gridViewDefinition1);
 {% endhighlight %}
 {% endtabs %}
 
-<img alt="manual-generate-relation" src="Images\master-details-view\maui-datagrid-manual-generate-relation2.png" width="604" /> 
+<img alt="manual-generate-relation" src="Images\master-details-view\maui-datagrid-manual-generate-relation2.png" width="604" />
 
-## Generating Master-Details View from DataTable
+## Generating master-details view from DataTable
 A `Master-Details View` can be created using [DataTable](https://learn.microsoft.com/en-us/dotnet/api/system.data.datatable?view=net-6.0) when a [DataRelation](https://learn.microsoft.com/en-us/dotnet/api/system.data.datarelation?view=net-7.0) is established between two tables in the underlying [DataSet](https://learn.microsoft.com/en-us/dotnet/api/system.data.dataset?view=net-7.0).
 
-### Steps to Generate Master-Details Relations for DataTable
+### Steps to generate master-details relations for DataTable
 1. **Create DataTables with Relations**
 Define multiple `DataTable` objects inside a DataSet and establish relationships between them using `DataRelation`.
 
@@ -284,10 +284,10 @@ Each method allows [SfDataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.M
 N>
 To `manually Defining relations`, follow the same procedure used for `IEnumerable`.
 
-### 1. Creating a DataTable with Relations
+### 1. Creating a DataTable with relations
 To establish a `Master-Details` relationship in [SfDataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html), define a `DataTable` with a `DataRelation` in a `DataSet`. The parent table represents the main data, and the child table contains related details linked through a common key.
 
-#### Steps to Implement the DataTable with Relations
+#### Steps to implement the DataTable with relations
 1. Create a `ViewModel` class with an Orders property of type `DataTable`.
 2. Define two `DataTable` objects (parent and child).
 3. Add them to a `DataSet` and establish a relation using the Order ID column.
@@ -305,7 +305,7 @@ public class DataViewModel
     {
         var parentTable = GetParentDataTable();
         var childTable = GetChildDataTable();
-        
+
         DataSet dataSet = new DataSet();
         dataSet.Tables.Add(parentTable);
         dataSet.Tables.Add(childTable);
@@ -372,8 +372,8 @@ public class DataViewModel
 {% endhighlight %}
 {% endtabs %}
 
-### 2. Defining Relations
-#### Auto-Generating Relations
+### 2. Defining relations
+#### Auto-generating relations
 In [SfDataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html), we can automatically generate `Master-Details` relationships using [AutoGenerateRelations](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html?tabs=tabid-1#Syncfusion_Maui_DataGrid_SfDataGrid_AutoGenerateRelations). This allows `SfDataGrid` to detect and create hierarchical views based on `DataSet` relationships.
 
 {% tabs %}
@@ -390,18 +390,18 @@ dataGrid.AutoGenerateRelations = true;
 
 Here, `Master-Details View` relation is auto generated based on the `Orders` relation.
 
-<img alt="auto-relation-DataTable" src="Images\master-details-view\Master-Details-View-DataTable.png" width="604" /> 
+<img alt="auto-relation-DataTable" src="Images\master-details-view\Master-Details-View-DataTable.png" width="604" />
 
-#### Manually Defining Relations
+#### Manually defining relations
 
 We can manually define the `Master-Details View` relation in `SfDataGrid` using `DetailsViewDefinition` when `AutoGenerateRelations` is set to false.
 
-### XAML Configuration
+### XAML configuration
 
 {% tabs %}
 {% highlight xaml %}
 <syncfusion:SfDataGrid x:Name="dataGrid"
-                       AutoGenerateRelations="False"   
+                       AutoGenerateRelations="False"
                        ItemsSource="{Binding Orders}">
     <syncfusion:SfDataGrid.DetailsViewDefinition>
         <syncfusion:DataGridViewDefinition RelationalColumn="Parent_Child">
@@ -416,7 +416,7 @@ We can manually define the `Master-Details View` relation in `SfDataGrid` using 
 
 N>
  The relation name **must be unique** and **must not** match any column name or collection name in the `DataTable` (this applies only when using DataTable relations).
- When defining a `RelationalColumn` in XAML, use the **exact case-sensitive keyword**. For example:  
+ When defining a `RelationalColumn` in XAML, use the **exact case-sensitive keyword**. For example:
   `<syncfusion:DataGridViewDefinition RelationalColumn="Parent_Child" />`
 
 
@@ -428,13 +428,13 @@ We can automatically generate columns for [ViewDefinition.DataGrid](https://help
 
 {% tabs %}
 {% highlight xaml %}
-  <syncfusion:SfDataGrid x:Name="dataGrid"                        
+  <syncfusion:SfDataGrid x:Name="dataGrid"
               AutoGenerateRelations="False"
               ItemsSource="{Binding Orders}">
       <syncfusion:SfDataGrid.DetailsViewDefinition>
           <syncfusion:DataGridViewDefinition RelationalColumn="ProductDetails">
               <syncfusion:DataGridViewDefinition.DataGrid>
-                  <syncfusion:SfDataGrid x:Name="FirstLevelNestedGrid"    
+                  <syncfusion:SfDataGrid x:Name="FirstLevelNestedGrid"
 									     AutoGenerateColumnsMode ="Reset"/>
               </syncfusion:DataGridViewDefinition.DataGrid>
           </syncfusion:DataGridViewDefinition>
@@ -471,7 +471,7 @@ We can directly define the columns to [ViewDefinition.DataGrid](https://help.syn
 When relation is auto generated, you can define the [ViewDefinition.DataGrid’s](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.ViewDefinition.html) columns manually through the [SfDataGrid.AutoGeneratingRelations](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html?tabs=tabid-1#Syncfusion_Maui_DataGrid_SfDataGrid_AutoGenerateRelations) event handler.
 {% tabs %}
 {% highlight c# %}
-this.dataGrid.AutoGeneratingRelations += DataGrid_AutoGeneratingRelations; 
+this.dataGrid.AutoGeneratingRelations += DataGrid_AutoGeneratingRelations;
 
 void DataGrid_AutoGeneratingRelations(object? sender, DataGridAutoGeneratingRelationsArgs e)
  {
@@ -542,7 +542,7 @@ We can customize the header appearance of `DetailsViewDataGrid` , through `Heade
 {% tabs %}
 {% highlight xaml %}
  <syncfusion:SfDataGrid x:Name="dataGrid"
-            AutoGenerateRelations="False" 
+            AutoGenerateRelations="False"
             ItemsSource="{Binding Employees}">
      <syncfusion:SfDataGrid.DetailsViewDefinition>
          <syncfusion:DataGridViewDefinition RelationalColumn="Sales">
@@ -563,9 +563,9 @@ We can customize the header appearance of `DetailsViewDataGrid` , through `Heade
  {% endhighlight %}
 {% endtabs %}
 
-<img alt="auto-relation-headerstyle" src="Images\master-details-view\maui-datagrid-header-color.png" width="604" /> 
+<img alt="auto-relation-headerstyle" src="Images\master-details-view\maui-datagrid-header-color.png" width="604" />
 
-### Hiding header row of Master-Details View
+### Hiding header row of master-details view
 We can hide the header row of `DetailsViewDataGrid` by setting [HeaderRowHeight](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_HeaderRowHeight) property.
 
 {% tabs %}
@@ -589,7 +589,7 @@ FirstLevelNestedGrid.HeaderRowHeight = 0;
  {% endhighlight %}
 {% endtabs %}
 
-<img alt="auto-relation-rowheight" src="Images\master-details-view\maui-datagrid-header-rowheight.png" width="604" /> 
+<img alt="auto-relation-rowheight" src="Images\master-details-view\maui-datagrid-header-rowheight.png" width="604" />
 
 
 ### Customizing padding of the DetailsViewDataGrid
@@ -608,14 +608,14 @@ this.dataGrid.DetailsViewPadding = new Thickness(15);
  {% endhighlight %}
 {% endtabs %}
 
-<img alt="auto-relation-padding" src="Images\master-details-view\maui-datagrid-detailsview-padding.png" width="604" /> 
+<img alt="auto-relation-padding" src="Images\master-details-view\maui-datagrid-detailsview-padding.png" width="604" />
 
 ### Customize ExpanderColumn width
 We can customize the width of ExpanderColumn in [SfDataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.html) by using [ExpanderColumnWidth](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_ExpanderColumnWidth) property as like below.
 
 {% tabs %}
 {% highlight xaml %}
-<Syncfusion:SfDataGrid x:Name="dataGrid"                               
+<Syncfusion:SfDataGrid x:Name="dataGrid"
                        ExpanderColumnWidth="50"
                        ItemsSource="{Binding OrderInfoCollection }">
  {% endhighlight %}
@@ -625,7 +625,7 @@ this.dataGrid.ExpanderColumnWidth = 50;
  {% endhighlight %}
 {% endtabs %}
 
-<img alt="auto-relation-Expander-column-Wdith" src="Images\master-details-view\maui-datagrid-expander-column-width.png" width="604"/> 
+<img alt="auto-relation-Expander-column-Wdith" src="Images\master-details-view\maui-datagrid-expander-column-width.png" width="604"/>
 
 ## Expanding and collapsing the DetailsViewDataGrid programmatically
 [SfDataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.html) allows you to expand or collapse the [DetailsViewDataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DetailsViewDataGrid.html) programmatically in different ways.
@@ -651,7 +651,7 @@ this.dataGrid.ExpandAllDetailsView(2);
 
 Here, all the DetailsViewDataGrids up to second level will be expanded.
 
-### Expand or collapse Details View based on record index
+### Expand or collapse details view based on record index
 We can expand or collapse `DetailsViewDataGrid` based on the record index by using [ExpandDetailsViewAt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_ExpandDetailsViewAt_System_Int32_) and [CollapseDetailsViewAt](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_CollapseDetailsViewAt_System_Int32_) methods.
 
 {% tabs %}
@@ -661,7 +661,7 @@ this.dataGrid.CollapseDetailsViewAt(0);
  {% endhighlight %}
 {% endtabs %}
 
-## Hide Empty Grid Definitions
+## Hide empty grid definitions
 
 By default, the expander will be visible for all the data rows in parent DataGrid even if its [RelationalColumn](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.ViewDefinition.html#Syncfusion_Maui_DataGrid_ViewDefinition_RelationalColumn) property has an empty collection or null.
 
@@ -680,9 +680,9 @@ dataGrid.HideEmptyDataGridViewDefinition = true;
 {% endhighlight %}
 {% endtabs %}
 
-<img alt="Hiding-empty-DetailsView-DataGrid" src="Images/master-details-view/maui-datagrid-HideEmptyDataGridViewDefinition.png" width="404"/> 
+<img alt="Hiding-empty-DetailsView-DataGrid" src="Images/master-details-view/maui-datagrid-HideEmptyDataGridViewDefinition.png" width="404"/>
 
-## Hide Indent Cells in Details view
+## Hide indent cells in details view
 
 By default the indent cell of details view `SfDataGrid` is always displayed. You can hide the indent cell by setting [ShowDetailsViewIndentCell](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_ShowDetailsViewIndentCell) property to `false` for the corresponding parent DataGrid. The default value of `ShowDetailsViewIndentCell` property is `true`.
 
@@ -699,9 +699,9 @@ dataGrid.ShowDetailsViewIndentCell = false;
 {% endhighlight %}
 {% endtabs %}
 
-<img alt="Hiding-DetailsView-IndentCell" src="Images/master-details-view/maui-datagrid-ShowDetailsViewIndentCell.png" width="404"/> 
+<img alt="Hiding-DetailsView-IndentCell" src="Images/master-details-view/maui-datagrid-ShowDetailsViewIndentCell.png" width="404"/>
 
-## Handling Events
+## Handling events
 
 ### DetailsViewLoading
 The [DetailsViewLoading](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridDetailsViewLoadingEventArgs.html) event is triggered when the `DetailsViewDataGrid` is loaded into the view.
@@ -712,14 +712,14 @@ this.dataGrid.DetailsViewLoading += DataGrid_DetailsViewLoading;
 
 private void DataGrid_DetailsViewLoading(object? sender, DataGridDetailsViewLoadingEventArgs e)
 {
-   
+
 }
 {% endhighlight %}
 {% endtabs %}
 
 
 ### DetailsViewUnloading
-The [DetailsViewUnLoading](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridDetailsViewUnloadingEventArgs.html) event occurs when the `DetailsViewDataGrid` is removed from the view. 
+The [DetailsViewUnLoading](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridDetailsViewUnloadingEventArgs.html) event occurs when the `DetailsViewDataGrid` is removed from the view.
 
 {% tabs %}
 {% highlight c# %}
@@ -727,7 +727,7 @@ The [DetailsViewUnLoading](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.D
 
  private void DataGrid_DetailsViewUnloading(object? sender, DataGridDetailsViewUnloadingEventArgs e)
  {
-     
+
  }
 {% endhighlight %}
 {% endtabs %}
@@ -741,7 +741,7 @@ this.dataGrid.DetailsViewExpanding += DataGrid_DetailsViewExpanding;
 
 private void DataGrid_DetailsViewExpanding(object? sender, DataGridDetailsViewExpandingEventArgs e)
 {
-   
+
 }
 {% endhighlight %}
 {% endtabs %}
@@ -752,11 +752,11 @@ The [DetailsViewExpanded](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Da
 
 {% tabs %}
 {% highlight c# %}
-this.dataGrid.DetailsViewExpanded += DataGrid_DetailsViewExpanded; 
+this.dataGrid.DetailsViewExpanded += DataGrid_DetailsViewExpanded;
 
 private void DataGrid_DetailsViewExpanded(object? sender, DataGridDetailsViewExpandedEventArgs e)
 {
-     
+
 }
 {% endhighlight %}
 {% endtabs %}
@@ -770,7 +770,7 @@ this.dataGrid.DetailsViewCollapsing += DataGrid_DetailsViewCollapsing;
 
  private void DataGrid_DetailsViewCollapsing(object? sender, DataGridDetailsViewCollapsingEventArgs e)
  {
-    
+
  }
 {% endhighlight %}
 {% endtabs %}
@@ -780,11 +780,11 @@ The [DetailsViewCollapsed](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.D
 
 {% tabs %}
 {% highlight c# %}
- this.dataGrid.DetailsViewCollapsed += DataGrid_DetailsViewCollapsed; 
- 
+ this.dataGrid.DetailsViewCollapsed += DataGrid_DetailsViewCollapsed;
+
 private void DataGrid_DetailsViewCollapsed(object? sender, DataGridDetailsViewCollapsedEventArgs e)
 {
-    
+
 }
 {% endhighlight %}
 {% endtabs %}
@@ -818,7 +818,7 @@ private void DataGrid_DetailsViewCollapsing(object? sender, DataGridDetailsViewC
 {% endhighlight %}
 {% endtabs %}
 
-## Master-Details View Limitations
+## Master-details view limitations
 
 The `Master-Details View` in [SfDataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.html) has certain limitations that should be considered while using this feature:
 

@@ -1,16 +1,16 @@
 ---
 layout: post
-title: Column Sizing in .NET MAUI Tree Grid | Syncfusion®
-description: Learn all about column sizing support in Syncfusion® .NET MAUI Tree Grid, including auto-sizing modes, customization options, and usage examples.
+title: Column sizing in .NET MAUI TreeGrid | Syncfusion®
+description: Learn all about column sizing support in Syncfusion® .NET MAUI TreeGrid, including auto-sizing modes, customization options, and usage examples.
 platform: maui
 control: SfTreeGrid
 documentation: ug
 keywords : maui treegrid, maui tree grid, .net maui treegrid, .net maui tree grid, maui hierarchical grid, maui tree view grid, maui sizing, .net maui sizing, treegrid sizing, maui treegrid column sizing
 ---
 
-# Column Sizing in .NET MAUI Tree Grid
+# Column sizing in .NET MAUI TreeGrid
 
-The [.NET MAUI Tree Grid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.SfTreeGrid.html) allows you to set the column widths based on certain logics using the [SfTreeGrid.ColumnWidthMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.SfTreeGrid.html#Syncfusion_Maui_TreeGrid_SfTreeGrid_ColumnWidthMode) or [TreeGridColumn.ColumnWidthMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.TreeGridColumn.html#Syncfusion_Maui_TreeGrid_TreeGridColumn_ColumnWidthMode) property.
+The [.NET MAUI TreeGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.SfTreeGrid.html) allows you to set the column widths based on certain logics using the [SfTreeGrid.ColumnWidthMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.SfTreeGrid.html#Syncfusion_Maui_TreeGrid_SfTreeGrid_ColumnWidthMode) or [TreeGridColumn.ColumnWidthMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.TreeGridColumn.html#Syncfusion_Maui_TreeGrid_TreeGridColumn_ColumnWidthMode) property.
 
 Below is the list of predefined column sizing options available:
 
@@ -28,7 +28,7 @@ Column width
 <code>Fill</code>
 </td>
 <td>
-Divides the total width equally for columns. 
+Divides the total width equally for columns.
 </td>
 </tr>
 <tr>
@@ -36,7 +36,7 @@ Divides the total width equally for columns.
 <code>Auto</code>
 </td>
 <td>
-Calculates the width of columns based on header and cell contents so that header and cell contents are not truncated. 
+Calculates the width of columns based on header and cell contents so that header and cell contents are not truncated.
 </td>
 </tr>
 <tr>
@@ -52,7 +52,7 @@ The column width of the TreeGridColumns is adjusted with respect to the SfTreeGr
 <code>FitByCell</code>
 </td>
 <td>
-Calculates the width of columns based on cell contents so that cell contents are not truncated. 
+Calculates the width of columns based on cell contents so that cell contents are not truncated.
 </td>
 </tr>
 <tr>
@@ -60,7 +60,7 @@ Calculates the width of columns based on cell contents so that cell contents are
 <code>FitByHeader</code>
 </td>
 <td>
-Calculates the width of columns based on header content so that header content is not truncated.  
+Calculates the width of columns based on header content so that header content is not truncated.
 </td>
 </tr>
 <tr>
@@ -275,7 +275,7 @@ To refresh the column sizing for [SfTreeGrid.Columns](https://help.syncfusion.co
 Consider that [ColumnWidthMode.Auto](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.TreeGridColumnWidthMode.html#Syncfusion_Maui_TreeGrid_TreeGridColumnWidthMode_Auto) is applied to the `SfTreeGrid`. If the underlying values are changed at run time, refresh the column sizer as follows:
 
 {% tabs %}
-{% highlight xaml %}   
+{% highlight xaml %}
 <Grid RowDefinitions="*,50">
     <syncfusion:SfTreeGrid x:Name="treeGrid"
                            Grid.Row="0"
@@ -323,10 +323,10 @@ private void ColumnSizerChanged(object sender, EventArgs e)
 {
     //Refreshes the column sizer of the SfTreeGrid
     treeGrid.ColumnSizer.Refresh(true);
-}   
+}
 {% endhighlight %}
-{% endtabs %} 
- 
+{% endtabs %}
+
 
 ## Customize auto width calculation for a column
 

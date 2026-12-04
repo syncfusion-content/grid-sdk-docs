@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Properties of .NET MAUI Data Grid control | Syncfusion®
-description: This section explains the properties, events, and methods with Syncfusion® MAUI Data Grid (SfDataGrid) control.
+title: Properties of .NET MAUI DataGrid control | Syncfusion®
+description: This section explains the properties, events, and methods with Syncfusion® MAUI DataGrid (SfDataGrid) control.
 platform: maui
 control: SfDataGrid
 documentation: ug
@@ -9,7 +9,7 @@ keywords: .net maui datagrid, .net maui sfdatagrid, syncfusion datagrid, datagri
 appliesto: UI Component Suite, Grid SDK
 ---
 
-# API Reference for .NET MAUI Data Grid
+# API reference for .NET MAUI DataGrid
 
 ## Properties
 
@@ -513,7 +513,7 @@ appliesto: UI Component Suite, Grid SDK
         <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_GroupSummaryRows" aria-label="View GroupSummaryRows property in API reference">GroupSummaryRows</a></td>
         <td><a href="https://learn.microsoft.com/en-us/dotnet/api/system.collections.objectmodel.observablecollection-1?view=net-10.0" aria-label="View object type in API reference">ObservableCollection&lt;<a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSummaryRow.html" aria-label="View object type in API reference">DataGridSummaryRow&gt;</a></a></td>
         <td>Represents a class that defines the summary information of summary row.</td>
-    </tr> 
+    </tr>
 <tr valign="top">
         <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_GroupSummaryTemplate" aria-label="View GroupSummaryTemplate property in API reference">GroupSummaryTemplate</a></td>
         <td><a href="https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.datatemplate" aria-label="View DataTemplate type in API reference">DataTemplate</a></td>

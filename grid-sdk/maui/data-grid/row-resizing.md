@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Row Resizing in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to use interactive row resizing in Syncfusion® .NET MAUI Data Grid and customize row heights dynamically through user interactions.
+title: Row resizing in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to use interactive row resizing in Syncfusion® .NET MAUI DataGrid and customize row heights dynamically through user interactions.
 platform: grid-sdk
 control: SfDataGrid
 documentation: ug
@@ -9,13 +9,13 @@ keywords : maui datagrid, maui grid, grid maui, maui gridview, grid in maui, .ne
 appliesto: UI Component Suite, Grid SDK
 ---
 
-# Row Resizing in MAUI DataGrid (SfDataGrid)
+# Row resizing in MAUI DataGrid (SfDataGrid)
 
 The `SfDataGrid` supports interactive row resizing. When enabled, users can long-press the bottom edge of a row header to change that row's height. Resized heights are cached and preserved during scrolling.
 
 > **Note:** Row resizing requires `ShowRowHeader` to be set to `true`, and defaults to `false`.
 
-## Enable Row Resizing
+## Enable row resizing
 
 Set the `SfDataGrid.AllowResizingRows` property to `true` to enable interactive resizing.
 
@@ -37,7 +37,7 @@ this.Content = dataGrid;
 
 <img alt="maui-datagrid-row-resizing" src="Images\row-resizing\net-maui-datagrid-row-resizing.gif" width="404" />
 
-## Row Resize Mode
+## Row resize mode
 
 The `RowResizeMode` determines when the requested height is applied during an interactive resize:
 
@@ -64,7 +64,7 @@ this.Content = dataGrid;
 
 <img alt="maui-datagrid-row-resizing-mode" src="Images\row-resizing\net-maui-datagrid-row-resizing-onMoved.gif" width="404" />
 
-## RowResizing Event
+## RowResizing event
 
 Use `SfDataGrid.RowResizing` to validate or cancel resizes. The event provides `DataGridRowResizingEventArgs` with the following properties:
 
@@ -109,7 +109,7 @@ private void DataGrid_RowResizing(object? sender, DataGridRowResizingEventArgs e
 {% endhighlight %}
 {% endtabs %}
 
-## Customize Appearance
+## Customize appearance
 
 Change the indicator color using `DataGridStyle.RowResizingIndicatorColor`.
 
@@ -123,7 +123,7 @@ Change the indicator color using `DataGridStyle.RowResizingIndicatorColor`.
     <syncfusion:SfDataGrid.DefaultStyle>
         <syncfusion:DataGridStyle RowResizingIndicatorColor="Red"/>
     </syncfusion:SfDataGrid.DefaultStyle>
-        
+
 </syncfusion:SfDataGrid>
 {% endhighlight %}
 {% highlight c# %}

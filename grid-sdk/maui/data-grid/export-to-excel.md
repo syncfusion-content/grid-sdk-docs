@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Export to Excel in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to export data from Syncfusion® .NET MAUI Data Grid to Excel, including customization options, formatting, and export configurations.
+title: Export to Excel in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to export data from Syncfusion® .NET MAUI DataGrid to Excel, including customization options, formatting, and export configurations.
 platform: grid-sdk
 control: SfDataGrid
 documentation: UG
@@ -9,7 +9,7 @@ keywords : maui datagrid, maui grid, grid maui, maui gridview, grid in maui, .ne
 appliesto: UI Component Suite, Grid SDK
 ---
 
-# Export To Excel in MAUI DataGrid (SfDataGrid)
+# Export to Excel in MAUI DataGrid (SfDataGrid)
 
 The [SfDataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html) enables data export to Excel, offering several customization options such as custom styling, exclusion of specific columns or headers, adjustment of custom row height and column width, and more.
 
@@ -30,11 +30,11 @@ To export the SfDataGrid to an Excel file, install the following NuGet package:
 </tr>
 </table>
 
-## Implement SaveService Class
+## Implement SaveService class
 
 Create a platform-agnostic SaveService class in your portable project with partial methods that will be implemented for each platform (Windows, Android, iOS, MacCatalyst). This helper class handles saving and viewing Excel files across all platforms.
 
-### Step 1: Create the Base SaveService Class
+### Step 1: create the base SaveService class
 
 Add a new class file named `SaveService.cs` to your portable project root and add the following code:
 
@@ -51,7 +51,7 @@ namespace GettingStarted
 {% endhighlight %}
 {% endtabs %}
 
-### Step 2: Implement Windows Platform
+### Step 2: implement Windows platform
 
 Add a new partial class file named `SaveService.cs` under `Platforms/Windows/` directory to save and view Excel documents on Windows:
 
@@ -75,11 +75,11 @@ namespace GettingStarted
         {
             StorageFile stFile;
             string extension = Path.GetExtension(filename);
-            //Gets process windows handle to open the dialog in application process. 
+            //Gets process windows handle to open the dialog in application process.
             IntPtr windowHandle = System.Diagnostics.Process.GetCurrentProcess().MainWindowHandle;
             if (!Windows.Foundation.Metadata.ApiInformation.IsTypePresent("Windows.Phone.UI.Input.HardwareButtons"))
             {
-                //Creates file save picker to save a file. 
+                //Creates file save picker to save a file.
                 FileSavePicker savePicker = new();
                 if (extension == ".xlsx")
                 {
@@ -88,7 +88,7 @@ namespace GettingStarted
                     //Saves the file as xlsx file.
                     savePicker.FileTypeChoices.Add("XLSX", new List<string>() { ".xlsx" });
                 }
-               
+
                 WinRT.Interop.InitializeWithWindow.Initialize(savePicker, windowHandle);
                 stFile = await savePicker.PickSaveFileAsync();
             }
@@ -109,7 +109,7 @@ namespace GettingStarted
                     outstream.Write(buffer, 0, buffer.Length);
                     outstream.Flush();
                 }
-                //Create message dialog box. 
+                //Create message dialog box.
                 MessageDialog msgDialog = new("Do you want to view the document?", "File has been created successfully");
                 UICommand yesCmd = new("Yes");
                 msgDialog.Commands.Add(yesCmd);
@@ -118,11 +118,11 @@ namespace GettingStarted
 
                 WinRT.Interop.InitializeWithWindow.Initialize(msgDialog, windowHandle);
 
-                //Showing a dialog box. 
+                //Showing a dialog box.
                 IUICommand cmd = await msgDialog.ShowAsync();
                 if (cmd.Label == yesCmd.Label)
                 {
-                    //Launch the saved file. 
+                    //Launch the saved file.
                     await Windows.System.Launcher.LaunchFileAsync(stFile);
                 }
             }
@@ -132,7 +132,7 @@ namespace GettingStarted
 {% endhighlight %}
 {% endtabs %}
 
-### Step 3: Implement Android Platform
+### Step 3: implement Android platform
 
 Add a new partial class file named `SaveService.cs` under `Platforms/Android/` directory to save and view Excel documents on Android:
 
@@ -222,7 +222,7 @@ Add the FileProvider configuration to the `AndroidManifest.xml` file located und
 {% highlight XAML %}
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-  
+
 	<application android:allowBackup="true" android:icon="@mipmap/appicon" android:roundIcon="@mipmap/appicon_round" android:supportsRtl="true">
 		<provider
         android:name="androidx.core.content.FileProvider"
@@ -240,7 +240,7 @@ Add the FileProvider configuration to the `AndroidManifest.xml` file located und
 {% endhighlight %}
 {% endtabs %}
 
-### Step 4: Implement iOS Platform
+### Step 4: implement iOS platform
 
 Add a new partial class file named `SaveService.cs` under `Platforms/iOS/` directory to save and view Excel documents on iOS:
 
@@ -366,7 +366,7 @@ namespace GettingStarted
 {% endhighlight %}
 {% endtabs %}
 
-### Step 5: Implement MacCatalyst Platform
+### Step 5: implement MacCatalyst platform
 
 Add a new partial class file named `SaveService.cs` under `Platforms/MacCatalyst/` directory to save and view Excel documents on Mac:
 
@@ -554,7 +554,7 @@ private void Button_Clicked(object sender, EventArgs e)
 {
     DataGridExcelExportingController excelExport = new DataGridExcelExportingController();
     DataGridExcelExportingOption option = new DataGridExcelExportingOption();
-    var excelEngine = excelExport.ExportToExcel(this.datagrid, option);            
+    var excelEngine = excelExport.ExportToExcel(this.datagrid, option);
     var workbook = excelEngine.Excel.Workbooks[0];
     MemoryStream stream = new MemoryStream();
     workbook.SaveAs(stream);
@@ -568,7 +568,7 @@ private void Button_Clicked(object sender, EventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
-## Exporting Options
+## Exporting options
 
 Furthermore, you can export the data to Excel by providing the grid and [DataGridExcelExportingOption](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.Exporting.DataGridExcelExportingOption.html#properties) as arguments to the `ExportToExcel` method, which provides various customization options.
 
@@ -598,7 +598,7 @@ var workBook = excelEngine.Excel.Workbooks[0];
 {% endhighlight %}
 {% endtabs %}
 
-### Getting RowIndex, ColumnIndex and Columns for customization
+### Getting RowIndex, ColumnIndex and columns for customization
 
 #### ExcelColumnIndex
 
@@ -625,7 +625,7 @@ option.CanExportGroups = true;
 {% endhighlight %}
 {% endtabs %}
 
-* CanExportGroups = true; 
+* CanExportGroups = true;
 
 <img alt="Export DataGrid to Excel format with group summary rows" src="Images\export-to-excel\maui-datagrid-export-groups.png" width="689"/>
 
@@ -735,7 +735,7 @@ DataGridExcelExportingOption option = new DataGridExcelExportingOption();
 
 <img alt="Exclude columns when exporting" src="Images\export-to-excel\maui-datagrid-excluded-columns.png" width="689"/>
 
-### Export Selected Rows of SfDataGrid
+### Export selected rows of SfDataGrid
 
 The SfDataGrid enables you to export only the currently selected rows in the grid to the worksheet using the `DataGridExcelExportingController.ExportToExcel` method. To achieve this, you need to pass the instance of the SfDataGrid and the `SfDataGrid.SelectedRows` collection as arguments.
 
@@ -749,7 +749,7 @@ var excelEngine = excelExport.ExportToExcel(this.dataGrid, selectedItems);
 {% endtabs %}
 
 
-### Customize Exporting Excel Version
+### Customize exporting Excel version
 
 The SfDataGrid enables the exportation of data to Excel in specific versions through the utilization of the [DataGridExcelExportingOption.ExcelVersion](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.Exporting.DataGridExcelExportingOption.html#Syncfusion_Maui_DataGrid_Exporting_DataGridExcelExportingOption_ExcelVersion) property.
 
@@ -760,7 +760,7 @@ option.ExcelVersion = Syncfusion.XlsIO.ExcelVersion.Excel2013;
 {% endhighlight %}
 {% endtabs %}
 
-### Exporting the grid from a specified row and column index 
+### Exporting the grid from a specified row and column index
 
 #### StartColumnIndex
 
@@ -839,7 +839,7 @@ option.TopTableSummaryStyle = new DataGridExportCellStyle()
 {% endhighlight %}
 {% endtabs %}
 
-<img alt="Export DataGrid to Excel format with style applied for table summary rows at the top" src="Images\export-to-excel\maui-datagrid-top-table-summary-style.png" width="689"/> 
+<img alt="Export DataGrid to Excel format with style applied for table summary rows at the top" src="Images\export-to-excel\maui-datagrid-top-table-summary-style.png" width="689"/>
 
 #### BottomTableSummaryStyle
 
@@ -861,7 +861,7 @@ option.BottomTableSummaryStyle = new DataGridExportCellStyle()
 {% endhighlight %}
 {% endtabs %}
 
-<img alt="Export DataGrid to Excel format with style applied for table summary rows at the bottom" src="Images\export-to-excel\maui-datagrid-bottom-table-summary-style.png" width="689"/> 
+<img alt="Export DataGrid to Excel format with style applied for table summary rows at the bottom" src="Images\export-to-excel\maui-datagrid-bottom-table-summary-style.png" width="689"/>
 
 #### GroupCaptionStyle
 
@@ -883,7 +883,7 @@ option.GroupCaptionStyle = new DataGridExportCellStyle()
 {% endhighlight %}
 {% endtabs %}
 
-<img alt="Export DataGrid to Excel format with style applied for Group summary rows" src="Images\export-to-excel\maui-datagrid-group-caption-style.png" width="689"/> 
+<img alt="Export DataGrid to Excel format with style applied for Group summary rows" src="Images\export-to-excel\maui-datagrid-group-caption-style.png" width="689"/>
 
 #### HeaderStyle
 
@@ -901,7 +901,7 @@ option.HeaderStyle = new DataGridExportCellStyle()
 {% endhighlight %}
 {% endtabs %}
 
-<img alt="Export DataGrid to Excel format with styling for header cells" src="Images\export-to-excel\maui-datagrid-header-style.png" width="689"/> 
+<img alt="Export DataGrid to Excel format with styling for header cells" src="Images\export-to-excel\maui-datagrid-header-style.png" width="689"/>
 
 #### RecordStyle
 
@@ -925,7 +925,7 @@ option.RecordStyle = new DataGridExportCellStyle()
 
 <img alt="Export DataGrid to Excel format with styling for record cells" src="Images\export-to-excel\maui-datagrid-record-style.png" width="689"/>
 
-#### GroupSummaryStyle 
+#### GroupSummaryStyle
 
 The `SfDataGrid` allows exporting the `GroupSummary` rows with custom style by using the [DataGridExcelExportingOption.GroupSummaryStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.Exporting.DataGridExcelExportingOption.html#Syncfusion_Maui_DataGrid_Exporting_DataGridExcelExportingOption_GroupSummaryStyle) property.
 
@@ -947,7 +947,7 @@ option.GroupSummaryStyle = new DataGridExportCellStyle()
 
 <img alt="Export DataGrid to Excel format with styling applied for group summary rows" src="Images\export-to-excel\maui-datagrid-group-summary-style.png" width="689"/>
 
-## Row Height and Column Width customization
+## Row height and column width customization
 
 ### DefaultColumnWidth
 
@@ -977,7 +977,7 @@ option.CanExportRowHeight = false;
 
 ### ExportColumnWidth
 
-By default, the data grid columns will be exported to Excel with `DataGridExcelExportingOption.DefaultColumnWidth` value. You can also export the data grid to Excel with exact column widths by setting the [DataGridExcelExportingOption.CanExportColumnWidth](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.Exporting.DataGridExcelExportingOption.html#Syncfusion_Maui_DataGrid_Exporting_DataGridExcelExportingOption_CanExportColumnWidth) property to `true`. 
+By default, the data grid columns will be exported to Excel with `DataGridExcelExportingOption.DefaultColumnWidth` value. You can also export the data grid to Excel with exact column widths by setting the [DataGridExcelExportingOption.CanExportColumnWidth](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.Exporting.DataGridExcelExportingOption.html#Syncfusion_Maui_DataGrid_Exporting_DataGridExcelExportingOption_CanExportColumnWidth) property to `true`.
 
 {% tabs %}
 {% highlight c# %}
@@ -1014,7 +1014,7 @@ The `DataGridRowExcelExportingEventHandler` delegate allows customizing the styl
 * `Range`: Specifies the Excel range to be exported. It provides full access to the exporting cell in Excel.
 * `Record`: Gets the collection of the exported underlying data objects.
 * `RowType`: Specifies the row type by using `ExportRowType` enum. You can use this property to check the row type and apply different styles based on the row type.
-* `Worksheet`: Sets the `Worksheet` properties such as sheet protection, gridlines, and so on. 
+* `Worksheet`: Sets the `Worksheet` properties such as sheet protection, gridlines, and so on.
 
 You can use these events to customize the properties of exported grid rows. The following code example illustrates how to change the row style based on the cell type when exporting.
 
@@ -1044,7 +1044,7 @@ The `DataGridCellExcelExportingEventHandler` delegate allows customizing the sty
 * `ColumnName`: Specifies the column name (MappingName) of the exporting cell. You can apply formatting for a particular column by checking the `column name`.
 * `Handled`: Determines whether the cell is exported to Excel or not.
 * `Range`: Specifies the Excel range to be exported. It provides full access to the exporting cell in Excel.
-* `Record`: Gets the collection of the exported underlying data objects. 
+* `Record`: Gets the collection of the exported underlying data objects.
 
 You can use these events to customize the properties of the grid cells exported to Excel. The following code example illustrates how to customize the cell style based on the column name:
 

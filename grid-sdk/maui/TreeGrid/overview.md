@@ -1,18 +1,18 @@
 ---
 layout: post
-title: About Syncfusion .NET MAUI Tree Grid control | Syncfusion®
-description: Learn about introduction of Syncfusion® Essential Studio .NET MAUI Tree Grid control and more details.
+title: About Syncfusion .NET MAUI TreeGrid control | Syncfusion®
+description: Learn about introduction of Syncfusion® Essential Studio .NET MAUI TreeGrid control and more details.
 platform: MAUI
 control: SfTreeGrid
 documentation: ug
 keywords : maui tree grid, maui treegrid, maui grid, grid maui, maui gridview, grid in maui, .net maui treegrid, .net maui grid, .net grid maui
 ---
 
-# About Syncfusion .NET MAUI Tree Grid Control
+# .NET MAUI TreeGrid (SfTreeGrid) overview
 
-The [.NET MAUI Tree Grid](https://www.syncfusion.com/maui-controls/maui-treegrid) control is used to display and manipulate hierarchical data in a tabular view. It combines the clarity of a grid with the ability to present parent-child relationships in an organized structure. Built from the ground up to deliver excellent performance, it handles large datasets efficiently while maintaining smooth interaction.
+The [.NET MAUI TreeGrid](https://www.syncfusion.com/maui-controls/maui-treegrid) control is used to display and manipulate hierarchical data in a tabular view. It combines the clarity of a grid with the ability to present parent-child relationships in an organized structure. Built from the ground up to deliver excellent performance, it handles large datasets efficiently while maintaining smooth interaction.
 
-<img alt="MAUI Tree Grid" src="Images/overview/maui-treegrid.png" width="567"/>
+<img alt="MAUI TreeGrid" src="Images/overview/maui-treegrid.png" width="567"/>
 
 ## Business use cases
 
@@ -21,13 +21,13 @@ The [.NET MAUI Tree Grid](https://www.syncfusion.com/maui-controls/maui-treegrid
 - Financial or operational systems that require grouped hierarchical views.
 - Analytics and reporting tools that need structured drill-down data presentation.
 
-## Key features
+## Key capabilities
 
-- **Hierarchical data binding** — Display parent-child and self-referencing data sources.
-- **Flexible data binding** — Collections, tables, and MVVM sources.
-- **Rich column types** — Text, numeric, date, checkbox, image, and template columns.
-- **Data operations** — Sorting and filtering.
-- **Styling and customization** — Conditional formatting, stacked headers, freeze panes, and theme support.
+- **Hierarchical data binding:** Display parent-child and self-referencing data sources.
+- **Flexible data binding:** Connect collections, tables, and MVVM sources.
+- **Rich column types:** Display text, numeric, date, checkbox, image, and template data.
+- **Data operations:** Sort and filter records.
+- **Styling and customization:** Apply conditional formatting, stacked headers, freeze panes, and themes.
 
 ## Globalization
 
@@ -40,7 +40,7 @@ The following table summarizes the globalization support available in this contr
 
 .legend{
   display: inline-flex !important;
-  flex-direction: row !important; 
+  flex-direction: row !important;
   gap: 16px !important;
 }
 </style>
@@ -49,11 +49,11 @@ The following table summarizes the globalization support available in this contr
 <span style="display: inline-flex; align-items: center; gap: 6px;">
 <img src="../Images/full-support.svg" width="16"> Full Support
 </span>
- 
+
 <span style="display: inline-flex; align-items: center; gap: 6px;">
 <img src="../Images/partial-support.svg" width="16"> Partial Support
 </span>
- 
+
 <span style="display: inline-flex; align-items: center; gap: 6px;">
 <img src="../Images/no-support.svg" width="16"> No Support
 </span>
@@ -79,7 +79,7 @@ The following table summarizes the globalization support available in this contr
 <td align="center"><img src="../Images/not-applicable.svg" alt="not-applicable" width="16" /></td>
 <td align="center"><img src="../Images/no-support.svg" alt="no-support" width="16" /></td>
 <td align="center"><img src="../Images/no-support.svg" alt="no-support" width="16" /></td>
-</tr> 
+</tr>
 </table>
 
 ## Related controls
@@ -89,9 +89,9 @@ The following table summarizes the globalization support available in this contr
 - [ListView](https://help.syncfusion.com/maui/listview/overview) for flexible and lightweight collection display.
 - [TreeMap](https://help.syncfusion.com/maui/treemap/overview) for hierarchical or comparative visualization.
 
-## See Also
+## See also
 
-- [Getting Started]() shows a step-by-step guide to begin using the TreeGrid.
+- [Getting started](https://help.syncfusion.com/maui/treegrid/getting-started) shows a step-by-step guide to begin using the TreeGrid.
 - [UI Kit](https://www.syncfusion.com/demos/maui#maui-ui-control) provides interactive demos and ready-made UI examples.
 
 ## Resources

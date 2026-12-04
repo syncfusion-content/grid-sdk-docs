@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Column Drag and Drop in .NET MAUI Data Grid | Syncfusion®
-description: Learn all about column drag-and-drop support in Syncfusion® .NET MAUI Data Grid, including column reordering, customization options, and usage examples.
+title: Column drag and drop in .NET MAUI DataGrid | Syncfusion®
+description: Learn all about column drag-and-drop support in Syncfusion® .NET MAUI DataGrid, including column reordering, customization options, and usage examples.
 platform: grid-sdk
 control: SfDataGrid
 documentation: ug
@@ -9,7 +9,7 @@ keywords : maui datagrid, maui grid, grid maui, maui gridview, grid in maui, .ne
 appliesto: UI Component Suite, Grid SDK
 ---
 
-# Column Drag and Drop in MAUI DataGrid (SfDataGrid)
+# Column drag and drop in MAUI DataGrid (SfDataGrid)
 
 The SfDataGrid allows you to drag and drop a column header by setting the [SfDataGrid.AllowDraggingColumn](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_AllowDraggingColumn) property to `true.` A drag view is displayed while dragging a column header. You can handle drag and drop operations based on your requirements by using the [SfDataGrid.QueryColumnDragging](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_QueryColumnDragging) event.
 
@@ -70,7 +70,7 @@ private void SfDataGrid_QueryColumnDragging(object? sender, DataGridQueryColumnD
     {
         e.Cancel = true;
     }
-    
+
     // Prevent dropping in the range between indices 3 and 5
     if ((e.To > 3 && e.To < 6) && e.DraggingAction == DataGridDragAction.DragEnded)
     {
@@ -90,16 +90,16 @@ dataGrid.QueryColumnDragging += SfDataGrid_QueryColumnDragging;
 private void SfDataGrid_QueryColumnDragging(object? sender, DataGridQueryColumnDraggingEventArgs e)
 {
     int frozenCount = dataGrid.FrozenColumnCount;
-    
+
     // Prevent dragging frozen columns out of the frozen region
-    if (e.From < frozenCount && e.To >= frozenCount && 
+    if (e.From < frozenCount && e.To >= frozenCount &&
         e.DraggingAction == DataGridDragAction.DragStarted)
     {
         e.Cancel = true;
     }
-    
+
     // Prevent dragging non-frozen columns into the frozen region
-    if (e.From >= frozenCount && e.To < frozenCount && 
+    if (e.From >= frozenCount && e.To < frozenCount &&
         e.DraggingAction == DataGridDragAction.DragStarted)
     {
         e.Cancel = true;
@@ -185,7 +185,7 @@ dataGrid.QueryColumnDragging += SfDataGrid_QueryColumnDragging;
 
 private void SfDataGrid_QueryColumnDragging(object? sender, DataGridQueryColumnDraggingEventArgs e)
 {
-    // Disable scroll while dragging the columns.   
+    // Disable scroll while dragging the columns.
     e.CanAutoScroll = false;
 }
 {% endhighlight %}

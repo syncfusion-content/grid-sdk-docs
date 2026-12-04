@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Unbound Row in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to use unbound rows in Syncfusion® .NET MAUI Data Grid to display custom information, summaries, and additional data independent of the data source.
+title: Unbound row in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to use unbound rows in Syncfusion® .NET MAUI DataGrid to display custom information, summaries, and additional data independent of the data source.
 platform: grid-sdk
 control: SfDataGrid
 documentation: ug
@@ -10,7 +10,7 @@ appliesto: UI Component Suite, Grid SDK
 ---
 
 
-# Unbound Row in .NET MAUI DataGrid (SfDataGrid)
+# Unbound row in .NET MAUI DataGrid (SfDataGrid)
 
 The [.NET MAUI DataGrid](https://www.syncfusion.com/maui-controls/maui-datagrid) allows you to add **additional rows** at top and also bottom of the DataGrid which are **not bound with data object** of underlying data source. You can add unbound rows using [SfDataGrid.UnboundRows](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_UnboundRows) collection property. You can add any number of unbound rows to the DataGrid. Unbound rows can also be exported to PDF and Excel documents.
 
@@ -97,7 +97,7 @@ Below screenshot shows different unbound rows placed in all possible positions.
 
 ## Populating data for unbound rows
 
-You can populate data for the unbound row by handling [QueryUnboundRow](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_QueryUnboundRow) event of .NET MAUI DataGrid. This event is fired for each cell of the unbound rows whenever the row gets refreshed or comes to view. 
+You can populate data for the unbound row by handling [QueryUnboundRow](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_QueryUnboundRow) event of .NET MAUI DataGrid. This event is fired for each cell of the unbound rows whenever the row gets refreshed or comes to view.
 [DataGridUnboundRowEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridUnboundRowEventArgs.html) of the `QueryUnboundRow` event provides information about the cell that triggered this event.
 
 You can get or set the [DataGridUnboundRowEventArgs.Value](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridUnboundRowEventArgs.html#Syncfusion_Maui_DataGrid_DataGridUnboundRowEventArgs_Value) property based on the [DataGridUnboundActions](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridUnboundActions.html). If `UnboundAction` is `QueryData` then you can set the value to be displayed. If the `UnboundAction` is `CommitData` then you can get the edited value.
@@ -202,7 +202,7 @@ this.Content = dataGrid;
 {% endtabs %}
 
 ### Refresh unbound row data programmatically
- 
+
 You can trigger the `QueryUnboundRow` event for specific unbound row cells at runtime by calling the [SfDataGrid.InvalidateUnboundRow](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_InvalidateUnboundRow_Syncfusion_Maui_DataGrid_DataGridUnboundRow_System_Boolean_) method. This refreshes the unbound row data without recreating it.
 
 Here in the below code example, we have invalidated the unbound rows whenever selection is changed in the DataGrid.

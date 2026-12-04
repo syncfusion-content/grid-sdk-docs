@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Context menu in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to show and customize context menu in Syncfusion .NET MAUI Data Grid for header, record, group caption, group summary, and table summary.
+title: Context menu in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to show and customize context menu in Syncfusion .NET MAUI DataGrid for header, record, group caption, group summary, and table summary.
 platform: grid-sdk
 control: SfDataGrid
 documentation: ug
@@ -9,7 +9,7 @@ keywords: maui datagrid context menu, maui grid context menu, .net maui datagrid
 appliesto: UI Component Suite, Grid SDK
 ---
 
-# Context Menu in .NET MAUI DataGrid (SfDataGrid)
+# Context menu in .NET MAUI DataGrid (SfDataGrid)
 
 ## Overview
 
@@ -17,7 +17,7 @@ The `SfDataGrid` control allows you to display a customizable context menu when 
 
 **BindingContext Setup**: When using XAML examples with commands and bindings, ensure your ContentPage's BindingContext is set to your ViewModel instance either through XAML (as shown in examples) or in code-behind: `this.BindingContext = new OrderInfoViewModel();`
 
-### Types of Context Menus
+### Types of context menus
 
 You can define context menus for the following elements:
 
@@ -29,7 +29,7 @@ You can define context menus for the following elements:
 
 Each context menu type provides specific options tailored to the SfDataGrid element it is associated with.
 
-## Customize Header Context Menu
+## Customize header context menu
 
 The header context menu is displayed when the user invokes the context menu on a column header. You can customize the menu items by adding `MenuItem` objects to the `SfDataGrid.HeaderContextMenu` collection.
 
@@ -141,7 +141,7 @@ this.Content = dataGrid;
 
 <img alt="Column header context menu" src="Images/context-menu/header-contextmenu.png" width="404"/>
 
-## Header Context Menu with Commands
+## Header context menu with commands
 
 When binding a menu item using a `Command`, you can access the command parameter as `HeaderContextInfo`. This object provides contextual information such as the `DataGrid` instance, the `Column` clicked, and its `RowIndex` and `ColumnIndex`.
 
@@ -176,7 +176,7 @@ public class OrderInfoViewModel
     // Command to sort the column in ascending order
     public ICommand SortAscendingCommand { get; set; }
 
-    // Constructor 
+    // Constructor
     public OrderInfoViewModel()
     {
         // Initialize the command with the method to execute when the command is invoked
@@ -203,7 +203,7 @@ public class OrderInfoViewModel
 {% endhighlight %}
 {% endtabs %}
 
-## Customize Record Context Menu
+## Customize record context menu
 
 The record context menu is displayed when the user invokes the context menu on a data row. You can customize the menu items by adding `MenuItem` objects to the `SfDataGrid.RecordContextMenu` collection.
 
@@ -312,7 +312,7 @@ this.Content = dataGrid;
 
 <img alt="Record context menu" src="Images/context-menu/record-context-menu.png" width="404"/>
 
-## Record Context Menu with Commands
+## Record context menu with commands
 
 When binding a menu item using a `Command`, you can access the command parameter as `RowContextMenuInfo`. This object contains the `RowData` of the corresponding row, along with the `DataGrid` instance and the `RowIndex`.
 
@@ -352,7 +352,7 @@ public class OrderInfoViewModel
     // command to copy the content of the cell
     public ICommand CopyContentCommand { get; set; }
 
-    // Constructor 
+    // Constructor
     public OrderInfoViewModel()
     {
         // Initialize the command with the method to execute when the command is invoked
@@ -373,7 +373,7 @@ public class OrderInfoViewModel
 {% endhighlight %}
 {% endtabs %}
 
-## Customize Group Caption Context Menu
+## Customize group caption context menu
 
 The group caption context menu is displayed when the user invokes the context menu on a group caption row. You can customize the menu items by adding `MenuItem` objects to the `SfDataGrid.GroupCaptionContextMenu` collection.
 
@@ -458,7 +458,7 @@ this.Content = dataGrid;
 
 <img alt="Group caption context menu" src="Images/context-menu/group-caption-contextmenu.png" width="404"/>
 
-## Group Caption Context Menu with Commands
+## Group caption context menu with commands
 
 When binding a menu item using a `Command`, you can access the command parameter as `GroupCaptionContextInfo`. This object provides access to the `DataGrid` instance, the `Group` object, and the `RowIndex` of the clicked group caption.
 
@@ -502,7 +502,7 @@ public class OrderInfoViewModel
     // command to expand all groups in the DataGrid
     public ICommand ExpandAllCommand { get; set; }
 
-    // Constructor 
+    // Constructor
     public OrderInfoViewModel()
     {
         // Initialize the command with the method to execute when the command is invoked
@@ -523,7 +523,7 @@ public class OrderInfoViewModel
 {% endhighlight %}
 {% endtabs %}
 
-## Customize Group Summary Context Menu
+## Customize group summary context menu
 
 The group summary context menu is displayed when the user invokes the context menu on a group summary row. You can customize the menu items by adding `MenuItem` objects to the `SfDataGrid.GroupSummaryContextMenu` collection.
 
@@ -618,7 +618,7 @@ this.Content = dataGrid;
 
 <img alt="Group summary context menu" src="Images/context-menu/group-summary-contextmenu.png" width="404"/>
 
-## Group Summary Context Menu with Commands
+## Group summary context menu with commands
 
 When binding a menu item using a `Command`, you can access the command parameter as `GroupSummaryContextInfo`. This object includes the `DataGrid` instance, the `SummaryRow`, the `Group` object, and the `RowIndex`.
 
@@ -675,7 +675,7 @@ public class OrderInfoViewModel
     // command to clear group summary rows
     public ICommand ClearGroupSummaryCommand { get; set; }
 
-    // Constructor 
+    // Constructor
     public OrderInfoViewModel()
     {
         // Initialize the command with the method to execute when the command is invoked
@@ -697,7 +697,7 @@ public class OrderInfoViewModel
 {% endhighlight %}
 {% endtabs %}
 
-## Customize Table Summary Context Menu
+## Customize table summary context menu
 
 The table summary context menu is displayed when the user invokes the context menu on a table summary row. You can customize the menu items by adding `MenuItem` objects to the `SfDataGrid.TableSummaryContextMenu` collection.
 
@@ -867,7 +867,7 @@ this.Content = dataGrid;
 
 <img alt="Table summary context menu" src="Images/context-menu/table-summary-contextmenu.png" width="404"/>
 
-## Table Summary Context Menu with Commands
+## Table summary context menu with commands
 
 When binding a menu item using a `Command`, you can access the command parameter as `TableSummaryContextInfo`. This object provides the `DataGrid` instance, the relevant `Column`, the `SummaryRow`, and the `RowIndex`.
 
@@ -924,7 +924,7 @@ public class OrderInfoViewModel
     // command to add count summary to the DataGrid
     public ICommand AddCountSummaryCommand { get; set; }
 
-    // Constructor 
+    // Constructor
     public OrderInfoViewModel()
     {
         // Initialize the command with the method to execute when the command is invoked
@@ -961,7 +961,7 @@ public class OrderInfoViewModel
 {% endhighlight %}
 {% endtabs %}
 
-## Context Menu Separators
+## Context menu separators
 
 The `SfDataGrid` allows users to add visual separators between context menu items to visually organize and group related menu items by setting the [EnableContextMenuSeparators](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_EnableContextMenuSeparators) property to `true`.
 
@@ -1090,7 +1090,7 @@ dataGrid.ContextMenuSeparatorStroke = 2;
 {% endhighlight %}
 {% endtabs %}
 
-## Performance Considerations
+## Performance considerations
 
 **Menu Item Limits**: While there is no hard limit on the number of context menu items, it is recommended to keep the count under 15 items per menu for optimal user experience and performance. Excessive menu items may impact the display performance on mobile platforms.
 

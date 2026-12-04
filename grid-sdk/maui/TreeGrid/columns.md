@@ -1,14 +1,14 @@
 ---
 layout: post
-title: Columns in .NET MAUI Tree Grid | Syncfusion®
-description: Learn all about columns in Syncfusion® .NET MAUI Tree Grid, including automatic column generation, manual column definition, and column manipulation.
+title: Columns in .NET MAUI TreeGrid | Syncfusion®
+description: Learn all about columns in Syncfusion® .NET MAUI TreeGrid, including automatic column generation, manual column definition, and column manipulation.
 platform: MAUI
 control: SfTreeGrid
 documentation: UG
 keywords : maui treegrid, maui tree grid, treegrid maui, maui hierarchical grid, .net maui treegrid, tree grid columns, maui treegrid columns
 ---
 
-# Columns in .NET MAUI Tree Grid
+# Columns in .NET MAUI TreeGrid
 
 The [SfTreeGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.html) allows users to create and add columns in the following two ways:
 
@@ -44,7 +44,7 @@ The table below shows the column type created for the respective data types. For
 </tr>
 </table>
 
-### Auto-generation Modes
+### Auto-generation modes
 
 The auto generation of columns in `SfTreeGrid` is controlled by the `AutoGenerateColumnsMode` property. The default value is [AutoGenerateColumnsMode.Reset](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.AutoGenerateColumnsMode.html#Syncfusion_Maui_TreeGrid_AutoGenerateColumnsMode_Reset).
 
@@ -77,7 +77,7 @@ The following modes are available:
 </tr>
 </table>
 
-### Customize Auto-generated Columns
+### Customize auto-generated columns
 
 Auto-generated columns can be customized by handling the [AutoGeneratingColumn](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.SfTreeGrid.html#Syncfusion_Maui_TreeGrid_SfTreeGrid_AutoGeneratingColumn) event, which is raised when each column is auto-generated.
 

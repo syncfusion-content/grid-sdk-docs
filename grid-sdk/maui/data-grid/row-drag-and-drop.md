@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Row Drag and Drop in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to enable and customize row drag-and-drop in Syncfusion® .NET MAUI Data Grid to reorder and move records interactively.
+title: Row drag and drop in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to enable and customize row drag-and-drop in Syncfusion® .NET MAUI DataGrid to reorder and move records interactively.
 platform: grid-sdk
 control: SfDataGrid
 documentation: ug
@@ -9,7 +9,7 @@ keywords : maui datagrid, maui grid, grid maui, maui gridview, grid in maui, .ne
 appliesto: UI Component Suite, Grid SDK
 ---
 
-# Row Drag and Drop in MAUI DataGrid (SfDataGrid)
+# Row drag and drop in MAUI DataGrid (SfDataGrid)
 
 The [SfDataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html) control allows you to drag and drop rows by setting the [SfDataGrid.AllowDraggingRow](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_AllowDraggingRow) property to `true`. Dragging is enabled by long pressing and dragging a row on mobile platforms and by clicking and dragging on desktop platforms. A row drag view is displayed during the drag operation. You can handle drag-and-drop operations based on your requirements by using the [SfDataGrid.QueryRowDragging](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_QueryRowDragging) event.
 
@@ -22,7 +22,7 @@ To enable row drag and drop functionality, refer to the code example below:
 {% tabs %}
 {% highlight XAML %}
 <syncfusion:SfDataGrid x:Name="dataGrid"
-                       ItemsSource="{Binding OrderInfoCollection}"  
+                       ItemsSource="{Binding OrderInfoCollection}"
                        AllowDraggingRow="True">
  </syncfusion:SfDataGrid>
 {% endhighlight %}
@@ -66,9 +66,9 @@ Refer to the following code example that demonstrates how to load a custom view 
     <syncfusion:SfDataGrid.RowDragDropTemplate>
         <DataTemplate>
             <Grid BackgroundColor="LightBlue">
-                <Label Text="Drag View"       
-                       TextColor="Black"           
-                       HorizontalTextAlignment="Center" 
+                <Label Text="Drag View"
+                       TextColor="Black"
+                       HorizontalTextAlignment="Center"
                     VerticalTextAlignment="Center"/>
             </Grid>
         </DataTemplate>
@@ -186,7 +186,7 @@ this.dataGrid.QueryRowDragging += DataGrid_QueryRowDragging;
  }
 
 {% endhighlight %}
-{% endtabs %}   
+{% endtabs %}
 
 ## Cancel drag and drop between frozen and non-frozen rows
 
@@ -279,7 +279,7 @@ private void DataGrid_QueryRowDragging(object? sender, Syncfusion.Maui.DataGrid.
     {
         if (Math.Ceiling(e.Position.Y + (dataGrid.RowHeight / 2)) > totalHeight && e.To == viewModel.Orders.Count)
         {
-            //Will hit if the row is dropped at the last position                 
+            //Will hit if the row is dropped at the last position
             DisplayAlert("RowDragAndDrop info", "The row is dropped at the last position", "OK");
         }
     }
@@ -315,7 +315,7 @@ public partial class MainPage : ContentPage
          if (e.DraggingAction == DataGridDragAction.DragEnded)
          {
              // Delay allows the view to process the drag operation before refresh
-             await Task.Delay(100);                
+             await Task.Delay(100);
              this.dataGrid.View.TopLevelGroup.UpdateCaptionSummaries();
              this.dataGrid.View.Refresh();
          }
@@ -325,7 +325,7 @@ public partial class MainPage : ContentPage
 {% endtabs %}
 
 
-## Disable auto scrolling 
+## Disable auto scrolling
 
 By default, the grid automatically scrolls when the drag view reaches the top or bottom boundaries during row drag operations. To disable this behavior, set the `CanAutoScroll` property to `false` in the `QueryRowDragging` event handler.
 
@@ -351,7 +351,7 @@ The row drag view’s background color, text color, and indicator color can be c
 {% tabs %}
 {% highlight XAML %}
 <syncfusion:SfDataGrid x:Name="dataGrid"
-                       ItemsSource="{Binding OrderInfoCollection}"  
+                       ItemsSource="{Binding OrderInfoCollection}"
                        AllowDraggingRow="True">
 
     <syncfusion:SfDataGrid.DefaultStyle>
@@ -372,7 +372,7 @@ dataGrid.DefaultStyle.RowDragViewTextColor = Colors.Maroon;
 
 <img alt="Customization of row drag view" src="Images\rowdragdrop\maui-datagrid-dragindicator.gif" width="400"/>
 
-## Multi-Row Drag and Drop
+## Multi-row drag and drop
 
 The `SfDataGrid` control supports dragging and dropping multiple rows simultaneously. This functionality can be enabled by setting [SfDataGrid.AllowDraggingRow](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_AllowDraggingRow) to `true`, [SfDataGrid.SelectionMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSelectionMode.html) to `Multiple`, and [SfDataGrid.SelectionUnit](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSelectionUnit.html) to `Row` (the default value of SelectionUnit is Row).
 

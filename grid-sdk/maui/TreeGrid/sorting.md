@@ -1,16 +1,16 @@
 ---
 layout: post
-title: Sorting in .NET MAUI Tree Grid | Syncfusion®
-description: Learn how to sort data in Syncfusion® .NET MAUI Tree Grid, including single-column, multi-column, and custom sorting options.
+title: Sorting in .NET MAUI TreeGrid | Syncfusion®
+description: Learn how to sort data in Syncfusion® .NET MAUI TreeGrid, including single-column, multi-column, and custom sorting options.
 platform: MAUI
 control: SfTreeGrid
 documentation: UG
 keywords : maui treegrid, maui tree grid, .net maui treegrid, .net maui tree grid, maui hierarchical grid, maui tree view grid, maui sorting, .net maui sorting, treegrid sorting, maui treegrid sorting
 ---
 
-# Sorting in .NET MAUI Tree Grid
+# Sorting in .NET MAUI TreeGrid
 
-The [SfTreeGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.SfTreeGrid.html) provides built-in support for sorting one or more columns using the [SfTreeGrid.SortingMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.SfTreeGrid.html#Syncfusion_Maui_TreeGrid_SfTreeGrid_SortingMode) property. When sorting is applied to a column, the parent records and their child nodes are automatically sorted according to the specified sort criteria while preserving the hierarchical structure of the Tree Grid. You can sort data by tapping the column header. Once sorting is applied, the Tree Grid displays a sort icon in the corresponding column header to indicate the sort direction.
+The [SfTreeGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.SfTreeGrid.html) provides built-in support for sorting one or more columns using the [SfTreeGrid.SortingMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.SfTreeGrid.html#Syncfusion_Maui_TreeGrid_SfTreeGrid_SortingMode) property. When sorting is applied to a column, the parent records and their child nodes are automatically sorted according to the specified sort criteria while preserving the hierarchical structure of the TreeGrid. You can sort data by tapping the column header. Once sorting is applied, the TreeGrid displays a sort icon in the corresponding column header to indicate the sort direction.
 
 
 ## Programmatic sorting
@@ -27,7 +27,7 @@ The `SortColumnDescription` object holds the following two properties:
 <syncfusion:SfTreeGrid x:Name="treeGrid"
                        ItemsSource="{Binding PersonDetails}"
                        ChildPropertyName="Children">
-    
+
     <syncfusion:SfTreeGrid.SortColumnDescriptions>
         <syncfusion:SortColumnDescription ColumnName="FirstName"
                                           SortDirection="Ascending"/>
@@ -45,7 +45,7 @@ this.Content = treeGrid;
 {% endhighlight %}
 {% endtabs %}
 
-<img alt="Programmatical sorting .NET MAUI Tree Grid" src="Images\sorting\maui-treegrid-programmatic-sorting.png" width="404">
+<img alt="Programmatical sorting .NET MAUI TreeGrid" src="Images\sorting\maui-treegrid-programmatic-sorting.png" width="404">
 
 ## Different modes of sorting
 
@@ -229,7 +229,7 @@ To disable sorting for an individual column, set the `TreeGridColumn.AllowSortin
         <syncfusion:TreeGridTextColumn HeaderText="Last Name"
                                        MappingName="LastName"/>
         <syncfusion:TreeGridTextColumn HeaderText="Employee ID"
-                                       MappingName="EmployeeID"/>        
+                                       MappingName="EmployeeID"/>
         <syncfusion:TreeGridTextColumn HeaderText="Salary"
                                        MappingName="Salary"/>
     </syncfusion:SfTreeGrid.Columns>
@@ -412,7 +412,7 @@ The `SfTreeGrid` uses an icon to indicate the ascending and descending states of
         </DataTemplate>
     </syncfusion:SfTreeGrid.SortIconTemplate>
 
-</syncfusion:SfTreeGrid>                      
+</syncfusion:SfTreeGrid>
 {% endhighlight %}
 {% highlight c# %}
 SfTreeGrid treeGrid = new SfTreeGrid();
@@ -480,7 +480,7 @@ When choosing a `SortIconTemplate` as a [DataTemplateSelector](https://learn.mic
                                 DescendingTemplate="{StaticResource Descending}"/>
     </syncfusion:SfTreeGrid.SortIconTemplate>
 
-</syncfusion:SfTreeGrid>                  
+</syncfusion:SfTreeGrid>
 {% endhighlight %}
 {% highlight c# %}
 public class SortIconTemplate : DataTemplateSelector
@@ -536,7 +536,7 @@ The size of the sort icon can be customized when the icon is loaded through `Sor
         </DataTemplate>
     </syncfusion:SfTreeGrid.SortIconTemplate>
 
-</syncfusion:SfTreeGrid>                       
+</syncfusion:SfTreeGrid>
 {% endhighlight %}
 {% highlight c# %}
 SfTreeGrid treeGrid = new SfTreeGrid();

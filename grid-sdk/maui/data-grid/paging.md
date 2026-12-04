@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Paging in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to enable and customize paging in Syncfusion® .NET MAUI Data Grid to efficiently navigate and manage large datasets.
+title: Paging in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to enable and customize paging in Syncfusion® .NET MAUI DataGrid to efficiently navigate and manage large datasets.
 platform: grid-sdk
 control: SfDataGrid
 documentation: UG
@@ -25,8 +25,8 @@ There are two different modes in paging:
 
 The data grid performs data paging using the `SfDataPager`. To enable paging, follow these steps:
 
- * Create a new instance of `SfDataPager`, and bind the data collection to the `SfDataPager.Source` property. This will internally create `SfDataPager.PagedSource`. 
- * Bind the `PagedSource` property to the `ItemsSource` of the data grid. 
+ * Create a new instance of `SfDataPager`, and bind the data collection to the `SfDataPager.Source` property. This will internally create `SfDataPager.PagedSource`.
+ * Bind the `PagedSource` property to the `ItemsSource` of the data grid.
  * Set the `SfDataPager.PageSize` property to determine the number of rows to be displayed on each page.
  * Set the `SfDataPager.NumericButtonCount` property to specify the number of buttons that should be displayed in view."
 
@@ -54,7 +54,7 @@ The following code example illustrates using `SfDataPager` with the data grid co
         </Grid.RowDefinitions>
         <Border Grid.Row = "1" Padding = "5">
             <pager:SfDataPager x:Name = "dataPager"
-                               PageSize = "15" 
+                               PageSize = "15"
                                NumericButtonCount = "10"
                                Source = "{Binding Orders}">
             </pager:SfDataPager>
@@ -82,14 +82,14 @@ public partial class MainPage : ContentPage
         dataPager.PageSize = 15;
         dataPager.NumericButtonCount = 10;
         dataPager.Source = viewModel.Orders;
-        
+
         SfDataGrid dataGrid = new SfDataGrid();
         dataGrid.ItemsSource = dataPager.PagedSource;
-        
+
         Border border = new Border();
         border.Padding = new Thickness(5);
         border.Content = dataPager;
-        
+
         Grid grid = new Grid();
         grid.RowDefinitions.Add(new RowDefinition() { Height = GridLength.Star });
         grid.RowDefinitions.Add(new RowDefinition() { Height = GridLength.Auto });
@@ -107,7 +107,7 @@ The following screenshot shows the result of running the above code:
 
 <img alt="Normal paging .NET MAUI DataGrid." src="Images\paging\net-maui-datagrid-normal-paging.png" width="404" Height = "429"/>
 
-## On-Demand Paging	
+## On-demand paging
 
 In normal Paging, data collection is entirely loaded initially into the `SfDataPager`. However, the control also allows for dynamically loading the data for the current page by setting [SfDataPager.UseOnDemandPaging](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataPager.SfDataPager.html#Syncfusion_Maui_DataGrid_DataPager_SfDataPager_UseOnDemandPaging) to `true`.
 
@@ -133,7 +133,7 @@ To load data for the DataPager control dynamically, follow the code example:
     </Grid.RowDefinitions>
     <Border Grid.Row = "1" Padding = "5">
         <pager:SfDataPager x:Name = "dataPager"
-                           PageSize = "15" 
+                           PageSize = "15"
                            NumericButtonCount = "10"
                            Source = "{Binding Orders}"
                            OnDemandLoading="dataPager_OnDemandLoading"
@@ -184,7 +184,7 @@ private void dataPager_OnDemandLoading(object sender, OnDemandLoadingEventArgs e
 
 > **Note:** In on-demand paging, you should not assign a value to the `Source` property. Instead, set the `PageCount` property to the total number of pages needed to display all data. This generates the required numeric buttons in the view. For example, if you have 1000 items and a page size of 15, set `PageCount` to 67.
 
-When using `OnDemandPaging`, `SfDataPager.PagedSource` loads only the current page data. Upon navigation to another page, `OnDemandLoading` event is fired which loads another set of data, but maintains the previous page data in cache. When you navigate to the previous page again, `OnDemandLoading` event is not fired, and the cached data is loaded directly. 
+When using `OnDemandPaging`, `SfDataPager.PagedSource` loads only the current page data. Upon navigation to another page, `OnDemandLoading` event is fired which loads another set of data, but maintains the previous page data in cache. When you navigate to the previous page again, `OnDemandLoading` event is not fired, and the cached data is loaded directly.
 
 For improved performance when working with very large datasets or limited memory, you can call `Syncfusion.Data.PagedCollectionView.ResetCache()` in the `OnDemandLoading` event to discard cached pages except the current one. This reduces memory consumption but will require reloading data when navigating back to previously-viewed pages.
 
@@ -202,7 +202,7 @@ private void dataPager_OnDemandLoading(object sender, OnDemandLoadingEventArgs e
 
 ## Numeric button shapes
 
-The `SfDataPager` allows you to change the shape of the buttons using the [SfDataPager.ButtonShape](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataPager.SfDataPager.html#Syncfusion_Maui_DataGrid_DataPager_SfDataPager_ButtonShape) property. 
+The `SfDataPager` allows you to change the shape of the buttons using the [SfDataPager.ButtonShape](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataPager.SfDataPager.html#Syncfusion_Maui_DataGrid_DataPager_SfDataPager_ButtonShape) property.
 
 {% tabs %}
 {% highlight xaml %}
@@ -217,7 +217,7 @@ The `SfDataPager` allows you to change the shape of the buttons using the [SfDat
     </Grid.RowDefinitions>
     <Border Grid.Row = "1" Padding = "5">
         <pager:SfDataPager x:Name = "dataPager"
-                           PageSize = "15" 
+                           PageSize = "15"
                            ButtonShape = "Rectangle"
                            Source = "{Binding Orders}">
         </pager:SfDataPager>
@@ -272,7 +272,7 @@ The `SfDataPager` allows you to choose the generation mode of numeric buttons us
     </Grid.RowDefinitions>
     <Border Grid.Row = "1" Padding = "5">
         <pager:SfDataPager x:Name = "dataPager"
-                           PageSize = "15" 
+                           PageSize = "15"
                            NumericButtonsGenerateMode = "Auto"
                            Source = "{Binding Orders}">
         </pager:SfDataPager>
@@ -327,7 +327,7 @@ The `SfDataPager` button is loaded with a default width and height of 40. The de
     </Grid.RowDefinitions>
     <Border Grid.Row = "1" Padding = "5">
         <pager:SfDataPager x:Name = "dataPager"
-                           PageSize = "15" 
+                           PageSize = "15"
                            ButtonSize = "60"
                            ButtonFontSize = "21"
                            Source = "{Binding Orders}">
@@ -439,7 +439,7 @@ The visibility of the numeric and navigation buttons can be personalized by usin
     </Grid.RowDefinitions>
     <Border Grid.Row = "1" Padding = "5">
         <pager:SfDataPager x:Name = "dataPager"
-                           PageSize = "15" 
+                           PageSize = "15"
                            DisplayMode = "FirstLastNumeric"
                            Source = "{Binding Orders}">
         </pager:SfDataPager>
@@ -492,7 +492,7 @@ The `AutoEllipsisMode` property controls whether ellipsis buttons appear for nav
     </Grid.RowDefinitions>
     <Border Grid.Row = "1" Padding = "5">
         <pager:SfDataPager x:Name = "dataPager"
-                           PageSize = "15" 
+                           PageSize = "15"
                            AutoEllipsisMode = "After"
                            Source = "{Binding Orders}">
         </pager:SfDataPager>
@@ -547,7 +547,7 @@ The auto-ellipsis text can be customized by using the [SfDataPager.AutoEllipsisT
     </Grid.RowDefinitions>
     <Border Grid.Row = "1" Padding = "5">
         <pager:SfDataPager x:Name = "dataPager"
-                           PageSize = "15" 
+                           PageSize = "15"
                            AutoEllipsisMode="After"
                            AutoEllipsisText="***"
                            Source = "{Binding Orders}">
@@ -626,7 +626,7 @@ By default, `SfDataPager` displays the button in the horizontal direction. Howev
     </Grid.ColumnDefinitions>
     <Border Grid.Column = "1" Padding = "5">
         <pager:SfDataPager x:Name = "dataPager"
-                           PageSize = "15" 
+                           PageSize = "15"
                            Orientation="Vertical"
                            Source = "{Binding Orders}">
         </pager:SfDataPager>
@@ -685,7 +685,7 @@ The `PageChanging` event is triggered when the user navigation form one page to 
     </Grid.RowDefinitions>
     <Border Grid.Row = "1" Padding = "5">
         <pager:SfDataPager x:Name = "dataPager"
-                           PageSize = "15" 
+                           PageSize = "15"
                            PageChanging = "DataPager_PageChanging"
                            Source = "{Binding Orders}">
         </pager:SfDataPager>
@@ -752,7 +752,7 @@ The `PageChanged` event is triggered when the user navigates form one page to an
     </Grid.RowDefinitions>
     <Border Grid.Row = "1" Padding = "5">
         <pager:SfDataPager x:Name = "dataPager"
-                           PageSize = "15" 
+                           PageSize = "15"
                            PageChanged = "DataPager_PageChanged"
                            Source = "{Binding Orders}">
         </pager:SfDataPager>
@@ -863,7 +863,7 @@ The `SfDataPager` enables customization of its appearance using the following pr
 <td> Gets or sets the template for the previous page navigation button.</td>
 </tr>
 </table>
-  
+
 To apply custom style, follow the code example:
 
 {% tabs %}
@@ -877,10 +877,10 @@ To apply custom style, follow the code example:
         <RowDefinition Height="*" />
         <RowDefinition Height="Auto" />
     </Grid.RowDefinitions>
-    <Border Grid.Row="1" 
+    <Border Grid.Row="1"
             Padding="5">
         <pager:SfDataPager x:Name = "dataPager"
-                           PageSize = "15" 
+                           PageSize = "15"
                            Source = "{Binding Orders}">
             <pager:SfDataPager.DefaultStyle >
                 <pager:DataPagerStyle NumericButtonSelectionBackgroundColor = "#cdb4db"

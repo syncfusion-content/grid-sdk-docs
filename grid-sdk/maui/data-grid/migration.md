@@ -1,19 +1,19 @@
 ---
 layout: post
-title: Migrate from Xamarin DataGrid to .NET MAUI Data Grid | Syncfusion®
-description: Learn how to migrate from Syncfusion® Xamarin DataGrid to Syncfusion® .NET MAUI Data Grid, including API changes, feature mapping, and migration guidance.
+title: Migrate from Xamarin DataGrid to .NET MAUI DataGrid | Syncfusion®
+description: Learn how to migrate from Syncfusion® Xamarin DataGrid to Syncfusion® .NET MAUI DataGrid, including API changes, feature mapping, and migration guidance.
 platform: grid-sdk
 control: SfDataGrid
 documentation: ug
 keywords : maui datagrid, maui grid, grid maui, maui gridview, grid in maui, .net maui datagrid, .net maui grid, .net grid maui
 appliesto: UI Component Suite, Grid SDK
---- 
+---
 
-# Migrate from Xamarin.Forms SfDataGrid to .NET MAUI SfDataGrid
+# Migrate from xamarin.forms SfDataGrid to .NET MAUI SfDataGrid
 
 To make migration from [Xamarin SfDataGrid](https://www.syncfusion.com/xamarin-ui-controls/xamarin-datagrid) to [.NET MAUI SfDataGrid](https://www.syncfusion.com/maui-controls/maui-datagrid) easier, we kept most of the APIs from Xamarin SfDataGrid in MAUI SfDataGrid. However, to maintain the consistency of API naming in MAUI SfDataGrid, we renamed some of the APIs. The APIs that have been changed in MAUI SfDataGrid from Xamarin SfDataGrid are detailed as follows.
 
-## Namespaces 
+## Namespaces
 
 <table>
 <tr>
@@ -257,19 +257,19 @@ To make migration from [Xamarin SfDataGrid](https://www.syncfusion.com/xamarin-u
 <tr>
 <td>{{'[AllowResizingColumn](https://help.syncfusion.com/cr/xamarin/Syncfusion.SfDataGrid.XForms.SfDataGrid.html#Syncfusion_SfDataGrid_XForms_SfDataGrid_AllowResizingColumn)'| markdownify }}</td>
 <td>{{'[AllowResizingColumns](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_AllowResizingColumnProperty)'| markdownify }}</td>
-<td>This enables users to resize the columns by tapping and dragging the right border of the column headers. 
+<td>This enables users to resize the columns by tapping and dragging the right border of the column headers.
 </td>
 </tr>
 <tr>
 <td>{{'[Reason](https://help.syncfusion.com/cr/xamarin/Syncfusion.SfDataGrid.XForms.QueryRowDraggingEventArgs.html#Syncfusion_SfDataGrid_XForms_QueryRowDraggingEventArgs_Reason)'| markdownify }}</td>
 <td>{{'[DraggingAction](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridQueryColumnDraggingEventArgs.html#Syncfusion_Maui_DataGrid_DataGridQueryColumnDraggingEventArgs_DraggingAction)'| markdownify }}</td>
-<td>This enables users to get the column dragging details as a `DataGridDragAction`. 
+<td>This enables users to get the column dragging details as a `DataGridDragAction`.
 </td>
 </tr>
 <tr>
 <td>{{'[ColumnDragViewForegroundColor](https://help.syncfusion.com/cr/xamarin/Syncfusion.SfDataGrid.XForms.DataGridStyle.html#Syncfusion_SfDataGrid_XForms_DataGridStyle_ColumnDragViewForegroundColor)'| markdownify }}</td>
 <td>{{'[ColumnDragViewTextColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridStyle.html#Syncfusion_Maui_DataGrid_DataGridStyle_ColumnDragViewTextColor)'| markdownify }}</td>
-<td>This enables users to change the color of the column drag view text color. 
+<td>This enables users to change the color of the column drag view text color.
 </td>
 </tr>
 </table>
@@ -526,6 +526,6 @@ We have passed the optional parameters such as {{'[canIncludeHiddenColumns](http
 </tr>
 </table>
 
-## Known issues 
+## Known issues
 
 * [Android] Horizontal scrolling performance is not smooth in the Debug solution configuration when compared to Xamarin.Forms SfDataGrid. However, the scrolling performance is smooth when the solution configuration is Release.

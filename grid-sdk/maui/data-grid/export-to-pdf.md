@@ -1,14 +1,14 @@
 ---
 layout: post
-title: Export to PDF in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to export data from Syncfusion® .NET MAUI Data Grid to PDF, including customization, formatting, and export configuration options.
+title: Export to PDF in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to export data from Syncfusion® .NET MAUI DataGrid to PDF, including customization, formatting, and export configuration options.
 platform: grid-sdk
 control: SfDataGrid
 documentation: UG
 keywords : maui datagrid, maui grid, grid maui, maui gridview, grid in maui, .net maui datagrid, .net maui grid, .net grid maui, .net maui export to pdf, maui export to pdf
 appliesto: UI Component Suite, Grid SDK
 ---
-# Export To PDF in MAUI DataGrid (SfDataGrid)
+# Export to PDF in MAUI DataGrid (SfDataGrid)
 
 The [SfDataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html) offers comprehensive support for exporting data to PDF, providing a range of customization options to suit your specific needs. This feature allows you to personalize the exported PDF's appearance, exclude specific columns or headers, and even define custom row heights and column widths, among other possibilities.
 
@@ -29,11 +29,11 @@ To export the SfDataGrid to a PDF file, install the following NuGet package:
 </tr>
 </table>
 
-## Implement SaveService Class
+## Implement SaveService class
 
 Create a platform-agnostic SaveService class in your portable project with partial methods that will be implemented for each platform (Windows, Android, iOS, MacCatalyst). This helper class handles saving and viewing PDF files across all platforms.
 
-### Step 1: Create the Base SaveService Class
+### Step 1: create the base SaveService class
 
 Add a new class file named `SaveService.cs` to your portable project root and add the following code:
 
@@ -50,7 +50,7 @@ namespace GettingStarted
 {% endhighlight %}
 {% endtabs %}
 
-### Step 2: Implement Windows Platform
+### Step 2: implement Windows platform
 
 Add a new partial class file named `SaveService.cs` under `Platforms/Windows/` directory to save and view PDF documents on Windows:
 
@@ -74,17 +74,17 @@ namespace GettingStarted
         {
             StorageFile stFile;
             string extension = Path.GetExtension(filename);
-            //Gets process windows handle to open the dialog in application process. 
+            //Gets process windows handle to open the dialog in application process.
             IntPtr windowHandle = System.Diagnostics.Process.GetCurrentProcess().MainWindowHandle;
             if (!Windows.Foundation.Metadata.ApiInformation.IsTypePresent("Windows.Phone.UI.Input.HardwareButtons"))
             {
-                //Creates file save picker to save a file. 
+                //Creates file save picker to save a file.
                 FileSavePicker savePicker = new();
                 if (extension == ".pdf")
                 {
                     savePicker.DefaultFileExtension = ".pdf";
                     savePicker.SuggestedFileName = filename;
- 
+
                     //Saves the file as Pdf file.
                     savePicker.FileTypeChoices.Add("PDF", new List<string>() { ".pdf" });
                 }
@@ -108,7 +108,7 @@ namespace GettingStarted
                     outstream.Write(buffer, 0, buffer.Length);
                     outstream.Flush();
                 }
-                //Create message dialog box. 
+                //Create message dialog box.
                 MessageDialog msgDialog = new("Do you want to view the document?", "File has been created successfully");
                 UICommand yesCmd = new("Yes");
                 msgDialog.Commands.Add(yesCmd);
@@ -117,11 +117,11 @@ namespace GettingStarted
 
                 WinRT.Interop.InitializeWithWindow.Initialize(msgDialog, windowHandle);
 
-                //Showing a dialog box. 
+                //Showing a dialog box.
                 IUICommand cmd = await msgDialog.ShowAsync();
                 if (cmd.Label == yesCmd.Label)
                 {
-                    //Launch the saved file. 
+                    //Launch the saved file.
                     await Windows.System.Launcher.LaunchFileAsync(stFile);
                 }
             }
@@ -132,7 +132,7 @@ namespace GettingStarted
 {% endtabs %}
 
 
-### Step 3: Implement Android Platform
+### Step 3: implement Android platform
 
 Add a new partial class file named `SaveService.cs` under `Platforms/Android/` directory to save and view PDF documents on Android:
 
@@ -239,7 +239,7 @@ Add the following code to the `AndroidManifest.xml` file located under **Propert
 {% endhighlight %}
 {% endtabs %}
 
-### Step 4: Implement iOS Platform
+### Step 4: implement iOS platform
 
 Add a new partial class file named `SaveService.cs` under `Platforms/iOS/` directory to save and view PDF documents on iOS:
 
@@ -364,7 +364,7 @@ namespace GettingStarted
 {% endhighlight %}
 {% endtabs %}
 
-### Step 5: Implement MacCatalyst Platform
+### Step 5: implement MacCatalyst platform
 
 Add a new partial class file named `SaveService.cs` under `Platforms/MacCatalyst/` directory to save and view PDF documents on Mac:
 
@@ -1069,7 +1069,7 @@ Use this event to customize row styles during export. The following example demo
 
 {% tabs %}
 {% highlight c# %}
-pdfExport.RowExporting += pdfExport_RowExporting; 
+pdfExport.RowExporting += pdfExport_RowExporting;
 void pdfExport_RowExporting (object sender, DataGridRowPdfExportingEventArgs e)
 {
     if (e.RowType == ExportRowType.Record) {
@@ -1099,21 +1099,21 @@ Use this event to customize cell styles during export. The example below demonst
 
 {% tabs %}
 {% highlight c# %}
-pdfExport.CellExporting += pdfExport_CellExporting;  
+pdfExport.CellExporting += pdfExport_CellExporting;
 void pdfExport_CellExporting(object sender, DataGridCellPdfExportingEventArgs e)
 {
     if (e.CellType == ExportCellType.HeaderCell)
     {
         e.PdfGridCell.Style.BackgroundBrush = PdfBrushes.Navy;
         e.PdfGridCell.Style.TextBrush = PdfBrushes.White;
-        
+
     }
 
     if (e.CellType == ExportCellType.RecordCell)
     {
         e.PdfGridCell.Style.BackgroundBrush = PdfBrushes.LightBlue;
         e.PdfGridCell.Style.TextBrush = PdfBrushes.Black;
-    }        
+    }
 }
 {% endhighlight %}
 {% endtabs %}

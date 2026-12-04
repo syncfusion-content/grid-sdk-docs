@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Customization in .NET MAUI Smart Data Grid control | Syncfusion®
-description: Learn how to customize the behavior and features of Syncfusion® .NET MAUI Smart Data Grid including interactions, data operations, and configuration options.
+title: Customization in .NET MAUI Smart DataGrid control | Syncfusion®
+description: Learn how to customize the behavior and features of Syncfusion® .NET MAUI Smart DataGrid including interactions, data operations, and configuration options.
 platform: grid-sdk
 control: SfSmartDataGrid
 documentation: UG
@@ -64,7 +64,7 @@ SmartGrid.AssistViewSettings.Prompt = "Sort by OrderDate ascending";
 {% endhighlight %}
 {% endtabs %}
 
-## EnableSmartActions
+## Enable smart actions
 
 The [EnableSmartActions](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.SmartDataGrid.DataGridAssistViewSettings.html#Syncfusion_Maui_SmartDataGrid_DataGridAssistViewSettings_EnableSmartActions) property in [DataGridAssistViewSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.SmartDataGrid.DataGridAssistViewSettings.html) controls whether AI commands modify the grid. By default, this property is set to `true`, enabling automatic execution of sorting, grouping, filtering, and highlighting operations. Set to `false` to prevent all grid modifications (useful for preview or read-only modes).
 
@@ -82,11 +82,11 @@ SmartGrid.AssistViewSettings.EnableSmartActions = true;
 {% endhighlight %}
 {% endtabs %}
 
-## Programmatic AssistView Control
+## Programmatic AssistView control
 
 Use the [ShowAssistView](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.SmartDataGrid.SfSmartDataGrid.html#Syncfusion_Maui_SmartDataGrid_SfSmartDataGrid_ShowAssistView_Microsoft_Maui_Controls_View_) and [CloseAssistView](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.SmartDataGrid.SfSmartDataGrid.html#Syncfusion_Maui_SmartDataGrid_SfSmartDataGrid_CloseAssistView) methods on the [SfSmartDataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.SmartDataGrid.SfSmartDataGrid.html) instance to display or hide the AssistView popup programmatically. By default, `ShowAssistView()` opens the popup anchored to the default AssistView button. Optionally pass a View object to anchor the popup to a different UI element (e.g., a custom button).
 
-**Return Types:** 
+**Return types:**
 - `ShowAssistView()`: `void`
 - `CloseAssistView()`: `void`
 
@@ -105,16 +105,16 @@ SmartGrid.CloseAssistView();
 {% endhighlight %}
 {% endtabs %}
 
-## Apply Smart Actions Programmatically
+## Apply smart actions programmatically
 
 The [GetResponseAsync](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.SmartDataGrid.SfSmartDataGrid.html#Syncfusion_Maui_SmartDataGrid_SfSmartDataGrid_GetResponseAsync_System_String_) method on the [SfSmartDataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.SmartDataGrid.SfSmartDataGrid.html) instance executes AI commands programmatically without displaying the AssistView UI. Pass a prompt string using the same syntax as user-entered commands. This is useful for background processing, API automation, or custom UI integration.
 
-**Method Signature:**
+**Method signature:**
 ```csharp
 public async Task<bool> GetResponseAsync(string prompt)
 ```
 
-**Return Value:** `Task<bool>` — Returns `true` if the command executed successfully; `false` if invalid or unsupported.
+**Return value:** `Task<bool>` — Returns `true` if the command executed successfully; `false` if invalid or unsupported.
 
 {% tabs %}
 {% highlight c# %}
@@ -137,7 +137,7 @@ else
 
 Events allow you to intercept and customize behavior at specific points in the AssistView lifecycle. All events support cancellation through a `Cancel` property to prevent default actions.
 
-**Event Execution Order:**
+**Event execution order:**
 1. `AssistViewOpening` — Before popup displays
 2. `AssistViewRequest` — When user sends a command
 3. `AssistViewClosing` — Before popup closes
@@ -173,7 +173,7 @@ The [SfSmartDataGrid.AssistViewRequest](https://help.syncfusion.com/cr/maui/Sync
 
 {% tabs %}
 {% highlight xaml %}
-    <smart:SfSmartDataGrid ItemsSource="{Binding OrderInfoCollection}" 
+    <smart:SfSmartDataGrid ItemsSource="{Binding OrderInfoCollection}"
                            AssistViewRequest="OnAssistViewRequest">
     </smart:SfSmartDataGrid>
 {% endhighlight %}
@@ -182,7 +182,7 @@ The [SfSmartDataGrid.AssistViewRequest](https://help.syncfusion.com/cr/maui/Sync
 private void OnAssistViewRequest(object sender, AssistViewRequestEventArgs e)
 {
     Debug.WriteLine($"Command executed: {e.Prompt}");
-    
+
     // Example: Block delete operations
     if (e.Prompt.Contains("delete", StringComparison.OrdinalIgnoreCase))
     {

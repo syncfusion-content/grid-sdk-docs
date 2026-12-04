@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Localization in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to localize Syncfusion® .NET MAUI Data Grid by translating built-in text and adapting the DataGrid for different languages and regions.
+title: Localization in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to localize Syncfusion® .NET MAUI DataGrid by translating built-in text and adapting the DataGrid for different languages and regions.
 platform: grid-sdk
 control: SfDataGrid
 documentation: ug
@@ -39,14 +39,14 @@ Localization is the process of translating application resources into different 
    * `Ok`
    * `Cancel`
 
-## Application-Level Localization
+## Application-level localization
 
 To localize the `DataGrid` based on `CurrentUICulture` using resource files, follow these steps:
 
 
-### Step-by-step Setup
+### Step-by-step setup
 
-   1. Create a new folder named `Resources` in the application if it does not already exist.      
+   1. Create a new folder named `Resources` in the application if it does not already exist.
 
    2. **Create culture-specific resource files:**
       - Right-click on the `Resources` folder, select `Add` and then `New Item`.
@@ -66,7 +66,7 @@ To localize the `DataGrid` based on `CurrentUICulture` using resource files, fol
    4. **Repeat for additional cultures:**
       - Create additional `SfDataGrid.<culture name>.resx` files for each language you want to support (e.g., `SfDataGrid.es-ES.resx`, `SfDataGrid.de-DE.resx`).
 
-### Configure CurrentUICulture in App.xaml.cs
+### Configure CurrentUICulture in app.xaml.cs
 
 Application culture can be changed by setting `CurrentUICulture` in the `App.xaml.cs` file during application initialization. The ResourceManager path must match your project's namespace and folder structure exactly.
 
@@ -97,7 +97,7 @@ public partial class App : Application
 {% endhighlight %}
 {% endtabs %}
 
-### Activation and Behavior
+### Activation and behavior
 
 After configuration, the DataGrid will use localized strings when the application starts. Localization applies immediately based on the `CurrentUICulture` set in the App constructor. If a translated string is missing from a culture-specific resource file, the DataGrid will fall back to the neutral culture resource (SfDataGrid.resx) or use the hard coded English default. Changing the culture at runtime requires reassigning the ResourceManager and may require an application restart for the changes to take effect in all UI elements.
 

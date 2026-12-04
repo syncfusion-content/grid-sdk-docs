@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Editing in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to configure and manage data editing in Syncfusion® .NET MAUI Data Grid with flexible edit modes, events, and validation support.
+title: Editing in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to configure and manage data editing in Syncfusion® .NET MAUI DataGrid with flexible edit modes, events, and validation support.
 platform: grid-sdk
 control: SfDataGrid
 documentation: UG
@@ -433,7 +433,7 @@ private void dataGrid_CurrentCellEndEdit(object sender, DataGridCurrentCellEndEd
 {% endhighlight %}
 {% endtabs %}
 
-## Undo and Redo an edit
+## Undo and redo an edit
 
 The SfDataGrid allows you to undo or redo edits by setting the [SfDataGrid.AllowUndoRedo](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_AllowUndoRedo) to `true` (default: `false`). When enabled:
  * **Windows/Mac Catalyst:** `Ctrl + Z` (Undo), `Ctrl + Y` (Redo)
@@ -465,7 +465,7 @@ this.Content = dataGrid;
 
 ### MaxUndoRedoActions
 
-The [SfDataGrid.MaxUndoRedoActions](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_MaxUndoRedoActions) property allows users to adjust the number of undo and redo actions in the DataGrid. Refer to the following example to set `MaxUndoRedoActions`: 
+The [SfDataGrid.MaxUndoRedoActions](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_MaxUndoRedoActions) property allows users to adjust the number of undo and redo actions in the DataGrid. Refer to the following example to set `MaxUndoRedoActions`:
 
 {% tabs %}
 {% highlight xaml %}
@@ -489,7 +489,7 @@ this.Content = dataGrid;
 {% endhighlight %}
 {% endtabs %}
 
-### Undo Programmatically
+### Undo programmatically
 
 The [Undo](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridUndoRedoController.html#Syncfusion_Maui_DataGrid_DataGridUndoRedoController_Undo) method can be used to undo an edit in the DataGrid. To undo an edit using the `Undo` method, refer to the example below:
 
@@ -544,7 +544,7 @@ private void Button_Clicked(object sender, EventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
-### Redo Programmatically
+### Redo programmatically
 
 The [Redo](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridUndoRedoController.html#Syncfusion_Maui_DataGrid_DataGridUndoRedoController_Redo) method can be used to redo an edit in the DataGrid. To redo an edit using the `Redo` method, refer to the example below:
 
@@ -599,7 +599,7 @@ private void Button_Clicked(object sender, EventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
-### Clear History
+### Clear history
 
 The [ClearHistory](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridUndoRedoController.html#Syncfusion_Maui_DataGrid_DataGridUndoRedoController_ClearHistory) method can be used to clear the history of undo and redo stored in the respective stacks. To clear the history using the `ClearHistory` method, refer to the example below:
 
@@ -654,7 +654,7 @@ private void Button_Clicked(object sender, EventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
-### Undo and Redo Count
+### Undo and redo count
 
 The number of undo and redo actions can be retrieved using [UndoCount](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridUndoRedoController.html#Syncfusion_Maui_DataGrid_DataGridUndoRedoController_UndoCount) and [RedoCount](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridUndoRedoController.html#Syncfusion_Maui_DataGrid_DataGridUndoRedoController_RedoCount). Refer to the code below to set `UndoCount` and `RedoCount`:
 
@@ -757,9 +757,9 @@ this.Content = grid;
 {% endhighlight %}
 {% endtabs %}
 
-### Events in Undo Redo
+### Events in undo redo
 
-#### Cell Undoing
+#### Cell undoing
 
 The [SfDataGrid.CellUndoing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_CellUndoing) event occurs when the undo action is in progress for a cell. The [DataGridUndoRedoEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridUndoRedoEventArgs.html) has the following members that provide information for the `SfDataGrid.CellUndoing` event:
 
@@ -806,7 +806,7 @@ private void DataGrid_CellUndoing(object sender, DataGridUndoRedoEventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
-#### Cell Redoing
+#### Cell redoing
 
 The [SfDataGrid.CellRedoing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_CellRedoing) event occurs when the redo action is in progress for a cell. To hook the `SfDataGrid.CellRedoing` event, follow the code example:
 

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Performance in .NET MAUI Data Grid | Syncfusion®
-description: Learn how Syncfusion® .NET MAUI Data Grid delivers smooth scrolling performance with UI virtualization, data virtualization, and optimized rendering techniques.
+title: Performance in .NET MAUI DataGrid | Syncfusion®
+description: Learn how Syncfusion® .NET MAUI DataGrid delivers smooth scrolling performance with UI virtualization, data virtualization, and optimized rendering techniques.
 platform: grid-sdk
 control: SfDataGrid
 documentation: UG
@@ -100,7 +100,7 @@ public class ViewModel
 
     async void LoadMoreItems(uint count, int baseIndex)
     {
-   
+
              var _orders = this.GenerateOrders();
              var list = GenerateOrders().Skip(baseIndex).Take(5).ToList();
              IncrementalItemsSource.LoadItems(list);
@@ -109,7 +109,7 @@ public class ViewModel
 {% endhighlight %}
 {% endtabs %}
 
-## Asynchronous Scrolling
+## Asynchronous scrolling
 
 The DataGrid provides support for asynchronous scrolling to enhance scrolling performance during rapid scroll gestures or large scroll jumps. This feature is most effective on the Windows platform.
 

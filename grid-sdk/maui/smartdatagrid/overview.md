@@ -1,15 +1,15 @@
 ---
 layout: post
-title: About Syncfusion .NET MAUI Smart Data Grid Control | Syncfusion®
-description: Learn about introduction of Syncfusion® Essential Studio .NET MAUI Smart Data Grid control and more details.
+title: About Syncfusion .NET MAUI Smart DataGrid control | Syncfusion®
+description: Learn about introduction of Syncfusion® Essential Studio .NET MAUI Smart DataGrid control and more details.
 platform: grid-sdk
 control: SfSmartDataGrid
 documentation: ug
-keywords: maui smart datagrid, ai datagrid maui, smart grid maui, ai gridview maui, .net maui smart datagrid, .net maui ai grid
+keywords: maui Smart DataGrid, ai datagrid maui, smart grid maui, ai gridview maui, .net maui Smart DataGrid, .net maui ai grid
 appliesto: UI Component Suite, Grid SDK
 ---
 
-# .NET MAUI Smart DataGrid (SfSmartDataGrid) Overview
+# .NET MAUI Smart DataGrid (SfSmartDataGrid) overview
 
 The Syncfusion<sup>&reg;</sup> .NET MAUI Smart DataGrid ([SfSmartDataGrid](https://www.syncfusion.com/maui-controls/maui-smart-datagrid)) is an AI-assisted data grid control that enhances how users interact with data. It enables natural language–driven operations for sorting, filtering, grouping, and highlighting, helping users perform complex tasks more intuitively and efficiently.
 
@@ -17,17 +17,17 @@ The Syncfusion<sup>&reg;</sup> .NET MAUI Smart DataGrid ([SfSmartDataGrid](https
 
 ## Business use cases
 
-- **Business Intelligence:** Applications requiring advanced data analysis through natural language interactions for complex queries without manual UI navigation.
-- **Enterprise Systems:** Applications enabling non-technical users to explore and manipulate large datasets intuitively using conversational commands.
-- **Dashboards:** Applications providing intelligent filtering, grouping, and highlighting of data to surface insights without writing code.
-- **Data-Driven Decisions:** Applications requiring interactive and AI-powered analytics for real-time decision-making and data exploration.  
+- **Business intelligence:** Analyze data through natural language queries.
+- **Enterprise systems:** Enable non-technical users to explore and manipulate large datasets.
+- **Dashboards:** Apply intelligent filtering, grouping, and highlighting to surface insights.
+- **Data-driven decisions:** Use interactive analytics for real-time decisions and data exploration.
 
-## Key features
+## Key capabilities
 
-- **AI-based sorting** allows sorting data using natural language inputs without manual configuration.  
-- **Intelligent filtering** allows applying filters using plain language queries with context-aware results.  
-- **Smart grouping** allows organizing related data dynamically based on user intent.  
-- **Conditional highlighting** allows emphasizing rows or cells by describing conditions in natural language.
+- **AI-based sorting:** Sort records using natural language.
+- **Intelligent filtering:** Apply filters using plain language.
+- **Smart grouping:** Organize records dynamically based on user intent.
+- **Conditional highlighting:** Emphasize rows or cells using natural language conditions.
 
 ## Globalization
 
@@ -40,7 +40,7 @@ The following table summarizes the globalization support available in this contr
 
 .legend{
   display: inline-flex !important;
-  flex-direction: row !important; 
+  flex-direction: row !important;
   gap: 16px !important;
 }
 </style>
@@ -49,11 +49,11 @@ The following table summarizes the globalization support available in this contr
 <span style="display: inline-flex; align-items: center; gap: 6px;">
 <img src="../Images/full-support.svg" width="16"> Full Support
 </span>
- 
+
 <span style="display: inline-flex; align-items: center; gap: 6px;">
 <img src="../Images/partial-support.svg" width="16"> Partial Support
 </span>
- 
+
 <span style="display: inline-flex; align-items: center; gap: 6px;">
 <img src="../Images/not-applicable.svg" width="16"> Not Applicable
 </span>
@@ -75,16 +75,16 @@ The following table summarizes the globalization support available in this contr
 <td align="center"><img src="../Images/not-applicable.svg" alt="not-applicable" width="16" /></td>
 <td align="center"><img src="../Images/partial-support.svg" alt="partial-support" width="16" /></td>
 <td align="center"><img src="../Images/full-support.svg" alt="full-support" width="16" /></td>
-</tr> 
+</tr>
 </table>
 
 ## Related controls
 
 - [DataGrid](https://help.syncfusion.com/maui/datagrid/overview) — Traditional data grid control with full support for sorting, filtering, grouping, and editing; ideal for applications not requiring AI-assisted operations.
 - [ListView](https://help.syncfusion.com/maui/listview/overview) — Lightweight list control for displaying data collections in simple list formats; suitable for non-tabular data presentation.
-- [TreeMap](https://help.syncfusion.com/maui/treemap/overview) — Hierarchical data visualization control for displaying nested data with treemap layout; useful for hierarchical analysis without grid structure.  
+- [TreeMap](https://help.syncfusion.com/maui/treemap/overview) — Hierarchical data visualization control for displaying nested data with treemap layout; useful for hierarchical analysis without grid structure.
 
-## See Also
+## See also
 
 - [Getting Started](https://help.syncfusion.com/maui/smartdatagrid/getting-started) — Step-by-step guide for initial setup, prerequisites, and creating your first Smart DataGrid application.
 - [AI-Powered Features](https://help.syncfusion.com/maui/smartdatagrid/ai-powered-features) — Detailed documentation of AI-assisted operations including natural language sorting, filtering, grouping, and row highlighting.

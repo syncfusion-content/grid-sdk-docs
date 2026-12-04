@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Column Sizing in .NET MAUI Data Grid | Syncfusion®
-description: Learn all about column sizing support in Syncfusion® .NET MAUI Data Grid, including auto-sizing modes, customization options, and usage examples.
+title: Column sizing in .NET MAUI DataGrid | Syncfusion®
+description: Learn all about column sizing support in Syncfusion® .NET MAUI DataGrid, including auto-sizing modes, customization options, and usage examples.
 platform: grid-sdk
 control: SfDataGrid
 documentation: ug
@@ -9,9 +9,9 @@ keywords : maui datagrid, maui grid, grid maui, maui gridview, grid in maui, .ne
 appliesto: UI Component Suite, Grid SDK
 ---
 
-# Column Sizing in .NET MAUI DataGrid (SfDataGrid)
+# Column sizing in .NET MAUI DataGrid (SfDataGrid)
 
-The [.NET MAUI DataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html) allows you to set the column widths based on certain logics using the [SfDataGrid.ColumnWidthMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_ColumnWidthMode) or [DataGridColumn.ColumnWidthMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridColumn.html#Syncfusion_Maui_DataGrid_DataGridColumn_ColumnWidthMode) property. 
+The [.NET MAUI DataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html) allows you to set the column widths based on certain logics using the [SfDataGrid.ColumnWidthMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_ColumnWidthMode) or [DataGridColumn.ColumnWidthMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridColumn.html#Syncfusion_Maui_DataGrid_DataGridColumn_ColumnWidthMode) property.
 
 To get started quickly with column sizing in [.NET MAUI DataGrid](https://www.syncfusion.com/maui-controls/maui-datagrid), you can check on this video:
 
@@ -33,7 +33,7 @@ Column width
 <code>Fill</code>
 </td>
 <td>
-Divides the total width equally for columns. 
+Divides the total width equally for columns.
 </td>
 </tr>
 <tr>
@@ -41,7 +41,7 @@ Divides the total width equally for columns.
 <code>Auto</code>
 </td>
 <td>
-Calculates the width of columns based on header and cell contents so that header and cell contents are not truncated. 
+Calculates the width of columns based on header and cell contents so that header and cell contents are not truncated.
 </td>
 </tr>
 <tr>
@@ -57,7 +57,7 @@ The column width of the DataGridColumns is adjusted with respect to the SfDataGr
 <code>FitByCell</code>
 </td>
 <td>
-Calculates the width of columns based on cell contents so that cell contents are not truncated. 
+Calculates the width of columns based on cell contents so that cell contents are not truncated.
 </td>
 </tr>
 <tr>
@@ -65,7 +65,7 @@ Calculates the width of columns based on cell contents so that cell contents are
 <code>FitByHeader</code>
 </td>
 <td>
-Calculates the width of columns based on header content so that header content is not truncated.  
+Calculates the width of columns based on header content so that header content is not truncated.
 </td>
 </tr>
 <tr>
@@ -287,7 +287,7 @@ Consider that [ColumnWidthMode.Auto](https://help.syncfusion.com/cr/maui/Syncfus
 {% highlight xaml %}
 <ContentPage.BindingContext>
     <local:OrderInfoViewModel />
-</ContentPage.BindingContext>    
+</ContentPage.BindingContext>
 <Grid RowDefinitions = "*,50">
     <syncfusion:SfDataGrid x:Name = "dataGrid"
                            Grid.Row = "0"
@@ -332,10 +332,10 @@ private void ColumnSizerChanged(object sender, EventArgs e)
 {
     //Refreshes the column sizer of the SfDataGrid
     dataGrid.ColumnSizer.Refresh(true);
-}    
+}
 {% endhighlight %}
-{% endtabs %} 
- 
+{% endtabs %}
+
 
 ## Customize auto width calculation for a column
 
@@ -351,7 +351,7 @@ public class CustomColumnSizer : DataGridColumnSizer
         if (column.MappingName == "Customer")
         {
             // return width based on your logic
-            return 150;	
+            return 150;
         }
         else
         {

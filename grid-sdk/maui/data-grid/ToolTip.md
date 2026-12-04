@@ -1,7 +1,7 @@
 ---
 layout: post
-title: ToolTip in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to enable and customize tooltips in Syncfusion® .NET MAUI Data Grid to display additional information for cells, rows, and grid elements.
+title: ToolTip in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to enable and customize tooltips in Syncfusion® .NET MAUI DataGrid to display additional information for cells, rows, and grid elements.
 platform: grid-sdk
 control: SfDataGrid
 documentation: ug
@@ -11,7 +11,7 @@ appliesto: UI Component Suite, Grid SDK
 
 # ToolTip in MAUI DataGrid (SfDataGrid)
 
-The [SfDataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html) provides support for displaying tooltips. A tooltip displays a pop-up window showing information when interacting with cells of SfDataGrid. 
+The [SfDataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html) provides support for displaying tooltips. A tooltip displays a pop-up window showing information when interacting with cells of SfDataGrid.
 
 To show tooltips:
 - **On Windows/Mac**: Hover the mouse cursor over any cell in the grid
@@ -44,7 +44,7 @@ public partial class MainPage : ContentPage
 {% endhighlight %}
 {% endtabs %}
 
-<img alt="MAUI DataGrid displays ToolTip for Record Cell" src="Images/tooltip/maui-datagrid-tooltip-basic.png" width="404" />   
+<img alt="MAUI DataGrid displays ToolTip for Record Cell" src="Images/tooltip/maui-datagrid-tooltip-basic.png" width="404" />
 
 You can enable tooltips for specific columns by setting the `DataGridColumn.ShowToolTip` property to `true` for the desired columns. If a column has `ShowToolTip` explicitly set to `false`, the tooltip will not display for that column even if grid-level `ShowToolTip` is `true`.
 
@@ -79,7 +79,7 @@ public partial class MainPage : ContentPage
         OrderInfoViewModel viewModel = new OrderInfoViewModel();
         SfDataGrid dataGrid = new SfDataGrid
         {
-            ItemsSource = viewModel.Orders, 
+            ItemsSource = viewModel.Orders,
             ShowToolTip = true,
             AutoGenerateColumnsMode = AutoGenerateColumnsMode.None
         };
@@ -119,21 +119,21 @@ public partial class MainPage : ContentPage
 {% endhighlight %}
 {% endtabs %}
 
-> **Note:** 
+> **Note:**
 The `DataGridColumn.ShowToolTip` property takes higher priority than the `SfDataGrid.ShowToolTip` property.
 
-## ToolTip Customization
+## ToolTip customization
 
 You can customize the appearance of the tooltip in the MAUI SfDataGrid using either implicit styles or default style properties. Below are two approaches to achieve this:
 
-### Apply Implicit Style
+### Apply implicit style
 
-You can define an implicit style in the ContentPage.Resources section by targeting the DataGridToolTipView. This allows you to customize various visual aspects of the tooltip such as Background, TextColor, FontAttributes, FontFamily, and FontSize. 
+You can define an implicit style in the ContentPage.Resources section by targeting the DataGridToolTipView. This allows you to customize various visual aspects of the tooltip such as Background, TextColor, FontAttributes, FontFamily, and FontSize.
 
 To change the tooltip's border appearance, use the Stroke and StrokeThickness properties within the implicit style.
 
 * `Stroke`: Sets the border color of the tooltip.
-* `StrokeThickness`: Defines the thickness of the tooltip border. 
+* `StrokeThickness`: Defines the thickness of the tooltip border.
 
 {% tabs %}
 {% highlight xaml %}
@@ -150,9 +150,9 @@ To change the tooltip's border appearance, use the Stroke and StrokeThickness pr
                        ShowToolTip="True" />
 {% endhighlight %}
 {% endtabs %}
-<img alt="Customizing ToolTip Style in MAUI DataGrid" src="Images/tooltip/maui-datagrid-tooltip-style.png" width="404" /> 
+<img alt="Customizing ToolTip Style in MAUI DataGrid" src="Images/tooltip/maui-datagrid-tooltip-style.png" width="404" />
 
-### Apply Default Style
+### Apply default style
 
 You can apply basic tooltip styling using the DefaultStyle property of SfDataGrid. This method supports only background and text color customization.
 
@@ -162,7 +162,7 @@ You can apply basic tooltip styling using the DefaultStyle property of SfDataGri
                        ItemsSource="{Binding Orders}"
                        ShowToolTip="True">
     <syncfusion:SfDataGrid.DefaultStyle>
-        <syncfusion:DataGridStyle ToolTipBackground="Red" 
+        <syncfusion:DataGridStyle ToolTipBackground="Red"
                                   ToolTipTextColor="White" />
     </syncfusion:SfDataGrid.DefaultStyle>
 </syncfusion:SfDataGrid>
@@ -181,7 +181,7 @@ You can customize the appearance and content of tooltips by setting the [SfDataG
     <local:ImageConverter x:Key="ImageConverter" />
 </ContentPage.Resources>
 
-<syncfusion:SfDataGrid x:Name="dataGrid" 
+<syncfusion:SfDataGrid x:Name="dataGrid"
                        ItemsSource="{Binding Orders}"
                        ShowToolTip="True">
     <syncfusion:SfDataGrid.ToolTipTemplate>
@@ -218,7 +218,7 @@ public class ImageConverter : IValueConverter
 {% endhighlight %}
 {% endtabs %}
 
-<img alt="Customizing ToolTip using ToolTipTemplate in MAUI DataGrid" src="Images/tooltip/maui-datagrid-tooltip-template.png" width="404" /> 
+<img alt="Customizing ToolTip using ToolTipTemplate in MAUI DataGrid" src="Images/tooltip/maui-datagrid-tooltip-template.png" width="404" />
 
 ### Customizing the ToolTip with DataTemplateSelector
 
@@ -242,10 +242,10 @@ You can load different tooltip templates conditionally based on cell data by usi
 </ContentPage.Resources>
 
 <syncfusion:SfDataGrid x:Name="DataGrid"
-                       ItemsSource="{Binding Orders}"                 
+                       ItemsSource="{Binding Orders}"
                        ShowToolTip="True">
     <syncfusion:SfDataGrid.ToolTipTemplate>
-        <local:ToolTipTemplateSelector AlternateTemplate="{StaticResource Alternative}" 
+        <local:ToolTipTemplateSelector AlternateTemplate="{StaticResource Alternative}"
                                        DefaultTemplate="{StaticResource Default}" />
     </syncfusion:SfDataGrid.ToolTipTemplate>
 </syncfusion:SfDataGrid>
@@ -285,7 +285,7 @@ The following image shows the `AlternateTemplate` which is applied through `Tool
 
 <img alt="Displaying AlternateTemplate for ToolTip in MAUI DataGrid" src="Images/tooltip/maui-datagrid-tooltip-template-selector1.png" width="404"/>
 
-## ToolTip Delay
+## ToolTip delay
 
 You can control how long the grid waits before showing a tooltip using the [SfDataGrid.TooltipDelay](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_TooltipDelay) property. The value is specified in milliseconds and applies to hover delay on Windows and macOS only. On touch platforms (Android/iOS) tooltips are shown via long-press and `TooltipDelay` is not applicable.
 
@@ -315,7 +315,7 @@ this.Content = dataGrid;
 The [CellToolTipOpening](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_CellToolTipOpening) event is raised when a tooltip is about to be displayed for a cell. The event provides [DataGridCellToolTipOpeningEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridCellToolTipOpeningEventArgs.html) which contains the following properties:
 
 * [Column](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridCellToolTipOpeningEventArgs.html#Syncfusion_Maui_DataGrid_DataGridCellToolTipOpeningEventArgs_Column): Gets the GridColumn of the cell for which the tooltip is being shown.
-* [RowData](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridCellToolTipOpeningEventArgs.html#Syncfusion_Maui_DataGrid_DataGridCellToolTipOpeningEventArgs_RowData): Gets the data object associated with the row containing the cell. 
+* [RowData](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridCellToolTipOpeningEventArgs.html#Syncfusion_Maui_DataGrid_DataGridCellToolTipOpeningEventArgs_RowData): Gets the data object associated with the row containing the cell.
 * [RowColumnIndex](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridCellToolTipOpeningEventArgs.html#Syncfusion_Maui_DataGrid_DataGridCellToolTipOpeningEventArgs_RowColumnIndex): Gets the row and column index of the cell.
 * [ToolTipText](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridCellToolTipOpeningEventArgs.html#Syncfusion_Maui_DataGrid_DataGridCellToolTipOpeningEventArgs_ToolTipText): Gets the text content that is displayed within the tooltip.
 * `Cancel`: Gets or sets a value indicating whether the tooltip should be displayed. Set to `true` to prevent the tooltip from showing.

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Search in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to search data in Syncfusion® .NET MAUI Data Grid including search customization, highlighting, and efficient record discovery.
+title: Search in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to search data in Syncfusion® .NET MAUI DataGrid including search customization, highlighting, and efficient record discovery.
 platform: grid-sdk
 control: SfDataGrid
 documentation: UG
@@ -11,7 +11,7 @@ appliesto: UI Component Suite, Grid SDK
 # Search in MAUI DataGrid (SfDataGrid)
 The [SfDataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html) control allows you to search the data displayed within the datagrid. You can search the data using the built-in search UI or programmatically.
 
-## UI Searching
+## UI searching
 
 The `SfDataGrid` allows you to enable searching support by setting the [AllowSearching](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_AllowSearching) property to `true`. By enabling this property, the built-in search UI is displayed above the DataGrid, allowing users to search the data.
 
@@ -37,7 +37,7 @@ dataGrid.AllowSearching = true;
 
 <img alt="DataGrid with build in Search UI" src="Images\search\maui-datagrid-built-in-searchUI.png" width="404"/>
 
-### Settings Option
+### Settings option
 
 The built-in search UI has a settings icon that offers options for searching, such as filtering, pattern matching, and case sensitivity. You can hide this icon by setting the [DataGridSearchToolbarView.ShowMoreOptions](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSearchToolbarView.html#Syncfusion_Maui_DataGrid_DataGridSearchToolbarView_ShowMoreOptions) property to `false`.
 
@@ -56,7 +56,7 @@ The built-in search UI has a settings icon that offers options for searching, su
 {% endhighlight %}
 {% endtabs %}
 
-### Navigation Between Search Results
+### Navigation between search results
 
 The navigation icons in the built-in search bar allow users to move to the next or previous search result. You can change the visibility of the navigation icons using the [DataGridSearchToolbarView.ShowNavigationButtons](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSearchToolbarView.html#Syncfusion_Maui_DataGrid_DataGridSearchToolbarView_ShowNavigationButtons) property.
 
@@ -75,7 +75,7 @@ The navigation icons in the built-in search bar allow users to move to the next 
 {% endhighlight %}
 {% endtabs %}
 
-### Clear Search via UI
+### Clear search via UI
 
 You can clear the search results by clicking the clear icon in the search bar. You can hide the clear icon by setting the [DataGridSearchToolbarView.ShowClearButton](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSearchToolbarView.html#Syncfusion_Maui_DataGrid_DataGridSearchToolbarView_ShowClearButton) property to `false`.
 
@@ -134,7 +134,7 @@ this.Content = dataGrid;
 {% endhighlight %}
 {% endtabs %}
 
-#### Customize the Search bar
+#### Customize the search bar
 
 You can customize the `SearchBar` using the following `DataGridStyle` properties:
 - [SearchBarBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridStyle.html#Syncfusion_Maui_DataGrid_DataGridStyle_SearchBarBackground): Sets the background color of the search bar.
@@ -178,7 +178,7 @@ this.Content = dataGrid;
 {% endhighlight %}
 {% endtabs %}
 
-## Programmatic Searching
+## Programmatic searching
 
 The `SfDataGrid` allows you to search the data using the [SearchController.Search](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSearchController.html#Syncfusion_Maui_DataGrid_DataGridSearchController_Search_System_String_) method.
 
@@ -217,7 +217,7 @@ this.dataGrid.SearchController.AllowCaseSensitive = true;
 {% endhighlight %}
 {% endtabs %}
 
-### Search with Pattern Matching
+### Search with pattern matching
 
 You can customize the type of search for the `SearchController` by using the [SearchType](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSearchController.html#Syncfusion_Maui_DataGrid_DataGridSearchController_SearchType) property. The available search types are `StartsWith`, `Contains`, and `EndsWith`. The following code snippet demonstrates how to set the search type to `StartsWith`.
 
@@ -229,7 +229,7 @@ this.dataGrid.SearchController.SearchType = DataGridSearchType.StartsWith;
 {% endhighlight %}
 {% endtabs %}
 
-### Navigating Cells Based on Search Text
+### Navigating cells based on search text
 
 The `SfDataGrid` allows navigation between search results programmatically using the [SearchController.FindNext](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSearchController.html#Syncfusion_Maui_DataGrid_DataGridSearchController_FindNext_System_String_) and [SearchController.FindPrevious](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSearchController.html#Syncfusion_Maui_DataGrid_DataGridSearchController_FindPrevious_System_String_) methods.
 
@@ -244,7 +244,7 @@ this.dataGrid.SearchController.FindPrevious("SearchText");
 
 <img alt="Navigated Search Text in DataGrid" src="Images\search\maui-datagrid-searchtext-navigate.png" width="404"/>
 
-### Clear Search Programmatically
+### Clear search programmatically
 
 You can clear the search by using the [SearchController.ClearSearch](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSearchController.html#Syncfusion_Maui_DataGrid_DataGridSearchController_ClearSearch) method.
 
@@ -256,7 +256,7 @@ this.dataGrid.SearchController.ClearSearch();
 {% endhighlight %}
 {% endtabs %}
 
-## Customize the Appearance of Highlight Text
+## Customize the appearance of highlight text
 
 You can customize the appearance of searched text by using the [SearchTextColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridStyle.html#Syncfusion_Maui_DataGrid_DataGridStyle_SearchTextColor), [SearchTextBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridStyle.html#Syncfusion_Maui_DataGrid_DataGridStyle_SearchTextBackground), [SearchHighlightTextColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridStyle.html#Syncfusion_Maui_DataGrid_DataGridStyle_SearchHighlightTextColor), and [SearchHighlightTextBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridStyle.html#Syncfusion_Maui_DataGrid_DataGridStyle_SearchHighlightTextBackground) properties. You can also customize the background color of search-matched cells using the [SearchCellBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridStyle.html#Syncfusion_Maui_DataGrid_DataGridStyle_SearchCellBackground) property.
 
@@ -266,9 +266,9 @@ You can customize the appearance of searched text by using the [SearchTextColor]
 <ContentPage.Content>
     <syncfusion:SfDataGrid ItemsSource="{Binding Orders}">
         <syncfusion:SfDataGrid.DefaultStyle>
-            <syncfusion:DataGridStyle SearchTextColor="Black" 
-                                      SearchTextBackground="LightBlue" 
-                                      SearchHighlightTextColor="Black" 
+            <syncfusion:DataGridStyle SearchTextColor="Black"
+                                      SearchTextBackground="LightBlue"
+                                      SearchHighlightTextColor="Black"
                                       SearchHighlightTextBackground="LightGreen"
                                       SearchCellBackground="LightPink"/>
         </syncfusion:SfDataGrid.DefaultStyle>
@@ -279,7 +279,7 @@ You can customize the appearance of searched text by using the [SearchTextColor]
 {% endtabs %}
 
 
-## Search Customization
+## Search customization
 
 The `SfDataGrid` processes search operations in the [DataGridSearchController](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSearchController.html) class. You can change the default search behaviors by creating a custom class that overrides the `DataGridSearchController` class and setting it to the `SfDataGrid.SearchController` property.
 
@@ -298,7 +298,7 @@ public class CustomDataGridSearchController : DataGridSearchController
 {% endhighlight %}
 {% endtabs %}
 
-### Search Only a Specific Column
+### Search only a specific column
 
 You can search only a specific column by overriding the [SearchCell](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSearchController.html#Syncfusion_Maui_DataGrid_DataGridSearchController_SearchCell_Syncfusion_Maui_DataGrid_DataColumnBase_System_Object_System_Boolean_) method of the `DataGridSearchController`. In the `SearchCell` method, you can perform a search for the column you want to apply based on the `MappingName`.
 
@@ -325,7 +325,7 @@ public class CustomDataGridSearchController : DataGridSearchController
 
 <img alt="DataGrid displays Search Text only in Selected Column" src="Images\search\maui-datagrid-search-selected-column.png" width="404"/>
 
-## Obtain the Search Records
+## Obtain the search records
 
 You can get the records by using the [GetSearchRecords](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSearchController.html#Syncfusion_Maui_DataGrid_DataGridSearchController_GetSearchRecords) method of the `DataGridSearchController`. This method returns a list of search records. The following code snippet demonstrates how to get the search records.
 

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Sorting in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to sort data in Syncfusion® .NET MAUI Data Grid including single-column, multi-column, and custom sorting options.
+title: Sorting in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to sort data in Syncfusion® .NET MAUI DataGrid including single-column, multi-column, and custom sorting options.
 platform: grid-sdk
 control: SfDataGrid
 documentation: UG
@@ -387,7 +387,7 @@ The SfDataGrid uses an icon to indicate the ascending and descending states of s
             <Image Source="expand_less.png"/>
         </DataTemplate>
     </syncfusion:SfDataGrid.SortIconTemplate>
-</syncfusion:SfDataGrid>                        
+</syncfusion:SfDataGrid>
 {% endhighlight %}
 {% highlight c# %}
 SfDataGrid dataGrid = new SfDataGrid();
@@ -453,7 +453,7 @@ When choosing a [SortIconTemplate](https://help.syncfusion.com/cr/maui/Syncfusio
                                     DescendingTemplate="{StaticResource Descending}"/>
         </syncfusion:SfDataGrid.SortIconTemplate>
     </syncfusion:SfDataGrid>
-</ContentPage.Content>                    
+</ContentPage.Content>
 {% endhighlight %}
 {% highlight c# %}
 public class SortIconTemplate : DataTemplateSelector
@@ -505,7 +505,7 @@ The size of the sort icon can be customized when the icon is loaded through `Sor
                    WidthRequest="20"/>
         </DataTemplate>
     </syncfusion:SfDataGrid.SortIconTemplate>
-</syncfusion:SfDataGrid>                        
+</syncfusion:SfDataGrid>
 {% endhighlight %}
 {% highlight c# %}
 SfDataGrid dataGrid = new SfDataGrid();

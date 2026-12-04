@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Column Resizing in .NET MAUI Data Grid | Syncfusion®
-description: Learn all about column resizing support in Syncfusion® .NET MAUI Data Grid, including resizing modes, customization options, and usage examples.
+title: Column resizing in .NET MAUI DataGrid | Syncfusion®
+description: Learn all about column resizing support in Syncfusion® .NET MAUI DataGrid, including resizing modes, customization options, and usage examples.
 platform: grid-sdk
 control: SfDataGrid
 documentation: ug
@@ -9,11 +9,11 @@ keywords : maui datagrid, maui grid, grid maui, maui gridview, grid in maui, .ne
 appliesto: UI Component Suite, Grid SDK
 ---
 
-# Columns Resizing in MAUI DataGrid (SfDataGrid)
+# Columns resizing in MAUI DataGrid (SfDataGrid)
 
 The `SfDataGrid` allows you to resize the columns by tapping and dragging the right border of the column headers. Resizing can be enabled or disabled by setting the [SfDataGrid.AllowResizingColumns](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_AllowResizingColumns) property. A resizing indicator is displayed while resizing a column.
 
-## Width Constraints
+## Width constraints
 
 Resizing respects the `DataGridColumn.MinimumWidth` and `DataGridColumn.MaximumWidth` properties. The column will not resize beyond these constraints. By default, columns have no minimum or maximum width limits.
 
@@ -44,7 +44,7 @@ this.Content = dataGrid;
 
 To hide a column interactively, set the `DataGridColumn.MinimumWidth` property to zero. Then, resize the column to a width less than zero.
 
-## Resizing Modes
+## Resizing modes
 
 The `SfDataGrid` allows two modes of resizing by setting the [SfDataGrid.ColumnResizeMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_ColumnResizeMode) property. The resizing modes are as follows:
 
@@ -121,11 +121,11 @@ private void DataGrid_ColumnResizing(object? sender, Syncfusion.Maui.DataGrid.Da
     // Cancel resizing for specific column by Index
     if (e.Index == 2)
         e.Cancel = true;
-    
+
     // Cancel resizing if column width exceeds maximum
     if (e.NewValue > 100)
         e.Cancel = true;
-    
+
     // Cancel resizing only while the user is actively dragging
     if (e.ResizingState == Syncfusion.Maui.DataGrid.DataGridProgressState.Progressing)
         e.Cancel = true;

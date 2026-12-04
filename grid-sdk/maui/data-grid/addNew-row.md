@@ -1,7 +1,7 @@
 ---
 layout: post
-title: AddNewRow in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to add new rows in the Syncfusion® .NET MAUI Data Grid with step-by-step guidance, examples, and customization options.
+title: AddNewRow in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to add new rows in the Syncfusion® .NET MAUI DataGrid with step-by-step guidance, examples, and customization options.
 platform: grid-sdk
 control: SfDataGrid
 documentation: UG
@@ -9,7 +9,7 @@ keywords : maui datagrid, maui grid, grid maui, maui gridview, grid in maui, .ne
 appliesto: UI Component Suite, Grid SDK
 ---
 
-# Add New Row in MAUI DataGrid (SfDataGrid)
+# Add new row in MAUI DataGrid (SfDataGrid)
 
 The [.NET MAUI DataGrid](https://www.syncfusion.com/maui-controls/maui-datagrid) provides a built-in row (called AddNewRow) that allows users to add new records to the underlying collection. The built-in add new row can be enabled or disabled by setting the [SfDataGrid.AddNewRowPosition](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_AddNewRowPosition) property. The AddNewRowPosition property also denotes the position of the add new row in the DataGrid.
 
@@ -54,7 +54,7 @@ this.Content = dataGrid;
 {% endhighlight %}
 {% endtabs %}
 
-<img alt="addnewRowpositon-top" src="Images\addnewrow\maui-dataGrid-AddNewRowPosition-top.png" width="404"/>  
+<img alt="addnewRowpositon-top" src="Images\addnewrow\maui-dataGrid-AddNewRowPosition-top.png" width="404"/>
 
 ## Changing the AddNewRow position
 
@@ -171,7 +171,7 @@ this.Content = dataGrid;
 {% endhighlight %}
 {% endtabs %}
 
-<img alt="addnewRow-text" src="Images\addnewrow\maui-dataGrid-AddNewRowText.png" width="404"/>  
+<img alt="addnewRow-text" src="Images\addnewrow\maui-dataGrid-AddNewRowText.png" width="404"/>
 
 ## Initializing default values for AddNewRow
 
@@ -202,7 +202,7 @@ private void DataGrid_AddNewRowInitiating(object? sender, DataGridAddNewRowIniti
 {% endhighlight %}
 {% endtabs %}
 
-<img alt="addnewRow-DefaultValue" src="Images\addnewrow\maui-dataGrid-DefaultValues.png" width="404"/>  
+<img alt="addnewRow-DefaultValue" src="Images\addnewrow\maui-dataGrid-DefaultValues.png" width="404"/>
 
 ## Working with complex properties in AddNewRow
 
@@ -269,11 +269,11 @@ if (this.dataGrid.View.IsAddingNew)
     var addNewRowController = this.dataGrid.AddNewRowController;
     addNewRowController.CommitAddNew(dataGrid);
 
-    // Gets the row index of AddNewRow 
+    // Gets the row index of AddNewRow
     rowColumnIndex.RowIndex = addNewRowController.GetAddNewRowIndex(dataGrid);
     this.dataGrid.SelectedRows.Clear();
 
-    // If the AddNewRowPosition is Top, move the current cell to the next row 
+    // If the AddNewRowPosition is Top, move the current cell to the next row
     if (this.dataGrid.AddNewRowPosition == DataGridAddNewRowPosition.Top)
         rowColumnIndex.RowIndex = rowColumnIndex.RowIndex + 1;
 
@@ -289,9 +289,9 @@ SfDataGrid enables you to customize the watermark text of AddNewRow by changing 
 
 To customize the AddNewRowText, add the default Syncfusion.SfDataGrid.WPF.resx file in Resources folder and then customize the value of AddNewRowText. Refer [here](https://help.syncfusion.com/maui/datagrid/localization) to learn more about localization.
 
-<img alt="addnewRow-resxfile" src="Images\addnewrow\maui-dataGrid-AddNewRow_resxfile.png" width="404"/>  
+<img alt="addnewRow-resxfile" src="Images\addnewrow\maui-dataGrid-AddNewRow_resxfile.png" width="404"/>
 
-<img alt="addnewRow-Localization" src="Images\addnewrow\maui-dataGrid-AddNewRow_Localization.png" width="404"/> 
+<img alt="addnewRow-Localization" src="Images\addnewrow\maui-dataGrid-AddNewRow_Localization.png" width="404"/>
 
 ## Customizing AddNewRow
 
@@ -368,7 +368,7 @@ dataGrid.DefaultStyle = style;
 
 <img alt="addnewRow-ImplicitStyle" src="Images\addnewrow\maui-dataGrid-AddNewRow_ImplicitStyle.png" width="404"/>
 
-## AddNewRow support in Master-Details View
+## AddNewRow support in master-details view
 
 You can enable the AddNewRow in the child `DetailsViewDataGrid` by setting the [SfDataGrid.AddNewRowPosition](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_AddNewRowPosition) property in [ViewDefinition.DataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.ViewDefinition.html). The same prerequisites (selection enabled, editing enabled, and navigation mode set to Cell) apply to details view grids.
 
@@ -449,7 +449,7 @@ this.firstLevelNestedGrid.AddNewRowInitiating += FirstLevelNestedGrid_AddNewRowI
 
 private void FirstLevelNestedGrid_AddNewRowInitiating(object? sender, DataGridAddNewRowInitiatingEventArgs e)
 {
-    
+
 }
 {% endhighlight %}
 {% endtabs %}
@@ -480,12 +480,12 @@ private void DataGrid_AutoGeneratingRelations(object? sender, DataGridAutoGenera
 
 private void DataGrid_AddNewRowInitiating(object? sender, DataGridAddNewRowInitiatingEventArgs e)
 {
-    
+
 }
 {% endhighlight %}
 {% endtabs %}
 
-<img alt="addnewRow-MasterdetailsView" src="Images\addnewrow\maui-dataGrid-AddNewRow_MasterDetailsView.png" width="404"/> 
+<img alt="addnewRow-MasterdetailsView" src="Images\addnewrow\maui-dataGrid-AddNewRow_MasterDetailsView.png" width="404"/>
 
 ### Customizing AddNewRow in details view grid
 
@@ -561,4 +561,4 @@ this.Content = dataGrid;
 {% endhighlight %}
 {% endtabs %}
 
-<img alt="addnewRow-MasterdetailsView-childtext" src="Images\addnewrow\maui-dataGrid-AddNewRow_ChildText.png" width="404"/> 
+<img alt="addnewRow-MasterdetailsView-childtext" src="Images\addnewrow\maui-dataGrid-AddNewRow_ChildText.png" width="404"/>

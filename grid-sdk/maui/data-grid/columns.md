@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Columns in .NET MAUI Data Grid | Syncfusion®
-description: Learn all about columns in Syncfusion® .NET MAUI Data Grid, including column configuration, customization options, supported types, and key features.
+title: Columns in .NET MAUI DataGrid | Syncfusion®
+description: Learn all about columns in Syncfusion® .NET MAUI DataGrid, including column configuration, customization options, supported types, and key features.
 platform: grid-sdk
 control: SfDataGrid
 documentation: UG
@@ -53,7 +53,7 @@ The table below shows the column type created for the respective data types. For
 </tr>
 </table>
 
-### Auto-generation Modes
+### Auto-generation modes
 
 The auto generation of columns in `SfDataGrid` is controlled by the `AutoGenerateColumnsMode` property. The default value is [AutoGenerateColumnsMode.Reset](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.AutoGenerateColumnsMode.html#Syncfusion_Maui_DataGrid_AutoGenerateColumnsMode_Reset).
 
@@ -87,12 +87,12 @@ Similarly, it retains the sorting of the columns that are defined explicitly at 
 </tr>
 </table>
 
-### Auto-generate Columns for Custom Types
+### Auto-generate columns for custom types
 
 By default, columns are auto-generated for custom type properties and parent properties of complex properties in the data object. For complex properties, use the [AutoGenerateColumnsModeForCustomType](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_AutoGenerateColumnsModeForCustomType) property to control whether to auto-generate columns for the parent property, inner properties, or both:
 
 - **Parent**: Only the parent property column is generated
-- **Child**: Only the inner/nested property columns are generated  
+- **Child**: Only the inner/nested property columns are generated
 - **Both**: Both parent and nested property columns are generated
 
 {% tabs %}
@@ -115,7 +115,7 @@ this.Content = dataGrid;
 {% endhighlight %}
 {% endtabs %}
 
-### Customize Auto-generated Columns
+### Customize auto-generated columns
 
 Auto-generated columns can be customized by handling the [AutoGeneratingColumn](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_AutoGeneratingColumn) event, which is raised when each column is auto-generated.
 
@@ -171,7 +171,7 @@ private void DataGrid_AutoGeneratingColumn(object sender, DataGridAutoGenerating
 {% endhighlight %}
 {% endtabs %}
 
-### Customize Columns with Data Annotations
+### Customize columns with data annotations
 
 SfDataGrid can auto-generate and customize columns based on built-in [Data Annotation Attributes](https://learn.microsoft.com/en-us/previous-versions/windows/silverlight/dotnet-windows-silverlight/cc490428(v=vs.95)).
 
@@ -239,7 +239,7 @@ public class OrderInfo
 {% endhighlight %}
 {% endtabs %}
 
-#### Reorder Columns
+#### Reorder columns
 
 You can reorder columns using the `Display.Order` property. Columns are arranged by order value in ascending order, with lower values appearing first.
 
@@ -265,7 +265,7 @@ The OrderID and Customer column rearranged based on specified order.
 
 <img alt="Changing Columns Order in Maui DataGrid" src="Images\columns\maui-datagrid-order.png" width="404"/>
 
-#### Make Columns Read-Only
+#### Make columns read-only
 
 You can prevent editing of a column by applying the `ReadOnly` attribute.
 
@@ -287,7 +287,7 @@ public class OrderInfo
 {% endhighlight %}
 {% endtabs %}
 
-#### Format Columns with DisplayFormat
+#### Format columns with DisplayFormat
 
 You can format auto-generated columns using the [DisplayFormat](https://learn.microsoft.com/en-us/previous-versions/windows/silverlight/dotnet-windows-silverlight/cc679253%28v%3dvs.95%29) attribute with the [DataFormatString](https://learn.microsoft.com/en-us/previous-versions/windows/silverlight/dotnet-windows-silverlight/cc679306%28v%3dvs.95%29) property. The `{0}` placeholder represents the property value and follows standard [.NET composite format strings](https://learn.microsoft.com/en-us/dotnet/standard/base-types/composite-formatting).
 
@@ -309,7 +309,7 @@ public class OrderInfo
 
 <img alt="Maui DataGrid with Columns Formatting" src="Images\columns\maui-datagrid-formatting.png" width="404"/>
 
-#### Group Columns Under Stacked Headers
+#### Group columns under stacked headers
 
 You can group multiple columns under a shared stacked header using the `Display.GroupName` property. Nested grouping is supported using the `/` separator to create hierarchical groups (e.g., `"Order Details/Shipping"`).
 
@@ -435,7 +435,7 @@ this.dataGrid.Columns.RemoveAt(1);
 {% endhighlight %}
 {% endtabs %}
 
-## Column Chooser
+## Column chooser
 
 SfDataGrid allows you show or hide columns at runtime by selecting or deselecting them through the Column Chooser. You can enable this feature by setting the `SfDataGrid.ShowColumnChooser` property.
 
@@ -455,7 +455,7 @@ this.Content = dataGrid;
 {% endhighlight %}
 {% endtabs %}
 
-### Column Chooser Header Text
+### Column chooser header text
 
 You can also customize the header text of the Column Chooser using the `SfDataGrid.ColumnChooserHeaderText` property. By default, `SfDataGrid.ColumnChooserHeaderText` property is set to `string.Empty`, so the header is not displayed. If you assign any non-empty string, the header becomes visible.
 
@@ -478,4 +478,3 @@ this.Content = dataGrid;
 {% endtabs %}
 
 <img alt="Maui DataGrid Column Chooser" src="Images\columns/maui-datagrid-columnchooser.png" width="404"/>
-

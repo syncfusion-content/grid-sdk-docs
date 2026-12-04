@@ -1,15 +1,15 @@
 ---
 layout: post
-title: Getting Started with .NET MAUI Smart Data Grid | Syncfusion®
-description: Learn how to get started with the Syncfusion .NET MAUI Smart Data Grid control. Explore setup, features, examples, and customization options
+title: Getting started with .NET MAUI Smart DataGrid | Syncfusion®
+description: Learn how to get started with the Syncfusion .NET MAUI Smart DataGrid control. Explore setup, features, examples, and customization options
 platform: grid-sdk
 control: SfSmartDataGrid
 documentation: ug
-keywords: maui smart datagrid getting started, ai datagrid maui, .net maui smart datagrid setup, Syncfusion.Maui.SmartDataGrid
+keywords: maui Smart DataGrid getting started, ai datagrid maui, .net maui Smart DataGrid setup, Syncfusion.Maui.SmartDataGrid
 appliesto: UI Component Suite, Grid SDK
 ---
 
-# Getting Started with .NET MAUI Smart DataGrid
+# Getting started with .NET MAUI Smart DataGrid
 
 This section provides a quick overview for working with the `SfSmartDataGrid` for .NET MAUI. Follow the steps below to add a basic Smart DataGrid to your project and configure AI-powered features.
 
@@ -21,16 +21,16 @@ This section provides a quick overview for working with the `SfSmartDataGrid` fo
 ## Prerequisites
 Before proceeding, ensure the following are set up:
 
-1. Install [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) or later is installed.
+1. Install the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) or later.
 2. Set up a .NET MAUI environment with Visual Studio 2026 (v18.0.0 or later).
 
-## Step 1: Create a new .NET MAUI Project
+## Step 1: Create a new .NET MAUI project
 
 1. Go to **File > New > Project** and choose the **.NET MAUI App** template.
 2. Name the project and choose a location. Then, click **Next.**
 3. Select the .NET framework version and click **Create.**
 
-## Step 2: Install the Syncfusion<sup>®</sup> MAUI Smart DataGrid NuGet Package
+## Step 2: Install the Syncfusion<sup>®</sup> MAUI Smart DataGrid NuGet package
 
 1. In **Solution Explorer**, right-click the project and choose **Manage NuGet Packages**.
 2. Search for `Syncfusion.Maui.SmartDataGrid` and install the latest version.
@@ -69,7 +69,7 @@ namespace GettingStarted
 }
 {% endhighlight %}
 
-## Step 4: Register the AI Service
+## Step 4: Register the AI service
 
 To configure the AI services, you must call the `ConfigureSyncfusionAIServices()` method in the `MauiProgram.cs` file.
 
@@ -112,7 +112,7 @@ namespace GettingStarted
 }
 {% endhighlight %}
 
-## Step 5: Add a Basic Smart DataGrid
+## Step 5: Add a basic Smart DataGrid
 
 1. Import the control namespace `Syncfusion.Maui.SmartDataGrid` in XAML or C# code.
 2. Initialize the [SfSmartDataGrid]() control.
@@ -152,18 +152,18 @@ public partial class MainPage : ContentPage
 ## Prerequisites
 Before proceeding, ensure the following are set up:
 
-1. Install [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) or later is installed.
+1. Install the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) or later.
 2. Set up a .NET MAUI environment with Visual Studio Code.
-3. Ensure that the .NET MAUI extension is installed and configured as described [here.](https://learn.microsoft.com/en-us/dotnet/maui/get-started/installation?view=net-maui-9.0&tabs=visual-studio-code)
+3. Ensure that the .NET MAUI extension is installed and configured as described [here](https://learn.microsoft.com/en-us/dotnet/maui/get-started/installation?view=net-maui-9.0&tabs=visual-studio-code)
 
-## Step 1: Create a new .NET MAUI Project
+## Step 1: Create a new .NET MAUI project
 
 1. Open the command palette by pressing `Ctrl+Shift+P` and type **.NET:New Project** and enter.
 2. Choose the **.NET MAUI App** template.
 3. Select the project location, type the project name and press **Enter.**
 4. Then choose **Create project.**
 
-## Step 2: Install the Syncfusion<sup>®</sup> MAUI Smart DataGrid NuGet Package
+## Step 2: Install the Syncfusion<sup>®</sup> MAUI Smart DataGrid NuGet package
 
 1. In **Solution Explorer**, right-click the project and choose **Manage NuGet Packages**.
 2. Search for `Syncfusion.Maui.SmartDataGrid` and install the latest version.
@@ -202,7 +202,7 @@ namespace GettingStarted
 }
 {% endhighlight %}
 
-## Step 4: Register the AI Service
+## Step 4: Register the AI service
 
 To configure the AI services, you must call the `ConfigureSyncfusionAIServices()` method in the `MauiProgram.cs` file.
 
@@ -245,7 +245,7 @@ namespace GettingStarted
 }
 {% endhighlight %}
 
-## Step 5: Add a Basic Smart DataGrid
+## Step 5: Add a basic Smart DataGrid
 
 1. Import the control namespace `Syncfusion.Maui.SmartDataGrid` in XAML or C# code.
 2. Initialize the `SfSmartDataGrid` control.
@@ -287,16 +287,16 @@ public partial class MainPage : ContentPage
 Before proceeding, ensure the following are set up:
 
 1. Ensure you have the latest version of JetBrains Rider.
-2. Install [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) or later is installed.
-3. Make sure the MAUI workloads are installed and configured as described [here.](https://www.jetbrains.com/help/rider/MAUI.html#before-you-start)
+2. Install the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) or later.
+3. Make sure the MAUI workloads are installed and configured as described [here](https://www.jetbrains.com/help/rider/MAUI.html#before-you-start)
 
-## Step 1: Create a new .NET MAUI Project
+## Step 1: Create a new .NET MAUI project
 
 1. Go to **File > New Solution,** Select .NET (C#) and choose the .NET MAUI App template.
 2. Enter the Project Name, Solution Name, and Location.
 3. Select the .NET framework version and click Create.
 
-## Step 2: Install the Syncfusion<sup>®</sup> MAUI Smart DataGrid NuGet Package
+## Step 2: Install the Syncfusion<sup>®</sup> MAUI Smart DataGrid NuGet package
 
 1. In **Solution Explorer**, right-click the project and choose **Manage NuGet Packages**.
 2. Search for `Syncfusion.Maui.SmartDataGrid` and install the latest version.
@@ -335,7 +335,7 @@ namespace GettingStarted
 }
 {% endhighlight %}
 
-## Step 4: Register the AI Service
+## Step 4: Register the AI service
 
 To configure the AI services, you must call the `ConfigureSyncfusionAIServices()` method in the `MauiProgram.cs` file.
 
@@ -378,7 +378,7 @@ namespace GettingStarted
 }
 {% endhighlight %}
 
-## Step 5: Add a Basic Smart DataGrid
+## Step 5: Add a basic Smart DataGrid
 
 1. Import the control namespace `Syncfusion.Maui.SmartDataGrid` in XAML or C# code.
 2. Initialize the `SfSmartDataGrid` control.
@@ -414,9 +414,9 @@ public partial class MainPage : ContentPage
 {% endtabcontent %}
 {% endtabcontents %}
 
-## Step 6: Define Data Model and View Model
+## Step 6: define data model and view model
 
-### Data Model
+### Data model
 
 Create a data model class and save it as `OrderInfo.cs`. Implement `INotifyPropertyChanged` to enable property binding:
 
@@ -482,8 +482,8 @@ public class OrderInfo : INotifyPropertyChanged
     public string OrderID
     {
         get { return orderID; }
-        set 
-        { 
+        set
+        {
             if (orderID != value)
             {
                 orderID = value;
@@ -501,7 +501,7 @@ public class OrderInfo : INotifyPropertyChanged
 }
 ```
 
-### View Model
+### View model
 
 Create a model repository class with `OrderInfo` collection property initialized with the required number of data objects in a new class file as shown in the following code example, and save it as `OrderInfoRepository.cs` file:
 
@@ -543,7 +543,7 @@ public class OrderInfoRepository
 {% endhighlight %}
 {% endtabs %}
 
-### Binding the View Model
+### Binding the view model
 
 Create a `ViewModel` instance and set it as the DataGrid's `BindingContext`. This enables property binding from `ViewModel` class.
 
@@ -567,11 +567,11 @@ dataGrid.ItemsSource = viewModel.OrderInfoCollection;
 {% endhighlight %}
 {% endtabs %}
 
-## Step 7: Enable AI-Assisted Operations
+## Step 7: enable AI-assisted operations
 
 The Smart DataGrid automatically enables AI features when an Azure OpenAI client is configured. Users can interact with the grid using natural language commands through the AI Assist button in the toolbar.
 
-### Using AI Features
+### Using AI features
 
 Once configured, leverage AI-assisted features such as:
 
@@ -580,9 +580,9 @@ Once configured, leverage AI-assisted features such as:
 - **Smart Grouping**: Group data with prompts like “Group by ship country, then by customer”.
 - **Row and Cell Highlighting**: Highlight critical information, e.g., “Highlight orders where quantity is greater than 10”.
 
-## Step 8: Running the Application
+## Step 8: running the application
 
-Press **F5** to build and run the application. Once compiled, the smart datagrid will be displayed with the data provided, and AI features will be available after configuration.
+Press **F5** to build and run the application. Once compiled, the Smart DataGrid will be displayed with the data provided, and AI features will be available after configuration.
 
 Here is the result of the previous codes,
 

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Row Height Customization in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to customize row heights in Syncfusion® .NET MAUI Data Grid, including fixed, dynamic, and content-based row sizing options.
+title: Row height customization in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to customize row heights in Syncfusion® .NET MAUI DataGrid, including fixed, dynamic, and content-based row sizing options.
 platform: grid-sdk
 control: SfDataGrid
 documentation: ug
@@ -17,7 +17,7 @@ To get start quickly with customize the row height in .NET MAUI DataGrid, you ca
 
 <style>#MAUIDataGridVideoTutorial{width : 90% !important; height: 400px !important }</style> <iframe id='MAUIDataGridVideoTutorial' src="https://www.youtube.com/embed/vtMmQIWyipU?start=76"></iframe>
 
-## Customize the header row height 
+## Customize the header row height
 
 The DataGrid allows you to customize the height of the header row by setting the [SfDataGrid.HeaderRowHeight](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_HeaderRowHeight) property. The default value of this property is 55. This property responds to runtime changes and can be customized dynamically. Setting `SfDatagrid.HeaderRowHeight` to zero will collapse the header row in the view.
 
@@ -29,8 +29,8 @@ To customize the header row height, follow the code example:
     <local:OrderInfoViewModel />
 </ContentPage.BindingContext>
 
-<syncfusion:SfDataGrid x:Name = "dataGrid"  
-                       ItemsSource = "{Binding Orders}" 
+<syncfusion:SfDataGrid x:Name = "dataGrid"
+                       ItemsSource = "{Binding Orders}"
                        HeaderRowHeight = "60" />
 {% endhighlight %}
 {% highlight c# tabtitle="MainPage.xaml.cs" %}
@@ -55,8 +55,8 @@ To customize data row height, follow the code example:
 <ContentPage.BindingContext>
     <local:OrderInfoViewModel />
 </ContentPage.BindingContext>
-<syncfusion:SfDataGrid x:Name = "dataGrid"  
-                       ItemsSource = "{Binding Orders}" 
+<syncfusion:SfDataGrid x:Name = "dataGrid"
+                       ItemsSource = "{Binding Orders}"
                        RowHeight = "60" />
 
 {% endhighlight %}
@@ -86,8 +86,8 @@ The [GetIntrinsicRowHeight](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.
     <local:OrderInfoViewModel />
 </ContentPage.BindingContext>
 
-<syncfusion:SfDataGrid x:Name = "dataGrid"  
-                       ItemsSource = "{Binding Orders}" 
+<syncfusion:SfDataGrid x:Name = "dataGrid"
+                       ItemsSource = "{Binding Orders}"
                        QueryRowHeight = "DataGrid_QueryRowHeight" />
 
 {% endhighlight %}
@@ -128,8 +128,8 @@ The following code example illustrates calculating the height of grid rows based
     <local:OrderInfoViewModel />
 </ContentPage.BindingContext>
 
-<syncfusion:SfDataGrid x:Name = "dataGrid"  
-                       ItemsSource = "{Binding Orders}" 
+<syncfusion:SfDataGrid x:Name = "dataGrid"
+                       ItemsSource = "{Binding Orders}"
                        QueryRowHeight = "DataGrid_QueryRowHeight" />
 
 {% endhighlight %}
@@ -149,7 +149,7 @@ private void DataGrid_QueryRowHeight(object sender, DataGridQueryRowHeightEventA
 {
     if(e.RowIndex > 0)
     {
-        e.Height = e.GetIntrinsicRowHeight(e.RowIndex,false,new List<string> { "Description" });        
+        e.Height = e.GetIntrinsicRowHeight(e.RowIndex,false,new List<string> { "Description" });
         e.Handled = true;
     }
 }
@@ -167,8 +167,8 @@ The DataGrid allows you to customize the height of the header row based on its c
     <local:OrderInfoViewModel />
 </ContentPage.BindingContext>
 
-<syncfusion:SfDataGrid x:Name = "dataGrid"  
-                       ItemsSource = "{Binding Orders}" 
+<syncfusion:SfDataGrid x:Name = "dataGrid"
+                       ItemsSource = "{Binding Orders}"
                        QueryRowHeight = "DataGrid_QueryRowHeight" />
 
 {% endhighlight %}

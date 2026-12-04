@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Stacked Headers in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to create and customize stacked headers in Syncfusion® .NET MAUI Data Grid to group related columns and improve data organization.
+title: Stacked headers in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to create and customize stacked headers in Syncfusion® .NET MAUI DataGrid to group related columns and improve data organization.
 platform: grid-sdk
 control: SfDataGrid
 documentation: UG
@@ -9,7 +9,7 @@ keywords : maui datagrid, maui grid, grid maui, maui gridview, grid in maui, .ne
 appliesto: UI Component Suite, Grid SDK
 ---
 
-# Stacked Headers in MAUI DataGrid (SfDataGrid)
+# Stacked headers in MAUI DataGrid (SfDataGrid)
 
 The [.NET MAUI DataGrid](https://www.syncfusion.com/maui-controls/maui-datagrid) supports displaying additional unbound, multiple/multilevel header rows known as [StackedHeaderRows](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_StackedHeaderRows) that spans across the DataGrid columns. You can group one or more columns under each stacked header.
 
@@ -22,7 +22,7 @@ The stacked headers can be added using the following steps:
 1. Create an object of `DataGridStackedHeaderRow` for adding stacked columns.
 2. Add the columns using the `ColumnMappingNames` property of [DataGridStackedColumn](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridStackedColumn.html).
 3. Add the `DataGridStackedColumn` to `Columns` collection.
-4. Finally, add the [DataGridStackedHeaderRow](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridStackedHeaderRow.html) to `StackedHeaderRows` collection of the SfDataGrid. 
+4. Finally, add the [DataGridStackedHeaderRow](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridStackedHeaderRow.html) to `StackedHeaderRows` collection of the SfDataGrid.
 
 {% tabs %}
 {% highlight xaml %}
@@ -399,7 +399,7 @@ void DataGrid_QueryRowHeight(object sender, DataGridQueryRowHeightEventArgs e)
 {
     if (e.RowIndex <= DataGrid.GetHeaderIndex())
     {
-        // Using the following code, you can set a desired height based on the row index. 
+        // Using the following code, you can set a desired height based on the row index.
         e.Height = 60;
         e.Handled = true;
     }
@@ -809,7 +809,7 @@ public class CellStyleConverter : IValueConverter
 
 ## Loading template in stacked column
 
-The SfDataGrid allows you to load any desired view inside a `DataGridStackedColumn` using the [DataGridStackedColumn.Template](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridStackedColumn.html#Syncfusion_Maui_DataGrid_DataGridStackedColumn_Template) property. 
+The SfDataGrid allows you to load any desired view inside a `DataGridStackedColumn` using the [DataGridStackedColumn.Template](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridStackedColumn.html#Syncfusion_Maui_DataGrid_DataGridStackedColumn_Template) property.
 
 **Note:** Image resources should be placed in the `Resources/Images` folder within your project. Reference images using their filename without the path.
 
@@ -861,8 +861,8 @@ The SfDataGrid allows you to load any desired view inside a `DataGridStackedColu
                     <syncfusion:DataGridStackedColumn.Template>
                         <DataTemplate>
                             <Grid BackgroundColor="#7d8597" Padding="5">
-                                <Label Text="Shipping Details" TextColor="#FFFFFF" 
-                                    HorizontalTextAlignment="Center" 
+                                <Label Text="Shipping Details" TextColor="#FFFFFF"
+                                    HorizontalTextAlignment="Center"
                                     VerticalTextAlignment="Center"
                                     FontAttributes="Bold"/>
                                 <Image Source="Image0.png" HeightRequest="20" Margin="5" />

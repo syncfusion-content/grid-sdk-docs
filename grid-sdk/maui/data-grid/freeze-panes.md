@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Freeze Panes in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to freeze rows and columns in Syncfusion® .NET MAUI Data Grid to keep important data visible while scrolling.
+title: Freeze panes in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to freeze rows and columns in Syncfusion® .NET MAUI DataGrid to keep important data visible while scrolling.
 platform: grid-sdk
 control: SfDataGrid
 documentation: UG
@@ -16,7 +16,7 @@ appliesto: UI Component Suite, Grid SDK
 Freezing panes allows you to keep specific rows and columns visible while scrolling through large datasets, similar to Excel. This is useful when you have headers or identifier columns that should remain visible during navigation. The [.NET MAUI DataGrid](https://www.syncfusion.com/maui-controls/maui-datagrid) (SfDataGrid) control supports freezing rows and columns independently at the top/bottom and left/right edges of the grid.
 
 
-## Freeze Panes Properties
+## Freeze panes properties
 
 You can freeze rows and columns by setting the following properties:
 
@@ -45,7 +45,7 @@ The following example shows how to freeze columns in the DataGrid:
     <local:OrderInfoViewModel />
 </ContentPage.BindingContext>
 <syncfusion:SfDataGrid x:Name = "dataGrid"
-                       ItemsSource = "{Binding Orders}" 
+                       ItemsSource = "{Binding Orders}"
                        FrozenColumnCount = "1" />
 {% endhighlight %}
 {% highlight c# tabtitle="MainPage.xaml.cs" %}
@@ -75,7 +75,7 @@ The following example shows how to freeze footer columns in the DataGrid:
     <local:OrderInfoViewModel />
 </ContentPage.BindingContext>
 <syncfusion:SfDataGrid x:Name = "dataGrid"
-                       ItemsSource = "{Binding Orders}" 
+                       ItemsSource = "{Binding Orders}"
                        FooterFrozenColumnCount = "1" />
 {% endhighlight %}
 {% highlight c# tabtitle="MainPage.xaml.cs" %}
@@ -101,7 +101,7 @@ The following example shows how to freeze rows in the DataGrid:
     <local:OrderInfoViewModel />
 </ContentPage.BindingContext>
 <syncfusion:SfDataGrid x:Name = "dataGrid"
-                        ItemsSource = "{Binding Orders}" 
+                        ItemsSource = "{Binding Orders}"
                         FrozenRowCount = "1" />
 {% endhighlight %}
 {% highlight c# tabtitle="MainPage.xaml.cs" %}
@@ -131,7 +131,7 @@ The following example shows how to freeze footer rows in the DataGrid:
     <local:OrderInfoViewModel />
 </ContentPage.BindingContext>
 <syncfusion:SfDataGrid x:Name = "dataGrid"
-                       ItemsSource = "{Binding Orders}" 
+                       ItemsSource = "{Binding Orders}"
                        FooterFrozenRowCount = "1" />
 {% endhighlight %}
 {% highlight c# tabtitle="MainPage.xaml.cs" %}
@@ -159,8 +159,8 @@ Customize the color of the line that divides frozen and non-frozen regions using
     <local:OrderInfoViewModel />
 </ContentPage.BindingContext>
 <syncfusion:SfDataGrid x:Name = "dataGrid"
-                       ItemsSource = "{Binding Orders}" 
-                       FrozenColumnCount = "1" 
+                       ItemsSource = "{Binding Orders}"
+                       FrozenColumnCount = "1"
                        FrozenRowCount = "1">
     <syncfusion:SfDataGrid.DefaultStyle>
         <syncfusion:DataGridStyle FreezePaneLineColor="Orange" />
@@ -194,8 +194,8 @@ Customize the thickness of the freeze pane line using the [DataGridStyle.FreezeP
     <local:OrderInfoViewModel />
 </ContentPage.BindingContext>
 <syncfusion:SfDataGrid x:Name = "dataGrid"
-                       ItemsSource = "{Binding Orders}" 
-                       FrozenColumnCount = "1" 
+                       ItemsSource = "{Binding Orders}"
+                       FrozenColumnCount = "1"
                        FrozenRowCount = "1">
     <syncfusion:SfDataGrid.DefaultStyle>
         <syncfusion:DataGridStyle FreezePaneLineStrokeThickness="5" />
@@ -217,12 +217,12 @@ this.Content = dataGrid;
 
 <img alt="maui-datagrid-freeze-panes-strokethickness" src="Images\freeze-panes\maui-datagrid-freeze-panes-strokethickness.png" width="404" Height = "396"/>
 
-## Platform Considerations
+## Platform considerations
 
 - **Responsive Design:** Frozen pane counts should be adjusted based on available screen space for different device sizes
 - **Cross-platform Behavior:** Freeze pane functionality works consistently across Android, iOS, macOS, and Windows platforms
 
-## Interaction with Other Features
+## Interaction with other features
 
 - Frozen rows and columns work with sorting, filtering, and selection
 - Frozen content scrolls independently from non-frozen content

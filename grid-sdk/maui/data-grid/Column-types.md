@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Column Types in .NET MAUI Data Grid | Syncfusion®
-description: Learn all about column types in Syncfusion® .NET MAUI Data Grid, including supported column types, customization options, and usage examples.
+title: Column types in .NET MAUI DataGrid | Syncfusion®
+description: Learn all about column types in Syncfusion® .NET MAUI DataGrid, including supported column types, customization options, and usage examples.
 platform: grid-sdk
 control: SfDataGrid
 documentation: UG
@@ -9,7 +9,7 @@ keywords : maui datagrid, maui grid, grid maui, maui gridview, grid in maui, .ne
 appliesto: UI Component Suite, Grid SDK
 ---
 
-# Column Types in .NET MAUI DataGrid (SfDataGrid)
+# Column types in .NET MAUI DataGrid (SfDataGrid)
 
 The [.NET MAUI DataGrid](https://www.syncfusion.com/maui-controls/maui-datagrid) contains different types of columns. Each column type serves a specific purpose and provides specialized functionality. Any of the columns can be used depending on the requirements.
 
@@ -132,17 +132,17 @@ To format cell contents, use the converter of the `DataGridColumn.DisplayBinding
     <ResourceDictionary>
         <local:DisplayBindingConverter x:Key="displayBindingConverter" />
     </ResourceDictionary>
-</ContentPage.Resources> 
+</ContentPage.Resources>
 
 <syncfusion:SfDataGrid x:Name="dataGrid"
                        ItemsSource="{Binding OrderInfoCollection}">
 
     <syncfusion:SfDataGrid.Columns>
-        <syncfusion:DataGridTextColumn MappingName="CustomerID" 
-                                   DisplayBinding="{Binding CustomerID, 
+        <syncfusion:DataGridTextColumn MappingName="CustomerID"
+                                   DisplayBinding="{Binding CustomerID,
                                    Converter={StaticResource displayBindingConverter}}" />
     </syncfusion:SfDataGrid.Columns>
-</syncfusion:SfDataGrid> 
+</syncfusion:SfDataGrid>
 {% endhighlight %}
 {% endtabs %}
 
@@ -167,15 +167,15 @@ public class DisplayBindingConverter : IValueConverter
 {% endhighlight %}
 {% endtabs %}
 
-### Load DataTemplate for Cells
+### Load DataTemplate for cells
 
 You can customize the display of any column in the `SfDataGrid` by setting the [DataGridColumn.CellTemplate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridColumn.html#Syncfusion_Maui_DataGrid_DataGridColumn_CellTemplate) property. This allows you to format data visually using MAUI controls and apply conditional styling using [DataTrigger](https://learn.microsoft.com/en-us/dotnet/api/system.windows.datatrigger?view=windowsdesktop-9.0) or Binding. In edit mode, the appropriate editor will be loaded based on the column type.
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
-<syncfusion:SfDataGrid x:Name="dataGrid"             
+<syncfusion:SfDataGrid x:Name="dataGrid"
                        ItemsSource="{Binding OrderInfoCollection}">
-    <syncfusion:SfDataGrid.Columns>    
+    <syncfusion:SfDataGrid.Columns>
         <syncfusion:DataGridNumericColumn HeaderText="Order ID" MappingName="OrderID">
            <syncfusion:DataGridNumericColumn.CellTemplate>
               <DataTemplate>
@@ -215,19 +215,19 @@ In the following example, a custom DataTemplateSelector is used to apply differe
     <ResourceDictionary>
         <DataTemplate x:Key="DefaultTemplate">
             <Grid Background="#FFF3E0" Padding="5">
-                <Label Text="{Binding OrderID}" 
+                <Label Text="{Binding OrderID}"
                        TextColor="#E65100"
                        FontAttributes="Bold"
-                       HorizontalTextAlignment="Center"  
+                       HorizontalTextAlignment="Center"
                        VerticalTextAlignment="Center"/>
             </Grid>
         </DataTemplate>
         <DataTemplate x:Key="AlternateTemplate">
             <Grid Background="#E3F2FD" Padding="5">
-                <Label Text="{Binding OrderID}" 
-                       TextColor="#0D47A1" 
+                <Label Text="{Binding OrderID}"
+                       TextColor="#0D47A1"
                        FontAttributes="Bold"
-                       HorizontalTextAlignment="Center" 
+                       HorizontalTextAlignment="Center"
                        VerticalTextAlignment="Center" />
             </Grid>
         </DataTemplate>
@@ -241,12 +241,12 @@ In the following example, a custom DataTemplateSelector is used to apply differe
                        ItemsSource="{Binding OrderInfoCollection}"
                        AutoGenerateColumnsMode="None">
     <syncfusion:SfDataGrid.Columns>
-        <syncfusion:DataGridNumericColumn HeaderText="Order ID" 
-                                          MappingName="OrderID" 
+        <syncfusion:DataGridNumericColumn HeaderText="Order ID"
+                                          MappingName="OrderID"
                                           CellTemplate="{StaticResource OrderTemplateSelector}"/>
         <syncfusion:DataGridTextColumn HeaderText="Customer" MappingName="CustomerName" />
         <syncfusion:DataGridTextColumn HeaderText="Ship City" MappingName="City"/>
-        <syncfusion:DataGridTextColumn HeaderText="Ship Country" MappingName="Country" />                          
+        <syncfusion:DataGridTextColumn HeaderText="Ship Country" MappingName="Country" />
     </syncfusion:SfDataGrid.Columns>
 </syncfusion:SfDataGrid>
 {% endhighlight %}
@@ -274,7 +274,7 @@ public class CustomCellTemplateSelector : DataTemplateSelector
 
 <img alt="CellTemplate" src="Images\column-types\maui-datagrid-column-CellTemplateSelector.png" width="404"/>
 
-#### Reuse DataTemplate for multiple columns 
+#### Reuse DataTemplate for multiple columns
 
 To reuse a single `DataTemplate` across multiple columns, set the [DataGridColumn.SetCellBoundValue](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridColumn.html#Syncfusion_Maui_DataGrid_DataGridColumn_SetCellBoundValue) property to `true`. This changes the BindingContext to a helper object with `Value` (column's mapped value) and `Record` (original data object) properties.
 
@@ -283,8 +283,8 @@ To reuse a single `DataTemplate` across multiple columns, set the [DataGridColum
 <ContentPage.Resources>
     <ResourceDictionary>
         <DataTemplate x:Key="cellTemplate">
-            <Label Text="{Binding Path=Value}" 
-                   HorizontalOptions="CenterAndExpand" 
+            <Label Text="{Binding Path=Value}"
+                   HorizontalOptions="CenterAndExpand"
                    VerticalOptions="CenterAndExpand"
                    TextColor="#E65100"/>
         </DataTemplate>
@@ -294,14 +294,14 @@ To reuse a single `DataTemplate` across multiple columns, set the [DataGridColum
 <syncfusion:SfDataGrid x:Name="dataGrid"
                        ItemsSource="{Binding OrderInfoCollection}">
     <syncfusion:SfDataGrid.Columns>
-        <syncfusion:DataGridNumericColumn HeaderText="Order ID" 
+        <syncfusion:DataGridNumericColumn HeaderText="Order ID"
                                           MappingName="OrderID"
-                                          SetCellBoundValue="True" 
+                                          SetCellBoundValue="True"
                                           CellTemplate="{StaticResource cellTemplate}"/>
         <syncfusion:DataGridTextColumn HeaderText="Customer" MappingName="CustomerName"/>
         <syncfusion:DataGridTextColumn HeaderText="Ship City"
                                        MappingName="City"
-                                       SetCellBoundValue="True" 
+                                       SetCellBoundValue="True"
                                        CellTemplate="{StaticResource cellTemplate}" />
         <syncfusion:DataGridTextColumn HeaderText="Ship Country" MappingName="Country" />
     </syncfusion:SfDataGrid.Columns>
@@ -311,7 +311,7 @@ To reuse a single `DataTemplate` across multiple columns, set the [DataGridColum
 
 <img alt="CellTemplate" src="Images\column-types\maui-datagrid-CellTemplate-Reusable.png" width="404"/>
 
-N> 
+N>
 `CellTemplate` is not supported by `DataGridCheckboxColumn`, `DataGridImageColumn` and `DataGridUnboundColumn` columns. When using complex templates, consider the impact on scrolling performance with large datasets.
 
 ### TextAlignment
@@ -389,9 +389,9 @@ dataGrid.Columns.Add(new DataGridTextColumn() { MappingName = "OrderID" ,Width =
 {% endhighlight %}
 {% endtabs %}
 
-### Hiding a column 
+### Hiding a column
 
-To hide a particular column, use the `DataGridColumn.Visible` property. The default value of the `Visible` property is `True`. 
+To hide a particular column, use the `DataGridColumn.Visible` property. The default value of the `Visible` property is `True`.
 
 N> Set the [Visible](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridColumn.html#Syncfusion_Maui_DataGrid_DataGridColumn_Visible) property to `False` instead of setting column width as `0` to hide a column.
 
@@ -405,7 +405,7 @@ N> Set the [Visible](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGri
     <syncfusion:DataGridTextColumn MappingName="OrderID"
                                    Visible="False" />
     </syncfusion:SfDataGrid.Columns >
-</syncfusion:SfDataGrid>     
+</syncfusion:SfDataGrid>
 {% endhighlight %}
 {% highlight c# tabtitle="MainPage.xaml.cs" %}
 OrderInfoRepository viewModel = new OrderInfoRepository();
@@ -433,7 +433,7 @@ dataGrid.Columns.Add(new DataGridTextColumn() { MappingName = "OrderID", Visible
 
 ### Padding
 
-The SfDataGrid allows users to set padding for the Header and cells in display mode by using the property [DataGridColumn.HeaderPadding](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridColumn.html#Syncfusion_Maui_DataGrid_DataGridColumn_HeaderPadding) and [DataGridColumn.CellPadding](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridColumn.html#Syncfusion_Maui_DataGrid_DataGridColumn_CellPadding). 
+The SfDataGrid allows users to set padding for the Header and cells in display mode by using the property [DataGridColumn.HeaderPadding](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridColumn.html#Syncfusion_Maui_DataGrid_DataGridColumn_HeaderPadding) and [DataGridColumn.CellPadding](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridColumn.html#Syncfusion_Maui_DataGrid_DataGridColumn_CellPadding).
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -570,7 +570,7 @@ For auto-generated columns, this is achievable by handling the `SfDataGrid.AutoG
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
 <syncfusion:SfDataGrid x:Name="dataGrid"
-                       ItemsSource="{Binding OrderInfoCollection}"                       
+                       ItemsSource="{Binding OrderInfoCollection}"
                        AutoGeneratingColumn="dataGrid_AutoGeneratingColumn"/>
 {% endhighlight %}
 
@@ -596,10 +596,10 @@ private void dataGrid_AutoGeneratingColumn(object sender, DataGridAutoGenerating
 {% endhighlight %}
 {% endtabs %}
 
-### Header Line break mode
+### Header line break mode
 
 The text wrapping and truncation of a column's header text can be customized by setting the [DataGridColumn.HeaderLineBreakMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridColumn.html#Syncfusion_Maui_DataGrid_DataGridColumn_HeaderLineBreakMode) property.
- 
+
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
 <syncfusion:SfDataGrid x:Name="dataGrid"
@@ -630,7 +630,7 @@ N> The truncation modes will not work on the Windows platform. On Windows, text 
 ### Line break mode
 
 The text wrapping and truncation of a column's cell values can be customized by setting the [DataGridColumn.LineBreakMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridColumn.html#Syncfusion_Maui_DataGrid_DataGridColumn_LineBreakMode) property.
- 
+
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
 <syncfusion:SfDataGrid x:Name="dataGrid"
@@ -672,7 +672,7 @@ The DataGridTextColumn inherits all the properties of the DataGridColumn. It is 
 <syncfusion:SfDataGrid x:Name="dataGrid"
                        ItemsSource="{Binding OrderInfoCollection}">
     <syncfusion:SfDataGrid.Columns>
-        <syncfusion:DataGridTextColumn MappingName ="OrderID" 
+        <syncfusion:DataGridTextColumn MappingName ="OrderID"
                                        HeaderText="Order ID" />
     </syncfusion:SfDataGrid.Columns>
 </syncfusion:SfDataGrid>
@@ -684,7 +684,7 @@ SfDataGrid dataGrid = new SfDataGrid();
 dataGrid.ItemsSource = viewModel.OrderInfoCollection;
 
 dataGrid.Columns.Add( new DataGridTextColumn()
-{ 
+{
     MappingName = "OrderID",
     HeaderText = "Order ID"
 });
@@ -695,7 +695,7 @@ dataGrid.Columns.Add( new DataGridTextColumn()
 ## DataGridCheckBoxColumn
 
 The `DataGridCheckBoxColumn` inherits all the properties of the `DataGridColumn`. It loads a [CheckBox](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/checkbox) as the content of record cells in the column and responds to value changes in it. The underlying data source can be changed to toggle the values shown in the CheckBox. The `SfDataGrid` automatically generates a `DataGridCheckBoxColumn` when a property in the underlying collection is of type `bool`.
- 
+
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
 <ContentPage.BindingContext>
@@ -718,7 +718,7 @@ SfDataGrid dataGrid = new SfDataGrid();
 dataGrid.ItemsSource = viewModel.OrderInfoCollection;
 
 dataGrid.Columns.Add( new DataGridCheckBoxColumn()
-{ 
+{
     MappingName = "IsOnline",
     HeaderText = "Is Online"
 });
@@ -732,7 +732,7 @@ By default, `DataGridCheckBoxColumn` is read-only. To enable editing and allow u
 
 ```xml
 <!-- Column-level -->
-<syncfusion:DataGridCheckBoxColumn MappingName="IsOnline" 
+<syncfusion:DataGridCheckBoxColumn MappingName="IsOnline"
                                    AllowEditing="True" />
 
 <!-- Or Grid-level -->
@@ -750,7 +750,7 @@ It is possible to load images in any of the following four ways:
  * **FromStream**: Required to load an image from the byte[] array.
  * **FromURI**: Required to set an image from a web service or website.
 
-{% tabs %} 
+{% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
 <ContentPage.BindingContext>
     <local:ViewModel />
@@ -772,7 +772,7 @@ SfDataGrid dataGrid = new SfDataGrid();
 dataGrid.ItemsSource = viewModel.OrderInfoCollection;
 
 dataGrid.Columns.Add( new DataGridImageColumn()
-{ 
+{
     MappingName = "DealerImage",
     HeaderText = "Dealer"
 });
@@ -900,23 +900,23 @@ You can load any view to the cells through the `CellTemplate` by assigning the `
     <ResourceDictionary>
         <DataTemplate x:Key="low" >
             <Label Text="{Binding UnitPrice}"
-                   TextColor="White" 
-                   BackgroundColor="Red" 
-                   HorizontalTextAlignment="Center" 
+                   TextColor="White"
+                   BackgroundColor="Red"
+                   HorizontalTextAlignment="Center"
                    VerticalTextAlignment="Center" />
         </DataTemplate>
         <DataTemplate x:Key="average" >
             <Label Text="{Binding UnitPrice}"
-                   TextColor="Black" 
-                   BackgroundColor="Yellow" 
-                   HorizontalTextAlignment="Center" 
+                   TextColor="Black"
+                   BackgroundColor="Yellow"
+                   HorizontalTextAlignment="Center"
                    VerticalTextAlignment="Center" />
         </DataTemplate>
         <DataTemplate x:Key="high" >
-            <Label Text="{Binding UnitPrice}" 
-                   TextColor="White" 
-                   BackgroundColor="Green" 
-                   HorizontalTextAlignment="Center" 
+            <Label Text="{Binding UnitPrice}"
+                   TextColor="White"
+                   BackgroundColor="Green"
+                   HorizontalTextAlignment="Center"
                    VerticalTextAlignment="Center" />
         </DataTemplate>
     </ResourceDictionary>
@@ -984,7 +984,7 @@ You can load the `DatePicker` control in cells using the `DataGridTemplateColumn
 
 ## DataGridDateColumn
 
-The `DataGridDateColumn` inherits all the properties of the `DataGridColumn`.It displays the date information as the content of a column. To create the  `DataGridDateColumn`, the property corresponding to the column in the underlying collection must be of the type DateTime. 
+The `DataGridDateColumn` inherits all the properties of the `DataGridColumn`.It displays the date information as the content of a column. To create the  `DataGridDateColumn`, the property corresponding to the column in the underlying collection must be of the type DateTime.
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -1083,7 +1083,7 @@ public class ViewModel
     }
 
     internal string[] Customers = new string[] {"Adams","Crowley","Ellis","Gable","Irvine","Keefe","Mendoza","Owens","Rooney","Wadded",};
-    
+
 }
 {% endhighlight %}
 {% endtabs %}
@@ -1531,7 +1531,7 @@ public class ItemSourceSelector : IItemsSourceSelector
 
 ## DataGridNumericColumn
 
-The `DataGridNumericColumn` inherits all the properties of the `DataGridColumn`. It is used to display numeric data. To create a  `DataGridNumericColumn`, the property corresponding to the column in the underlying collection must be a numeric type (int, double, float, etc.). 
+The `DataGridNumericColumn` inherits all the properties of the `DataGridColumn`. It is used to display numeric data. To create a  `DataGridNumericColumn`, the property corresponding to the column in the underlying collection must be a numeric type (int, double, float, etc.).
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -1563,9 +1563,9 @@ dataGrid.Columns.Add(numericColumn);
 {% endhighlight %}
 {% endtabs %}
 
-### Allow Null Value
+### Allow null value
 
-The [DataGridNumericColumn.AllowNullValue](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridNumericColumn.html#Syncfusion_Maui_DataGrid_DataGridNumericColumn_AllowNullValue) property allows you to commit a null value to the respective cell during the end edit. 
+The [DataGridNumericColumn.AllowNullValue](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridNumericColumn.html#Syncfusion_Maui_DataGrid_DataGridNumericColumn_AllowNullValue) property allows you to commit a null value to the respective cell during the end edit.
 
 {% tabs %}
 {% highlight xaml %}
@@ -1576,9 +1576,9 @@ The [DataGridNumericColumn.AllowNullValue](https://help.syncfusion.com/cr/maui/S
                        NavigationMode="Cell"
                        ItemsSource="{Binding OrderInfoCollection}">
      <syncfusion:SfDataGrid.Columns>
-         <syncfusion:DataGridNumericColumn HeaderText="Order ID" 
-                                           MappingName="OrderID" 
-                                           AllowNullValue="True" />   
+         <syncfusion:DataGridNumericColumn HeaderText="Order ID"
+                                           MappingName="OrderID"
+                                           AllowNullValue="True" />
      </syncfusion:SfDataGrid.Columns>
 </syncfusion:SfDataGrid>
 
@@ -1654,11 +1654,11 @@ this.Content = dataGrid;
 
 The `DataGridPercentColumn` supports culture-aware parsing and formatting for percentage values. By default the percent operator (`%`) is used when displaying and parsing values; change this symbol using the [PercentSymbol](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridPercentColumn.html#Syncfusion_Maui_DataGrid_DataGridPercentColumn_PercentSymbol) property to support alternate conventions.
 
-### Allow Null Value
+### Allow null value
 
 You can allow null values in the column by setting the [DataGridPercentColumn.AllowNullValue](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridPercentColumn.html#Syncfusion_Maui_DataGrid_DataGridPercentColumn_AllowNullValue) property to `true`.
 
-N> 
+N>
 The `AllowNullValue` property will work only when the underlying property type is nullable.
 
 ## DataGridMultiColumnComboBoxColumn
@@ -1680,7 +1680,7 @@ You can change the value by selecting the item from drop down or by editing the 
                                                       MappingName = "Product"
                                                       ItemsSource = "{Binding OrderDetails}"
                                                       DisplayMember = "Product"
-                                                      ValueMember = "Product" 
+                                                      ValueMember = "Product"
                                                       HeaderText="Product">
             <syncfusion:DataGridMultiColumnComboBoxColumn.Columns>
                 <syncfusion:DataGridTextColumn MappingName = "Product" HeaderText = "Product"/>
@@ -1747,7 +1747,7 @@ You can allow null values in the column by setting the [AllowNullValue](https://
 N>
 The AllowNullValue will work only when the underlying property type is Nullable.
 
-### Popup Size Customization
+### Popup size customization
 
 You can change the size of drop-down popup by setting [PopupWidth](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridMultiColumnComboBoxColumn.html#Syncfusion_Maui_DataGrid_DataGridMultiColumnComboBoxColumn_PopupWidth) and [PopupHeight](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridMultiColumnComboBoxColumn.html#Syncfusion_Maui_DataGrid_DataGridMultiColumnComboBoxColumn_PopupHeight) properties. If these values are not set, the popup width defaults to the `PopupMinWidth` property, which is 200.0 by default. Similarly, the popup height defaults to the `PopupMinHeight` property, which is 300.0 by default.
 
@@ -1772,9 +1772,9 @@ In the following example, the items source for `ShipCity` column is returned bas
     <local:ItemsSourceSelector x:Key = "itemSourceSelector"/>
 </ContentPage.Resources>
 
-<syncfusion:SfDataGrid ItemsSource = "{Binding OrderInfoCollection}"  
-                       AllowEditing = "True" 
-                       SelectionMode = "Single" 
+<syncfusion:SfDataGrid ItemsSource = "{Binding OrderInfoCollection}"
+                       AllowEditing = "True"
+                       SelectionMode = "Single"
                        AutoGenerateColumnsMode = "None">
     <syncfusion:SfDataGrid.Columns>
         <syncfusion:DataGridNumericColumn MappingName = "OrderID" HeaderText = "Order ID" Format = "D"/>
@@ -1841,7 +1841,7 @@ The `DataGridHyperlinkColumn` inherits all the properties of the `DataGridTextCo
                        AutoGenerateColumnsMode="None"
                        ItemsSource="{Binding OrderInfoCollection}">
      <syncfusion:SfDataGrid.Columns>
-         <syncfusion:DataGridHyperlinkColumn HeaderText="Country" 
+         <syncfusion:DataGridHyperlinkColumn HeaderText="Country"
                                              MappingName="Country" />
      </syncfusion:SfDataGrid.Columns>
 </syncfusion:SfDataGrid>
@@ -1962,7 +1962,7 @@ dataGrid.Columns.Add(currencyColumn);
 {% endhighlight %}
 {% endtabs %}
 
-### Currency Symbol
+### Currency symbol
 
 By default, the currency symbol is displayed based on the current culture. You can customize the symbol using the [CurrencySymbol](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridCurrencyColumn.html#Syncfusion_Maui_DataGrid_DataGridCurrencyColumn_CurrencySymbol) property.
 
@@ -1991,11 +1991,11 @@ dataGrid.Columns.Add(currencyColumn);
 {% endhighlight %}
 {% endtabs %}
 
-### Allow Null Value
+### Allow null value
 
 You can allow null values in the column by setting the [DataGridCurrencyColumn.AllowNullValue](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridCurrencyColumn.html#Syncfusion_Maui_DataGrid_DataGridCurrencyColumn_AllowNullValue) property to `true`.
 
-N> 
+N>
 The `AllowNullValue` property will work only when the underlying property type is nullable.
 
 ## DataGridTimePickerColumn
@@ -2007,7 +2007,7 @@ The `AllowNullValue` property will work only when the underlying property type i
 <syncfusion:SfDataGrid x:Name="dataGrid"
                        ItemsSource="{Binding OrderInfoCollection}">
     <syncfusion:SfDataGrid.Columns>
-        <syncfusion:DataGridTimePickerColumn HeaderText="Delivery Time" 
+        <syncfusion:DataGridTimePickerColumn HeaderText="Delivery Time"
                                              MappingName="DeliveryTime">
         </syncfusion:DataGridTimePickerColumn>
     </syncfusion:SfDataGrid.Columns>
@@ -2050,7 +2050,7 @@ You can format the time span values by setting the [Format](https://help.syncfus
 <syncfusion:SfDataGrid x:Name="dataGrid"
                        ItemsSource="{Binding OrderInfoCollection}">
     <syncfusion:SfDataGrid.Columns>
-        <syncfusion:DataGridTimePickerColumn HeaderText="Delivery Time" 
+        <syncfusion:DataGridTimePickerColumn HeaderText="Delivery Time"
                                              MappingName="DeliveryTime"
                                              Format="hh\:mm">
         </syncfusion:DataGridTimePickerColumn>
@@ -2247,7 +2247,7 @@ The data template can be loaded to the row header by setting the [SfDataGrid.Row
                   ShowRowHeader="True"
                   ItemsSource="{Binding OrderInfoCollection}"
                   GridLinesVisibility="Both"
-                  HeaderGridLinesVisibility="Both">                 
+                  HeaderGridLinesVisibility="Both">
         <syncfusion:SfDataGrid.RowHeaderTemplate>
                 <DataTemplate>
                     <Label Text="{Binding ID}" HorizontalTextAlignment = "Center" VerticalTextAlignment = "Center"/>
@@ -2297,4 +2297,3 @@ The SfDataGrid allows binding the view model property to the `HeaderTemplate` by
 {% endtabs %}
 
 <img alt="DataGrid with header template bind to view model" src="Images\column-types\maui-datagrid-header-template-view-model.png" width="404"/>
-                

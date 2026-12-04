@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Selection in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to use selection features in Syncfusion® .NET MAUI Data Grid including row, cell, and multiple selection modes with customization options.
+title: Selection in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to use selection features in Syncfusion® .NET MAUI DataGrid including row, cell, and multiple selection modes with customization options.
 platform: grid-sdk
 control: SfDataGrid
 documentation: ug
@@ -61,12 +61,12 @@ this.Content = dataGrid;
 
 <img alt="Selection-unit" src="Images\selection\maui-datagrid-selection-unit.png" width="404" />
 
-> **Note:** You cannot use `NavigationMode.Row` when `SelectionUnit` is set to `Cell` or `Any`. In such cases, you must use `NavigationMode.Cell` instead. 
+> **Note:** You cannot use `NavigationMode.Row` when `SelectionUnit` is set to `Cell` or `Any`. In such cases, you must use `NavigationMode.Cell` instead.
 
-## Current Cell Navigation
-The Keyboard navigation through the cells and rows is determined based on the [NavigationMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_NavigationMode) property. The [NavigationMode.Cell](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridNavigationMode.html#Syncfusion_Maui_DataGrid_DataGridNavigationMode_Cell) allows you to navigate between the cells in a row as well as between rows. The [NavigationMode.Row](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridNavigationMode.html#Syncfusion_Maui_DataGrid_DataGridNavigationMode_Row) allows you to navigate only between rows. 
+## Current cell navigation
+The Keyboard navigation through the cells and rows is determined based on the [NavigationMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_NavigationMode) property. The [NavigationMode.Cell](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridNavigationMode.html#Syncfusion_Maui_DataGrid_DataGridNavigationMode_Cell) allows you to navigate between the cells in a row as well as between rows. The [NavigationMode.Row](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridNavigationMode.html#Syncfusion_Maui_DataGrid_DataGridNavigationMode_Row) allows you to navigate only between rows.
 
-## Selection Modes
+## Selection modes
 <table>
 <tr>
 <th> Modes </th>
@@ -127,14 +127,14 @@ var selectedCellInfo = this.dataGrid.GetSelectedCellInfo(new RowColumnIndex(1,2)
 {% endhighlight %}
 {% endtabs %}
 
-## CurrentRow vs SelectedRow 
+## CurrentRow vs SelectedRow
 Both the `SelectedRow` and `CurrentRow` returns the same data object when the selection mode is single. When multiple selection is enabled, the initially selected record will be maintained in the `SelectedRow`, and the currently selected record will be maintained in the `CurrentRow`.
 
 ## Programmatic selection
 
 ### Process selection using properties
 When the selection mode is set a value other than None, programmatically select a row in two ways either by setting the row index to the `SfDataGrid.SelectedIndex` property or by setting the underlying object to be selected to the `SfDataGrid.SelectedRow` property.
-When `SelectionMode` is set as Multiple, select more than one row by setting the `SfDataGrid.SelectedRows` property. 
+When `SelectionMode` is set as Multiple, select more than one row by setting the `SfDataGrid.SelectedRows` property.
 
 {% tabs %}
 {% highlight c# tabtitle="MainPage.xaml.cs" %}
@@ -177,7 +177,7 @@ public partial class MainPage : ContentPage
 
 ### Process cell selection using methods
 
-You can select a particular cell within the grid by using the [SfDataGrid.SelectCell(rowData, dataGridColumn)](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_SelectCell_System_Object_Syncfusion_Maui_DataGrid_DataGridColumn_) method. 
+You can select a particular cell within the grid by using the [SfDataGrid.SelectCell(rowData, dataGridColumn)](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_SelectCell_System_Object_Syncfusion_Maui_DataGrid_DataGridColumn_) method.
 
 {% tabs %}
 {% highlight c# tabtitle="MainPage.xaml.cs" %}
@@ -336,7 +336,7 @@ Moves the CurrentCell directly above the active current cell. If the CurrentCell
 <kbd>LeftArrow</kbd>
 </td>
 <td>
-Moves the current cell to previous to the active current cell. If the CurrentCell is in the first cell, pressing the <kbd>LeftArrow</kbd> does nothing. 
+Moves the current cell to previous to the active current cell. If the CurrentCell is in the first cell, pressing the <kbd>LeftArrow</kbd> does nothing.
 </td>
 </tr>
 <tr>
@@ -344,7 +344,7 @@ Moves the current cell to previous to the active current cell. If the CurrentCel
 <kbd>RightArrow</kbd>
 </td>
 <td>
-Moves the current cell to next to the active current cell. If the CurrentCell is in the last cell, pressing the <kbd>RightArrow</kbd> does nothing. 
+Moves the current cell to next to the active current cell. If the CurrentCell is in the last cell, pressing the <kbd>RightArrow</kbd> does nothing.
 </td>
 </tr>
 <tr>
@@ -455,7 +455,7 @@ The selected rows will be deleted.
 
 > **Note:** When the CurrentCell reaches a boundary (first/last row or column), navigation keys will not move the cell beyond that boundary. For example, pressing <kbd>UpArrow</kbd> in the first row has no effect.
 
-## Multiple Row or Cell Selection
+## Multiple row or cell selection
 
 The `SfDataGrid` allows you to select multiple rows or cells by setting the `SelectionMode` property to [Extended](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSelectionMode.html#Syncfusion_Maui_DataGrid_DataGridSelectionMode_Extended). This enables selection of multiple rows or cells by dragging the mouse or by clicking while holding modifier keys such as <kbd>Ctrl</kbd> and <kbd>Shift</kbd>.
 
@@ -481,9 +481,9 @@ this.Content = dataGrid;
 
 <img alt="Extended selection support in .NET MAUI DataGrid" src="Images\selection\maui-dataGrid-extendedSelection.png" width="404" />
 
-## Shift and ctrl Key Combinations
+## Shift and ctrl key combinations
 
-When the `SelectionMode` is set to `Extended`, you can select multiple rows or cells using the navigation keys together with the <kbd>Shift</kbd> key. Before navigation begins, the current cell is marked as the pressed (anchor) cell, and the selection includes all rows or cells between the pressed cell and the current cell. 
+When the `SelectionMode` is set to `Extended`, you can select multiple rows or cells using the navigation keys together with the <kbd>Shift</kbd> key. Before navigation begins, the current cell is marked as the pressed (anchor) cell, and the selection includes all rows or cells between the pressed cell and the current cell.
 
 <table>
 <tr>
@@ -573,14 +573,14 @@ Key Combinations
 </tr>
 </table>
 
-## Extended Selection Limitations
+## Extended selection limitations
 
 The `Extended Selection` in [SfDataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.html) has certain limitations that should be considered while using this feature:
 
 - Drag selection using the mouse pointer is not supported on Android or iOS.
 - Drag selection cannot be used together with PullToRefresh, Swiping, or Row drag-and-drop features. Disable these features if you need drag-based selection.
 
-## Move Current Cell
+## Move current cell
 The [CurrentCell](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_CurrentCell) can be moved to a particular [RowColumnIndex](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.GridCommon.ScrollAxis.RowColumnIndex.html) by using the [SfDataGrid.MoveCurrentCellTo()](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_MoveCurrentCellTo_Syncfusion_Maui_GridCommon_ScrollAxis_RowColumnIndex_System_Boolean_) method. This method is not applicable when the `SfDataGrid.SelectionMode` is None or the `NavigationMode` is Row.
 
 {% tabs %}
@@ -735,9 +735,9 @@ The `SfDataGrid` supports highlighting the current row when the `SelectionMode` 
 
 <img alt="Customize the current row highlight color in .NET MAUI DataGrid" src="Images\selection\maui-datagrid-currentrowhighlight.png" width="404" />
 
-## Customizing Selection Appearance
+## Customizing selection appearance
 
-### Selected Row Styling
+### Selected row styling
 
 Change the selection background color and text color of selected rows by using the [SelectionBackground](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridStyle.html#Syncfusion_Maui_DataGrid_DataGridStyle_SelectionBackground) and [SelectedRowTextColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridStyle.html#Syncfusion_Maui_DataGrid_DataGridStyle_SelectedRowTextColor) properties in `SfDataGrid.DefaultStyle`.
 
@@ -773,7 +773,7 @@ public partial class MainPage : ContentPage
 
 <img alt="Selection style in .NET MAUI DataGrid" src="Images\selection\maui-datagrid-selection-style.png" width="404" />
 
-### Current Cell Border Styling
+### Current cell border styling
 
 Change the current cell border color and width by using the [CurrentCellBorderColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridStyle.html#Syncfusion_Maui_DataGrid_DataGridStyle_CurrentCellBorderColor) and [CurrentCellBorderWidth](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridStyle.html#Syncfusion_Maui_DataGrid_DataGridStyle_CurrentCellBorderWidth) properties in `SfDataGrid.DefaultStyle`. This styling is distinct from the selected row styling above and applies to the cell that has keyboard focus.
 
@@ -896,7 +896,7 @@ By default, while pressing <kbd>Enter</kbd> key, the current cell will be moved 
 
 {% tabs %}
 {% highlight XAML %}
-<syncfusion:SfDataGrid x:Name="dataGrid" 
+<syncfusion:SfDataGrid x:Name="dataGrid"
                        SelectionMode="Single"
                        NavigationMode="Cell"
                        ItemsSource="{Binding Orders}" >
@@ -943,7 +943,7 @@ The following code snippets show how to disable the default enter key behavior i
 {% highlight c# tabtitle="MainPage.xaml.cs" %}
 
 dataGrid.SelectionController = new CustomRowSelectionController(this.dataGrid);
-    
+
 public class CustomRowSelectionController : DataGridRowSelectionController
 {
     public CustomRowSelectionController(SfDataGrid dataGrid) : base(dataGrid)

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Summaries in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to use summaries in Syncfusion® .NET MAUI Data Grid to calculate and display aggregate values for rows, groups, and columns.
+title: Summaries in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to use summaries in Syncfusion® .NET MAUI DataGrid to calculate and display aggregate values for rows, groups, and columns.
 platform: grid-sdk
 control: SfDataGrid
 documentation: UG
@@ -170,7 +170,7 @@ To display summary information in a column, you need to set the `DataGridSummary
 
 * [Name](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSummaryColumn.html#Syncfusion_Maui_DataGrid_DataGridSummaryColumn_Name): This property defines the name of the `DataGridSummaryColumn`, which is used to identify the column in the `DataGridSummaryRow` and provide a title for it.
 * [MappingName](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSummaryColumn.html#Syncfusion_Maui_DataGrid_DataGridSummaryColumn_MappingName): This property defines the corresponding column name used for the summary calculation.
-* [SummaryType](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSummaryColumn.html#Syncfusion_Maui_DataGrid_DataGridSummaryColumn_SummaryType):  This property defines the `SummaryType` enum property, which determines the type of aggregate function used for the summary calculation. 
+* [SummaryType](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSummaryColumn.html#Syncfusion_Maui_DataGrid_DataGridSummaryColumn_SummaryType):  This property defines the `SummaryType` enum property, which determines the type of aggregate function used for the summary calculation.
 
 The DataGrid control provides several predefined aggregates, such as `CountAggregate`, `Int32Aggregate`, and `DoubleAggregate`. When the summary type is set as `Custom`, you can define a `CustomAggregate` class object to calculate custom summaries.
 
@@ -215,7 +215,7 @@ dataGrid.CaptionSummaryRow= summaryRow;
 
 ### Caption summary template
 
-The data grid allows you to host any view(s) inside a caption summary for the entire row or for individual columns by loading a template. 
+The data grid allows you to host any view(s) inside a caption summary for the entire row or for individual columns by loading a template.
 
 ### Displaying template for a row
 
@@ -394,7 +394,7 @@ In the code snippet below, [DataGridSummaryRow.TitleColumnCount](https://help.sy
 
 {% tabs %}
 {% highlight xaml %}
-<syncfusion:SfDataGrid x:Name="dataGrid" 
+<syncfusion:SfDataGrid x:Name="dataGrid"
                        ItemsSource="{Binding OrderItems}"
                        AutoGenerateColumnsMode="None"
                        SelectionMode="Single"
@@ -403,9 +403,9 @@ In the code snippet below, [DataGridSummaryRow.TitleColumnCount](https://help.sy
                        AllowGroupExpandCollapse="True">
 
     <syncfusion:SfDataGrid.Columns>
-        <syncfusion:DataGridTextColumn MappingName="OrderId" 
+        <syncfusion:DataGridTextColumn MappingName="OrderId"
                                        HeaderText="Order ID" />
-        <syncfusion:DataGridTextColumn MappingName="Customer" 
+        <syncfusion:DataGridTextColumn MappingName="Customer"
                                        HeaderText="Customer"
                                        ColumnWidthMode="Auto" />
         <syncfusion:DataGridNumericColumn MappingName="UnitPrice"
@@ -421,7 +421,7 @@ In the code snippet below, [DataGridSummaryRow.TitleColumnCount](https://help.sy
             <syncfusion:DataGridSummaryRow.SummaryColumns>
                 <syncfusion:DataGridSummaryColumn Name="ProductCount"
                                                   MappingName="UnitPrice"
-                                                  Format="{}{Count}" 
+                                                  Format="{}{Count}"
                                                   SummaryType="CountAggregate" />
             </syncfusion:DataGridSummaryRow.SummaryColumns>
         </syncfusion:DataGridSummaryRow>
@@ -462,7 +462,7 @@ DataGridNumericColumn customerNameColumn = new DataGridNumericColumn()
 };
 dataGrid.Columns.Add(customerNameColumn);
 
-dataGrid.GroupColumnDescriptions.Add (new GroupColumnDescription () 
+dataGrid.GroupColumnDescriptions.Add (new GroupColumnDescription ()
 {
     ColumnName = "Customer",
 });
@@ -547,7 +547,7 @@ dataGrid.ItemsSource = viewModel.Orders;
 dataGrid.AllowGroupExpandCollapse = true;
 dataGrid.ColumnWidthMode = ColumnWidthMode.Fill;
 
-dataGrid.GroupColumnDescriptions.Add (new GroupColumnDescription () 
+dataGrid.GroupColumnDescriptions.Add (new GroupColumnDescription ()
 {
     ColumnName = "UnitPrice",
 });
@@ -641,7 +641,7 @@ this.Content = dataGrid;
 
 ### Group summary template
 
-The data grid allows you to host any view(s) inside a group summary for the entire row or individual columns by loading a template. 
+The data grid allows you to host any view(s) inside a group summary for the entire row or individual columns by loading a template.
 
 ### Displaying template for a row
 
@@ -815,7 +815,7 @@ In the code snippet below, [DataGridSummaryRow.TitleColumnCount](https://help.sy
 
 {% tabs %}
 {% highlight xaml %}
-<syncfusion:SfDataGrid x:Name="dataGrid" 
+<syncfusion:SfDataGrid x:Name="dataGrid"
                        ItemsSource="{Binding Orders}"
                        AutoGenerateColumnsMode="None"
                        SelectionMode="Single"
@@ -824,11 +824,11 @@ In the code snippet below, [DataGridSummaryRow.TitleColumnCount](https://help.sy
                        AllowGroupExpandCollapse="True">
 
     <syncfusion:SfDataGrid.Columns>
-        <syncfusion:DataGridTextColumn MappingName="OrderID" 
+        <syncfusion:DataGridTextColumn MappingName="OrderID"
                                        HeaderText="Order ID" />
-        <syncfusion:DataGridTextColumn MappingName="Customer" 
+        <syncfusion:DataGridTextColumn MappingName="Customer"
                                        HeaderText="Customer" />
-        <syncfusion:DataGridNumericColumn MappingName="UnitPrice" 
+        <syncfusion:DataGridNumericColumn MappingName="UnitPrice"
                                           HeaderText="UnitPrice" />
     </syncfusion:SfDataGrid.Columns>
 
@@ -839,12 +839,12 @@ In the code snippet below, [DataGridSummaryRow.TitleColumnCount](https://help.sy
     <syncfusion:SfDataGrid.GroupSummaryRows>
         <syncfusion:DataGridSummaryRow Title="Total Price: {PriceAmount} for {ProductCount} Products" TitleColumnCount="2">
             <syncfusion:DataGridSummaryRow.SummaryColumns>
-                <syncfusion:DataGridSummaryColumn Name="ProductCount" 
-                                                  MappingName="UnitPrice" 
-                                                  Format="{}{Count}" 
+                <syncfusion:DataGridSummaryColumn Name="ProductCount"
+                                                  MappingName="UnitPrice"
+                                                  Format="{}{Count}"
                                                   SummaryType="CountAggregate" />
-                <syncfusion:DataGridSummaryColumn Name="PriceAmount" 
-                                                  MappingName="UnitPrice" 
+                <syncfusion:DataGridSummaryColumn Name="PriceAmount"
+                                                  MappingName="UnitPrice"
                                                   Format="{}{Sum:C0}"
                                                   SummaryType="DoubleAggregate" />
             </syncfusion:DataGridSummaryRow.SummaryColumns>
@@ -884,7 +884,7 @@ DataGridNumericColumn unitPriceColumn = new DataGridNumericColumn()
 };
 dataGrid.Columns.Add(unitPriceColumn);
 
-dataGrid.GroupColumnDescriptions.Add (new GroupColumnDescription () 
+dataGrid.GroupColumnDescriptions.Add (new GroupColumnDescription ()
 {
     ColumnName = "Customer",
 });
@@ -1057,7 +1057,7 @@ Display summary information in a column by setting `DataGridTableSummaryRow.Show
 
 * [Name](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSummaryColumn.html#Syncfusion_Maui_DataGrid_DataGridSummaryColumn_Name): Defines name of the `DataGridSummaryColumn` to denote the `DataGridSummaryColumn` in `DataGridTableSummaryRow` with title.
 * [MappingName](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSummaryColumn.html#Syncfusion_Maui_DataGrid_DataGridSummaryColumn_MappingName): Defines the corresponding column name for the summary calculation.
-* [SummaryType](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSummaryColumn.html#Syncfusion_Maui_DataGrid_DataGridSummaryColumn_SummaryType): Defines the `SummaryType` (enum) property to define the aggregate type for the summary calculation. 
+* [SummaryType](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSummaryColumn.html#Syncfusion_Maui_DataGrid_DataGridSummaryColumn_SummaryType): Defines the `SummaryType` (enum) property to define the aggregate type for the summary calculation.
 
 The data grid control provides the following predefined aggregates:
 
@@ -1364,7 +1364,7 @@ public class TableSummaryConverter : IValueConverter
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
     {
         return null;
-    }    
+    }
 }
 {% endhighlight %}
 {% endtabs %}
@@ -1381,12 +1381,12 @@ In the code snippet below, [DataGridTableSummaryRow.TitleColumnCount](https://he
 
 {% tabs %}
 {% highlight xaml %}
-<syncfusion:SfDataGrid x:Name="dataGrid" 
+<syncfusion:SfDataGrid x:Name="dataGrid"
                        ItemsSource="{Binding Orders}"
                        AutoGenerateColumnsMode="None"
                        GridLinesVisibility="Both"
                        HeaderGridLinesVisibility="Both">
-    
+
     <syncfusion:SfDataGrid.Columns>
         <syncfusion:DataGridTextColumn MappingName="OrderID" HeaderText="Order ID" />
         <syncfusion:DataGridTextColumn MappingName="Customer" HeaderText="Customer" />
@@ -1396,11 +1396,11 @@ In the code snippet below, [DataGridTableSummaryRow.TitleColumnCount](https://he
     <syncfusion:SfDataGrid.TableSummaryRows>
         <syncfusion:DataGridTableSummaryRow Title="Total Price: {PriceAmount} for {ProductCount} products" TitleColumnCount="2" Position="Bottom">
             <syncfusion:DataGridTableSummaryRow.SummaryColumns>
-                <syncfusion:DataGridSummaryColumn Name="ProductCount" 
-                                                  MappingName="UnitPrice" 
-                                                  Format="{}{Count}" 
+                <syncfusion:DataGridSummaryColumn Name="ProductCount"
+                                                  MappingName="UnitPrice"
+                                                  Format="{}{Count}"
                                                   SummaryType="CountAggregate" />
-                    
+
                 <syncfusion:DataGridSummaryColumn Name="PriceAmount"
                                                   MappingName="UnitPrice"
                                                   Format="{}{Sum:C0}"
@@ -1626,7 +1626,7 @@ In the following code snippet, `Standard Deviation` is calculated for quantity o
 public class CustomAggregate : ISummaryAggregate
 {
     public double StdDev { get; set; }
-    
+
     public Action<System.Collections.IEnumerable, string, System.ComponentModel.PropertyDescriptor> CalculateAggregateFunc()
     {
         return (items, property, pd) =>

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Clipboard Operations in .NET MAUI Data Grid | Syncfusion®
-description: Learn all about Clipboard Operations in Syncfusion® .NET MAUI Data Grid, including copying, pasting, and customizing clipboard behavior.
+title: Clipboard operations in .NET MAUI DataGrid | Syncfusion®
+description: Learn all about Clipboard Operations in Syncfusion® .NET MAUI DataGrid, including copying, pasting, and customizing clipboard behavior.
 platform: grid-sdk
 control: SfDataGrid
 documentation: ug
@@ -10,7 +10,7 @@ appliesto: UI Component Suite, Grid SDK
 ---
 
 
-# Clipboard Operations in Maui DataGrid (SfDataGrid)
+# Clipboard operations in MAUI DataGrid (SfDataGrid)
 
 The [SfDataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.html) provides support for clipboard operations such as cut, copy, and paste data within the control and between other applications such as Notepad and Excel. Clipboard operations for copy and paste are enabled by default. You can copy selected records/cells from SfDataGrid by pressing  <kbd>Ctrl+C</kbd> and paste the content from [Clipboard](https://learn.microsoft.com/en-us/dotnet/api/system.windows.clipboard?view=windowsdesktop-7.0&viewFallbackFrom=net-5.0) to SfDataGrid by pressing <kbd>Ctrl+V</kbd>.
 
@@ -18,9 +18,9 @@ The [SfDataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.ht
 * Properties being edited must be nullable and implement `INotifyPropertyChanged` to ensure the user interface updates correctly when changes occur.
 * Clipboard operations are not supported for summary rows, add new row, and unbound rows.
 
-## Copy to Clipboard in DataGrid
+## Copy to clipboard in DataGrid
 
-Copy operations work based on the [CopyOption](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_CopyOption) property. 
+Copy operations work based on the [CopyOption](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_CopyOption) property.
 
 `CopyOption` provides the following options:
 
@@ -29,11 +29,11 @@ Copy operations work based on the [CopyOption](https://help.syncfusion.com/cr/ma
 * CopyData – Enables copy in SfDataGrid.
 
 * IncludeHeaders – Column header is also copied along with data.
- 
+
 * IncludeFormat – Copies the display text with format instead of the actual value.
- 
+
 * IncludeHiddenColumn – Hidden columns are also copied to clipboard.
- 
+
 You need to use `IncludeHeaders`, `IncludeFormat`, `IncludeHiddenColumn` options along with the `CopyData` option.
 
 {% tabs %}
@@ -42,7 +42,7 @@ You need to use `IncludeHeaders`, `IncludeFormat`, `IncludeHiddenColumn` options
                        SelectionUnit="Row"
                        SelectionMode="Multiple"
                        AllowEditing="True"
-                       CopyOption="CopyData,IncludeHeaders" 
+                       CopyOption="CopyData,IncludeHeaders"
                        ItemsSource="{Binding Orders}"/>
 {% endhighlight %}
 {% highlight c# %}
@@ -60,9 +60,9 @@ this.Content = dataGrid;
 
 > **Note:** `IncludeHiddenColumn` is not supported when `SelectionUnit` is [Cell](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSelectionUnit.html#Syncfusion_Maui_DataGrid_DataGridSelectionUnit_Cell).
 
-## Paste from Clipboard in DataGrid
+## Paste from clipboard in DataGrid
 
-Paste operations work based on the [PasteOption](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_PasteOption) property. 
+Paste operations work based on the [PasteOption](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_PasteOption) property.
 
 `PasteOption` provides the following options:
 
@@ -71,7 +71,7 @@ Paste operations work based on the [PasteOption](https://help.syncfusion.com/cr/
 * PasteData – Enables paste in SfDataGrid. When an incompatible value is pasted into a record/cell (e.g., text pasted into an integer field, invalid date format), the pasting operation is skipped for that particular record/cell.
 
 * ExcludeFirstLine – This can be used when pasting data copied with the `IncludeHeader` copy option.
- 
+
 * IncludeHiddenColumn – Paste values into hidden columns as well.
 
 You need to use `ExcludeFirstLine` and `IncludeHiddenColumn` options along with the `PasteData` option.
@@ -81,7 +81,7 @@ You need to use `ExcludeFirstLine` and `IncludeHiddenColumn` options along with 
 <syncfusion:SfDataGrid x:Name="dataGrid"
                        SelectionUnit="Row"
                        SelectionMode="Multiple"
-                       PasteOption="PasteData" 
+                       PasteOption="PasteData"
                        ItemsSource="{Binding Orders}"/>
 {% endhighlight %}
 {% highlight c# %}
@@ -101,7 +101,7 @@ this.Content = dataGrid;
 
 > **Note:** To enable pasting within the DataGrid, the [AllowEditing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_AllowEditing) property must be set to true.
 
-## Cut to Clipboard in DataGrid
+## Cut to clipboard in DataGrid
 
 Cut operations work based on the `CopyOption` property. The cut operation works only when the `AllowEditing` property is set to true.
 
@@ -112,11 +112,11 @@ Cut operations work based on the `CopyOption` property. The cut operation works 
 * CutData – Enables cut in SfDataGrid.
 
 * IncludeHeaders – Column header is also copied along with data.
- 
+
 * IncludeFormat – Cuts the display text with format instead of the actual value.
- 
+
 * IncludeHiddenColumn – Hidden columns are also cut to clipboard.
- 
+
 You need to use `IncludeHeaders`, `IncludeFormat` and `IncludeHiddenColumn` options along with the `CutData` option.
 
 {% tabs %}
@@ -125,7 +125,7 @@ You need to use `IncludeHeaders`, `IncludeFormat` and `IncludeHiddenColumn` opti
                        SelectionUnit="Row"
                        SelectionMode="Multiple"
                        AllowEditing="True"
-                       CopyOption="CutData,IncludeHeaders" 
+                       CopyOption="CutData,IncludeHeaders"
                        ItemsSource="{Binding Orders}"/>
 {% endhighlight %}
 {% highlight c# %}
@@ -192,7 +192,7 @@ The [CopyCellContent](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGr
 * RowData – Returns corresponding RowData of a cell.
 
 You can change the text copied to the clipboard by changing the `ClipBoardValue`.
- 
+
 {% tabs %}
 {% highlight c# %}
 this.dataGrid.CopyCellContent += dataGrid_CopyCellContent;
@@ -281,13 +281,13 @@ void dataGrid_DataGridPasteCellContent(object? sender, DataGridCopyPasteCellEven
 
 <img alt="Paste Clipboard Content based on Mapping Name in Maui DataGrid" src="Images/clipboard-operations/maui-datagrid-paste-mapping-name.png" width="404"/>
 
-## Handling Programmatically
+## Handling programmatically
 
 This section covers programmatic approaches for copy, cut, and paste operations without relying on keyboard shortcuts.
 
-### Copy Operations
+### Copy operations
 
-#### Programmatically Copy to Clipboard in Maui DataGrid
+#### Programmatically copy to clipboard in MAUI DataGrid
 
 Copy the selected records/cells in SfDataGrid by using the Copy method in [CopyPasteController](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_CopyPasteController) of SfDataGrid.
 
@@ -319,19 +319,19 @@ this.dataGrid.CopyPasteController.Copy();
 {% endhighlight %}
 {% endtabs %}
 
-#### Copy rows without selecting in Maui DataGrid
+#### Copy rows without selecting in MAUI DataGrid
 
 You can copy records without selection by using the [CopyRowsToClipboard](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridCopyPasteController.html#Syncfusion_Maui_DataGrid_DataGridCopyPasteController_CopyRowsToClipboard_System_Int32_System_Int32_) method in `CopyPasteController` of SfDataGrid:
- 
+
 {% tabs %}
 {% highlight c# %}
 this.dataGrid.CopyPasteController.CopyRowsToClipboard(2, 4);
 {% endhighlight %}
 {% endtabs %}
 
-### Cut Operations
+### Cut operations
 
-#### Programmatically Cut Data to Clipboard in Maui DataGrid
+#### Programmatically cut data to clipboard in MAUI DataGrid
 
 To cut the selected records/cells in SfDataGrid, use the Cut method in `CopyPasteController`:
 
@@ -350,9 +350,9 @@ this.dataGrid.CopyPasteController.Cut();
 {% endhighlight %}
 {% endtabs %}
 
-### Paste Operations
+### Paste operations
 
-#### Programmatically Paste in DataGrid   
+#### Programmatically paste in DataGrid
 
 To paste clipboard values into SfDataGrid, use the [Paste](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridCopyPasteController.html#Syncfusion_Maui_DataGrid_DataGridCopyPasteController_Paste) method in `CopyPasteController`:
 
@@ -374,11 +374,11 @@ this.dataGrid.CopyPasteController.Paste();
 {% endhighlight %}
 {% endtabs %}
 
-## Customizing Clipboard operations in Maui DataGrid
+## Customizing clipboard operations in MAUI DataGrid
 
 The SfDataGrid processes clipboard operations in the [DataGridCopyPasteController](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridCopyPasteController.html) class. You can customize the default copy-paste behaviors by overriding the `DataGridCopyPasteController` class and setting it to [SfDataGrid.CopyPasteController](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html?tabs=tabid-1#Syncfusion_Maui_DataGrid_SfDataGrid_CopyPasteController).
 
-### Customization Patterns Guide
+### Customization patterns guide
 
 Choose the customization pattern based on your requirements:
 
@@ -392,7 +392,7 @@ Choose the customization pattern based on your requirements:
 public class CustomCopyPaste : DataGridCopyPasteController
 {
     public CustomCopyPaste(SfDataGrid sfGrid) : base(sfGrid)
-    {        
+    {
     }
 }
 {% endhighlight %}
@@ -409,7 +409,7 @@ public MainPage()
 {% endhighlight %}
 {% endtabs %}
 
-### Paste a cell into many cells in Maui DataGrid
+### Paste a cell into many cells in MAUI DataGrid
 
 By default, you can copy one cell and paste it into another cell when Cell Selection is enabled in SfDataGrid. The code below shows how to copy one cell and paste it into all selected cells by overriding the [OnPasteToCell](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridCopyPasteController.html#Syncfusion_Maui_DataGrid_DataGridCopyPasteController_OnPasteToCell_System_Object_Syncfusion_Maui_DataGrid_DataGridColumn_System_Object_) method in the `DataGridCopyPasteController` class:
 
@@ -428,9 +428,9 @@ public class CustomCopyPaste : DataGridCopyPasteController
     protected override async void OnPasteToCell(object record, DataGridColumn column, object value)
     {
         var text = Clipboard.GetTextAsync();
-        
+
         string[] clipBoardText = Regex.Split(text.ToString(), @"\r\n");
-        
+
         clipBoardText = Regex.Split(clipBoardText[0], @"\t");
 
         // If the clipboard contains multiple cells, use the base implementation.
@@ -439,11 +439,11 @@ public class CustomCopyPaste : DataGridCopyPasteController
             base.OnPasteToCell(record, column, value);
             return;
         }
-        
+
         // Paste the value to all selected cells
         var selectedCells = this.dataGrid.GetSelectedCells();
         int selectedCellsCount = selectedCells.Count;
-        
+
         for (int i = 0; i < selectedCellsCount; i++)
         {
             record = selectedCells[i].RowData;
@@ -458,7 +458,7 @@ public class CustomCopyPaste : DataGridCopyPasteController
 {% endhighlight %}
 {% endtabs %}
 
-### Paste a record into many rows in Maui DataGrid
+### Paste a record into many rows in MAUI DataGrid
 
 By default, you can copy one row and paste it into another row when row selection is enabled in SfDataGrid. The code below shows how to copy one row and paste it into all selected rows by overriding the [OnPasteToRow](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridCopyPasteController.html#Syncfusion_Maui_DataGrid_DataGridCopyPasteController_OnPasteToRow_System_Object_System_Object_) method in the `DataGridCopyPasteController` class:
 
@@ -487,7 +487,7 @@ public class CustomCopyPaste : DataGridCopyPasteController
         }
 
         // Paste the content to all selected rows
-        var selectedRecord = this.dataGrid.SelectedRows;    
+        var selectedRecord = this.dataGrid.SelectedRows;
         for (int i = 0; i < selectedRecord.Count; i++)
         {
             selectedRecords = selectedRecord[i];
@@ -498,7 +498,7 @@ public class CustomCopyPaste : DataGridCopyPasteController
 {% endhighlight %}
 {% endtabs %}
 
-### Select pasted records in Maui DataGrid
+### Select pasted records in MAUI DataGrid
 
 By default, after pasting clipboard values to SfDataGrid, the selection remains on the previously selected records. The code below shows how to select the pasted records after the paste operation by overriding the [OnPasteToRows](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridCopyPasteController.html#Syncfusion_Maui_DataGrid_DataGridCopyPasteController_OnPasteToRows_System_Object_) and `OnPasteToRow` methods in the `DataGridCopyPasteController` class. This code is applicable when SelectionUnit is [Row](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSelectionUnit.html#Syncfusion_Maui_DataGrid_DataGridSelectionUnit_Row).
 
@@ -519,9 +519,9 @@ public class CustomCopyPaste : DataGridCopyPasteController
     {
         // Clear previous selections to avoid duplicate tracking
         selectedItem.Clear();
-        
+
         base.OnPasteToRows(clipBoardRows);
-        
+
         // Using the SelectionController apply the selection for Pasted records
         (this.dataGrid.SelectionController as DataGridRowSelectionController)?.HandleGridOperation(new GridOperationHandlerArgs(GridOperation.Paste, selectedItem));
     }
@@ -530,14 +530,14 @@ public class CustomCopyPaste : DataGridCopyPasteController
     {
 
         //Added the selected record to list
-        selectedItem.Add(selectedRecords);    
+        selectedItem.Add(selectedRecords);
         base.OnPasteToRow(clipBoardContent, selectedRecords);
     }
 }
 {% endhighlight %}
 {% endtabs %}
 
-### Create new records while pasting in Maui DataGrid
+### Create new records while pasting in MAUI DataGrid
 
 By default, when pasting clipboard values to SfDataGrid, it changes the values of existing records. The code example below shows how to add the copied records as new rows in SfDataGrid by overriding the `OnPasteToRows` method in the `DataGridCopyPasteController` class:
 
@@ -553,7 +553,7 @@ public class CustomCopyPaste : DataGridCopyPasteController
         : base(dataGrid)
     {
     }
-        
+
     protected override void OnPasteToRows(object clipBoardRows)
     {
         var copiedRecords = clipBoardRows as string[];
@@ -564,16 +564,16 @@ public class CustomCopyPaste : DataGridCopyPasteController
         var viewModel = this.dataGrid.BindingContext as OrderInfoRepository;
         if (viewModel == null)
             return;
-            
+
         // Create new records based on the clipboard content
         for (int i = 0; i < copiedRecords.Length; i++)
         {
             // Create a new instance for the data model
             OrderInfo newEntity = new OrderInfo();
-            
+
             // Parse values from the current clipboard row
             string[] values = Regex.Split(copiedRecords[i], @"\t");
-            
+
             // Apply clipboard values to each column of the new record
             for (int j = 0; j < Math.Min(this.dataGrid.Columns.Count, values.Length); j++)
             {
@@ -587,4 +587,3 @@ public class CustomCopyPaste : DataGridCopyPasteController
 }
 {% endhighlight %}
 {% endtabs %}
-

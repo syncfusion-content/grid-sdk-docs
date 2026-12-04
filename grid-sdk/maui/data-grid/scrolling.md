@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Scrolling in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to use scrolling features in Syncfusion® .NET MAUI Data Grid including horizontal and vertical, programmatic navigation, and customization options.
+title: Scrolling in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to use scrolling features in Syncfusion® .NET MAUI DataGrid including horizontal and vertical, programmatic navigation, and customization options.
 platform: grid-sdk
 control: SfDataGrid
 documentation: UG
@@ -189,7 +189,7 @@ private void ScrollToColumn_Method(object sender, EventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
-## Scrolling Mode
+## Scrolling mode
 
 The `SfDataGrid` allows you to customize three different scrolling modes using the [SfDataGrid.ScrollingMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_ScrollingMode) property. By default, the control scrolls content based on pixel values. The `ScrollingMode` property supports both vertical and horizontal scrolling. The available scrolling modes are:
 
@@ -277,7 +277,7 @@ The `ScrollingMode` has certain limitations that should be considered:
  - The `DataGridScrollingMode.Line` does not support master details view.
  - The `DataGridScrollingMode.Line` will not be worked as expected when row height is customized through [SfDataGrid.QueryRowHeight](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_QueryRowHeight) event and width is customized through [SfDataGrid.ColumnWidthMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_ColumnWidthMode) property.
 
-## Diagonal Scrolling
+## Diagonal scrolling
 
 By default, the `SfDataGrid` allows both vertical and horizontal scrolling simultaneously (diagonal scrolling). By setting [SfDataGrid.AllowDiagonalScrolling](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_AllowDiagonalScrolling) to false, you ensure that scrolling happens in only one direction at a time, either horizontally or vertically.
 
@@ -291,7 +291,7 @@ The following code snippets demonstrate how to disable diagonal scrolling:
 </syncfusion:SfDataGrid>
 {% endhighlight %}
 
-{% highlight C# %}  
+{% highlight C# %}
 using Syncfusion.Maui.DataGrid;
 
 SfDataGrid dataGrid = new SfDataGrid();
@@ -302,7 +302,7 @@ this.Content = dataGrid;
 {% endhighlight %}
 {% endtabs %}
 
-## Scrollbar Visibility
+## Scrollbar visibility
 
 The visibility of the horizontal and vertical scrollbars can be customized using the [SfDataGrid.HorizontalScrollBarVisibility](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_HorizontalScrollBarVisibilityProperty) and [SfDataGrid.VerticalScrollBarVisibility](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_VerticalScrollBarVisibilityProperty) properties. By default, the visibility of both the horizontal and vertical scrollbars is set to `ScrollBarVisibility.Default`.
 
@@ -317,7 +317,7 @@ The following code snippets demonstrate how to hide the vertical and horizontal 
 </syncfusion:SfDataGrid>
 {% endhighlight %}
 
-{% highlight C# %}  
+{% highlight C# %}
 using Syncfusion.Maui.DataGrid;
 
 SfDataGrid dataGrid = new SfDataGrid();
@@ -332,10 +332,10 @@ this.Content = dataGrid;
 > **Note:** These properties do not have any effect when the datagrid has no scrollable content in its respective direction. In such cases, the scroll bar will not be displayed.
 
 
-## Over-Scroll Mode
+## Over-scroll mode
 The `SfDataGrid` supports over-scroll behavior that controls the bounce effect when the user scrolls past the edges of its content. Use the `VerticalOverScrollMode` and `HorizontalOverScrollMode` properties to enable or disable bounce effects independently for each axis. Over-scroll behavior is platform-specific: iOS uses `Bounce` by default, while Android uses `None`.
 
-### Vertical Over-Scroll Mode
+### Vertical over-scroll mode
 
 The [SfDataGrid.VerticalOverScrollMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_VerticalOverScrollMode) property customizes the vertical scrolling behavior in the data grid by controlling the bouncing effect when the user scrolls beyond the grid's boundaries. This property defines whether users experience a smooth, elastic pull effect or a strict stop when reaching the start or end of the scrollable content.
 
@@ -353,7 +353,7 @@ To customize the bouncing effect in the data grid, follow the code example:
 </syncfusion:SfDataGrid>
 {% endhighlight %}
 
-{% highlight C# %}  
+{% highlight C# %}
 using Syncfusion.Maui.DataGrid;
 
 SfDataGrid dataGrid = new SfDataGrid();
@@ -366,7 +366,7 @@ this.Content = dataGrid;
 
 <img alt="Vertical-OverScroll-Mode" src="Images\scrolling\maui-datagrid-verticaloverscrollMode.gif" width="404"/>
 
-### Horizontal Over-Scroll Mode
+### Horizontal over-scroll mode
 
 The [SfDataGrid.HorizontalOverScrollMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_HorizontalOverScrollMode) property customizes the horizontal scrolling behavior of the data grid by controlling the bounce effect when users scroll past the left or right edges of the grid. This setting determines whether the grid provides an elastic over-scroll experience or stops strictly at the content boundary.
 
@@ -384,7 +384,7 @@ To customize the bouncing effect in the data grid, follow the code example:
 </syncfusion:SfDataGrid>
 {% endhighlight %}
 
-{% highlight C# %}  
+{% highlight C# %}
 using Syncfusion.Maui.DataGrid;
 
 SfDataGrid dataGrid = new SfDataGrid();
@@ -397,7 +397,7 @@ this.Content = dataGrid;
 
 <img alt="Horizontal-OverScroll-Mode" src="Images\scrolling\maui-datagrid-Horizontal-overscroll-Mode.gif" width="404"/>
 
-## Identifying Scroll State Changes
+## Identifying scroll state changes
 
 The `SfDataGrid` raises the [ScrollStateChanged](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html?tabs=tabid-1#Syncfusion_Maui_DataGrid_SfDataGrid_ScrollStateChanged) event whenever its scrolling state is changed. This event is useful for monitoring user interactions and triggering actions based on scroll behavior.
 
@@ -415,7 +415,7 @@ The following current states are indicated by the [ScrollState](https://help.syn
                        ScrollStateChanged="dataGrid_ScrollStateChanged">
 </syncfusion:SfDataGrid>
 {% endhighlight %}
-{% highlight C# %}  
+{% highlight C# %}
 using Syncfusion.Maui.DataGrid;
 
 private void dataGrid_ScrollStateChanged(object sender, DataGridScrollStateChangedEventArgs e)

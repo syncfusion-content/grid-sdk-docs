@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Filtering in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to filter data in Syncfusion® .NET MAUI Data Grid, including built-in filtering options, custom filters, and filter customization.
+title: Filtering in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to filter data in Syncfusion® .NET MAUI DataGrid, including built-in filtering options, custom filters, and filter customization.
 platform: grid-sdk
 control: SfDataGrid
 documentation: UG
@@ -17,11 +17,11 @@ To get started quickly with filtering in [.NET MAUI DataGrid](https://www.syncfu
 
 <style>#MAUIDataGridVideoTutorial{width : 90% !important; height: 400px !important }</style> <iframe id='MAUIDataGridVideoTutorial' src='https://www.youtube.com/embed/KpN28Mi0Qn0'></iframe>
 
-## Programmatic Filtering
+## Programmatic filtering
 
 Programmatic filtering allows you to apply custom filter predicates directly through code. This approach is useful when you need dynamic filtering logic or want to filter based on complex conditions not available in the UI.
 
-### View Filtering
+### View filtering
 
 The `SfDataGrid` supports filtering records by setting the [SfDataGrid.View.Filter](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Data.ICollectionViewAdv.html#Syncfusion_Maui_Data_ICollectionViewAdv_Filter) property to a filter predicate.
 
@@ -54,10 +54,10 @@ public bool FilterRecords(object record)
 {% endtabs %}
 
 **Important:** View filtering is not supported when [ItemsSource](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_ItemsSource) is [DataTable](https://learn.microsoft.com/en-us/dotnet/api/system.data.datatable?view=net-6.0). Use UI filtering instead or convert your DataTable to an IEnumerable collection of data objects.
- 
+
 ### Custom condition-based filtering
 
-### Condition-Based Filtering
+### Condition-based filtering
 
 In addition to simple predicates, you can implement condition-based filtering where records are filtered based on user-defined logic. For example, records can be filtered to include specific values (Contains, Equals) or exclude values (Does Not Equal). Custom condition-based filtering can be applied to all columns or to individual columns.
 
@@ -173,7 +173,7 @@ The following code example illustrates how to create a [Picker](https://learn.mi
             <x:String>All Columns</x:String>
         </Picker.SelectedItem>
     </Picker>
-    <Picker 
+    <Picker
         x:Name="conditions"
         Grid.Column="1">
         <Picker.Items>
@@ -188,7 +188,7 @@ The following code example illustrates how to create a [Picker](https://learn.mi
 {% endhighlight %}
 {% endtabs %}
 
-### Clearing Filters
+### Clearing filters
 
 To remove all applied filters and show the complete dataset:
 
@@ -204,7 +204,7 @@ private void ClearFilter(object sender, EventArgs e)
 
 > **Note:** Filters are applied before sorting and grouping operations. When you clear a filter, the view is refreshed and sorting/grouping will be reapplied to the full dataset.
 
-## UI Filtering
+## UI filtering
 
 UI filtering provides interactive, user-friendly filtering through column header menu options. The SfDataGrid offers two built-in filter UIs: a checkbox-based filter similar to Excel, and an advanced filter with multiple condition types.
 
@@ -213,7 +213,7 @@ Enable UI filtering by setting the [SfDataGrid.AllowFiltering](https://help.sync
 {% tabs %}
 {% highlight XAML %}
 <syncfusion:SfDataGrid x:Name="dataGrid"
-                       ItemsSource="{Binding OrderInfoCollection}" 
+                       ItemsSource="{Binding OrderInfoCollection}"
                        AllowFiltering="True"/>
 {% endhighlight %}
 {% highlight c# %}
@@ -236,7 +236,7 @@ dataGrid.Columns["OrderID"].AllowFiltering = true;
 {% endhighlight %}
 {% endtabs %}
 
-### Built-in Filter UI Types
+### Built-in filter UI types
 
 The SfDataGrid filter UI provides two distinct interfaces:
 
@@ -254,7 +254,7 @@ The following image shows the advanced filter popup menu on the desktop platform
 
 <img alt="Advanced filtering UI" src="Images/filtering/maui-datagrid-filtering-advanced-filtering.png" width="500"/>
 
-### Checkbox Filtering
+### Checkbox filtering
 
 Checkbox filtering displays an Excel-like popup with a list of unique values and a search field. Only items that are checked will be visible in the DataGrid; unchecked items are filtered out.
 
@@ -262,7 +262,7 @@ The checkbox filter popup menu with a few selected values in the checkbox list v
 
 <img alt="Checkbox filtering with selected values" src="Images/filtering/maui-datagrid-filtering-checkbox-filtering-with-selectedvalues.png"  width="500"/>
 
-### Advanced Filtering
+### Advanced filtering
 
 The advanced filter UI provides multiple condition options for precise data filtering. Filter options are automatically determined based on the column's data type (text, numeric, or date).
 
@@ -290,11 +290,11 @@ The advanced filter UI provides multiple condition options for precise data filt
 </tr>
 </table>
 
-#### Case-Sensitive Filtering
+#### Case-sensitive filtering
 
 By default, text filtering is case-insensitive (with [IsCaseSensitive](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Data.FilterPredicate.html#Syncfusion_Maui_Data_FilterPredicate_IsCaseSensitive) set to `false`). In the advanced text filter UI, use the case-sensitive toggle icon to enable case-sensitive comparisons when needed. This option is available only for text-based filters.
 
-## Filter Events
+## Filter events
 
 SfDataGrid provides the following events for responding to filter operations:
 
@@ -305,7 +305,7 @@ The [FilterChanging](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGri
 {% tabs %}
 {% highlight XAML %}
 <syncfusion:SfDataGrid x:Name="dataGrid"
-                       ItemsSource="{Binding OrderInfoCollection}" 
+                       ItemsSource="{Binding OrderInfoCollection}"
                        AllowFiltering="True"
                        FilterChanging="dataGrid_FilterChanging"/>
 {% endhighlight %}
@@ -330,7 +330,7 @@ The [FilterChanged](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid
 {% tabs %}
 {% highlight XAML %}
 <syncfusion:SfDataGrid x:Name="dataGrid"
-                       ItemsSource="{Binding OrderInfoCollection}" 
+                       ItemsSource="{Binding OrderInfoCollection}"
                        AllowFiltering="True"
                        FilterChanged="dataGrid_FilterChanged"/>
 {% endhighlight %}
@@ -354,7 +354,7 @@ When the filter list items in filter view are being populated, the [FilterItemsP
 {% tabs %}
 {% highlight XAML %}
 <syncfusion:SfDataGrid x:Name="dataGrid"
-                       ItemsSource="{Binding OrderInfoCollection}" 
+                       ItemsSource="{Binding OrderInfoCollection}"
                        AllowFiltering="True"
                        FilterItemsPopulating="dataGrid_FilterItemsPopulating"/>
 {% endhighlight %}
@@ -377,7 +377,7 @@ private void dataGrid_FilterItemsPopulating(object sender, Syncfusion.Maui.DataG
 {% tabs %}
 {% highlight XAML %}
 <syncfusion:SfDataGrid x:Name="dataGrid"
-                       ItemsSource="{Binding OrderInfoCollection}" 
+                       ItemsSource="{Binding OrderInfoCollection}"
                        AllowFiltering="True"
                        FilterItemsPopulated="dataGrid_FilterItemsPopulated"/>
 {% endhighlight %}
@@ -394,7 +394,7 @@ private void dataGrid_FilterItemsPopulated(object sender, DataGridFilterItemsPop
 {% endhighlight %}
 {% endtabs %}
 
-## Configuring Filter UI Display Modes
+## Configuring filter UI display modes
 
 Use the [DataGridFilterView.FilterMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridFilterView.html#Syncfusion_Maui_DataGrid_DataGridFilterView_FilterMode) property to control which filter UI types are available to users.
 
@@ -404,7 +404,7 @@ Use the [DataGridFilterView.FilterMode](https://help.syncfusion.com/cr/maui/Sync
 2. **AdvancedFilter** — Displays only the advanced filter interface.
 3. **Both** — Displays both interfaces with a button to switch between them (default).
 
-### Setting Filter UI for the Entire DataGrid
+### Setting filter UI for the entire DataGrid
 
 To apply a filter mode to all columns, set the [SfDataGrid.FilterPopupStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_FilterPopupStyle) with the desired FilterMode:
 
@@ -418,7 +418,7 @@ To apply a filter mode to all columns, set the [SfDataGrid.FilterPopupStyle](htt
 </ContentPage.Resources>
 
 <syncfusion:SfDataGrid x:Name="dataGrid"
-                       ItemsSource="{Binding OrderInfoCollection}" 
+                       ItemsSource="{Binding OrderInfoCollection}"
                        AllowFiltering="True"
                        FilterPopupStyle="{StaticResource filterViewStyle}"/>
 {% endhighlight %}
@@ -436,7 +436,7 @@ dataGrid.FilterPopupStyle = styles;
 
 <img alt="Filter mode as advanced filter" src="Images/filtering/maui-datagrid-filtering-filterMode-advanced.png" width="500"/>
 
-### Setting Filter UI for Individual Columns
+### Setting filter UI for individual columns
 
 To apply a different filter mode to a specific column, use [DataGridColumn.FilterPopupStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridColumn.html#Syncfusion_Maui_DataGrid_DataGridColumn_FilterPopupStyle):
 
@@ -462,7 +462,7 @@ dataGrid.Columns["OrderID"].FilterPopupStyle = styles;
 
 <img alt="Filter mode as checkbox filter" src="Images/filtering/maui-datagrid-filtering-filter-mode-checkbox.png" width="500"/>
 
-## Filter Type Configuration
+## Filter type configuration
 
 The [FilterBehavior](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridColumn.html#Syncfusion_Maui_DataGrid_DataGridColumn_FilterBehavior) property determines which filter type options appear in the advanced filter UI.
 
@@ -480,7 +480,7 @@ dataGrid.Columns["OrderID"].FilterBehavior = FilterBehavior.StringTyped;
 {% endhighlight %}
 {% endtabs %}
 
-## Performance Optimization
+## Performance optimization
 
 For large datasets, improve filter popup loading performance by setting `FilterMode` to `AdvancedFilter` and [CanGenerateUniqueItems](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridFilterView.html#Syncfusion_Maui_DataGrid_DataGridFilterView_CanGenerateUniqueItems) to `false`. This replaces the combobox with a text entry field, allowing users to type filter values directly without generating a list of unique items.
 
@@ -496,14 +496,14 @@ For large datasets, improve filter popup loading performance by setting `FilterM
 </ContentPage.Resources>
 
 <syncfusion:SfDataGrid x:Name="dataGrid"
-                       ItemsSource="{Binding OrderInfoCollection}" 
+                       ItemsSource="{Binding OrderInfoCollection}"
                        AllowFiltering="True"
                        FilterPopupStyle="{StaticResource filterViewStyle}"/>
 {% endhighlight %}
 {% highlight c# %}
 Style style = new Style(typeof(DataGridFilterView))
 {
-    Setters = 
+    Setters =
     {
         new Setter() {Property = DataGridFilterView.FilterModeProperty, Value = DataGridFilterMode.AdvancedFilter},
         new Setter() {Property = DataGridFilterView.CanGenerateUniqueItemsProperty, Value = false}
@@ -520,7 +520,7 @@ dataGrid.FilterPopupStyle = style;
 
 <img alt="loading performance in advanced filter" src="Images/filtering/maui-datagrid-filtering-canGenerateUniqueItems-false.png" width="500"/>
 
-## Filtering Null Values
+## Filtering null values
 
 By default, [AllowBlankFilters](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridColumn.html#Syncfusion_Maui_DataGrid_DataGridColumn_AllowBlankFilters) is set to `true`, which includes null/empty values in the filter list. This property controls only the UI display; it does not affect the filtering logic itself.
 
@@ -547,7 +547,7 @@ Advanced Filter with `AllowBlankFilters` as `True`
 
 <img alt="Blank filtering in advanced filtering" src="Images/filtering/maui-datagrid-null-filtering-advanced.png" width="500"/>
 
-## Instant Filtering
+## Instant filtering
 
 By default, filter changes are applied when the user clicks the OK button. To update filters immediately as selections change, set [ImmediateUpdateColumnFilter](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridColumn.html#Syncfusion_Maui_DataGrid_DataGridColumn_ImmediateUpdateColumnFilter) to `true`. When enabled, a "Done" button replaces the OK and Cancel buttons to close the filter popup.
 
@@ -568,9 +568,9 @@ Advanced Filter with `ImmediateUpdateColumnFilter` as `True`
 
 <img alt="Instant filtering in advanced filtering" src="Images/filtering/maui-datagrid-instant-filtering-advanced.png" width="500"/>
 
-## Customizing Filter Popup Options
+## Customizing filter popup options
 
-### Controlling Sort Option Visibility
+### Controlling sort option visibility
 
 Sort options in the filter popup are enabled only when [SortingMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_SortingMode) is set to `Single` or `Multiple`. When sorting is disabled, sort icons appear grayed out. To hide sort options completely, set [SortOptionsVisibility](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridFilterView.html#Syncfusion_Maui_DataGrid_DataGridFilterView_SortOptionsVisibility) to `false` in the `FilterPopupStyle`:
 
@@ -583,7 +583,7 @@ Sort options in the filter popup are enabled only when [SortingMode](https://hel
 </ContentPage.Resources>
 
 <syncfusion:SfDataGrid x:Name="dataGrid"
-                       ItemsSource="{Binding OrderInfoCollection}" 
+                       ItemsSource="{Binding OrderInfoCollection}"
                        AllowFiltering="True"
                        FilterPopupStyle="{StaticResource filterViewStyle}"/>
 {% endhighlight %}
@@ -602,7 +602,7 @@ dataGrid.FilterPopupStyle = styles;
 
 <img alt="sort options visibility" src="Images/filtering/maui-datagrid-filtering-sort-options-visibility.png" width="500"/>
 
-### Customizing Sort Option Text
+### Customizing sort option text
 
 Customize the text displayed for sort options using [AscendingSortString](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridFilterView.html#Syncfusion_Maui_DataGrid_DataGridFilterView_AscendingSortString) and [DescendingSortString](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridFilterView.html#Syncfusion_Maui_DataGrid_DataGridFilterView_DescendingSortString):
 
@@ -623,7 +623,7 @@ private void dataGrid_FilterItemsPopulating(object sender, Syncfusion.Maui.DataG
 
 <img src="Images/filtering/maui-datagrid-filtering-sorting-text.png" width="500" alt="customize the sorting text">
 
-### Customizing Filter Popup Size
+### Customizing filter popup size
 
 Use [FilterPopupHeight](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridFilterView.html#Syncfusion_Maui_DataGrid_DataGridFilterView_FilterPopupHeight) and [FilterPopupWidth](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridFilterView.html#Syncfusion_Maui_DataGrid_DataGridFilterView_FilterPopupWidth) properties in a DataGridFilterView style to control the popup dimensions:
 
@@ -637,7 +637,7 @@ Use [FilterPopupHeight](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Data
 </ContentPage.Resources>
 
 <syncfusion:SfDataGrid x:Name="dataGrid"
-                       ItemsSource="{Binding OrderInfoCollection}" 
+                       ItemsSource="{Binding OrderInfoCollection}"
                        AllowFiltering="True"
                        FilterPopupStyle="{StaticResource filterViewStyle}"/>
 {% endhighlight %}
@@ -661,9 +661,9 @@ dataGrid.FilterPopupStyle = style;
 
 <img src="Images/filtering/maui-datagrid-filtering-filterPopupSize.png" width="500" alt="Customize filter popup size">
 
-## Customizing Filter Icons
+## Customizing filter icons
 
-### Changing Filter Icon Color
+### Changing filter icon color
 
 Customize the filter icon color using [DataGridStyle.FilterIconColor](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridStyle.html#Syncfusion_Maui_DataGrid_DataGridStyle_FilterIconColor):
 
@@ -688,7 +688,7 @@ dataGrid.DefaultStyle.FilterIconColor = Colors.DarkBlue;
 
 <img src="Images/filtering/maui-datagrid-filtering-filterIconColor.png" width="500" alt="Filter icon color">
 
-### Replacing Filter Icon with Custom Template
+### Replacing filter icon with custom template
 
 Use [SfDataGrid.FilterIconTemplate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_FilterIconTemplate) to replace the default filter icon with a custom view in the column header:
 
@@ -721,7 +721,7 @@ dataGrid.FilterIconTemplate = filterIconTemplate;
 
 <img src="Images/filtering/maui-datagrid-filtering-filterTemplate.png" width="500" alt="Filter icon template">
 
-### Using Template Selector for Multiple Filter Icon Styles
+### Using template selector for multiple filter icon styles
 
 Use a `DataTemplateSelector` with `FilterIconTemplate` to display different icons for different columns:
 
@@ -780,7 +780,7 @@ public class FilterIconTemplateSelector : DataTemplateSelector
 
 <img src="Images/filtering/maui-datagrid-filtering-filterTemplate-selector.png" width="500" alt="Filter icon template selector">
 
-## Customizing Filter Popup Appearance
+## Customizing filter popup appearance
 
 The `SfDataGrid` provides comprehensive appearance customization for filter popups through the `DataGridStyle`. Customize colors, backgrounds, icons, and button styles in both checkbox and advanced filter modes by assigning a `DataGridStyle` instance to `SfDataGrid.DefaultStyle`:
 
@@ -820,7 +820,7 @@ The following images show the checkbox and advanced filter popups with applied c
 
 <img src="Images/filtering/maui-datagrid-filtering-popup-customization-advancedFilter.png" width="500" alt="Advanced filter popup customization"/>
 
-### Appearance Customization Properties
+### Appearance customization properties
 
 The following `DataGridStyle` properties control the visual appearance of filter popups:
 

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Stacked Headers in .NET MAUI Tree Grid | Syncfusion®
-description: Learn how to create and customize stacked headers in Syncfusion® .NET MAUI Tree Grid to group related columns under common header categories.
+title: Stacked headers in .NET MAUI TreeGrid | Syncfusion®
+description: Learn how to create and customize stacked headers in Syncfusion® .NET MAUI TreeGrid to group related columns under common header categories.
 platform: MAUI
 control: SfTreeGrid
 documentation: ug
@@ -9,9 +9,9 @@ appliesto: UI Component Suite
 keywords : maui tree grid, maui treegrid, maui grid, grid maui, .net maui treegrid, .net maui tree grid, stacked header, maui treegrid stacked header, stacked column, multilevel header
 ---
 
-# Stacked Headers in .NET MAUI Tree Grid
+# Stacked headers in .NET MAUI TreeGrid
 
-The [.NET MAUI Tree Grid](https://www.syncfusion.com/maui-controls/maui-treegrid) supports displaying additional unbound, multiple or multilevel header rows known as [StackedHeaderRows]() that span across multiple TreeGrid columns. These headers can be used to group one or more related columns under a common category, providing better visual organization for complex hierarchical data.
+The [.NET MAUI TreeGrid](https://www.syncfusion.com/maui-controls/maui-treegrid) supports displaying additional unbound, multiple or multilevel header rows known as [StackedHeaderRows]() that span across multiple TreeGrid columns. These headers can be used to group one or more related columns under a common category, providing better visual organization for complex hierarchical data.
 
 Each [TreeGridStackedHeaderRow]() contains a collection of stacked columns through its [Columns]() property. The [TreeGridStackedColumn.ColumnMappingNames]() property specifies the comma-separated column mapping names that are grouped under the stacked header. The [TreeGridStackedColumn.MappingName]() property uniquely identifies the stacked column, while the [TreeGridStackedColumn.Text]() property defines the text displayed in the stacked header cell.
 
@@ -437,9 +437,9 @@ this.Content = treeGrid;
 {% endtabs %}
 
 ### Customizing appearance using implicit styles
- 
+
 You can customize the appearance of stacked header cells by defining an implicit [Style](https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.style) that targets the [TreeGridStackedHeaderCell]().
- 
+
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
 <ContentPage.Resources>
@@ -485,11 +485,11 @@ You can customize the appearance of stacked header cells by defining an implicit
 {% endtabs %}
 
 <img alt="TreeGrid StackedHeader with Implicit Styling" src="Images/stacked-headers/stackedheader-with-implicitstyling.png" width="424"/>
- 
+
 ### Conditional styling
- 
+
 The `SfTreeGrid` allows you to conditionally customize the appearance of stacked header cells based on their values.
- 
+
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -711,4 +711,3 @@ this.Content = treeGrid;
 {% endtabs %}
 
 <img alt="TreeGrid StackedHeader with Template" src="Images/stacked-headers/stackedheader-with-template.png" width="424"/>
-

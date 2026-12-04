@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Load More in .NET MAUI Data Grid | Syncfusion®
-description: Learn Load more command in MAUI Data Grid using Syncfusion controls. It supports data operations, UI customization, and enterprise features.
+title: Load more in .NET MAUI DataGrid | Syncfusion®
+description: Learn Load more command in MAUI DataGrid using Syncfusion controls. It supports data operations, UI customization, and enterprise features.
 platform: grid-sdk
 control: SfDataGrid
 documentation: UG
@@ -9,7 +9,7 @@ keywords : maui datagrid, maui grid, grid maui, maui gridview, grid in maui, .ne
 appliesto: UI Component Suite, Grid SDK
 ---
 
-# Load More in MAUI DataGrid (SfDataGrid)
+# Load more in MAUI DataGrid (SfDataGrid)
 
 To enable load more functionality in SfDataGrid, set the [SfDataGrid.AllowLoadMore](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_AllowLoadMore) property to `true` and specify a [SfDataGrid.LoadMoreOption](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_LoadMoreOption). When enabled, an interactive load more button appears when the user scrolls to the end of the list. Users can tap this button (or the grid automatically loads more data, depending on the option) to load additional items from your data source.
 
@@ -56,7 +56,7 @@ public partial class MainPage : ContentPage
 
 You can download the complete project from [GitHub](https://github.com/SyncfusionExamples/Load-More-.net-maui-datagrid/tree/master).
 
-## Load More Option
+## Load more option
 
 The `SfDataGrid.LoadMoreOption` property determines when the load more action is triggered. The default option is **Manual**.
 
@@ -357,7 +357,7 @@ public class CustomLoadMoreView : DataGridLoadMoreView
         this.Children.Add(loadMoreView);
         gestureRecognizer.Tapped += loadMoreView_Tapped;
     }
-    
+
     void loadMoreView_Tapped(object? sender, EventArgs e)
     {
         if (this.LoadMoreCommand != null)

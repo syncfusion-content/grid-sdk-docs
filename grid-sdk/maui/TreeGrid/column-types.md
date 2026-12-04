@@ -1,14 +1,14 @@
 ---
 layout: post
-title: Column Types in .NET MAUI Tree Grid | Syncfusion®
-description: Learn all about column types in Syncfusion® .NET MAUI Tree Grid, including supported column types, customization options, and usage examples.
+title: Column types in .NET MAUI TreeGrid | Syncfusion®
+description: Learn all about column types in Syncfusion® .NET MAUI TreeGrid, including supported column types, customization options, and usage examples.
 platform: MAUI
 control: SfTreeGrid
 documentation: UG
 keywords : maui tree grid, maui treegrid, tree grid maui, maui gridview, grid in maui, .net maui treegrid, .net maui tree grid, .net grid maui, .net maui column types, maui column types
 ---
 
-# Column Types in .NET MAUI Tree Grid
+# Column types in .NET MAUI TreeGrid
 
 The [.NET MAUI SfTreeGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.SfTreeGrid.html) supports a variety of column types, each designed to handle specific data formats and presentation requirements. By leveraging the appropriate column type, you can effectively display hierarchical data based on your application's needs.
 
@@ -85,18 +85,18 @@ To transform or format the displayed data, use value converters attached to the 
     <ResourceDictionary>
         <local:DisplayBindingConverter x:Key="displayBindingConverter" />
     </ResourceDictionary>
-</ContentPage.Resources> 
+</ContentPage.Resources>
 
 <syncfusion:SfTreeGrid x:Name="treeGrid"
                        ItemsSource="{Binding EmployeeCollection}"
                        ChildPropertyName="Children">
 
     <syncfusion:SfTreeGrid.Columns>
-        <syncfusion:TreeGridTextColumn MappingName="EmployeeID" 
-                                       DisplayBinding="{Binding EmployeeID, 
+        <syncfusion:TreeGridTextColumn MappingName="EmployeeID"
+                                       DisplayBinding="{Binding EmployeeID,
                                        Converter={StaticResource displayBindingConverter}}" />
     </syncfusion:SfTreeGrid.Columns>
-</syncfusion:SfTreeGrid> 
+</syncfusion:SfTreeGrid>
 {% endhighlight %}
 {% endtabs %}
 
@@ -121,7 +121,7 @@ public class DisplayBindingConverter : IValueConverter
 {% endhighlight %}
 {% endtabs %}
 
-### Width, Text alignment and Padding
+### Width, text alignment and padding
 
 #### Setting manual column width
 
@@ -188,7 +188,7 @@ employeeID.HeaderPadding = new Thickness(10, 0, 0, 0);
 {% endhighlight %}
 {% endtabs %}
 
-### Header Customization
+### Header customization
 #### HeaderText
 
 To customize the display content of the header cell, use the [TreeGridColumn.HeaderText](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.TreeGridColumn.html#Syncfusion_Maui_TreeGrid_TreeGridColumn_HeaderText) property. It specifies the text displayed in the column header. If the header text is not defined, the `TreeGridColumn.MappingName` will be assigned to the header text and displayed as the column header.
@@ -215,7 +215,7 @@ Based on the requirement, the header cell can be customized using the [TreeGridC
 {% endhighlight %}
 {% endtabs %}
 
-### Hiding a column 
+### Hiding a column
 
 To hide a particular column, use the `TreeGridColumn.Visible` property. The default value is `True`.
 
@@ -232,7 +232,7 @@ N> Set the [Visible](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGri
         <syncfusion:TreeGridTextColumn MappingName="EmployeeName" />
         <syncfusion:TreeGridTextColumn MappingName="Department" Visible="false" />
     </syncfusion:SfTreeGrid.Columns >
-</syncfusion:SfTreeGrid>     
+</syncfusion:SfTreeGrid>
 {% endhighlight %}
 
 {% highlight c# tabtitle="MainPage.xaml.cs" %}
@@ -312,8 +312,8 @@ You can customize the format of a particular column using a converter.
                        ItemsSource="{Binding EmployeeCollection}"
                        ChildPropertyName="Children">
     <syncfusion:SfTreeGrid.Columns>
-        <syncfusion:TreeGridTextColumn MappingName="Salary" 
-                                       DisplayBinding="{Binding Salary, 
+        <syncfusion:TreeGridTextColumn MappingName="Salary"
+                                       DisplayBinding="{Binding Salary,
                                        Converter={StaticResource salaryConverter}}" />
     </syncfusion:SfTreeGrid.Columns >
 </syncfusion:SfTreeGrid>
@@ -374,7 +374,7 @@ For auto-generated columns, this is achievable by handling the `SfTreeGrid.AutoG
 {% highlight xaml tabtitle="MainPage.xaml" %}
 <syncfusion:SfTreeGrid x:Name="treeGrid"
                        ItemsSource="{Binding EmployeeCollection}"
-                       ChildPropertyName="Children"                       
+                       ChildPropertyName="Children"
                        AutoGeneratingColumn="treeGrid_AutoGeneratingColumn"/>
 {% endhighlight %}
 
@@ -401,7 +401,7 @@ The [TreeGridTextColumn](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Tre
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
-<syncfusion:SfTreeGrid x:Name="treeGrid" 
+<syncfusion:SfTreeGrid x:Name="treeGrid"
                        ItemsSource="{Binding EmployeeCollection}"
                        ChildPropertyName="Children">
     <syncfusion:SfTreeGrid.Columns>
@@ -417,7 +417,7 @@ The [TreeGridNumericColumn](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
-<syncfusion:SfTreeGrid x:Name="treeGrid" 
+<syncfusion:SfTreeGrid x:Name="treeGrid"
                        ItemsSource="{Binding EmployeeCollection}"
                        ChildPropertyName="Children">
     <syncfusion:SfTreeGrid.Columns>
@@ -427,7 +427,7 @@ The [TreeGridNumericColumn](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.
 {% endhighlight %}
 {% endtabs %}
 
-### Formatting Numeric Values
+### Formatting numeric values
 
 Apply custom number formats to control how numeric values appear. The `Format` property accepts standard .NET numeric format strings:
 
@@ -449,7 +449,7 @@ The [TreeGridDateColumn](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Tre
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
-<syncfusion:SfTreeGrid x:Name="treeGrid" 
+<syncfusion:SfTreeGrid x:Name="treeGrid"
                        ItemsSource="{Binding EmployeeCollection}"
                        ChildPropertyName="Children">
     <syncfusion:SfTreeGrid.Columns>
@@ -459,13 +459,13 @@ The [TreeGridDateColumn](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Tre
 {% endhighlight %}
 {% endtabs %}
 
-### Formatting Date Values
+### Formatting date values
 
 Control how dates render using the `Format` property with .NET date format patterns:
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
-<syncfusion:SfTreeGrid x:Name="treeGrid" 
+<syncfusion:SfTreeGrid x:Name="treeGrid"
                        ItemsSource="{Binding EmployeeCollection}"
                        ChildPropertyName="Children">
     <syncfusion:SfTreeGrid.Columns>
@@ -481,7 +481,7 @@ The [TreeGridCheckBoxColumn](https://help.syncfusion.com/cr/maui/Syncfusion.Maui
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
-<syncfusion:SfTreeGrid x:Name="treeGrid" 
+<syncfusion:SfTreeGrid x:Name="treeGrid"
                        ItemsSource="{Binding EmployeeCollection}"
                        ChildPropertyName="Children">
     <syncfusion:SfTreeGrid.Columns>
@@ -499,7 +499,7 @@ The [TreeGridTemplateColumn](https://help.syncfusion.com/cr/maui/Syncfusion.Maui
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
-<syncfusion:SfTreeGrid x:Name="treeGrid" 
+<syncfusion:SfTreeGrid x:Name="treeGrid"
                        ItemsSource="{Binding EmployeeCollection}"
                        ChildPropertyName="Children">
     <syncfusion:SfTreeGrid.Columns>
@@ -507,10 +507,10 @@ The [TreeGridTemplateColumn](https://help.syncfusion.com/cr/maui/Syncfusion.Maui
             <syncfusion:TreeGridTemplateColumn.CellTemplate>
                 <DataTemplate>
                     <Grid Padding="5" ColumnDefinitions="*,*" ColumnSpacing="10">
-                        <Label Text="{Binding EmployeeName}" 
+                        <Label Text="{Binding EmployeeName}"
                                VerticalOptions="Center"
                                FontAttributes="Bold"/>
-                        <Label Text="{Binding Department}" 
+                        <Label Text="{Binding Department}"
                                Grid.Column="1"
                                VerticalOptions="Center"
                                TextColor="Gray"/>
@@ -533,7 +533,7 @@ You can load any view to the cells through the `CellTemplate` by assigning the `
     <ResourceDictionary>
         <DataTemplate x:Key="lowTemplate">
             <Grid Padding="5" Background="#5BC0EB">
-                <Label Text="{Binding Salary}" 
+                <Label Text="{Binding Salary}"
                        HorizontalTextAlignment="Center"
                        VerticalTextAlignment="Center"
                        TextColor="White"
@@ -542,7 +542,7 @@ You can load any view to the cells through the `CellTemplate` by assigning the `
         </DataTemplate>
         <DataTemplate x:Key="averageTemplate">
             <Grid Padding="5" Background="#FF8FAB">
-                <Label Text="{Binding Salary}" 
+                <Label Text="{Binding Salary}"
                        HorizontalTextAlignment="Center"
                        VerticalTextAlignment="Center"
                        TextColor="White"
@@ -551,7 +551,7 @@ You can load any view to the cells through the `CellTemplate` by assigning the `
         </DataTemplate>
         <DataTemplate x:Key="highTemplate">
             <Grid Padding="5" Background="#7BD389">
-                <Label Text="{Binding Salary}" 
+                <Label Text="{Binding Salary}"
                        HorizontalTextAlignment="Center"
                        VerticalTextAlignment="Center"
                        TextColor="White"

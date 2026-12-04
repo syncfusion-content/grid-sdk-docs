@@ -1,13 +1,13 @@
 ---
 layout: post
-title: Properties in .NET MAUI Smart Data Grid | Syncfusion®
+title: Properties in .NET MAUI Smart DataGrid | Syncfusion®
 description: Reference for properties, methods, and events of the Syncfusion® .NET MAUI SmartDataGrid, including AI assist, views, toolbar, and commands.
 platform: maui
 control: SfSmartDataGrid
 documentation: ug
 ---
 
-# API Reference for .NET MAUI SmartDataGrid
+# API reference for .NET MAUI SmartDataGrid
 
 ## Properties
 
@@ -45,7 +45,7 @@ documentation: ug
 	<tr valign="top">
 		<td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.SmartDataGrid.SfSmartDataGrid.html#Syncfusion_Maui_SmartDataGrid_SfSmartDataGrid_ToolbarTemplate" aria-label="View ToolbarTemplate property in API reference">ToolbarTemplate</a></td>
 		<td><a href="https://learn.microsoft.com/en-us/dotnet/api/microsoft.maui.controls.datatemplate" aria-label="View DataTemplate type in API reference">DataTemplate</a></td>
-		<td>Defines a custom template for the toolbar shown above the smart data grid.</td>
+		<td>Defines a custom template for the toolbar shown above the Smart DataGrid.</td>
 	</tr>
     <tr valign="top">
         <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_AddNewRowController" aria-label="View AddNewRowController property in API reference">AddNewRowController</a></td>
@@ -541,7 +541,7 @@ documentation: ug
         <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_GroupSummaryRows" aria-label="View GroupSummaryRows property in API reference">GroupSummaryRows</a></td>
         <td><a href="https://learn.microsoft.com/en-us/dotnet/api/system.collections.objectmodel.observablecollection-1?view=net-10.0" aria-label="View object type in API reference">ObservableCollection&lt;<a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridSummaryRow.html" aria-label="View object type in API reference">DataGridSummaryRow&gt;</a></a></td>
         <td>Represents a class that defines the summary information of summary row.</td>
-    </tr> 
+    </tr>
 <tr valign="top">
         <td><a href="https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_GroupSummaryTemplate" aria-label="View GroupSummaryTemplate property in API reference">GroupSummaryTemplate</a></td>
         <td><a href="https://learn.microsoft.com/dotnet/api/microsoft.maui.controls.datatemplate" aria-label="View DataTemplate type in API reference">DataTemplate</a></td>

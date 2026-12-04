@@ -1,8 +1,8 @@
 ---
 layout: post
-title: Getting Started with .NET MAUI DataGrid control | Syncfusion
+title: Getting started with .NET MAUI DataGrid control | Syncfusion
 canonical_url: "https://www.syncfusion.com/maui-controls/maui-datagrid"
-description: Learn how to get started with the Syncfusion® .NET MAUI Data Grid control. Explore setup, features, examples, and customization options
+description: Learn how to get started with the Syncfusion® .NET MAUI DataGrid control. Explore setup, features, examples, and customization options
 platform: grid-sdk
 control: SfDataGrid
 documentation: ug
@@ -10,7 +10,7 @@ keywords : maui datagrid, maui grid, grid maui, maui gridview, grid in maui, .ne
 appliesto: UI Component Suite, Grid SDK
 ---
 
-# Getting Started with .NET MAUI DataGrid
+# Getting started with .NET MAUI DataGrid
 
 This section provides a quick overview for working with the [SfDataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html) for .NET MAUI.  Follow the steps below to add a basic DataGrid to your project.
 
@@ -28,13 +28,13 @@ Before proceeding, ensure the following are set up:
 1. Install [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) or later.
 2. Set up a .NET MAUI environment with Visual Studio 2022 v17.12 or later.
 
-## Step 1: Create a new .NET MAUI project
+## Step 1: create a new .NET MAUI project
 
 1. Go to **File > New > Project** and choose the **.NET MAUI App** template.
 2. Name the project and choose a location. Then, click **Next.**
 3. Select the .NET framework version and click **Create.**
 
-## Step 2: Install the Syncfusion<sup>®</sup> MAUI DataGrid NuGet package
+## Step 2: install the Syncfusion<sup>®</sup> MAUI DataGrid NuGet package
 
 1.  In **Solution Explorer**, right-click the project and choose **Manage NuGet Packages**.
 2.  Search for [Syncfusion.Maui.DataGrid](https://www.nuget.org/packages/Syncfusion.Maui.DataGrid/) and install the latest version.
@@ -52,14 +52,14 @@ Before proceeding, ensure the following are set up:
 2. Set up a .NET MAUI environment with Visual Studio Code.
 3. Ensure that the .NET MAUI workloads are installed and configured as described [here](https://learn.microsoft.com/en-us/dotnet/maui/get-started/installation?view=net-maui-9.0&tabs=visual-studio-code).
 
-## Step 1: Create a new .NET MAUI project
+## Step 1: create a new .NET MAUI project
 
 1. Open the command palette by pressing `Ctrl+Shift+P` and type **.NET:New Project** and enter.
 2. Choose the **.NET MAUI App** template.
 3. Select the project location, type the project name and press **Enter.**
 4. Then choose **Create project.**
 
-## Step 2: Install the Syncfusion<sup>®</sup> MAUI DataGrid NuGet package
+## Step 2: install the Syncfusion<sup>®</sup> MAUI DataGrid NuGet package
 
 1. Press <kbd>Ctrl</kbd> + <kbd>`</kbd> (backtick) to open the integrated terminal in Visual Studio Code.
 2. Ensure you're in the project root directory where your .csproj file is located.
@@ -78,13 +78,13 @@ Before proceeding, ensure the following are set up:
 2. Set up a .NET MAUI environment with JetBrains Rider 2024.3 or later.
 3. Make sure the MAUI workloads are installed and configured as described [here.](https://www.jetbrains.com/help/rider/MAUI.html#before-you-start)
 
-## Step 1: Create a new .NET MAUI project
+## Step 1: create a new .NET MAUI project
 
 1. Go to **File > New Solution,** Select .NET (C#) and choose the .NET MAUI App template.
 2. Enter the Project Name, Solution Name, and Location.
 3. Select the .NET framework version and click Create.
 
-## Step 2: Install the Syncfusion<sup>®</sup> MAUI DataGrid NuGet package
+## Step 2: install the Syncfusion<sup>®</sup> MAUI DataGrid NuGet package
 
 1. In **Solution Explorer,** right-click the project and choose **Manage NuGet Packages.**
 2. Search for [Syncfusion.Maui.DataGrid](https://www.nuget.org/packages/Syncfusion.Maui.DataGrid/) and install the latest version.
@@ -93,27 +93,27 @@ Before proceeding, ensure the following are set up:
 {% endtabcontent %}
 {% endtabcontents %}
 
-## Step 3: Register Syncfusion handler
- 
+## Step 3: register Syncfusion handler
+
 To use Syncfusion controls, you must register the Syncfusion core handler in your application's startup configuration.
 
 In the `MauiProgram.cs` file (located at the root of your project), add the namespace and register the handler in the `CreateMauiApp` method:
- 
+
 {% tabs %}
 {% highlight c# %}
 using Syncfusion.Maui.Core.Hosting;
 {% endhighlight %}
 {% endtabs %}
- 
+
 Register the Syncfusion core handler in your `CreateMauiApp` method of `MauiProgram.cs` file to use Syncfusion controls.
- 
+
 {% tabs %}
 {% highlight c# %}
 builder.ConfigureSyncfusionCore();
 {% endhighlight %}
 {% endtabs %}
 
-## Step 4: Define Model and View Model
+## Step 4: define model and view model
 
 Create a simple data model as shown in the following code example, and save it as `OrderInfo.cs` file:
 
@@ -150,7 +150,7 @@ public class OrderInfo
         get { return this.customer; }
         set { this.customer = value; }
     }
-    
+
     public string ShipCity
     {
         get { return shipCity; }
@@ -165,7 +165,7 @@ public class OrderInfo
         this.ShipCountry = country;
         this.ShipCity = shipCity;
     }
-} 
+}
 {% endhighlight %}
 {% endtabs %}
 
@@ -206,7 +206,7 @@ public class OrderInfoRepository
 {% endhighlight %}
 {% endtabs %}
 
-## Step 5: Import the DataGrid namespace
+## Step 5: import the DataGrid namespace
 
 Add the following namespace in your XAML or C#.
 
@@ -219,18 +219,18 @@ using Syncfusion.Maui.DataGrid;
 {% endhighlight %}
 {% endtabs %}
 
-## Step 6: Add the DataGrid component
+## Step 6: add the DataGrid component
 
 Create a `ViewModel` instance and set it as the DataGrid's `BindingContext`. This enables property binding from `ViewModel` class.
 
-To populate the `SfDataGrid`, bind the item collection from its `BindingContext` to [SfDataGrid.ItemsSource](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_ItemsSource) property. 
+To populate the `SfDataGrid`, bind the item collection from its `BindingContext` to [SfDataGrid.ItemsSource](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_ItemsSource) property.
 
 The following code example binds the collection created in the previous step to the `SfDataGrid.ItemsSource` property:
 
 {% tabs %}
 {% highlight xaml %}
 <syncfusion:SfDataGrid x:Name="dataGrid"
-                       ItemsSource="{Binding OrderInfoCollection}"> 
+                       ItemsSource="{Binding OrderInfoCollection}">
     <syncfusion:SfDataGrid.BindingContext>
         <local:OrderInfoRepository />
     </syncfusion:SfDataGrid.BindingContext>

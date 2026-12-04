@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Filter Row in .NET MAUI Data Grid | Syncfusion
-description: Learn how to use FilterRow in Syncfusion® .NET MAUI Data Grid to filter data directly within the DataGrid and quickly find relevant records.
+title: Filter row in .NET MAUI DataGrid | Syncfusion
+description: Learn how to use FilterRow in Syncfusion® .NET MAUI DataGrid to filter data directly within the DataGrid and quickly find relevant records.
 platform: grid-sdk
 control: SfDataGrid
 documentation: ug
@@ -9,7 +9,7 @@ keywords : maui datagrid, maui grid, grid maui, maui gridview, grid in maui, .ne
 appliesto: UI Component Suite, Grid SDK
 ---
 
-# Filter Row in MAUI DataGrid (SfDataGrid)
+# Filter row in MAUI DataGrid (SfDataGrid)
 
 The [SfDataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html) includes a built-in Filter Row designed for efficient record filtering. You can enable the FilterRow by specifying the position where it should be displayed by setting [SfDataGrid.FilterRowPosition](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_FilterRowPosition) property. Available positions include `FixedTop`, `FixedBottom`, and `Scrollable`.
 
@@ -31,7 +31,7 @@ this.Content = dataGrid;
 {% endhighlight %}
 {% endtabs %}
 
-<img alt="MAUI DataGrid with Filter Row" src="Images\filterrow\maui-datagrid-filterrow-basic.png" width="404" />   
+<img alt="MAUI DataGrid with Filter Row" src="Images\filterrow\maui-datagrid-filterrow-basic.png" width="404" />
 
 ## Getting the FilterRow index
 
@@ -85,7 +85,7 @@ dataGrid.Columns.Add(countryColumn);
 {% endhighlight %}
 {% endtabs %}
 
-<img alt="MAUI DataGrid Filter Row Cell with MultiSelect ComboBox" src="Images\filterrow\maui-datagrid-filterrow-multiselectcombobox.png" width="404" />   
+<img alt="MAUI DataGrid Filter Row Cell with MultiSelect ComboBox" src="Images\filterrow\maui-datagrid-filterrow-multiselectcombobox.png" width="404" />
 
 Below are the built-in FilterRow editor types supported in SfDataGrid.
 
@@ -158,7 +158,7 @@ dataGrid.Columns.Add(customerIdColumn);
 {% endhighlight %}
 {% endtabs %}
 
-<img alt="MAUI DataGrid with Filter Row" src="Images\filterrow\maui-datagrid-filterrow-style-filterrowoptionsvisibility.png" width="404" />   
+<img alt="MAUI DataGrid with Filter Row" src="Images\filterrow\maui-datagrid-filterrow-style-filterrowoptionsvisibility.png" width="404" />
 
 Below are the filter conditions supported by different filter row editors in SfDataGrid.
 
@@ -181,9 +181,9 @@ Below are the filter conditions supported by different filter row editors in SfD
 <td>The default numeric filter condition is <code>Equals</code>. Additional available conditions include:
 <ol>
 <li>Equals</li>
-<li>Does Not Equal</li> 
-<li>Null</li> 
-<li>Not Null</li> 
+<li>Does Not Equal</li>
+<li>Null</li>
+<li>Not Null</li>
 <li>Less Than</li>
 <li>Less Than or Equal</li>
 <li>Greater Than</li>
@@ -192,9 +192,9 @@ Below are the filter conditions supported by different filter row editors in SfD
 <td>The default text filter condition is <code>Contains</code>. Other available conditions include:
 <ol>
 <li>Equals</li>
-<li>Does Not Equal</li> 
-<li>Null</li> 
-<li>Not Null</li> 
+<li>Does Not Equal</li>
+<li>Null</li>
+<li>Not Null</li>
 <li>Begins With</li>
 <li>Does Not Begin With</li>
 <li>Ends With</li>
@@ -202,7 +202,7 @@ Below are the filter conditions supported by different filter row editors in SfD
 <li>Contains</li>
 <li>Does Not Contain</li>
 <li>Empty</li>
-<li>Not Empty</li> 
+<li>Not Empty</li>
 </ol></td>
 <td>The default <code>DateTime</code> filter condition is <code>Equal</code>. Additional conditions provided are:
 <ol>
@@ -225,8 +225,8 @@ Customize the default FilterRow condition for any specific column by setting the
 {% tabs %}
 {% highlight XAML %}
 
-<syncfusion:DataGridNumericColumn HeaderText="Order ID" 
-                                  MappingName="OrderID" 
+<syncfusion:DataGridNumericColumn HeaderText="Order ID"
+                                  MappingName="OrderID"
                                   FilterRowCondition="LessThan"/>
 
 
@@ -266,7 +266,7 @@ dataGrid.Columns.Add(customerColumn);
 {% endhighlight %}
 {% endtabs %}
 
-<img alt="Filter Row without Null option in MAUI DataGrid" src="Images\filterrow\maui-datagrid-filterrow-allowblankfilters.png" width="404" />   
+<img alt="Filter Row without Null option in MAUI DataGrid" src="Images\filterrow\maui-datagrid-filterrow-allowblankfilters.png" width="404" />
 
 {% tabs %}
 {% highlight XAML %}
@@ -288,7 +288,7 @@ dataGrid.Columns.Add(countryColumn);
 {% endhighlight %}
 {% endtabs %}
 
-<img alt="Filter Row with Null option in MAUI DataGrid" src="Images\filterrow\maui-datagrid-filterrow-multiselectblankfilters.png" width="404" />   
+<img alt="Filter Row with Null option in MAUI DataGrid" src="Images\filterrow\maui-datagrid-filterrow-multiselectblankfilters.png" width="404" />
 
 ## Instant filtering
 Filters are typically applied to columns upon cell navigation or pressing the Enter key. However, by setting [DataGridColumn.ImmediateUpdateColumnFilter](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridColumn.html#Syncfusion_Maui_DataGrid_DataGridColumn_ImmediateUpdateColumnFilter) to `true`, you can enable instant filtering as you type within the editor.
@@ -332,10 +332,10 @@ You can customize the basic styling of the FilterRow in SfDataGrid using the Def
 {% tabs %}
 {% highlight xaml %}
 <syncfusion:SfDataGrid.DefaultStyle>
-    <syncfusion:DataGridStyle FilterRowFontAttributes="Bold" 
-                              FilterIconHoverBackground="AliceBlue" 
-                              FilterRowBackground="Yellow" 
-                              FilterRowTextColor="CadetBlue" 
+    <syncfusion:DataGridStyle FilterRowFontAttributes="Bold"
+                              FilterIconHoverBackground="AliceBlue"
+                              FilterRowBackground="Yellow"
+                              FilterRowTextColor="CadetBlue"
                               FilterRowFontSize="10" />
 </syncfusion:SfDataGrid.DefaultStyle>
 {% endhighlight %}
@@ -365,7 +365,7 @@ Customize the appearance of the filter row by defining a style with TargetType [
 {% endhighlight %}
 {% endtabs %}
 
-<img alt="Customizing Filter Row Style in MAUI DataGrid" src="Images\filterrow\maui-datagrid-filterrow-style.png" width="404" />  
+<img alt="Customizing Filter Row Style in MAUI DataGrid" src="Images\filterrow\maui-datagrid-filterrow-style.png" width="404" />
 
 ### Styling filter row cells
 
@@ -386,7 +386,7 @@ Customize individual filter row cell appearance through the `FilterRowCellStyle`
 {% endhighlight %}
 {% endtabs %}
 
-<img alt="Customizing Filter Row Cell Style in MAUI DataGrid" src="Images\filterrow\maui-datagrid-filterrow-cellstyle.png" width="404" />  
+<img alt="Customizing Filter Row Cell Style in MAUI DataGrid" src="Images\filterrow\maui-datagrid-filterrow-cellstyle.png" width="404" />
 
 ## Customizing filter row editors
 
@@ -416,7 +416,7 @@ public MainPage()
 
 public class CustomDataGridFilterRowTextBoxRenderer : DataGridFilterRowTextBoxRenderer
 {
-    public CustomDataGridFilterRowTextBoxRenderer(): base() 
+    public CustomDataGridFilterRowTextBoxRenderer(): base()
     {
     }
 
@@ -437,7 +437,7 @@ By default, columns support filtering multiple values using the MultiSelectCombo
 {% tabs %}
 {% highlight xaml %}
 <syncfusion:DataGridTextColumn  HeaderText="Customer"
-                                MappingName="Customer" 
+                                MappingName="Customer"
                                 FilterRowEditorType="CustomComboBox"/>
 {% endhighlight %}
 {% highlight c# %}
@@ -453,7 +453,7 @@ public class CustomDataGridFilterRowComboBoxRenderer : DataGridFilterRowComboBox
     private List<string>? numericComboBoxItems;
     private string selectedText = string.Empty;
 
-    public CustomDataGridFilterRowComboBoxRenderer() 
+    public CustomDataGridFilterRowComboBoxRenderer()
     {
         SetNumericComboBoxItemsList();
     }
@@ -490,7 +490,7 @@ public class CustomDataGridFilterRowComboBoxRenderer : DataGridFilterRowComboBox
 
             if (text.StartsWith("Between", StringComparison.OrdinalIgnoreCase))
             {
-                var remainder = text.Substring(7).Trim(); 
+                var remainder = text.Substring(7).Trim();
 
                 var parts = remainder.Split(new[] { "and" }, StringSplitOptions.RemoveEmptyEntries);
 
@@ -580,7 +580,7 @@ public class CustomDataGridFilterRowComboBoxRenderer : DataGridFilterRowComboBox
                double.TryParse(input, NumberStyles.Any, CultureInfo.CurrentCulture, out value);
     }
 
-    protected override void PopulateComboBoxItems(SfComboBox comboBox, DataGridColumn column) 
+    protected override void PopulateComboBoxItems(SfComboBox comboBox, DataGridColumn column)
     {
         var modifiedItemsSource = new ObservableCollection<object>();
 
@@ -603,7 +603,7 @@ public class CustomDataGridFilterRowComboBoxRenderer : DataGridFilterRowComboBox
 {% endhighlight %}
 {% endtabs %}
 
-<img alt="Customizing Filter Row in MAUI DataGrid" src="Images\filterrow\maui-datagrid-filterrow-customnumericrenderer.png" width="404" />  
+<img alt="Customizing Filter Row in MAUI DataGrid" src="Images\filterrow\maui-datagrid-filterrow-customnumericrenderer.png" width="404" />
 
 ## Customizing DataGridFilterRowMultiSelectRenderer
 
@@ -622,7 +622,7 @@ dataGrid.FilterRowCellRenderers.Add("MultiSelectComboBox", new CustomDataGridMul
 
 public class CustomDataGridMultiSelectComboBoxRenderer : DataGridFilterRowMultiSelectRenderer
 {
-    public CustomDataGridMultiSelectComboBoxRenderer() 
+    public CustomDataGridMultiSelectComboBoxRenderer()
     {
         // SupportsRenderOptimization: Set to false to disable optimization and always render the ComboBox
         SupportsRenderOptimization = false;
@@ -643,4 +643,4 @@ public class CustomDataGridMultiSelectComboBoxRenderer : DataGridFilterRowMultiS
 {% endhighlight %}
 {% endtabs %}
 
-<img alt="Customizing Filter Row in MAUI DataGrid" src="Images\filterrow\maui-datagrid-filterrow-custommultiselect.png" width="404" />  
+<img alt="Customizing Filter Row in MAUI DataGrid" src="Images\filterrow\maui-datagrid-filterrow-custommultiselect.png" width="404" />

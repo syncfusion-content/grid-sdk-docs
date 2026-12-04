@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Appearance in .NET MAUI Smart Data Grid control | Syncfusion®
-description: Learn how to customize the appearance of Syncfusion® .NET MAUI Smart Data Grid including styling options, themes, colors, and visual enhancements.
+title: Appearance in .NET MAUI Smart DataGrid control | Syncfusion®
+description: Learn how to customize the appearance of Syncfusion® .NET MAUI Smart DataGrid including styling options, themes, colors, and visual enhancements.
 platform: grid-sdk
 control: SfSmartDataGrid
 documentation: UG
@@ -50,7 +50,7 @@ style.ToolbarStrokeThickness = 2f;
 
 <img alt="maui-smart-datagrid-toolbar-style" src="Images\Appearance\maui-smart-datagrid-toolbar-style.png" width="600"/>
 
-### Toolbar Template
+### Toolbar template
 
 The `SfSmartDataGrid` control allows you to fully customize the toolbar appearance by using the [ToolbarTemplate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.SmartDataGrid.SfSmartDataGrid.html#Syncfusion_Maui_SmartDataGrid_SfSmartDataGrid_ToolbarTemplate) property. This property lets you define a custom layout and style for the toolbar.
 
@@ -60,12 +60,12 @@ The `SfSmartDataGrid` control allows you to fully customize the toolbar appearan
     <smart:SfSmartDataGrid.ToolbarTemplate>
       <DataTemplate>
           <Grid BackgroundColor="LightGray" Padding="8,8" ColumnDefinitions="*,Auto">
-              <Label Text="My Custom Toolbar" 
+              <Label Text="My Custom Toolbar"
                      VerticalTextAlignment="Center"
                      FontAttributes="Bold" >
               </Label>
-              <Button Text="Ask AI" 
-                      Grid.Column="1" 
+              <Button Text="Ask AI"
+                      Grid.Column="1"
                       Clicked="OnAskAIClicked" >
               </Button>
           </Grid>
@@ -113,7 +113,7 @@ SmartGrid.ToolbarTemplate = new DataTemplate(() =>
 {% endtabs %}
 
 
-## AssistView Button
+## AssistView button
 
 ### Styling
 
@@ -152,7 +152,7 @@ style.AssistButtonCornerRadius = 10;
 
 > **Tip:** To customize the chat appearance and message styling within the AssistView, refer to the [.NET MAUI AIAssistView documentation](https://help.syncfusion.com/maui/aiassistview/styles).
 
-### AssistViewButton Icon Visibility
+### AssistViewButton icon visibility
 
 The [SfSmartDataGrid.ShowAssistButtonIcon](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.SmartDataGrid.SfSmartDataGrid.html#Syncfusion_Maui_SmartDataGrid_SfSmartDataGrid_ShowAssistButtonIcon) property determines whether the AssistView button icon is displayed. By default, ShowAssistButtonIcon is set to `true`. To hide the icon, set this property to false.
 
@@ -169,12 +169,12 @@ SmartGrid.ShowAssistButtonIcon = false;
 {% endhighlight %}
 {% endtabs %}
 
-### AssistView Button Template
+### AssistView button template
 
 Use the [AssistButtonTemplate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.SmartDataGrid.SfSmartDataGrid.html#Syncfusion_Maui_SmartDataGrid_SfSmartDataGrid_AssistButtonTemplate) property to replace the entire button with a custom layout. To customize only the icon, use `AssistButtonIconTemplate` instead (see below).
 
 {% tabs %}
-{% highlight xaml %}  
+{% highlight xaml %}
 <smart:SfSmartDataGrid ItemsSource="{Binding OrderInfoCollection}">
     <smart:SfSmartDataGrid.AssistButtonTemplate>
         <DataTemplate>
@@ -200,14 +200,14 @@ SmartGrid.AssistButtonTemplate = new DataTemplate(() =>
 {% endhighlight %}
 {% endtabs %}
 
-### AssistView Icon Template
+### AssistView icon template
 
 Use the [AssistButtonIconTemplate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.SmartDataGrid.SfSmartDataGrid.html#Syncfusion_Maui_SmartDataGrid_SfSmartDataGrid_AssistButtonIconTemplate) property to customize only the button's icon. Place icon image files in the `Resources/Images` folder of your project.
 
 > **Note:** `AssistButtonIconTemplate` only applies when `AssistButtonTemplate` is not set. If both are defined, `AssistButtonTemplate` takes precedence.
 
 {% tabs %}
-{% highlight xaml %}  
+{% highlight xaml %}
 <smart:SfSmartDataGrid ItemsSource="{Binding OrderInfoCollection}">
     <smart:SfSmartDataGrid.AssistButtonIconTemplate>
         <DataTemplate>
@@ -254,14 +254,14 @@ Use the [SmartAssistStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.S
   <smart:SfSmartDataGrid.AssistViewSettings>
     <smart:DataGridAssistViewSettings>
       <smart:DataGridAssistViewSettings.AssistStyle>
-        <smart:SmartAssistStyle 
+        <smart:SmartAssistStyle
             AssistPopupStroke="#CAC4D0"
             AssistPopupStrokeThickness="1"
             AssistViewHeaderTextColor="#6750A4"
             AssistViewHeaderFontFamily="TimesNewRoman"
             AssistViewHeaderFontAttributes="Bold"
             AssistViewHeaderFontSize="16"
-            AssistViewHeaderBackground="#FFFBFE" 
+            AssistViewHeaderBackground="#FFFBFE"
             HighlightColor="Red" />
       </smart:DataGridAssistViewSettings.AssistStyle>
     </smart:DataGridAssistViewSettings>
@@ -284,7 +284,7 @@ style.HighlightColor = Colors.Red;
 
 <img alt="maui-smart-datagrid-assist-view-style" src="Images\Appearance\maui-smart-datagrid-assist-view-style.png" width="600"/>
 
-### AssistView Header Text
+### AssistView header text
 
 The [AssistViewHeaderText](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.SmartDataGrid.DataGridAssistViewSettings.html#Syncfusion_Maui_SmartDataGrid_DataGridAssistViewSettings_AssistViewHeaderText) property in [DataGridAssistViewSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.SmartDataGrid.DataGridAssistViewSettings.html) is used to change the default text displayed in the AssistView header. By default, the header text is "AI Assistant".
 
@@ -302,7 +302,7 @@ SmartGrid.AssistViewSettings.AssistViewHeaderText = "Smart Assistant";
 {% endhighlight %}
 {% endtabs %}
 
-### Show AssistView Close Button
+### Show AssistView close button
 
 The [ShowAssistViewCloseButton](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.SmartDataGrid.DataGridAssistViewSettings.html#Syncfusion_Maui_SmartDataGrid_DataGridAssistViewSettings_ShowAssistViewCloseButton) property in [DataGridAssistViewSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.SmartDataGrid.DataGridAssistViewSettings.html) determines whether the close button in the AssistView header is displayed. By default, this property is set to `true`. To hide the close button, set this property to false.
 
@@ -320,7 +320,7 @@ SmartGrid.AssistViewSettings.ShowAssistViewCloseButton = false;
 {% endhighlight %}
 {% endtabs %}
 
-### Show AssistView Banner
+### Show AssistView banner
 
 The [ShowAssistViewBanner](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.SmartDataGrid.DataGridAssistViewSettings.html#Syncfusion_Maui_SmartDataGrid_DataGridAssistViewSettings_ShowAssistViewBanner) property in [DataGridAssistViewSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.SmartDataGrid.DataGridAssistViewSettings.html) determines whether the banner area and suggestions are displayed in the AssistView. By default, this property is set to `true`.
 
@@ -339,7 +339,7 @@ SmartGrid.AssistViewSettings.ShowAssistViewBanner = true;
 {% endhighlight %}
 {% endtabs %}
 
-### AssistView Header Template
+### AssistView header template
 
 Use the [AssistViewHeaderTemplate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.SmartDataGrid.DataGridAssistViewSettings.html#Syncfusion_Maui_SmartDataGrid_DataGridAssistViewSettings_AssistViewHeaderTemplate) property to replace the header with a custom layout. The example below demonstrates how to add a close button using the `CloseAssistView()` method.
 
@@ -422,7 +422,7 @@ SmartGrid.AssistViewSettings.AssistViewHeaderTemplate = new DataTemplate(() =>
 {% endhighlight %}
 {% endtabs %}
 
-### AssistView Banner Template
+### AssistView banner template
 
 Use the [AssistViewBannerTemplate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.SmartDataGrid.DataGridAssistViewSettings.html#Syncfusion_Maui_SmartDataGrid_DataGridAssistViewSettings_AssistViewBannerTemplate) property to customize the banner area. Set `ShowAssistViewBanner` to `true` to display this custom banner content.
 
@@ -463,7 +463,7 @@ SmartGrid.AssistViewSettings.AssistViewBannerTemplate = new DataTemplate(() =>
 {% endhighlight %}
 {% endtabs %}
 
-### AssistView Editor Template
+### AssistView editor template
 
 Use the [AssistViewEditorTemplate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.SmartDataGrid.DataGridAssistViewSettings.html#Syncfusion_Maui_SmartDataGrid_DataGridAssistViewSettings_AssistViewEditorTemplate) property to customize the text input editor area where users enter AI commands.
 

@@ -2,7 +2,7 @@
 layout: post
 title: About .NET MAUI DataGrid control | Syncfusion®
 canonical_url: "https://www.syncfusion.com/maui-controls/maui-datagrid"
-description: Learn about introduction of Syncfusion® Essential Studio .NET MAUI Data Grid control and more details.
+description: Learn about introduction of Syncfusion® Essential Studio .NET MAUI DataGrid control and more details.
 platform: grid-sdk
 control: SfDataGrid
 documentation: ug
@@ -10,7 +10,7 @@ keywords : maui datagrid, maui grid, grid maui, maui gridview, grid in maui, .ne
 appliesto: UI Component Suite, Grid SDK
 ---
 
-# .NET MAUI DataGrid (SfDataGrid) Overview
+# .NET MAUI DataGrid (SfDataGrid) overview
 
 The [.NET MAUI DataGrid](https://www.syncfusion.com/maui-controls/maui-datagrid) control is used to display and manipulate data in a tabular view. It was built from the ground up to achieve the best possible performance, even when loading large amounts of data.
 
@@ -23,16 +23,16 @@ The [.NET MAUI DataGrid](https://www.syncfusion.com/maui-controls/maui-datagrid)
 - Inventory management applications handling large datasets efficiently.
 - Analytics and reporting tools with dynamic filtering and real-time updates.
 
-## Key features
+## Key capabilities
 
-- **Flexible data binding** — Collections, tables, and MVVM sources.
-- **Rich column types** — Text, numeric, date, checkbox, image, combobox, picker, and template columns.
-- **Data operations** — Sorting, filtering, grouping, summaries, and search.
-- **Editing and interaction** — In-place editing, drag-drop, swipe actions, and selection.
-- **Performance and virtualization** — Paging, incremental loading, and smooth rendering for large datasets.
-- **Advanced views** — Master-details, record templates, unbound rows, and unbound columns.
-- **Styling and customization** — Conditional formatting, stacked headers, freeze panes, and theme support.
-- **Export and data handling** — Excel/PDF export, clipboard operations, serialization, and deserialization.
+- **Flexible data binding:** Connect collections, tables, and MVVM sources.
+- **Rich column types:** Display text, numeric, date, checkbox, image, combo box, picker, and template data.
+- **Data operations:** Sort, filter, group, summarize, and search records.
+- **Editing and interaction:** Edit, drag, drop, swipe, and select records in place.
+- **Performance and virtualization:** Use paging, incremental loading, and smooth rendering for large datasets.
+- **Advanced views:** Use master-details, record templates, unbound rows, and unbound columns.
+- **Styling and customization:** Apply conditional formatting, stacked headers, freeze panes, and themes.
+- **Export and data handling:** Export to Excel or PDF, use clipboard operations, and serialize column settings.
 
 ## Globalization
 
@@ -45,7 +45,7 @@ The following table summarizes the globalization support available in this contr
 
 .legend{
   display: inline-flex !important;
-  flex-direction: row !important; 
+  flex-direction: row !important;
   gap: 16px !important;
 }
 </style>
@@ -54,11 +54,11 @@ The following table summarizes the globalization support available in this contr
 <span style="display: inline-flex; align-items: center; gap: 6px;">
 <img src="../Images/full-support.svg" width="16"> Full Support
 </span>
- 
+
 <span style="display: inline-flex; align-items: center; gap: 6px;">
 <img src="../Images/partial-support.svg" width="16"> Partial Support
 </span>
- 
+
 <span style="display: inline-flex; align-items: center; gap: 6px;">
 <img src="../Images/not-applicable.svg" width="16"> Not Applicable
 </span>
@@ -80,7 +80,7 @@ The following table summarizes the globalization support available in this contr
 <td align="center"><img src="../Images/not-applicable.svg" alt="not-applicable" width="16" /></td>
 <td align="center"><img src="../Images/partial-support.svg" alt="partial-support" width="16" /></td>
 <td align="center"><img src="../Images/full-support.svg" alt="full-support" width="16" /></td>
-</tr> 
+</tr>
 </table>
 
 ## Related controls
@@ -89,11 +89,11 @@ The following table summarizes the globalization support available in this contr
 - [ListView](https://help.syncfusion.com/maui/listview/overview) for flexible and lightweight collection display.
 - [TreeMap](https://help.syncfusion.com/maui/treemap/overview) for hierarchical or comparative visualization.
 
-## See Also
+## See also
 
-- [Getting Started](https://help.syncfusion.com/maui/datagrid/getting-started) shows a step‑by‑step guide to begin using the DataGrid.  
-- [Data Binding](https://help.syncfusion.com/maui/datagrid/data-binding) explains how to connect and display data efficiently.  
-- [Column Types](https://help.syncfusion.com/maui/datagrid/column-types) explores different column options for customization.  
+- [Getting Started](https://help.syncfusion.com/maui/datagrid/getting-started) shows a step‑by‑step guide to begin using the DataGrid.
+- [Data Binding](https://help.syncfusion.com/maui/datagrid/data-binding) explains how to connect and display data efficiently.
+- [Column Types](https://help.syncfusion.com/maui/datagrid/column-types) explores different column options for customization.
 - [UI Kit](https://www.syncfusion.com/demos/maui#maui-ui-control) provides interactive demos and ready‑made UI examples.
 
 ## Resources

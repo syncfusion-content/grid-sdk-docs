@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Pull To Refresh in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to enable and customize Pull To Refresh in Syncfusion® .NET MAUI Data Grid  to refresh data through intuitive touch gestures.
+title: Pull to refresh in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to enable and customize Pull To Refresh in Syncfusion® .NET MAUI DataGrid  to refresh data through intuitive touch gestures.
 platform: grid-sdk
 control: SfDataGrid
 documentation: UG
@@ -9,9 +9,9 @@ keywords : maui datagrid, maui grid, grid maui, maui gridview, grid in maui, .ne
 appliesto: UI Component Suite, Grid SDK
 ---
 
-# Pull To Refresh in MAUI DataGrid (SfDataGrid)
+# Pull to refresh in MAUI DataGrid (SfDataGrid)
 
-## Pull To Refresh
+## Pull to refresh
 
 To enable the pull-to-refresh option in the data grid, set the [SfDataGrid.AllowPullToRefresh](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_AllowPullToRefresh) property to `true`. This allows the control to refresh the data source at runtime when the pull-to-refresh gesture is performed.
 
@@ -59,7 +59,7 @@ public partial class MainPage : ContentPage
 
 <img alt="Pull To Refresh" src="Images\pull-to-refresh\net-maui-pull-to-refresh-slide-on-top.gif" width="404"/>
 
-### Transition Type
+### Transition type
 
 To customize the progress view animation, adjust the [SfDataGrid.TransitionType](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_TransitionType) property. By default, the transition type is set to `SlideOnTop`.
 
@@ -149,8 +149,8 @@ public partial class MainPage : ContentPage
         SfPullToRefresh refreshView = dataGrid.Children.OfType<SfPullToRefresh>().First();
         if (refreshView != null)
         {
-            refreshView.ProgressColor = Color.FromArgb("#e76f51");       
-            refreshView.ProgressBackground = Color.FromArgb("#219ebc");  
+            refreshView.ProgressColor = Color.FromArgb("#e76f51");
+            refreshView.ProgressBackground = Color.FromArgb("#219ebc");
             refreshView.ProgressThickness = 4;
             refreshView.RefreshViewThreshold = 10;
             refreshView.PullingThreshold = 120;
@@ -182,8 +182,8 @@ using Syncfusion.Maui.PullToRefresh;
 {% endtabs %}
 
     <br/>
-    <li> <strong>Define the DataGrid as PullableContent:</strong> Wrap the DataGrid inside SfPullToRefresh.PullableContent.</li> 
-    <li> <strong>Handle Refresh Events:</strong> Subscribe to the Refreshing event to update data when pull-to-refresh is triggered.</li> 
+    <li> <strong>Define the DataGrid as PullableContent:</strong> Wrap the DataGrid inside SfPullToRefresh.PullableContent.</li>
+    <li> <strong>Handle Refresh Events:</strong> Subscribe to the Refreshing event to update data when pull-to-refresh is triggered.</li>
     <li> <strong>Customize Properties:</strong> Configure DataGrid and PullToRefresh properties as needed.</li>
 </ol>
 
@@ -227,7 +227,7 @@ public class PullToRefreshBehavior : Behavior<ContentPage>
         this.viewModel = new OrderInfoViewModel();
         bindable.BindingContext = this.viewModel;
         this.pullToRefresh = bindable.FindByName<SfPullToRefresh>("PullToRefresh");
-        
+
         if (this.pullToRefresh != null)
         {
             this.pullToRefresh.Refreshing += this.PullToRefresh_Refreshing;
@@ -257,7 +257,7 @@ public class PullToRefreshBehavior : Behavior<ContentPage>
 {% endhighlight %}
 {% endtabs %}
 
-### Transition Mode
+### Transition mode
 
 The [TransitionMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.PullToRefresh.SfPullToRefresh.html#Syncfusion_Maui_PullToRefresh_SfPullToRefresh_TransitionMode) property specifies the mode of the animations. It has the following two modes:
 

@@ -1,16 +1,16 @@
 ---
 layout: post
-title: Expander Column Customization in .NET MAUI Tree Grid | Syncfusion®
-description: Learn how to customize the expander column in Syncfusion® .NET MAUI Tree Grid, including icons, width, column placement, and node expansion.
+title: Expander column customization in .NET MAUI TreeGrid | Syncfusion®
+description: Learn how to customize the expander column in Syncfusion® .NET MAUI TreeGrid, including icons, width, column placement, and node expansion.
 platform: maui
 control: SfTreeGrid
 documentation: ug
 keywords : maui treegrid expander column, maui tree grid expander, .net maui treegrid expander icon, maui hierarchical grid expander, maui treegrid node expansion
 ---
 
-# Expander Column Customization in .NET MAUI Tree Grid
+# Expander column customization in .NET MAUI TreeGrid
 
-The [.NET MAUI Tree Grid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.SfTreeGrid.html) displays hierarchical data using an expander column that allows users to expand and collapse parent nodes. The `SfTreeGrid` provides various customization options for the expander column, including customizing the expander icon, changing the expander column, modifying the expander column width, and controlling the initial expansion state through a data source property.
+The [.NET MAUI TreeGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.SfTreeGrid.html) displays hierarchical data using an expander column that allows users to expand and collapse parent nodes. The `SfTreeGrid` provides various customization options for the expander column, including customizing the expander icon, changing the expander column, modifying the expander column width, and controlling the initial expansion state through a data source property.
 
 ## Load expander icon through template
 
@@ -179,7 +179,7 @@ this.Content = treeGrid;
 The `SfTreeGrid` provides support to control the initial expansion state of nodes through a property in the underlying data object by using the [SfTreeGrid.ExpandStateMappingName](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.SfTreeGrid.html#Syncfusion_Maui_TreeGrid_SfTreeGrid_ExpandStateMappingName) property.
 
 {% tabs %}
-{% highlight xaml %}   
+{% highlight xaml %}
 <syncfusion:SfTreeGrid x:Name="treeGrid"
                        ItemsSource="{Binding PersonDetails}"
                        ChildPropertyName="Children"

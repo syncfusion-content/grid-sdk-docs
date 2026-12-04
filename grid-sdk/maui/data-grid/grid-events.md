@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Grid Events in .NET MAUI Data Grid | Syncfusion®
-description: Learn how to handle events and listen for cell value changes in Syncfusion® .NET MAUI Data Grid to respond to user interactions and data updates.
+title: Grid events in .NET MAUI DataGrid | Syncfusion®
+description: Learn how to handle events and listen for cell value changes in Syncfusion® .NET MAUI DataGrid to respond to user interactions and data updates.
 platform: grid-sdk
 control: SfDataGrid
 documentation: UG
@@ -9,9 +9,9 @@ keywords : maui datagrid, maui grid, grid maui, maui gridview, grid in maui, .ne
 appliesto: UI Component Suite, Grid SDK
 ---
 
-# Grid Events in MAUI DataGrid (SfDataGrid)
+# Grid events in MAUI DataGrid (SfDataGrid)
 
-## Cell Tap Events
+## Cell tap events
 
 The [.NET MAUI DataGrid](https://www.syncfusion.com/maui-controls/maui-datagrid) provides the following events for handling interactions with the cells.
 
@@ -90,7 +90,7 @@ private static void ListenTapCommand(object obj)
 ### CellDoubleTapped event
 This event is triggered when a user double-taps a cell in the DataGrid. This event has the [DataGridCellDoubleTappedEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridCellDoubleTappedEventArgs.html) as arguments.
 
-**Platform availability:** Android, iOS, macOS, Windows 
+**Platform availability:** Android, iOS, macOS, Windows
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -157,7 +157,7 @@ private static void ListenDoubleTapCommand(object obj)
 ### CellLongPress event
 This event is triggered when a long-press gesture is recognized on a cell in the DataGrid. This event has the [DataGridCellLongPressEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridCellLongPressEventArgs.html) as arguments.
 
-**Platform availability:** Android, iOS, macOS, Windows 
+**Platform availability:** Android, iOS, macOS, Windows
 
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" %}
@@ -292,7 +292,7 @@ private static void ListenRightTapCommand(object obj)
 {% endhighlight %}
 {% endtabs %}
 
-## Cell Pointer Events
+## Cell pointer events
 
 The DataGrid provides the following events for handling mouse pointer interactions with the cells. These events are only triggered on platforms that support mouse input.
 
@@ -544,7 +544,7 @@ private void dataGrid_CellValueChanged(object sender, DataGridCellValueChangedEv
     var newValue = e.NewValue;
     var rowColIndex = e.RowColumnIndex;
     var rowData = e.RowData;
-} 
+}
 {% endhighlight %}
 {% endtabs %}
 ## DataGridLoaded
@@ -571,7 +571,7 @@ public MainPage()
 private void dataGrid_GridLoaded(object? sender, EventArgs e)
 {
 
-}   
+}
 {% endhighlight %}
 {% endtabs %}
 
@@ -588,7 +588,7 @@ This event is triggered once the `SfDataGrid.View` is created.
 {% highlight c# tabtitle="MainPage.xaml.cs" %}
 private void DataGrid_viewCreated(object? sender, EventArgs e)
 {
-           
+
 }
 {% endhighlight %}
 {% endtabs %}

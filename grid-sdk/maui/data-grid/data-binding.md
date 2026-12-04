@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Data Binding in .NET MAUI Data Grid | Syncfusion®
-description: Learn all about data binding in Syncfusion® .NET MAUI Data Grid, including binding data sources, data updates, and customization options.
+title: Data binding in .NET MAUI DataGrid | Syncfusion®
+description: Learn all about data binding in Syncfusion® .NET MAUI DataGrid, including binding data sources, data updates, and customization options.
 platform: grid-sdk
 control: SfDataGrid
 documentation: UG
@@ -9,7 +9,7 @@ keywords : maui datagrid, maui grid, grid maui, maui gridview, grid in maui, .ne
 appliesto: UI Component Suite, Grid SDK
 ---
 
-# Data Binding in MAUI DataGrid (SfDataGrid)
+# Data binding in MAUI DataGrid (SfDataGrid)
 
 The [.NET MAUI DataGrid](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html) Control is bound to an external data source to display the data in a tabular format. It supports data sources such as List, IEnumerable, and so on. The [SfDataGrid.ItemsSource](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_ItemsSourceProperty) property helps to bind this control with a collection of objects.
 
@@ -65,11 +65,11 @@ private DataTable GetDataTable()
     table.Columns.Add("OrderID", typeof(int));
     table.Columns.Add("CustomerName", typeof(string));
     table.Columns.Add("OrderDate", typeof(DateTime));
-    
+
     table.Rows.Add(1001, "John Smith", new DateTime(2024, 1, 15));
     table.Rows.Add(1002, "Jane Doe", new DateTime(2024, 1, 16));
     table.Rows.Add(1003, "Bob Wilson", new DateTime(2024, 1, 17));
-    
+
     return table;
 }
 {% endhighlight %}
@@ -85,7 +85,7 @@ private DataTable GetDataTable()
 
 The `SfDataGrid` control supports binding to [dynamic data objects](https://learn.microsoft.com/en-us/dotnet/api/system.dynamic.dynamicobject?view=net-9.0) using [ExpandoObject](https://learn.microsoft.com/en-us/dotnet/api/system.dynamic.expandoobject?view=net-6.0).
 
-### Example: ViewModel with Dynamic Objects
+### Example: ViewModel with dynamic objects
 
 {% tabs %}
 {% highlight c# %}
@@ -105,12 +105,12 @@ public class EmployeeViewModel : INotifyPropertyChanged
         "Marvin Allen",
         "Michael Allen",
     };
-    
+
     public EmployeeViewModel()
     {
         EmployeeDetails = GetEmployeesDetails_Dynamic(200);
     }
-    
+
     public ObservableCollection<dynamic> EmployeeDetails
     {
         get => _employeeDetails;
@@ -123,7 +123,7 @@ public class EmployeeViewModel : INotifyPropertyChanged
             }
         }
     }
-    
+
     public ObservableCollection<dynamic> GetEmployeesDetails_Dynamic(int count)
     {
         var employees = new ObservableCollection<dynamic>();
@@ -133,7 +133,7 @@ public class EmployeeViewModel : INotifyPropertyChanged
         }
         return employees;
     }
-    
+
     public dynamic GetDynamicEmployee(int id)
     {
         dynamic employee = new ExpandoObject();
@@ -142,9 +142,9 @@ public class EmployeeViewModel : INotifyPropertyChanged
         employee.ContactID = id + 1000;
         return employee;
     }
-    
+
     public event PropertyChangedEventHandler PropertyChanged;
-    
+
     protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
     {
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
@@ -153,7 +153,7 @@ public class EmployeeViewModel : INotifyPropertyChanged
 {% endhighlight %}
 {% endtabs %}
 
-### Manually Defined Columns (with Dynamic Data)
+### Manually defined columns (with dynamic data)
 
 {% tabs %}
 {% highlight xaml %}
@@ -193,7 +193,7 @@ private void datagrid_AutoGeneratingColumn(object sender, DataGridAutoGenerating
 {% endhighlight %}
 {% endtabs %}
 
-### Limitations with Dynamic Objects
+### Limitations with dynamic objects
 
 * SfDataGrid doesn't support [LiveDataUpdateMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Data.ICollectionViewAdv.html#Syncfusion_Maui_Data_ICollectionViewAdv_LiveDataUpdateMode) with `AllowDataShaping` and `AllowSummaryUpdate`.
 
@@ -201,7 +201,7 @@ private void datagrid_AutoGeneratingColumn(object sender, DataGridAutoGenerating
 
 The SfDataGrid control supports binding complex (nested) properties to columns. To bind a complex property, set the property path to [MappingName](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.DataGridColumn.html#Syncfusion_Maui_DataGrid_DataGridColumn_MappingName) using dot notation.
 
-### Data Model Example
+### Data model example
 
 {% tabs %}
 {% highlight c# %}
@@ -220,7 +220,7 @@ public class Customer
 {% endhighlight %}
 {% endtabs %}
 
-### XAML Example
+### XAML example
 
 {% tabs %}
 {% highlight xaml %}
@@ -252,15 +252,15 @@ The SfDataGrid control provides support for binding complex properties such as i
 {% endhighlight %}
 {% endtabs %}
 
-### Limitations when binding complex property 
+### Limitations when binding complex property
 
 * SfDataGrid doesn’t support [LiveDataUpdateMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.DataGrid.SfDataGrid.html#Syncfusion_Maui_DataGrid_SfDataGrid_LiveDataUpdateModeProperty) - `AllowDataShaping` and `AllowSummaryUpdate`.
 
-## View and Data Operations
+## View and data operations
 
 When you bind a collection to the `ItemsSource` property, the SfDataGrid creates a view object that manages data operations.
 
-### ICollectionViewAdv Interface
+### ICollectionViewAdv interface
 
 The [ICollectionViewAdv](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Data.ICollectionViewAdv.html) interface is responsible for:
 - Maintaining the collection and applying filters/sorts
@@ -305,11 +305,11 @@ private void SfDataGrid_Loaded(object sender, EventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
-### RecordPropertyChanged Event
+### RecordPropertyChanged event
 
 The [RecordPropertyChanged](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Data.ICollectionViewAdv.html#Syncfusion_Maui_Data_ICollectionViewAdv_RecordPropertyChanged) event fires when a data model property changes (requires `INotifyPropertyChanged` implementation).
 
-#### Event Arguments
+#### Event arguments
 - **sender**: The data model object
 - **PropertyChangedEventArgs.PropertyName**: Name of the changed property
 
@@ -325,11 +325,11 @@ void OnViewLoaded()
 }
 {% endhighlight %}
 
-### SourceCollectionChanged Event
+### SourceCollectionChanged event
 
 The [SourceCollectionChanged](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Data.ICollectionViewAdv.html#Syncfusion_Maui_Data_ICollectionViewAdv_SourceCollectionChanged) event fires when the underlying collection is modified (add, remove, clear items).
 
-#### Event Arguments ([NotifyCollectionChangedEventArgs](https://learn.microsoft.com/en-us/dotnet/api/system.collections.specialized.notifycollectionchangedeventargs?view=net-6.0))
+#### Event arguments ([NotifyCollectionChangedEventArgs](https://learn.microsoft.com/en-us/dotnet/api/system.collections.specialized.notifycollectionchangedeventargs?view=net-6.0))
 - **Action**: Type of change (Add, Remove, Move, Replace, or Reset)
 - **NewItems**: Items added to the collection
 - **OldItems**: Items removed from the collection
@@ -399,7 +399,7 @@ SfDataGrid provides two overloads of SetCellValue:
 private void Button_Clicked(object sender, EventArgs e)
 {
     // Update using column object
-    dataGrid.SetCellValue(1, dataGrid.Columns[0], "11111");    
+    dataGrid.SetCellValue(1, dataGrid.Columns[0], "11111");
 }
 {% endhighlight %}
 {% endtabs %}
@@ -434,7 +434,7 @@ private void Button_Clicked(object sender, EventArgs e)
 private void Button_Clicked(object sender, EventArgs e)
 {
     // Update using property name
-    dataGrid.SetCellValue(1, "OrderID", "11111");    
+    dataGrid.SetCellValue(1, "OrderID", "11111");
 }
 {% endhighlight %}
 {% endtabs %}
