@@ -13,7 +13,7 @@ DOM virtualization in the [Blazor Data Grid](https://www.syncfusion.com/blazor-c
 
 DOM virtualization optimizes row rendering. DOM virtualization does not reduce the amount of data stored in memory or load records on demand from a remote source. To virtualize data loading, use [virtual scrolling](https://blazor.syncfusion.com/documentation/datagrid/virtual-scrolling).
 
-** Enable DOM virtualization **
+**Enable DOM virtualization**
 
 Set [EnableDomVirtualization](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html#Syncfusion_Blazor_Grids_SfGrid_1_EnableDomVirtualization) to `true` to enable DOM virtualization.
 Customize the virtualization behavior using the `DomVirtualizationSettings` property and the `GridDomVirtualizationSettings` child component.
@@ -150,35 +150,23 @@ The [RowBuffer](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.Gr
 
 Set `MaxRenderedRows` high enough for the visible rows and the configured buffer. This setting limits the row elements kept in the DOM.
 
-## Row height configuration impact on virtualization
+**Row height configuration impact on virtualization**
 
 Row height affects the Data Grid's calculated scroll range and the position of unmeasured rows.
 
-### Static row height
+**Static row height**
 
 When rows have a consistent height, set [RowHeight](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html#Syncfusion_Blazor_Grids_SfGrid_1_RowHeight) to the consistent height. A consistent row height provides a predictable baseline for calculating row positions and the virtual scroll track.
 
-### Dynamic row height with lazy height calculation
+**Dynamic row height with lazy height calculation**
 
 The Data Grid measures rendered rows and updates the rendered row positions in the virtual scroll range as measurements become available. Measurement is limited to rendered rows rather than performed upfront for the entire data source.
-
-#### Automatic row height measurement
-
-Rendered row heights are measured automatically, including when a column template or detail template changes a row's height. There is no `AutoRowHeight` setting to enable in the Blazor Data Grid. If row heights vary significantly, the scroll range can adjust as more rows are measured.
-
-#### Custom row height callback
-
-The Blazor Data Grid does not expose a DOM-virtualization-specific row-height callback. Set `RowHeight` for consistently sized rows, or use row and column templates; the rendered content determines the row height. The Data Grid measures the rendered rows.
 
 ## Limit maximum rendered rows
 
 The [MaxRenderedRows](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.GridDomVirtualizationSettings-1.html#Syncfusion_Blazor_Grids_GridDomVirtualizationSettings_1_MaxRenderedRows) setting limits the row elements maintained in the DOM. The default value is `500`. Account for the number of visible rows and any additional rows configured with `RowBuffer` when choosing a value.
 
-## Virtual scroll mode
-
-DOM virtualization and virtual scrolling address different parts of rendering. DOM virtualization limits row elements in the browser. [EnableVirtualization](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html#Syncfusion_Blazor_Grids_SfGrid_1_EnableVirtualization) virtualizes data rows during scrolling and can be used together with DOM virtualization.
-
-### Configuration
+**Configuration**
 
 Enable both settings when the Data Grid should virtualize data rows and also limit the rendered DOM row elements.
 
@@ -236,14 +224,6 @@ public class Order
 }
 {% endhighlight %}
 {% endtabs %}
-
-#### Request size configuration
-
-When using virtual scrolling, [GridPageSettings.PageSize](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.GridPageSettings.html#Syncfusion_Blazor_Grids_GridPageSettings_PageSize) controls the number of records in a virtualized page. The `PageSize` setting is separate from `RowBuffer`, and `RowBuffer` controls extra DOM rows around the viewport.
-
-### Server-side data loading
-
-DOM virtualization does not make requests to a server. To load data remotely during scrolling, configure the grid with an appropriate remote data source or adaptor and enable virtual scrolling. The data source and adaptor determine how records are requested; see the [virtual scrolling documentation](https://blazor.syncfusion.com/documentation/datagrid/virtual-scrolling) for configuration details.
 
 ## Detail template support
 
@@ -311,24 +291,6 @@ public class Order
 {% endhighlight %}
 {% endtabs %}
 
-## Browser support and massive row count handling
-
-Browsers limit the maximum scrollable height of an element. The Blazor Data Grid measures the browser's available scroll height and maps logical row positions onto the Data Grid scroll track when the dataset would exceed the available height.
-
-### Browser DOM height limits
-
-The maximum scroll height varies by browser and environment. The Data Grid detects the usable scroll height at runtime; avoid relying on a fixed browser-specific row-count limit.
-
-### Configuration for massive row count datasets
-
-Enable DOM virtualization and configure `RowBuffer` and `MaxRenderedRows` for the viewport. For data sources too large to keep in memory, combine virtual scrolling with an appropriate remote data source or use paging. DOM virtualization alone only limits rendered elements.
-
-### Constraints with massive datasets
-
-- The data source still determines how many records are held in memory.
-- When a browser's maximum scroll height is reached, the logical row range is mapped to the available physical scroll range.
-- Variable row heights require measurement as rows are rendered; consistent row heights make scroll positions more predictable.
-
 ## Performance Recommendations
 
 For optimal performance:
@@ -340,50 +302,8 @@ For optimal performance:
 - Keep row and column templates lightweight.
 - Use virtual scrolling or paging when reducing memory usage is also required.
 
-## Troubleshooting
+## See Also
 
-The following section describes common issues when using DOM virtualization.
-
-### Blank rows or gaps appear while scrolling
-
-**Symptoms**: Rows are temporarily missing or blank while scrolling.
-
-**Check**: Confirm `EnableDomVirtualization` is enabled and verify a measurable viewport for the Data Grid. If the Data Grid uses `Height="auto"`, verify whether the surrounding layout allows an available height calculation.
-
-### Data Grid freezes or becomes unresponsive
-
-**Symptoms**: The Data Grid becomes slow or unresponsive during scrolling.
-
-**Cause**: A large `RowBuffer` or `MaxRenderedRows` value retains more row elements than the viewport needs.
-
-**Solution**: Reduce `RowBuffer` and keep `MaxRenderedRows` close to the visible row count plus the buffer.
-
-### Scrolling does not retain enough rows around the viewport
-
-**Symptoms**: The Data Grid does not keep enough nearby rows ready during fast scrolling.
-
-**Solution**: Increase `RowBuffer` gradually, and ensure `MaxRenderedRows` can accommodate the visible rows and the configured buffer.
-
-### Scrollbar position appears incorrect
-
-**Symptoms**: The scroll range or row positions change while scrolling through rows with different heights.
-
-**Cause**: The Data Grid adjusts estimates after measuring variable-height rows or detail templates.
-
-**Solution**: Use a consistent `RowHeight` when possible. For variable-height content, keep template heights predictable and allow the Data Grid to measure rendered rows.
-
-### Memory usage increases during extended scrolling
-
-**Symptoms**: Browser memory grows while the Data Grid is scrolled for a long time.
-
-**Cause**: A large row buffer or pool size keeps more row elements in the DOM.
-
-**Solution**: Reduce `RowBuffer` and `MaxRenderedRows` while ensuring the rendered row limit still accommodates the viewport.
-
-### The Data Grid renders more data than expected
-
-**Symptoms**: DOM virtualization reduces rendered rows, but the full local dataset is still loaded.
-
-**Cause**: DOM virtualization limits DOM elements; DOM virtualization does not limit the data held by the Data Grid.
-
-**Solution**: Use virtual scrolling with a remote data source or paging when data needs to be retrieved in portions.
+* [Virtual Scrolling](https://help.syncfusion.com/grid-sdk/blazor/data-grid/virtual-scrolling)
+* [Paging](https://help.syncfusion.com/grid-sdk/blazor/data-grid/paging)
+* [Row Height](https://help.syncfusion.com/grid-sdk/blazor/data-grid/row#row-height)
