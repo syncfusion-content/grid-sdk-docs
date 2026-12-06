@@ -348,6 +348,7 @@ The [ResizeMode](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.S
 @using Syncfusion.Blazor.Grids
 
 <SfGrid DataSource="@Orders" AllowResizing="true" Width="800">
+    <GridResizeSettings Mode="ResizeMode.Auto" />
     <GridColumns>
         <GridColumn Field="@nameof(OrderDetails.OrderID)" HeaderText="Order ID" Width="100"></GridColumn>
         <GridColumn Field="@nameof(OrderDetails.CustomerID)" HeaderText="Customer ID" Width="150"></GridColumn>
