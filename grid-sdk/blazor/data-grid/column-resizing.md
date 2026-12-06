@@ -333,9 +333,9 @@ public class OrderDetails
 
 ## Resizing modes
 
-The [ResizeMode](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html#Syncfusion_Blazor_Grids_SfGrid_1_ResizeMode) property of the Blazor Data Grid determines how the available width is distributed across columns. It supports two values from the `ResizeMode` enum: **Normal** and **Auto**. The default value is **Normal**.
+The [ResizeMode](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html#Syncfusion_Blazor_Grids_SfGrid_1_ResizeMode) property of the Blazor Data Grid determines how the available width is distributed across columns. It supports two values from the `ResizeMode` enum: **Default** and **Auto**. The default value is **Default**.
 
-1. In **Normal** mode, column widths are determined by their configured `Width` values or by content measurement when [AutoFit](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html#Syncfusion_Blazor_Grids_SfGrid_1_AutoFit) is enabled. The Data Grid does not redistribute width among columns, so any remaining space is displayed to the right of the last column. When a column is resized manually, only that column's width is updated.
+1. In **Default** mode, column widths are determined by their configured `Width` values or by content measurement when [AutoFit](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html#Syncfusion_Blazor_Grids_SfGrid_1_AutoFit) is enabled. The Data Grid does not redistribute width among columns, so any remaining space is displayed to the right of the last column. When a column is resized manually, only that column's width is updated.
 
 2. In **Auto** mode, the Data Grid automatically distributes the available width among eligible columns during initial rendering, after AutoFit operations, and when a column is manually resized.
 
