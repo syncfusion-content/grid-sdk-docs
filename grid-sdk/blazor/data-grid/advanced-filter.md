@@ -128,8 +128,6 @@ The Advanced Filter feature provides the following events through [GridEvents](h
 2. `AdvancedFiltering` is raised before a rule is applied or cleared. Set `args.Cancel` to `true` to cancel the operation, and use `args.IsClear` to determine whether the user is clearing the active filter.
 3. `AdvancedFiltered` is raised after a filter operation completes successfully. The `args.Filter` property contains the applied rule, or `null` when the filter has been cleared.
 
-If an apply operation is canceled, the supplied rule remains the configured current rule but is not applied to the data view. If a clear operation is canceled, the active filter remains applied to the data view, while the configured current rule is cleared.
-
 {% tabs %}
 {% highlight razor tabtitle="Index.razor" %}
 @using Syncfusion.Blazor.Grids
@@ -185,7 +183,7 @@ If an apply operation is canceled, the supplied rule remains the configured curr
 
 ## Methods
 
-Use the Data Grid reference to open the Advanced Filter dialog, apply a rule programmatically, or clear the active rule.
+The Data Grid provides methods to open the Advanced Filter dialog, apply filter rules programmatically, and clear the active filter.
 
 | Method or property | Description |
 |--------------------|-------------|
