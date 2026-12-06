@@ -11,7 +11,7 @@ documentation: ug
 
 The [Blazor Data Grid](https://www.syncfusion.com/blazor-components/blazor-datagrid) supports Advanced Filtering through a Query Builder dialog. Users can combine nested conditions with logical operators to create complex filter expressions.
 
-## Enable advanced filtering
+**Enable advanced filtering**
 
 Set the [AllowAdvancedFiltering](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html#Syncfusion_Blazor_Grids_SfGrid_1_AllowAdvancedFiltering) property to **true** to enable the Advanced Filter dialog. Add the **Filter** item to the Data Grid toolbar to display the button that opens the dialog.
 
