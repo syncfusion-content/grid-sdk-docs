@@ -11,7 +11,7 @@ documentation: ug
 
 DOM virtualization in the [Blazor Data Grid](https://www.syncfusion.com/blazor-components/blazor-datagrid) improves rendering performance by limiting the number of row elements rendered in the Document Object Model (DOM). Instead of rendering all rows at once, the DataGrid renders only the rows required for the current viewport and reuses row elements during scrolling.
 
-DOM virtualization optimizes row rendering. DOM virtualization does not reduce the amount of data stored in memory or load records on demand from a remote source. To virtualize data loading, use [virtual scrolling](https://blazor.syncfusion.com/documentation/datagrid/virtual-scrolling).
+DOM virtualization affects only row rendering. It does not reduce the amount of data stored in memory or load records on demand from a remote source. To virtualize data loading, [virtual scrolling](https://blazor.syncfusion.com/documentation/datagrid/virtual-scrolling).
 
 **Enable DOM virtualization**
 
@@ -24,7 +24,6 @@ Customize the virtualization behavior using the `DomVirtualizationSettings` prop
 
 <SfGrid TValue="Order" DataSource="@Orders" Height="400px" RowHeight="36"
         EnableDomVirtualization="true">
-
     <GridColumns>
         <GridColumn Field="@nameof(Order.OrderID)" HeaderText="Order ID" Width="120" />
         <GridColumn Field="@nameof(Order.CustomerID)" HeaderText="Customer ID" Width="150" />
@@ -78,71 +77,14 @@ Use the `DomVirtualizationSettings` property with `GridDomVirtualizationSettings
 | `RowBuffer` | `int?` | `null` (effective value: `0`) | Specifies the number of additional rows rendered before and after the visible viewport. |
 | `MaxRenderedRows` | `int?` | `500` | Specifies the maximum number of row elements maintained in the DOM. |
 
-## Height configuration requirement
+> DOM virtualization can be used together with row virtualization or paging. While row virtualization and paging determine which records are displayed in the viewport, DOM virtualization optimizes how those records are rendered in the DOM.
+
+**Height configuration requirement**
 
 The DataGrid requires a measurable viewport to determine the rows to render.
 Unlike implementations with a fixed-height requirement, the Blazor Data Grid supports both fixed and automatic sizing:
 - Set [Height](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html#Syncfusion_Blazor_Grids_SfGrid_1_Height) to a fixed value to create a dedicated scrollable region.
 - Use `Height="auto"` when the surrounding layout provides a measurable viewport.
-
-### Row virtualization
-
-DOM virtualization applies to rows and reduces the row elements rendered around the viewport. Use `EnableVirtualization` as well when the Data Grid should virtualize data rows during scrolling.
-
-The following example enables DOM virtualization for a local data source and configures a five-row buffer on each side of the viewport.
-
-{% tabs %}
-{% highlight razor tabtitle="Index.razor" %}
-@using Syncfusion.Blazor.Grids
-
-<SfGrid TValue="Order" DataSource="@Orders" Height="400px" RowHeight="36"
-        EnableDomVirtualization="true">
-    <GridDomVirtualizationSettings TValue="Order"
-                               RowBuffer="5"
-                               MaxRenderedRows="500" />
-    <GridColumns>
-        <GridColumn Field="@nameof(Order.OrderID)" HeaderText="Order ID" Width="120" />
-        <GridColumn Field="@nameof(Order.CustomerID)" HeaderText="Customer ID" Width="150" />
-        <GridColumn Field="@nameof(Order.EmployeeID)" HeaderText="Employee ID" Width="130" />
-        <GridColumn Field="@nameof(Order.Freight)" HeaderText="Freight" Format="C2" Width="120" />
-        <GridColumn Field="@nameof(Order.ShipCountry)" HeaderText="Ship Country" Width="150" />
-    </GridColumns>
-
-</SfGrid>
-
-@code {
-    public List<Order> Orders { get; set; }
-
-    protected override void OnInitialized()
-    {
-        Orders = Order.GetAllRecords();
-    }
-}
-{% endhighlight %}
-
-{% highlight c# tabtitle="Order.cs" %}
-public class Order
-{
-    public int OrderID { get; set; }
-    public string CustomerID { get; set; }
-    public int EmployeeID { get; set; }
-    public double Freight { get; set; }
-    public string ShipCountry { get; set; }
-
-    public static List<Order> GetAllRecords()
-    {
-        return Enumerable.Range(1, 100000).Select(i => new Order
-        {
-            OrderID = i,
-            CustomerID = $"Customer {i}",
-            EmployeeID = (i % 10) + 1,
-            Freight = (i % 100) + 10,
-            ShipCountry = "USA"
-        }).ToList();
-    }
-}
-{% endhighlight %}
-{% endtabs %}
 
 ## Viewport buffer configuration
 
@@ -169,7 +111,6 @@ The [MaxRenderedRows](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Gr
 **Configuration**
 
 Enable both settings when the Data Grid should virtualize data rows and also limit the rendered DOM row elements.
-
 
 {% tabs %}
 {% highlight razor tabtitle="Index.razor" %}
