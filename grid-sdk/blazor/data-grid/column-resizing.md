@@ -407,7 +407,7 @@ public class OrderDetails
 
 ## Touch interaction
 
-The Blazor Data Grid supports touch interactions, enabling column resizing on mobile devices. Columns can be resized by tapping and dragging the floating handler, or adjusted using the column menu options.
+The Blazor DataGrid supports touch interactions, enabling column resizing on mobile devices. Columns can be resized by tapping and dragging the floating handler, or adjusted using the column menu options.
 
 **Resizing Columns on Touch Devices**
 
@@ -417,11 +417,11 @@ To resize a column:
 2. A floating handler appears over the column’s right border.
 3. Tap and drag the handler to adjust the column width.
 
-![Blazor Data Grid column resizing in touch interaction.](./images/blazor-datagrid-column-resizing.webp)
+![Blazor DataGrid column resizing in touch interaction.](./images/blazor-datagrid-column-resizing.webp)
 
 ## Resize columns via programmatically
 
-The Blazor Data Grid supports column resizing through external UI interactions such as dropdowns or buttons. This allows dynamic control over column widths without relying on the Grid’s built-in UI handlers.
+The Blazor DataGrid supports column resizing through external UI interactions such as dropdowns or buttons. This allows dynamic control over column widths without relying on the Grid’s built-in UI handlers.
 
 To resize a column externally, update the [Width](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.GridColumn.html#Syncfusion_Blazor_Grids_GridColumn_Width)  property of the target [GridColumn](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.GridColumn.html), and invoke the [RefreshColumnsAsync](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html#Syncfusion_Blazor_Grids_SfGrid_1_RefreshColumnsAsync) method to apply the changes.
 
