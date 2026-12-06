@@ -9,7 +9,7 @@ documentation: ug
 
 # Advanced Filtering in Blazor Data Grid
 
-The [Blazor Data Grid](https://www.syncfusion.com/blazor-components/blazor-datagrid) supports Advanced Filtering through a Query Builder dialog. Users can combine nested conditions with logical operators to create complex filter expressions.
+The [Blazor Data Grid](https://www.syncfusion.com/blazor-components/blazor-datagrid) supports advanced filtering through a Query Builder dialog. Advanced filtering allows users to create complex filter expressions by combining multiple conditions and condition groups with logical operators.
 
 **Enable advanced filtering**
 
@@ -104,7 +104,9 @@ The following example initially displays high-priority tickets whose status is n
 {% endhighlight %}
 {% endtabs %}
 
-`InitialRule` accepts an [AdvancedFilterRule](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.AdvancedFilterRule.html). A rule can be a group rule with child `Rules` joined by `Condition` (`"and"` or `"or"`), or a leaf rule defined by `Field`, `Operator`, and `Value`. For a group rule, set `IsRuleNegated` to negate the group; for a leaf rule, negation is applied when the operator supports negation.
+The `InitialRule` property accepts an `AdvancedFilterRule`. A rule can represent either:
+- A group rule that contains child rules combined by a logical operator (`"and"` or `"or"`).
+- A leaf rule that defines a filter condition using `Field`, `Operator`, and `Value`.
 
 | Rule property | Description |
 |---------------|-------------|
