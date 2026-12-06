@@ -191,8 +191,6 @@ The Data Grid provides methods to open the Advanced Filter dialog, apply filter 
 | `ApplyAdvancedFilterAsync` | Applies the specified `AdvancedFilterRule`. |
 | `ClearAdvancedFilterAsync` | Clears the active Advanced Filter rule and restores the unfiltered data view. |
 
-The following example assumes the `Ticket` type and `Tickets` data source from the earlier example.
-
 {% tabs %}
 {% highlight razor tabtitle="Index.razor" %}
 @using Syncfusion.Blazor.Grids
