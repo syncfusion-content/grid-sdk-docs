@@ -331,9 +331,83 @@ public class OrderDetails
 
 {% previewsample "https://blazorplayground.syncfusion.com/embed/hjhfWrWihrtoRpwi?appbar=false&editor=false&result=true&errorlist=false&theme=bootstrap5" %}
 
+## Resizing modes
+
+The [ResizeMode](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html#Syncfusion_Blazor_Grids_SfGrid_1_ResizeMode) property of the Blazor Data Grid determines how the available width is distributed across columns. It supports two values from the `ResizeMode` enum: **Normal** and **Auto**. The default value is **Normal**.
+
+1. In **Normal** mode, column widths are determined by their configured `Width` values or by content measurement when [AutoFit](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html#Syncfusion_Blazor_Grids_SfGrid_1_AutoFit) is enabled. The Data Grid does not redistribute width among columns, so any remaining space is displayed to the right of the last column. When a column is resized manually, only that column's width is updated.
+
+2. In **Auto** mode, the Data Grid automatically distributes the available width among eligible columns during initial rendering, after AutoFit operations, and when a column is manually resized.
+
+    * During initial rendering, the configured column widths are used as proportional weights for width distribution.
+    * After AutoFit, any remaining space is distributed based on the measured column widths.
+    * During manual resizing, the width change is balanced across other eligible columns whenever possible, helping the Data Grid fully utilize the available space.
+
+{% tabs %}
+{% highlight razor tabtitle="Index.razor" %}
+@using Syncfusion.Blazor.Grids
+
+<SfGrid DataSource="@Orders" AllowResizing="true" Width="800">
+    <GridColumns>
+        <GridColumn Field="@nameof(OrderDetails.OrderID)" HeaderText="Order ID" Width="100"></GridColumn>
+        <GridColumn Field="@nameof(OrderDetails.CustomerID)" HeaderText="Customer ID" Width="150"></GridColumn>
+        <GridColumn Field="@nameof(OrderDetails.ShipCity)" HeaderText="Ship City" Width="200"></GridColumn>
+        <GridColumn Field="@nameof(OrderDetails.ShipCountry)" HeaderText="Ship Country" Width="150"></GridColumn>
+    </GridColumns>
+</SfGrid>
+
+@code {
+    public List<OrderDetails> Orders { get; set; }
+    protected override void OnInitialized()
+    {
+        Orders = OrderDetails.GetAllRecords();
+    }  
+}
+
+{% endhighlight %}
+{% highlight c# tabtitle="OrderDetails.cs" %}
+
+public class OrderDetails
+{
+    public static List<OrderDetails> order = new();
+
+    public OrderDetails(int orderID, string customerID, string shipCity,string shipCountry)
+    {
+        OrderID = orderID;
+        CustomerID = customerID;
+        ShipCity = shipCity;
+        ShipCountry = shipCountry;
+    }
+    public static List<OrderDetails> GetAllRecords()
+    {
+        if (order.Count == 0)
+        {
+            order.Add(new OrderDetails(10248, "VINET", "Reims", "France"));
+            order.Add(new OrderDetails(10249, "TOMSP", "Münster", "Germany"));
+            order.Add(new OrderDetails(10250, "HANAR", "Rio de Janeiro", "Brazil"));
+            order.Add(new OrderDetails(10251, "VICTE", "Lyon", "France"));
+            order.Add(new OrderDetails(10252, "SUPRD", "Charleroi", "Belgium"));
+            order.Add(new OrderDetails(10253, "HANAR", "Rio de Janeiro", "Brazil"));
+            order.Add(new OrderDetails(10254, "CHOPS", "Bern", "Switzerland"));
+            order.Add(new OrderDetails(10255, "RICSU", "Genève", "Switzerland"));
+        }
+        return order;
+    }
+        
+    public int OrderID { get; set; }
+    public string CustomerID { get; set; }
+    public string ShipCity { get; set; }
+    public string ShipCountry { get; set; }
+}
+
+{% endhighlight %}
+{% endtabs %}
+
+> Redistribution respects the `MinWidth` and `MaxWidth` constraints. Hidden columns and columns with `AllowResizing` set to **false** are excluded. If these constraints prevent the grid from using all available width, unused space or horizontal scrolling may remain. With frozen columns, redistribution applies across the frozen-left, movable, and frozen-right panes.
+
 ## Touch interaction
 
-The Blazor DataGrid supports touch interactions, enabling column resizing on mobile devices. Columns can be resized by tapping and dragging the floating handler, or adjusted using the column menu options.
+The Blazor Data Grid supports touch interactions, enabling column resizing on mobile devices. Columns can be resized by tapping and dragging the floating handler, or adjusted using the column menu options.
 
 **Resizing Columns on Touch Devices**
 
@@ -343,11 +417,11 @@ To resize a column:
 2. A floating handler appears over the column’s right border.
 3. Tap and drag the handler to adjust the column width.
 
-![Blazor DataGrid column resizing in touch interaction.](./images/blazor-datagrid-column-resizing.webp)
+![Blazor Data Grid column resizing in touch interaction.](./images/blazor-datagrid-column-resizing.webp)
 
 ## Resize columns via programmatically
 
-The Blazor DataGrid supports column resizing through external UI interactions such as dropdowns or buttons. This allows dynamic control over column widths without relying on the Grid’s built-in UI handlers.
+The Blazor Data Grid supports column resizing through external UI interactions such as dropdowns or buttons. This allows dynamic control over column widths without relying on the Grid’s built-in UI handlers.
 
 To resize a column externally, update the [Width](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.GridColumn.html#Syncfusion_Blazor_Grids_GridColumn_Width)  property of the target [GridColumn](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.GridColumn.html), and invoke the [RefreshColumnsAsync](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html#Syncfusion_Blazor_Grids_SfGrid_1_RefreshColumnsAsync) method to apply the changes.
 
