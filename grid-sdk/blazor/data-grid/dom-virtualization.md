@@ -11,7 +11,7 @@ documentation: ug
 
 DOM virtualization in the [Blazor Data Grid](https://www.syncfusion.com/blazor-components/blazor-datagrid) improves rendering performance by limiting the number of row elements rendered in the Document Object Model (DOM). Instead of rendering all rows at once, the DataGrid renders only the rows required for the current viewport and reuses row elements during scrolling.
 
-DOM virtualization affects only row rendering. It does not reduce the amount of data stored in memory or load records on demand from a remote source. To virtualize data loading, [virtual scrolling](https://blazor.syncfusion.com/documentation/datagrid/virtual-scrolling).
+DOM virtualization affects only row rendering. It does not reduce the amount of data stored in memory or load records on demand from a remote source. To virtualize data loading, use [virtual scrolling](https://blazor.syncfusion.com/documentation/datagrid/virtual-scrolling).
 
 **Enable DOM virtualization**
 
