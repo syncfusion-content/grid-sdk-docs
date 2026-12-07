@@ -139,6 +139,10 @@ Open the **Program.cs** file in Blazor Server App and register the Blazor servic
 {% tabs %}
 {% highlight C# tabtitle="Program.cs" %}
 
+using Syncfusion.Blazor;
+
+....
+
 builder.Services.AddSyncfusionBlazor();
 
 {% endhighlight %}
