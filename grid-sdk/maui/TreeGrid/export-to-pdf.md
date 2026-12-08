@@ -517,7 +517,6 @@ The following example shows a tree grid with an export button. The examples in t
                 <syncfusion:TreeGridTextColumn MappingName="FirstName" HeaderText="First Name" />
                 <syncfusion:TreeGridTextColumn MappingName="LastName" HeaderText="Last Name" />
                 <syncfusion:TreeGridTextColumn MappingName="EmpId" HeaderText="Employee ID" />
-                <syncfusion:TreeGridTextColumn MappingName="Title" HeaderText="Title" />
                 <syncfusion:TreeGridTextColumn MappingName="Salary" HeaderText="Salary" Format="C2" />
             </syncfusion:SfTreeGrid.Columns>
         </syncfusion:SfTreeGrid>
@@ -542,6 +541,8 @@ private void ExportToPDF_Clicked(object sender, EventArgs e)
 }
 {% endhighlight %}
 {% endtabs %}
+
+<img alt="Export TreeGrid to PDF format" src="Images/export-to-pdf/maui-treegrid-export-to-pdf.png" width="689"/>
 
 ### ExportToPdf
 
@@ -656,9 +657,11 @@ By default, all the visible columns are exported to PDF. To exclude specific col
 {% tabs %}
 {% highlight c# %}
 TreeGridPdfExportingOption option = new TreeGridPdfExportingOption();
-option.ExcludedColumns = new List<string> { "EmpId", "Title" };
+option.ExcludedColumns = new List<string> { "LastName", "EmpId" };
 {% endhighlight %}
 {% endtabs %}
+
+<img alt="Export TreeGrid to PDF format with certain columns excluded" src="Images/export-to-pdf/maui-treegrid-exclude-columns.png" width="689"/>
 
 ### Obtaining a PDF document
 
@@ -701,6 +704,8 @@ option.CanExportHeader = false;
 {% endhighlight %}
 {% endtabs %}
 
+<img alt="Export TreeGrid to PDF format without column header cells" src="Images/export-to-pdf/maui-treegrid-exclude-header.png" width="689"/>
+
 ### Export stacked headers
 
 By default, the stacked headers are not exported to the PDF document. To export the SfTreeGrid with its [StackedHeaderRows](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.SfTreeGrid.html#Syncfusion_Maui_TreeGrid_SfTreeGrid_StackedHeaderRows), set the [CanExportStackedHeaders](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.Exporting.TreeGridPdfExportingOption.html#Syncfusion_Maui_TreeGrid_Exporting_TreeGridPdfExportingOption_CanExportStackedHeaders) property to `true`. Refer to [Stacked Headers](https://help.syncfusion.com/maui/treegrid/stacked-headers) to learn how to create them.
@@ -711,6 +716,8 @@ TreeGridPdfExportingOption option = new TreeGridPdfExportingOption();
 option.CanExportStackedHeaders = true;
 {% endhighlight %}
 {% endtabs %}
+
+<img alt="Export TreeGrid to PDF format with stacked headers" src="Images/export-to-pdf/maui-treegrid-stacked-headers.png" width="689"/>
 
 ### Exporting the selected rows of SfTreeGrid
 
@@ -736,6 +743,8 @@ TreeGridPdfExportingOption option = new TreeGridPdfExportingOption();
 option.CanFitAllColumnsInOnePage = true;
 {% endhighlight %}
 {% endtabs %}
+
+<img alt="Export TreeGrid to PDF format with all columns fit in one page" src="Images/export-to-pdf/maui-treegrid-fit-all-columns-in-one-page.png" width="689"/>
 
 ### Exporting from a specific page and position
 
@@ -784,6 +793,8 @@ option.CanApplyGridStyle = true;
 {% endhighlight %}
 {% endtabs %}
 
+<img alt="Export TreeGrid to PDF format with the grid style applied" src="Images/export-to-pdf/maui-treegrid-export-with-default-style.png" width="689"/>
+
 You can customize the following styles when exporting to PDF:
 
 * `HeaderStyle`: The column header cells.
@@ -798,15 +809,15 @@ The SfTreeGrid allows you to export the column headers with a custom style by us
 TreeGridPdfExportingOption option = new TreeGridPdfExportingOption();
 option.HeaderStyle = new PdfGridCellStyle()
 {
-    BackgroundBrush = PdfBrushes.Yellow,
-    Borders = new PdfBorders() { Bottom = PdfPens.Aqua, Left = PdfPens.AliceBlue, Right = PdfPens.Red, Top = PdfPens.RoyalBlue },
-    CellPadding = new PdfPaddings(2, 2, 2, 2),
-    TextBrush = PdfBrushes.Red,
-    TextPen = PdfPens.Green,
+    BackgroundBrush = PdfBrushes.Gray,
+    TextBrush = PdfBrushes.White,
+    Font = new PdfStandardFont(PdfFontFamily.Helvetica, 10f, PdfFontStyle.Bold),
     StringFormat = new PdfStringFormat() { Alignment = PdfTextAlignment.Right, CharacterSpacing = 3f, WordSpacing = 10f }
 };
 {% endhighlight %}
 {% endtabs %}
+
+<img alt="Export TreeGrid to PDF format with a custom style applied for header cells" src="Images/export-to-pdf/maui-treegrid-header-style.png" width="689"/>
 
 #### RecordStyle
 
@@ -846,6 +857,18 @@ TreeGridPdfExportingOption option = new TreeGridPdfExportingOption();
 option.GridLineType = GridLineType.Horizontal;
 {% endhighlight %}
 {% endtabs %}
+
+The following image shows the exported PDF when `GridLineType` is set to `Horizontal`:
+
+<img alt="Export TreeGrid to PDF format with horizontal borders only" src="Images/export-to-pdf/maui-treegrid-gridlinetype-horizontal.png" width="689"/>
+
+The following image shows the exported PDF when `GridLineType` is set to `Vertical`:
+
+<img alt="Export TreeGrid to PDF format with vertical borders only" src="Images/export-to-pdf/maui-treegrid-gridlinetype-vertical.png" width="689"/>
+
+The following image shows the exported PDF when `GridLineType` is set to `None`:
+
+<img alt="Export TreeGrid to PDF format without borders" src="Images/export-to-pdf/maui-treegrid-gridlinetype-none.png" width="689"/>
 
 ## Row height and column width customization
 
@@ -925,6 +948,8 @@ pdfDoc = pdfExport.ExportToPdf(this.treeGrid, option);
 {% endhighlight %}
 {% endtabs %}
 
+<img alt="Export TreeGrid to PDF format in landscape orientation" src="Images/export-to-pdf/maui-treegrid-landscape-orientation.png" width="689"/>
+
 ## Setting header and footer
 
 The SfTreeGrid allows you to add content at the top (header) or bottom (footer) of each page by handling the [HeaderAndFooterExporting](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.Exporting.TreeGridPdfExportingController.html#Syncfusion_Maui_TreeGrid_Exporting_TreeGridPdfExportingController_HeaderAndFooterExporting) event. The event is raised once before the grid is drawn, with [TreeGridPdfHeaderFooterEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.Exporting.TreeGridPdfHeaderFooterEventArgs.html).
@@ -954,6 +979,8 @@ private void PdfExport_HeaderAndFooterExporting(object? sender, TreeGridPdfHeade
 }
 {% endhighlight %}
 {% endtabs %}
+
+<img alt="Export TreeGrid to PDF format with header text" src="Images/export-to-pdf/maui-treegrid-header-and-footer.png" width="689"/>
 
 ## Events
 
@@ -995,6 +1022,8 @@ private void PdfExport_RowExporting(object? sender, TreeGridRowPdfExportingEvent
 }
 {% endhighlight %}
 {% endtabs %}
+
+<img alt="Customize rows while exporting TreeGrid to PDF" src="Images/export-to-pdf/maui-treegrid-row-exporting-event.png" width="689"/>
 
 N> The row style object is shared by all the rows when `RecordStyle` is assigned. Assign the background brush for every branch of the condition, as shown in the previous example, so that the style of one row is not carried over to the next row.
 
@@ -1043,13 +1072,15 @@ You can customize the record cells of specific columns by checking the `ColumnNa
 {% highlight c# %}
 private void PdfExport_CellExporting(object? sender, TreeGridCellPdfExportingEventArgs e)
 {
-    if (e.CellType == ExportCellType.RecordCell && e.ColumnName == "Salary")
+    if (e.CellType == ExportCellType.RecordCell && e.ColumnName == "FirstName")
     {
-        e.PdfGridCell.Style.TextBrush = PdfBrushes.DarkGreen;
+        e.PdfGridCell.Style.TextBrush = PdfBrushes.Red;
     }
 }
 {% endhighlight %}
 {% endtabs %}
+
+<img alt="Customize cells of a column while exporting TreeGrid to PDF" src="Images/export-to-pdf/maui-treegrid-cell-exporting-event.png" width="689"/>
 
 #### Customize cells based on node level
 

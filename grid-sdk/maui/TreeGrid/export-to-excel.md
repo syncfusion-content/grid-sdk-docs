@@ -518,7 +518,6 @@ The following example shows a tree grid with an export button. The examples in t
                 <syncfusion:TreeGridTextColumn MappingName="FirstName" HeaderText="First Name" />
                 <syncfusion:TreeGridTextColumn MappingName="LastName" HeaderText="Last Name" />
                 <syncfusion:TreeGridTextColumn MappingName="EmpId" HeaderText="Employee ID" />
-                <syncfusion:TreeGridTextColumn MappingName="Title" HeaderText="Title" />
                 <syncfusion:TreeGridTextColumn MappingName="Salary" HeaderText="Salary" Format="C2" />
             </syncfusion:SfTreeGrid.Columns>
         </syncfusion:SfTreeGrid>
@@ -545,6 +544,8 @@ private void ExportToExcel_Clicked(object sender, EventArgs e)
 }
 {% endhighlight %}
 {% endtabs %}
+
+<img alt="Export TreeGrid to Excel format" src="Images/export-to-excel/maui-treegrid-export-to-excel.png" width="689"/>
 
 N> The returned `ExcelEngine` must be disposed after the workbook is saved, as shown in the example.
 
@@ -686,9 +687,11 @@ By default, all the visible columns are exported to Excel. To exclude specific c
 {% tabs %}
 {% highlight c# %}
 TreeGridExcelExportingOption option = new TreeGridExcelExportingOption();
-option.ExcludedColumns = new List<string> { "EmpId", "Title" };
+option.ExcludedColumns = new List<string> { "LastName", "EmpId" };
 {% endhighlight %}
 {% endtabs %}
+
+<img alt="Export TreeGrid to Excel format with certain columns excluded" src="Images/export-to-excel/maui-treegrid-exclude-columns.png" width="689"/>
 
 ### Export header
 
@@ -701,6 +704,8 @@ option.CanExportHeader = false;
 {% endhighlight %}
 {% endtabs %}
 
+<img alt="Export TreeGrid to Excel format without header cells" src="Images/export-to-excel/maui-treegrid-exclude-header.png" width="689"/>
+
 ### Export stacked headers
 
 By default, the stacked headers are not exported to the Excel worksheet. To export the SfTreeGrid with its [StackedHeaderRows](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.SfTreeGrid.html#Syncfusion_Maui_TreeGrid_SfTreeGrid_StackedHeaderRows), set the [CanExportStackedHeaders](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.Exporting.TreeGridExcelExportingOption.html#Syncfusion_Maui_TreeGrid_Exporting_TreeGridExcelExportingOption_CanExportStackedHeaders) property to `true`. Each stacked column is exported as a merged cell that spans its child columns. Refer to [Stacked Headers](https://help.syncfusion.com/maui/treegrid/stacked-headers) to learn how to create them.
@@ -711,6 +716,8 @@ TreeGridExcelExportingOption option = new TreeGridExcelExportingOption();
 option.CanExportStackedHeaders = true;
 {% endhighlight %}
 {% endtabs %}
+
+<img alt="Export TreeGrid to Excel format with stacked headers" src="Images/export-to-excel/maui-treegrid-stacked-headers.png" width="689"/>
 
 ### Expand and collapse nodes in Excel
 
@@ -765,6 +772,8 @@ option.StartColumnIndex = 3;
 {% endhighlight %}
 {% endtabs %}
 
+<img alt="Export TreeGrid to Excel format from the specified column index" src="Images/export-to-excel/maui-treegrid-start-column-index.png" width="689"/>
+
 #### StartRowIndex
 
 Use the [StartRowIndex](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.Exporting.TreeGridExcelExportingOption.html#Syncfusion_Maui_TreeGrid_Exporting_TreeGridExcelExportingOption_StartRowIndex) property to specify the row from which the export starts.
@@ -775,6 +784,8 @@ TreeGridExcelExportingOption option = new TreeGridExcelExportingOption();
 option.StartRowIndex = 3;
 {% endhighlight %}
 {% endtabs %}
+
+<img alt="Export TreeGrid to Excel format from the specified row index" src="Images/export-to-excel/maui-treegrid-start-row-index.png" width="689"/>
 
 ### Exporting with sorting and filtering
 
@@ -787,6 +798,8 @@ option.CanAllowSortingAndFiltering = true;
 {% endhighlight %}
 {% endtabs %}
 
+<img alt="Export TreeGrid to Excel with sorting and filtering enabled" src="Images/export-to-excel/maui-treegrid-sorting-and-filtering.png" width="689"/>
+
 ### Applying styles while exporting
 
 To apply the default style of the SfTreeGrid to the exported worksheet, set the [CanApplyGridStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.Exporting.TreeGridExcelExportingOption.html#Syncfusion_Maui_TreeGrid_Exporting_TreeGridExcelExportingOption_CanApplyGridStyle) property to `true`. The grid line color, and the background and text colors of the header, stacked header, and record rows are taken from [SfTreeGrid.DefaultStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.SfTreeGrid.html#Syncfusion_Maui_TreeGrid_SfTreeGrid_DefaultStyle). By default, the data is exported without the style of the tree grid.
@@ -797,6 +810,8 @@ TreeGridExcelExportingOption option = new TreeGridExcelExportingOption();
 option.CanApplyGridStyle = true;
 {% endhighlight %}
 {% endtabs %}
+
+<img alt="Export TreeGrid to Excel with the grid style applied" src="Images/export-to-excel/maui-treegrid-apply-grid-style.png" width="689"/>
 
 The cell styles are defined by the [TreeGridExportCellStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.Exporting.TreeGridExportCellStyle.html) class, which has the following properties:
 
@@ -842,6 +857,8 @@ option.HeaderStyle = new TreeGridExportCellStyle()
 {% endhighlight %}
 {% endtabs %}
 
+<img alt="Export TreeGrid to Excel format with a custom style applied for header cells" src="Images/export-to-excel/maui-treegrid-header-style.png" width="689"/>
+
 #### RecordStyle
 
 The SfTreeGrid allows you to export the records with a custom style by using the [RecordStyle](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.TreeGrid.Exporting.TreeGridExcelExportingOption.html#Syncfusion_Maui_TreeGrid_Exporting_TreeGridExcelExportingOption_RecordStyle) property.
@@ -861,6 +878,8 @@ option.RecordStyle = new TreeGridExportCellStyle()
 };
 {% endhighlight %}
 {% endtabs %}
+
+<img alt="Export TreeGrid to Excel format with a custom style applied for record cells" src="Images/export-to-excel/maui-treegrid-record-style.png" width="689"/>
 
 N> When `HeaderStyle` is set, the style of the tree grid is not applied to the header, even when `CanApplyGridStyle` is `true`. The `RecordStyle` is applied to every record row.
 
@@ -911,6 +930,8 @@ option.DefaultRowHeight = 80;
 option.CanExportRowHeight = false;
 {% endhighlight %}
 {% endtabs %}
+
+<img alt="Export TreeGrid to Excel format with a custom default row height" src="Images/export-to-excel/maui-treegrid-default-row-height.png" width="689"/>
 
 ## Events
 
