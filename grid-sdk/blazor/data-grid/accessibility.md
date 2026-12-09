@@ -59,6 +59,7 @@ The Blazor DataGrid implements the [WAI-ARIA grid pattern](https://www.w3.org/WA
 |  | `aria-sort` | Reports the sort direction when sorting is applied. |
 | `.e-content .e-table` | `role="presentation"` | Prevents the content table’s native table semantics from duplicating the Grid’s semantics. |
 | `.e-content tbody` | `role="rowgroup"` | Identifies the content row group. |
+| `.e-content` | `aria-busy` | Reports whether the content area is updating. The Grid renders `false`. |
 | `.e-content tr.e-row` | `role="row"` | Identifies a data row. |
 |  | `aria-rowindex` | Gives the row’s position in the Grid. |
 | `.e-content .e-rowcell` | `role="gridcell"` | Identifies a data cell. |
@@ -108,6 +109,40 @@ For additional information, see [Accessibility in the Blazor Pager component](ht
 | `.e-filter-popup .e-checkbox-wrapper input` | `aria-labelledby` | Associates a filter checkbox with its visible label. |
 | `.e-filter-popup .validation-message` | `role="alert"` | Identifies a filter validation message. |
 |  | `aria-live="polite"` | Announces validation-message updates. |
+| `[id$="_chkAnnounce"]` (checkbox filter list) | `role="status"` | Announces updates to the checkbox filter list. |
+|  | `aria-live="polite"` | Reads each update without moving focus. |
+|  | `aria-atomic="true"` | Reads the whole message on each update. |
+
+### Live region announcements
+
+| CSS selector | Attribute | Purpose |
+|---|---|---|
+| `.e-grid-announcement` | `role="status"` | Identifies the Grid's live region. |
+|  | `aria-live="polite"` | Announces search, filter, and edit results, such as row count changes, without interrupting the user. |
+
+### Tool panel
+
+The tool panel renders only when `EnableToolPanel` is `true`.
+
+| CSS selector | Attribute | Purpose |
+|---|---|---|
+| `.e-toolpanel-strip` | `role="tablist"` | Groups the tool panel tabs. |
+|  | `aria-orientation="vertical"` | Reports that the tabs are stacked vertically. |
+|  | `aria-label` | Names the tab list. |
+| `.e-toolpanel-btn` | `role="tab"` | Identifies a tool panel tab. |
+|  | `aria-selected` | Reports whether the tab's panel is open. |
+|  | `aria-controls` | Identifies the open panel. |
+| `.e-toolpanel-tabpanel` | `role="tabpanel"` | Identifies the open tool panel. |
+|  | `aria-labelledby` | Associates the panel with its tab. |
+| `.e-toolpanel-columns` | `role="group"` | Groups the column entries in the Columns panel. |
+| `.e-toolpanel-drag-handle` | `aria-label` | Names the column's drag handle. |
+|  | `aria-pressed` | Reports whether the column is selected for a keyboard drop. |
+| `.e-toolpanel-drop-status` | `role="status"` | Announces drop-target changes. |
+|  | `aria-live="polite"` | Reads each change without moving focus. |
+| `.e-toolpanel-validation-message` | `role="alert"` | Identifies a validation message in the Filters panel. |
+| `.e-toolpanel-filter-mark` | `aria-label="Filtered"` | Announces that a column has an active filter. |
+| `.e-toolpanel-excel-filter-trigger` | `aria-haspopup="menu"` | Reports that the button opens a menu. |
+| `.e-toolpanel-icon` | `aria-hidden="true"` | Hides the decorative icon from assistive technology. |
 
 ### Selection and selector column
 
@@ -313,9 +348,9 @@ The supported keyboard shortcuts are listed below.
 
 <b>Sorting</b>
 
-| Windows                                                                    | Mac                                                  | Actions                              |
-|----------------------------------------------------------------------------|------------------------------------------------------|--------------------------------------|
-| <kbd>Enter</kbd> / <kbd>Ctrl</kbd> + <kbd>Enter</kbd> / <kbd>Shift</kbd> + <kbd>Enter</kbd> | <kbd>Enter</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd> / <kbd>⇧</kbd> + <kbd>Enter</kbd> | Sort the focused header column. |
+| Windows                                       | Mac                                        | Actions                                                 |
+|-----------------------------------------------|--------------------------------------------|---------------------------------------------------------|
+| <kbd>Ctrl</kbd> + <kbd>←</kbd> / <kbd>→</kbd> | <kbd>⌘</kbd> + <kbd>←</kbd> / <kbd>→</kbd> | Reorder the focused header column to the left or right. |
 <br>
 
 > On Mac devices, the <kbd>Command</kbd> and <kbd>Control</kbd> keys can be interchanged based on system settings. When this switch is active, use the <kbd>Command</kbd> key in place of <kbd>Control</kbd>, and <kbd>Control</kbd> in place of <kbd>Command</kbd> for keyboard interactions.
@@ -330,7 +365,7 @@ WCAG 2.2 Success Criterion 2.5.7, [“Dragging Movements”](https://www.w3.org/
 
 In the Blazor DataGrid, users can group or ungroup columns through the [Column Menu](https://help.syncfusion.com/grid-sdk/blazor/data-grid/column-menu) instead of dragging headers. For column reordering, applications can provide a single-pointer-operable button or custom menu command that invokes a Grid API, allowing users to reorder columns without dragging. See [Reorder columns via programmatically](https://help.syncfusion.com/grid-sdk/blazor/data-grid/column-reorder#reorder-columns-via-programmatically) for details.
 
-## Reordering through the context menu
+### Reordering through the context menu
 
 The default context menu does not include a reorder command. To let users move a column without dragging, add a custom item with the [ContextMenuItems](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html#Syncfusion_Blazor_Grids_SfGrid_1_ContextMenuItems) property and move the column in the [ContextMenuItemClicked](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.ContextMenuClickEventArgs-1.html) handler. The handler calls [ReorderColumnAsync](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html#Syncfusion_Blazor_Grids_SfGrid_1_ReorderColumnAsync_System_String_System_String_), which requires the Grid's `AllowReordering` property to be `true`.
 
