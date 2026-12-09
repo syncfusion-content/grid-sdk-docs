@@ -72,8 +72,6 @@ The Blazor DataGrid implements the [WAI-ARIA grid pattern](https://www.w3.org/WA
 |---|---|---|
 | `.e-toolbar .e-searchinput` | `role="searchbox"` | Identifies the toolbar Search input. |
 |  | `aria-label` | Names the Search input. |
-| `.e-toolbar .e-clear-icon` | `role="button"` | Identifies the Search-clear control as a button. |
-|  | `aria-label` | Names the Search-clear control. |
 | `.e-find-input-container` | `role="group"` | Groups the Find controls. |
 |  | `aria-label` | Names the Find-control group. |
 | `.e-find-input` | `role="searchbox"` | Identifies the Find input. |
@@ -93,7 +91,7 @@ The Blazor DataGrid implements the [WAI-ARIA grid pattern](https://www.w3.org/WA
 | CSS selector | Attribute | Purpose |
 |---|---|---|
 | `.e-gridpager` | `role="navigation"` | Identifies the Pager as a page-navigation region. |
-|  | `aria-label="Pager Container"` | Gives the navigation region an accessible name. |
+|  | `aria-label` | Gives the navigation region an accessible name. |
 
 For additional information, see [Accessibility in the Blazor Pager component](https://blazor.syncfusion.com/documentation/pager/accessibility#wai-aria).
 
@@ -315,9 +313,9 @@ The supported keyboard shortcuts are listed below.
 
 <b>Sorting</b>
 
-| Windows                                       | Mac                                        | Actions                                                 |
-|-----------------------------------------------|--------------------------------------------|---------------------------------------------------------|
-| <kbd>Ctrl</kbd> + <kbd>←</kbd> / <kbd>→</kbd> | <kbd>⌘</kbd> + <kbd>←</kbd> / <kbd>→</kbd> | Reorder the focused header column to the left or right. |
+| Windows                                                                    | Mac                                                  | Actions                              |
+|----------------------------------------------------------------------------|------------------------------------------------------|--------------------------------------|
+| <kbd>Enter</kbd> / <kbd>Ctrl</kbd> + <kbd>Enter</kbd> / <kbd>Shift</kbd> + <kbd>Enter</kbd> | <kbd>Enter</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd> / <kbd>⇧</kbd> + <kbd>Enter</kbd> | Sort the focused header column. |
 <br>
 
 > On Mac devices, the <kbd>Command</kbd> and <kbd>Control</kbd> keys can be interchanged based on system settings. When this switch is active, use the <kbd>Command</kbd> key in place of <kbd>Control</kbd>, and <kbd>Control</kbd> in place of <kbd>Command</kbd> for keyboard interactions.
@@ -331,6 +329,46 @@ For example:
 WCAG 2.2 Success Criterion 2.5.7, [“Dragging Movements”](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements), requires a single-pointer alternative for functionality that uses dragging, unless dragging is essential.
 
 In the Blazor DataGrid, users can group or ungroup columns through the [Column Menu](https://help.syncfusion.com/grid-sdk/blazor/data-grid/column-menu) instead of dragging headers. For column reordering, applications can provide a single-pointer-operable button or custom menu command that invokes a Grid API, allowing users to reorder columns without dragging. See [Reorder columns via programmatically](https://help.syncfusion.com/grid-sdk/blazor/data-grid/column-reorder#reorder-columns-via-programmatically) for details.
+
+## Reordering through the context menu
+
+The default context menu does not include a reorder command. To let users move a column without dragging, add a custom item with the [ContextMenuItems](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html#Syncfusion_Blazor_Grids_SfGrid_1_ContextMenuItems) property and move the column in the [ContextMenuItemClicked](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.ContextMenuClickEventArgs-1.html) handler. The handler calls [ReorderColumnAsync](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html#Syncfusion_Blazor_Grids_SfGrid_1_ReorderColumnAsync_System_String_System_String_), which requires the Grid's `AllowReordering` property to be `true`.
+
+The following example adds a **Move to first column** item to the header context menu. It moves the clicked column to the first position.
+
+```razor
+@using Syncfusion.Blazor.Grids
+
+<SfGrid @ref="Grid" DataSource="@Employees" AllowReordering="true" ContextMenuItems="@(new List<ContextMenuItemModel>() { new ContextMenuItemModel { Text = "Move to first column", Target = ".e-headercell", Id = "movefirst" } })">
+    <GridEvents ContextMenuItemClicked="OnContextMenuClick" TValue="EmployeeData"></GridEvents>
+    <GridColumns>
+        <GridColumn Field=@nameof(EmployeeData.EmployeeID) HeaderText="Employee ID" Width="120"></GridColumn>
+        <GridColumn Field=@nameof(EmployeeData.FirstName) HeaderText="First Name" Width="150"></GridColumn>
+        <GridColumn Field=@nameof(EmployeeData.LastName) HeaderText="Last Name" Width="120"></GridColumn>
+        <GridColumn Field=@nameof(EmployeeData.City) HeaderText="City" Width="150"></GridColumn>
+    </GridColumns>
+</SfGrid>
+
+@code {
+    private SfGrid<EmployeeData>? Grid;
+    private List<EmployeeData>? Employees { get; set; }
+
+    protected override void OnInitialized()
+    {
+        Employees = EmployeeData.GetAllRecords();
+    }
+
+    private async Task OnContextMenuClick(ContextMenuClickEventArgs<EmployeeData> args)
+    {
+        if (args.Item.Id == "movefirst" && args.Column?.Field != null)
+        {
+            await Grid!.ReorderColumnAsync(args.Column.Field, nameof(EmployeeData.EmployeeID));
+        }
+    }
+}
+```
+
+Row reordering has no default context menu command either. Use the [ReorderRowAsync](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html) method, which moves a row by its index, from a custom menu command in the same way.
 
 ## Ensuring accessibility
 
