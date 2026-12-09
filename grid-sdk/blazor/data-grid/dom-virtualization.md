@@ -11,12 +11,11 @@ documentation: ug
 
 DOM virtualization in the [Blazor Data Grid](https://www.syncfusion.com/blazor-components/blazor-datagrid) improves rendering performance by limiting the number of row elements rendered in the Document Object Model (DOM). Instead of rendering all rows at once, the DataGrid renders only the rows required for the current viewport and reuses row elements during scrolling.
 
-DOM virtualization affects only row rendering. It does not reduce the amount of data stored in memory or load records on demand from a remote source. To virtualize data loading, use [virtual scrolling](https://blazor.syncfusion.com/documentation/datagrid/virtual-scrolling).
+DOM virtualization affects only row rendering. It does not reduce the amount of data stored in memory or load records on demand from a remote source. To virtualize data loading, use [virtual scrolling](https://help.syncfusion.com/grid-sdk/blazor/data-grid/virtual-scrolling).
 
 **Enable DOM virtualization**
 
 Set [EnableDomVirtualization](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html#Syncfusion_Blazor_Grids_SfGrid_1_EnableDomVirtualization) to `true` to enable DOM virtualization.
-Customize the virtualization behavior using the `DomVirtualizationSettings` property and the `GridDomVirtualizationSettings` child component.
 
 {% tabs %}
 {% highlight razor tabtitle="Index.razor" %}
@@ -70,7 +69,7 @@ public class Order
 
 ## DOM virtualization settings
 
-Use the `DomVirtualizationSettings` property with `GridDomVirtualizationSettings<TValue>` to configure how many rows are rendered outside the visible viewport and the maximum number of row elements maintained in the DOM.
+Use the `DomVirtualizationSettings` property to configure how many rows are rendered outside the visible viewport and the maximum number of row elements maintained in the DOM.
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
@@ -88,7 +87,7 @@ Unlike implementations with a fixed-height requirement, the Blazor Data Grid sup
 
 ## Viewport buffer configuration
 
-The [RowBuffer](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.GridDomVirtualizationSettings-1.html#Syncfusion_Blazor_Grids_GridDomVirtualizationSettings_1_RowBuffer) setting controls how many rows are kept beyond the visible viewport. The default value is `null`, and the renderer treats `null` as `0`. Increase the buffer when faster scrolling requires more nearby rows to be ready for rendering. A larger buffer also increases the number of DOM elements in use.
+The `RowBuffer` setting controls how many rows are kept beyond the visible viewport. The default value is `null`, and the renderer treats `null` as `0`. Increase the buffer when faster scrolling requires more nearby rows to be ready for rendering. A larger buffer also increases the number of DOM elements in use.
 
 Set `MaxRenderedRows` high enough for the visible rows and the configured buffer. This setting limits the row elements kept in the DOM.
 
@@ -106,7 +105,7 @@ The Data Grid measures rendered rows and updates the rendered row positions in t
 
 ## Limit maximum rendered rows
 
-The [MaxRenderedRows](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.GridDomVirtualizationSettings-1.html#Syncfusion_Blazor_Grids_GridDomVirtualizationSettings_1_MaxRenderedRows) setting limits the row elements maintained in the DOM. The default value is `500`. Account for the number of visible rows and any additional rows configured with `RowBuffer` when choosing a value.
+The `MaxRenderedRows` setting limits the row elements maintained in the DOM. The default value is `500`. Account for the number of visible rows and any additional rows configured with `RowBuffer` when choosing a value.
 
 **Configuration**
 
