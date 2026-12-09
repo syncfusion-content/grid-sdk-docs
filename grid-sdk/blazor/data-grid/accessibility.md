@@ -59,6 +59,7 @@ The Blazor DataGrid implements the [WAI-ARIA grid pattern](https://www.w3.org/WA
 |  | `aria-sort` | Reports the sort direction when sorting is applied. |
 | `.e-content .e-table` | `role="presentation"` | Prevents the content table’s native table semantics from duplicating the Grid’s semantics. |
 | `.e-content tbody` | `role="rowgroup"` | Identifies the content row group. |
+| `.e-content` | `aria-busy` | Reports whether the content area is updating. The Grid renders `false`. |
 | `.e-content tr.e-row` | `role="row"` | Identifies a data row. |
 |  | `aria-rowindex` | Gives the row’s position in the Grid. |
 | `.e-content .e-rowcell` | `role="gridcell"` | Identifies a data cell. |
@@ -72,8 +73,6 @@ The Blazor DataGrid implements the [WAI-ARIA grid pattern](https://www.w3.org/WA
 |---|---|---|
 | `.e-toolbar .e-searchinput` | `role="searchbox"` | Identifies the toolbar Search input. |
 |  | `aria-label` | Names the Search input. |
-| `.e-toolbar .e-clear-icon` | `role="button"` | Identifies the Search-clear control as a button. |
-|  | `aria-label` | Names the Search-clear control. |
 | `.e-find-input-container` | `role="group"` | Groups the Find controls. |
 |  | `aria-label` | Names the Find-control group. |
 | `.e-find-input` | `role="searchbox"` | Identifies the Find input. |
@@ -93,7 +92,7 @@ The Blazor DataGrid implements the [WAI-ARIA grid pattern](https://www.w3.org/WA
 | CSS selector | Attribute | Purpose |
 |---|---|---|
 | `.e-gridpager` | `role="navigation"` | Identifies the Pager as a page-navigation region. |
-|  | `aria-label="Pager Container"` | Gives the navigation region an accessible name. |
+|  | `aria-label` | Gives the navigation region an accessible name. |
 
 For additional information, see [Accessibility in the Blazor Pager component](https://blazor.syncfusion.com/documentation/pager/accessibility#wai-aria).
 
@@ -110,6 +109,40 @@ For additional information, see [Accessibility in the Blazor Pager component](ht
 | `.e-filter-popup .e-checkbox-wrapper input` | `aria-labelledby` | Associates a filter checkbox with its visible label. |
 | `.e-filter-popup .validation-message` | `role="alert"` | Identifies a filter validation message. |
 |  | `aria-live="polite"` | Announces validation-message updates. |
+| `[id$="_chkAnnounce"]` (checkbox filter list) | `role="status"` | Announces updates to the checkbox filter list. |
+|  | `aria-live="polite"` | Reads each update without moving focus. |
+|  | `aria-atomic="true"` | Reads the whole message on each update. |
+
+### Live region announcements
+
+| CSS selector | Attribute | Purpose |
+|---|---|---|
+| `.e-grid-announcement` | `role="status"` | Identifies the Grid's live region. |
+|  | `aria-live="polite"` | Announces search, filter, and edit results, such as row count changes, without interrupting the user. |
+
+### Tool panel
+
+The tool panel renders only when `EnableToolPanel` is `true`.
+
+| CSS selector | Attribute | Purpose |
+|---|---|---|
+| `.e-toolpanel-strip` | `role="tablist"` | Groups the tool panel tabs. |
+|  | `aria-orientation="vertical"` | Reports that the tabs are stacked vertically. |
+|  | `aria-label` | Names the tab list. |
+| `.e-toolpanel-btn` | `role="tab"` | Identifies a tool panel tab. |
+|  | `aria-selected` | Reports whether the tab's panel is open. |
+|  | `aria-controls` | Identifies the open panel. |
+| `.e-toolpanel-tabpanel` | `role="tabpanel"` | Identifies the open tool panel. |
+|  | `aria-labelledby` | Associates the panel with its tab. |
+| `.e-toolpanel-columns` | `role="group"` | Groups the column entries in the Columns panel. |
+| `.e-toolpanel-drag-handle` | `aria-label` | Names the column's drag handle. |
+|  | `aria-pressed` | Reports whether the column is selected for a keyboard drop. |
+| `.e-toolpanel-drop-status` | `role="status"` | Announces drop-target changes. |
+|  | `aria-live="polite"` | Reads each change without moving focus. |
+| `.e-toolpanel-validation-message` | `role="alert"` | Identifies a validation message in the Filters panel. |
+| `.e-toolpanel-filter-mark` | `aria-label="Filtered"` | Announces that a column has an active filter. |
+| `.e-toolpanel-excel-filter-trigger` | `aria-haspopup="menu"` | Reports that the button opens a menu. |
+| `.e-toolpanel-icon` | `aria-hidden="true"` | Hides the decorative icon from assistive technology. |
 
 ### Selection and selector column
 
@@ -331,6 +364,46 @@ For example:
 WCAG 2.2 Success Criterion 2.5.7, [“Dragging Movements”](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements), requires a single-pointer alternative for functionality that uses dragging, unless dragging is essential.
 
 In the Blazor DataGrid, users can group or ungroup columns through the [Column Menu](https://help.syncfusion.com/grid-sdk/blazor/data-grid/column-menu) instead of dragging headers. For column reordering, applications can provide a single-pointer-operable button or custom menu command that invokes a Grid API, allowing users to reorder columns without dragging. See [Reorder columns via programmatically](https://help.syncfusion.com/grid-sdk/blazor/data-grid/column-reorder#reorder-columns-via-programmatically) for details.
+
+### Reordering through the context menu
+
+The default context menu does not include a reorder command. To let users move a column without dragging, add a custom item with the [ContextMenuItems](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html#Syncfusion_Blazor_Grids_SfGrid_1_ContextMenuItems) property and move the column in the [ContextMenuItemClicked](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.ContextMenuClickEventArgs-1.html) handler. The handler calls [ReorderColumnAsync](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html#Syncfusion_Blazor_Grids_SfGrid_1_ReorderColumnAsync_System_String_System_String_), which requires the Grid's `AllowReordering` property to be `true`.
+
+The following example adds a **Move to first column** item to the header context menu. It moves the clicked column to the first position.
+
+```razor
+@using Syncfusion.Blazor.Grids
+
+<SfGrid @ref="Grid" DataSource="@Employees" AllowReordering="true" ContextMenuItems="@(new List<ContextMenuItemModel>() { new ContextMenuItemModel { Text = "Move to first column", Target = ".e-headercell", Id = "movefirst" } })">
+    <GridEvents ContextMenuItemClicked="OnContextMenuClick" TValue="EmployeeData"></GridEvents>
+    <GridColumns>
+        <GridColumn Field=@nameof(EmployeeData.EmployeeID) HeaderText="Employee ID" Width="120"></GridColumn>
+        <GridColumn Field=@nameof(EmployeeData.FirstName) HeaderText="First Name" Width="150"></GridColumn>
+        <GridColumn Field=@nameof(EmployeeData.LastName) HeaderText="Last Name" Width="120"></GridColumn>
+        <GridColumn Field=@nameof(EmployeeData.City) HeaderText="City" Width="150"></GridColumn>
+    </GridColumns>
+</SfGrid>
+
+@code {
+    private SfGrid<EmployeeData>? Grid;
+    private List<EmployeeData>? Employees { get; set; }
+
+    protected override void OnInitialized()
+    {
+        Employees = EmployeeData.GetAllRecords();
+    }
+
+    private async Task OnContextMenuClick(ContextMenuClickEventArgs<EmployeeData> args)
+    {
+        if (args.Item.Id == "movefirst" && args.Column?.Field != null)
+        {
+            await Grid!.ReorderColumnAsync(args.Column.Field, nameof(EmployeeData.EmployeeID));
+        }
+    }
+}
+```
+
+Row reordering has no default context menu command either. Use the [ReorderRowAsync](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.SfGrid-1.html) method, which moves a row by its index, from a custom menu command in the same way.
 
 ## Ensuring accessibility
 
