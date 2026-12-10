@@ -182,7 +182,7 @@ In addition to the basic comparison operators (`Equals`, `NotEquals`, `GreaterTh
 | Category | Operators | Operands |
 |----------|-----------|----------|
 | Range | `Between`, `NotBetween` | Two values (lower and upper bound, inclusive). |
-| Set membership | `AnyOf`, `NoneOf` | One or more values. |
+| Set membership | `In`, `Not In` | One or more values. |
 | Aggregate (dataset) | `Unique`, `Duplicate`, `TopN`, `BottomN`, `AboveAverage`, `BelowAverage` | `TopN` and `BottomN` take a count and a mode (items or percent). The others take no value. |
 | Pattern | `Like`, `NotLike` | One pattern. Use `*` for zero or more characters and `?` for a single character. Escape them with `\*` and `\?`. |
 | Null, empty and blank | `IsNull`, `IsNotNull`, `IsEmpty`, `IsNotEmpty`, `IsNullOrEmpty`, `IsNotNullOrEmpty`, `IsBlank`, `IsNotBlank` | None. |
@@ -196,16 +196,18 @@ The `AboveAverage`, `BelowAverage`, `Unique`, `Duplicate`, `TopN` and `BottomN` 
 
 | Field type | Extended operators offered |
 |------------|---------------------------|
-| String | `Like`, `NotLike`, `AnyOf`, `NoneOf`, `IsBlank`, `IsNotBlank`, `IsEmpty`, `IsNotEmpty`, `Unique`, `Duplicate`, `IsNull`, `IsNotNull`. |
-| Numeric (`byte`, `short`, `int`, `long`, `float`, `double`, `decimal` and their unsigned variants) | `Between`, `NotBetween`, `AnyOf`, `NoneOf`, `TopN`, `BottomN`, `AboveAverage`, `BelowAverage`, `Unique`, `Duplicate`. |
+| String | `Like`, `NotLike`, `In`, `Not In`, `IsBlank`, `IsNotBlank`, `IsEmpty`, `IsNotEmpty`, `Unique`, `Duplicate`, `IsNull`, `IsNotNull`. |
+| Numeric (`byte`, `short`, `int`, `long`, `float`, `double`, `decimal` and their unsigned variants) | `Between`, `NotBetween`, `In`, `Not In`, `TopN`, `BottomN`, `AboveAverage`, `BelowAverage`, `Unique`, `Duplicate`. |
 | Boolean | `IsTrue`, `IsFalse`, `Unique`, `Duplicate`. |
-| `DateTime`, `DateTimeOffset`, `DateOnly` | `Between`, `NotBetween`, `AnyOf`, `NoneOf` and the date interval operators. |
-| `TimeSpan`, `TimeOnly` | `AnyOf`, `NoneOf`, `ThisHour`, `NextHour`, `LastHour`, `SameHour`, `SameTime`. |
-| Enum, `char`, `Guid` and other types | `AnyOf`, `NoneOf`, `Unique`, `Duplicate`, `IsNull`, `IsNotNull`. |
+| `DateTime`, `DateTimeOffset`, `DateOnly` | `Between`, `NotBetween`, `In`, `Not In` and the date interval operators. |
+| `TimeSpan`, `TimeOnly` | `In`, `Not In`, `ThisHour`, `NextHour`, `LastHour`, `SameHour`, `SameTime`. |
+| Enum, `char`, `Guid` and other types | `In`, `Not In`, `Unique`, `Duplicate`, `IsNull`, `IsNotNull`. |
 
 For date and time fields, the comparison operators are displayed as `Is`, `Is Not`, `After`, `After Or Equal`, `Before` and `Before Or Equal`.
 
-N> For nullable value types and reference types, `IsNull` and `IsNotNull` are offered. They are not offered for non-nullable value types. `DateOnly` and `TimeOnly` are available only on .NET 6 or later.
+![Filter Editor Extended Operators Support](Filter-Editor-images/wpf-datagrid-filter-editor-extended-operators.png)
+
+N> For nullable value types and reference types, `IsNull` and `IsNotNull` are offered. They are not offered for non-nullable value types.
 
 ## Most recently used filters
 
@@ -247,6 +249,8 @@ private void DataGrid_Loaded(object sender, RoutedEventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
+![Filter Editor MRU Filters](Filter-Editor-images/wpf-datagrid-filter-editor-most-recently-used-filters.png)
+
 The list behaves as follows:
 
 * Each filter applied through the Filter Editor is recorded. Filter changes made in the panel are also recorded when `ShowRecentFilters` is `true`.
@@ -263,7 +267,7 @@ Each condition and group in the filter expression of the Filter Editor Panel has
 
 By default, the close button is hidden and appears only when you hover over the right edge of the corresponding condition or group.
 
-* The filter applied to the Grid is updated immediately and the expression is refreshed.
+* The filter applied to the Grid is updated immediately and the filter condition/group is removed.
 * Removing a group removes the conditions it contains.
 * The panel stays visible when the last condition is removed.
 * The removal is performed by the `FilterExpressionControl.RemoveSegmentCommand` routed command.
@@ -300,15 +304,18 @@ private void OnFilterPanelPreviewExecuted(object sender, ExecutedRoutedEventArgs
 }
 {% endtabs %}
 
+![Filter Editor removable segment](Filter-Editor-images/wpf-datagrid-filter-panel-removable-segment.png)
+
 ## Filter field customization
 
 You can customize the fields shown in the field selector of the Filter Editor by handling the `SfFilterEditor.QueryFilterFields` event. Access the editor through the `SfDataGrid.FilterEditor` property.
 
 In the handler, `QueryFilterFieldsEventArgs.Fields` provides the fields. You can:
 
-* Change the `Caption` and `ForeColor` of a field.
+* Change the `Caption` of a field.
 * Remove a field from the selector.
 * Create a group with `new FieldItem("caption")` and add existing fields to it. Groups can be nested up to 32 levels.
+* Change the `ForeColor` of a group caption.
 * Reorder items by using `FieldItemCollection.Move`.
 
 You cannot create new fields or change field definitions. An item can belong to only one collection, so remove a field from its current collection before adding it to a group.
@@ -348,6 +355,8 @@ private void FilterEditor_QueryFilterFields(object sender, QueryFilterFieldsEven
 }
 {% endhighlight %}
 {% endtabs %}
+
+![Filter Editor removable segment](Filter-Editor-images/wpf-datagrid-filter-editor-Field-Customization.png)
 
 ## Styling
 
