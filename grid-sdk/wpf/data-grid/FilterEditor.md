@@ -207,32 +207,6 @@ For date and time fields, the comparison operators are displayed as `Is`, `Is No
 
 N> For nullable value types and reference types, `IsNull` and `IsNotNull` are offered. They are not offered for non-nullable value types. `DateOnly` and `TimeOnly` are available only on .NET 6 or later.
 
-### Access and apply the operators
-
-1. Open the [Filter Editor](#open-filter-editor).
-2. Select a field in a condition.
-3. Select an operator from the operator drop-down. It lists only the operators that apply to the field type.
-4. Enter the value or values the operator needs. Operators that need no value do not require one.
-5. Click **Apply** or **OK**.
-
-The date interval operators are grouped under the **Date Intervals** submenu, and the time interval operators under the **Time Intervals** submenu, of the operator drop-down.
-
-### Configuration and APIs
-
-| API | Description |
-|-----|-------------|
-| `FilterType` | Enumeration that identifies the operator of a filter condition. |
-| `SfDataGrid.EnableFilterEditor` | Makes the Filter Editor, and therefore the operators, available. |
-
-Verification Required – Source information unavailable: the operator lists are built internally from the field type. The classes that add, remove, rename or reorder operators (`FilterOperatorProvider`, `FilteringContext.Operators`) are `internal`, so no public API to configure operators was found.
-
-### Operator limitations
-
-* The operators offered for a field cannot be changed through a public API.
-* Custom operators are not supported.
-* `TopN`, `BottomN`, `AboveAverage` and `BelowAverage` are offered only for numeric fields.
-* `Between` and `NotBetween` are not offered for `TimeSpan` and `TimeOnly` fields.
-
 ## Most recently used filters
 
 The Filter Editor Panel can keep a list of the most recently used filters so you can reapply a previous filter without recreating it.
@@ -254,16 +228,21 @@ You can access the panel through the read-only `SfDataGrid.FilterPanel` property
                        AllowFiltering="True"
                        AutoGenerateColumns="True"
                        EnableFilterEditor="True"
-                       FilterPanelPosition="Bottom"
+                       FilterPanelPosition="Top"
                        FilterPanelStyle="{StaticResource recentFilterPanelStyle}"
                        ItemsSource="{Binding Orders}" />
 {% endhighlight %}
 {% highlight c# %}
-FilterEditorPanel panel = this.dataGrid.FilterPanel;
-if (panel != null)
+this.dataGrid.Loaded += DataGrid_Loaded;
+
+private void DataGrid_Loaded(object sender, RoutedEventArgs e)
 {
-    panel.ShowRecentFilters = true;
-    panel.MaxRecentFilterCount = 5;
+    FilterEditorPanel panel = this.dataGrid.FilterPanel;
+    if (panel != null)
+    {
+        panel.ShowRecentFilters = true;
+        panel.MaxRecentFilterCount = 5;
+    }
 }
 {% endhighlight %}
 {% endtabs %}
@@ -275,20 +254,51 @@ The list behaves as follows:
 * Applying a filter that already exists in the list moves it to the top instead of adding a duplicate.
 * When the list exceeds `MaxRecentFilterCount`, the oldest entries are removed.
 * You can remove a single entry, or clear the whole list, from the recent filters popup. Removing an entry does not change the active filter.
-* The list is kept in memory. Verification Required – Source information unavailable: no code that saves the list across application sessions was found.
 
-N> The `FilterPanel` property returns `null` until the panel is created, for example when `FilterPanelPosition` is `None`.
+N> The `FilterPanel` property returns `null` until the DataGrid is loaded.
 
 ## Removing conditions and groups from the filter panel
 
 Each condition and group in the filter expression of the Filter Editor Panel has a close button. Click it to remove that condition or group from the filter.
+
+By default, the close button is hidden and appears only when you hover over the right edge of the corresponding condition or group.
 
 * The filter applied to the Grid is updated immediately and the expression is refreshed.
 * Removing a group removes the conditions it contains.
 * The panel stays visible when the last condition is removed.
 * The removal is performed by the `FilterExpressionControl.RemoveSegmentCommand` routed command.
 
-Verification Required – Source information unavailable: the event raised after a removal (`ExpressionSegmentRemoved`) is `internal`, so no public notification API was found.
+You can handle the close button click through the RemoveSegmentCommand to intercept or customize the removal behavior.
+
+{% tabs %}
+this.dataGrid.Loaded += DataGrid_Loaded;
+
+private void DataGrid_Loaded(object sender, RoutedEventArgs e)
+{
+    CommandManager.AddPreviewExecutedHandler(dataGrid.FilterPanel, OnFilterPanelPreviewExecuted);
+}
+
+private void OnFilterPanelPreviewExecuted(object sender, ExecutedRoutedEventArgs e)
+{
+    if (e.Command == FilterExpressionControl.RemoveSegmentCommand)
+    {
+        // Highlight the filter panel when a filter condition or group is removed.
+
+        var brush = new SolidColorBrush(Colors.Orange);
+
+        brush.BeginAnimation(
+            SolidColorBrush.ColorProperty,
+            new ColorAnimation
+            {
+                From = Colors.Orange,
+                To = Colors.Transparent,
+                Duration = TimeSpan.FromMilliseconds(300)
+            });
+
+        this.dataGrid.FilterPanel.Background = brush;
+    }
+}
+{% endtabs %}
 
 ## Filter field customization
 
@@ -307,26 +317,37 @@ You cannot create new fields or change field definitions. An item can belong to 
 {% highlight c# %}
 this.dataGrid.FilterEditor.QueryFilterFields += OnQueryFilterFields;
 
-private void OnQueryFilterFields(object sender, QueryFilterFieldsEventArgs e)
+private void FilterEditor_QueryFilterFields(object sender, QueryFilterFieldsEventArgs e)
 {
-    FieldItem orderId = e.Fields["OrderID"];
-    FieldItem customer = e.Fields["CustomerName"];
-    FieldItem freight = e.Fields["Freight"];
+    e.Fields.Remove(e.Fields["OrderID"]);
+    e.Fields.Remove(e.Fields["CustomerID"]);
+    e.Fields.Remove(e.Fields["CustomerName"]);
+    e.Fields.Remove(e.Fields["Country"]);
+    e.Fields.Remove(e.Fields["ShipCity"]);
 
-    orderId.Caption = "Order Number";
-    customer.ForeColor = Colors.RoyalBlue;
+    var orderDetails = new FieldItem("Properties") { IsExpanded = true };
+    orderDetails.Children.Add(e.Fields["OrderID"]);
+    e.Fields.Add(orderDetails);
+    orderDetails.Caption = "Order Detail";
+    orderDetails.ForeColor = Colors.DarkOrange;
 
-    e.Fields.Remove(freight);
+    var customerInformation = new FieldItem("Properties") { IsExpanded = true };
+    customerInformation.Children.Add(e.Fields["CustomerID"]);
+    customerInformation.Children.Add(e.Fields["CustomerName"]);
+    e.Fields.Add(customerInformation);
+    customerInformation.Caption = "Customer Information";
+    customerInformation.ForeColor = Colors.DarkGreen;
 
-    FieldItem group = new FieldItem("Order details") { IsExpanded = true };
-    e.Fields.Remove(orderId);
-    group.Children.Add(orderId);
-    e.Fields.Add(group);
+    var shipmentDetails = new FieldItem("Properties") { IsExpanded = true };
+    shipmentDetails.Children.Add(e.Fields["Country"]);
+    shipmentDetails.Children.Add(e.Fields["ShipCity"]);
+    e.Fields.Add(shipmentDetails);
+    shipmentDetails.Caption = "Shipment Details";
+    shipmentDetails.ForeColor = Colors.Blue;
+
 }
 {% endhighlight %}
 {% endtabs %}
-
-N> The field names are examples. Use the mapping names of your columns.
 
 ## Styling
 
