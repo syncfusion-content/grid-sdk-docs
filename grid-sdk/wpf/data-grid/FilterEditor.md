@@ -173,6 +173,161 @@ When the filtering state changes:
 
 N> The `EnableFilterEditor` property does not control filter synchronization. It controls only the availability of the Filter Editor action in the column filter popup and the Edit Filter icon in the Filter Editor Panel.
 
+## Extended operators
+
+In addition to the basic comparison operators (`Equals`, `NotEquals`, `GreaterThan`, `LessThan`, `Contains`, `StartsWith`, `EndsWith` and their variants), the Filter Editor supports extended operators. The operators listed for a condition depend on the data type of the selected field.
+
+### Operator categories
+
+| Category | Operators | Operands |
+|----------|-----------|----------|
+| Range | `Between`, `NotBetween` | Two values (lower and upper bound, inclusive). |
+| Set membership | `AnyOf`, `NoneOf` | One or more values. |
+| Aggregate (dataset) | `Unique`, `Duplicate`, `TopN`, `BottomN`, `AboveAverage`, `BelowAverage` | `TopN` and `BottomN` take a count and a mode (items or percent). The others take no value. |
+| Pattern | `Like`, `NotLike` | One pattern. Use `*` for zero or more characters and `?` for a single character. Escape them with `\*` and `\?`. |
+| Null, empty and blank | `IsNull`, `IsNotNull`, `IsEmpty`, `IsNotEmpty`, `IsNullOrEmpty`, `IsNotNullOrEmpty`, `IsBlank`, `IsNotBlank` | None. |
+| Boolean | `IsTrue`, `IsFalse` | None. |
+| Date intervals | `BeyondThisYear`, `LaterThisYear`, `LaterThisMonth`, `NextWeek`, `LaterThisWeek`, `Tomorrow`, `Today`, `Yesterday`, `EarlierThisWeek`, `LastWeek`, `EarlierThisMonth`, `EarlierThisYear`, `PriorThisYear` | None. Evaluated relative to the current date. |
+| Time intervals | `ThisHour`, `NextHour`, `LastHour`, `SameHour`, `SameTime` | None for `ThisHour`, `NextHour` and `LastHour`. One time value for `SameHour` and `SameTime`. |
+
+The `AboveAverage`, `BelowAverage`, `Unique`, `Duplicate`, `TopN` and `BottomN` operators are evaluated against the whole source collection instead of a single value.
+
+### Operators by field type
+
+| Field type | Extended operators offered |
+|------------|---------------------------|
+| String | `Like`, `NotLike`, `AnyOf`, `NoneOf`, `IsBlank`, `IsNotBlank`, `IsEmpty`, `IsNotEmpty`, `Unique`, `Duplicate`, `IsNull`, `IsNotNull`. |
+| Numeric (`byte`, `short`, `int`, `long`, `float`, `double`, `decimal` and their unsigned variants) | `Between`, `NotBetween`, `AnyOf`, `NoneOf`, `TopN`, `BottomN`, `AboveAverage`, `BelowAverage`, `Unique`, `Duplicate`. |
+| Boolean | `IsTrue`, `IsFalse`, `Unique`, `Duplicate`. |
+| `DateTime`, `DateTimeOffset`, `DateOnly` | `Between`, `NotBetween`, `AnyOf`, `NoneOf` and the date interval operators. |
+| `TimeSpan`, `TimeOnly` | `AnyOf`, `NoneOf`, `ThisHour`, `NextHour`, `LastHour`, `SameHour`, `SameTime`. |
+| Enum, `char`, `Guid` and other types | `AnyOf`, `NoneOf`, `Unique`, `Duplicate`, `IsNull`, `IsNotNull`. |
+
+For date and time fields, the comparison operators are displayed as `Is`, `Is Not`, `After`, `After Or Equal`, `Before` and `Before Or Equal`.
+
+N> For nullable value types and reference types, `IsNull` and `IsNotNull` are offered. They are not offered for non-nullable value types. `DateOnly` and `TimeOnly` are available only on .NET 6 or later.
+
+### Access and apply the operators
+
+1. Open the [Filter Editor](#open-filter-editor).
+2. Select a field in a condition.
+3. Select an operator from the operator drop-down. It lists only the operators that apply to the field type.
+4. Enter the value or values the operator needs. Operators that need no value do not require one.
+5. Click **Apply** or **OK**.
+
+The date interval operators are grouped under the **Date Intervals** submenu, and the time interval operators under the **Time Intervals** submenu, of the operator drop-down.
+
+### Configuration and APIs
+
+| API | Description |
+|-----|-------------|
+| `FilterType` | Enumeration that identifies the operator of a filter condition. |
+| `SfDataGrid.EnableFilterEditor` | Makes the Filter Editor, and therefore the operators, available. |
+
+Verification Required – Source information unavailable: the operator lists are built internally from the field type. The classes that add, remove, rename or reorder operators (`FilterOperatorProvider`, `FilteringContext.Operators`) are `internal`, so no public API to configure operators was found.
+
+### Operator limitations
+
+* The operators offered for a field cannot be changed through a public API.
+* Custom operators are not supported.
+* `TopN`, `BottomN`, `AboveAverage` and `BelowAverage` are offered only for numeric fields.
+* `Between` and `NotBetween` are not offered for `TimeSpan` and `TimeOnly` fields.
+
+## Most recently used filters
+
+The Filter Editor Panel can keep a list of the most recently used filters so you can reapply a previous filter without recreating it.
+
+Enable the list by setting the `FilterEditorPanel.ShowRecentFilters` property to `true`. The default value is `false`. The `FilterEditorPanel.MaxRecentFilterCount` property sets the maximum number of entries. The default value is `10` and the value must be at least `1`.
+
+You can access the panel through the read-only `SfDataGrid.FilterPanel` property, or set the properties through `FilterPanelStyle`.
+
+{% tabs %}
+{% highlight xaml %}
+<Window.Resources>
+    <Style x:Key="recentFilterPanelStyle" TargetType="filtereditor:FilterEditorPanel">
+        <Setter Property="ShowRecentFilters" Value="True" />
+        <Setter Property="MaxRecentFilterCount" Value="5" />
+    </Style>
+</Window.Resources>
+
+<syncfusion:SfDataGrid x:Name="dataGrid"
+                       AllowFiltering="True"
+                       AutoGenerateColumns="True"
+                       EnableFilterEditor="True"
+                       FilterPanelPosition="Bottom"
+                       FilterPanelStyle="{StaticResource recentFilterPanelStyle}"
+                       ItemsSource="{Binding Orders}" />
+{% endhighlight %}
+{% highlight c# %}
+FilterEditorPanel panel = this.dataGrid.FilterPanel;
+if (panel != null)
+{
+    panel.ShowRecentFilters = true;
+    panel.MaxRecentFilterCount = 5;
+}
+{% endhighlight %}
+{% endtabs %}
+
+The list behaves as follows:
+
+* Each filter applied through the Filter Editor is recorded. Filter changes made in the panel are also recorded when `ShowRecentFilters` is `true`.
+* Selecting an entry applies its filter criteria to the Grid and enables the filter.
+* Applying a filter that already exists in the list moves it to the top instead of adding a duplicate.
+* When the list exceeds `MaxRecentFilterCount`, the oldest entries are removed.
+* You can remove a single entry, or clear the whole list, from the recent filters popup. Removing an entry does not change the active filter.
+* The list is kept in memory. Verification Required – Source information unavailable: no code that saves the list across application sessions was found.
+
+N> The `FilterPanel` property returns `null` until the panel is created, for example when `FilterPanelPosition` is `None`.
+
+## Removing conditions and groups from the filter panel
+
+Each condition and group in the filter expression of the Filter Editor Panel has a close button. Click it to remove that condition or group from the filter.
+
+* The filter applied to the Grid is updated immediately and the expression is refreshed.
+* Removing a group removes the conditions it contains.
+* The panel stays visible when the last condition is removed.
+* The removal is performed by the `FilterExpressionControl.RemoveSegmentCommand` routed command.
+
+Verification Required – Source information unavailable: the event raised after a removal (`ExpressionSegmentRemoved`) is `internal`, so no public notification API was found.
+
+## Filter field customization
+
+You can customize the fields shown in the field selector of the Filter Editor by handling the `SfFilterEditor.QueryFilterFields` event. Access the editor through the `SfDataGrid.FilterEditor` property.
+
+In the handler, `QueryFilterFieldsEventArgs.Fields` provides the fields. You can:
+
+* Change the `Caption` and `ForeColor` of a field.
+* Remove a field from the selector.
+* Create a group with `new FieldItem("caption")` and add existing fields to it. Groups can be nested up to 32 levels.
+* Reorder items by using `FieldItemCollection.Move`.
+
+You cannot create new fields or change field definitions. An item can belong to only one collection, so remove a field from its current collection before adding it to a group.
+
+{% tabs %}
+{% highlight c# %}
+this.dataGrid.FilterEditor.QueryFilterFields += OnQueryFilterFields;
+
+private void OnQueryFilterFields(object sender, QueryFilterFieldsEventArgs e)
+{
+    FieldItem orderId = e.Fields["OrderID"];
+    FieldItem customer = e.Fields["CustomerName"];
+    FieldItem freight = e.Fields["Freight"];
+
+    orderId.Caption = "Order Number";
+    customer.ForeColor = Colors.RoyalBlue;
+
+    e.Fields.Remove(freight);
+
+    FieldItem group = new FieldItem("Order details") { IsExpanded = true };
+    e.Fields.Remove(orderId);
+    group.Children.Add(orderId);
+    e.Fields.Add(group);
+}
+{% endhighlight %}
+{% endtabs %}
+
+N> The field names are examples. Use the mapping names of your columns.
+
 ## Styling
 
 You can customize the appearance of the Filter Editor and the Filter Editor Panel by using the following `SfDataGrid` properties.
