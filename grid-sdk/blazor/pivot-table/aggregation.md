@@ -233,6 +233,76 @@ N> The aggregation type icon can only be hidden in the Grouping Bar, not in the 
 
 ![Hiding Aggregation Types Icon in Blazor PivotTable](images/blazor-pivottable-hide-aggregation-icon.webp)
 
+## Multiple Instances of the Same Field in Values
+
+The Pivot Table allows the same source field to be added to the value axis more than once. Configure each `<PivotViewValue>` entry with its own `Caption` and `Type` to show separate aggregations of that field. For example, add `Amount` twice to display its sum and average.
+
+N> Multiple instances of the same value field are supported for relational data sources.
+
+Each [`PivotViewValue`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.PivotView.PivotViewValue.html) is treated as a separate configuration and maintains its own:
+
+* Aggregation type ([`Type`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.PivotView.PivotFieldOptions.html#Syncfusion_Blazor_PivotView_PivotFieldOptions_Type)).
+* Display caption ([`Caption`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.PivotView.PivotFieldOptions.html#Syncfusion_Blazor_PivotView_PivotFieldOptions_Caption)).
+* Base field ([`BaseField`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.PivotView.PivotFieldOptions.html#Syncfusion_Blazor_PivotView_PivotFieldOptions_BaseField)).
+* Base item ([`BaseItem`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.PivotView.PivotFieldOptions.html#Syncfusion_Blazor_PivotView_PivotFieldOptions_BaseItem)).
+
+At runtime, every instance is rendered separately:
+
+* As a separate button in the Grouping Bar and Field List.
+* As a separate value column in the Pivot Table.
+* As a separate series in the Pivot Chart when the chart is enabled.
+
+Selecting an aggregation type for one value button changes only that instance. The other instances of the same field remain unchanged. You can also reorder or remove each instance separately using its Grouping Bar button. Set `ShowValueTypeIcon` on a `PivotViewValue` to control the aggregation selector icon for that individual field.
+
+Use [`ShowAggregationOnValueField`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.PivotView.PivotViewDataSourceSettings-1.html#Syncfusion_Blazor_PivotView_PivotViewDataSourceSettings_1_ShowAggregationOnValueField) in [`PivotViewDataSourceSettings`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.PivotView.PivotViewDataSourceSettings-1.html) to show the aggregation type alongside the value caption in the Grouping Bar and Field List (default: `true`). Use [`ValueAxis`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.PivotView.PivotViewDataSourceSettings-1.html#Syncfusion_Blazor_PivotView_PivotViewDataSourceSettings_1_ValueAxis) to arrange value entries as columns (default: `ValueAxis.Column`) or rows.
+
+The following example adds the `Amount` field twice with different aggregation types, alongside the `Sold` field.
+
+```cshtml
+@using Syncfusion.Blazor.PivotView
+
+<SfPivotView TValue="ProductDetails" ShowGroupingBar="true" ShowFieldList="true">
+    <PivotViewDataSourceSettings DataSource="@dataSource"
+                                 ShowAggregationOnValueField="true"
+                                 ValueAxis="ValueAxis.Column">
+        <PivotViewColumns>
+            <PivotViewColumn Name="Year"></PivotViewColumn>
+            <PivotViewColumn Name="Quarter"></PivotViewColumn>
+        </PivotViewColumns>
+        <PivotViewRows>
+            <PivotViewRow Name="Country"></PivotViewRow>
+            <PivotViewRow Name="Products"></PivotViewRow>
+        </PivotViewRows>
+        <PivotViewValues>
+            <PivotViewValue Name="Amount" Caption="Total Amount"
+                            Type="SummaryTypes.Sum"></PivotViewValue>
+            <PivotViewValue Name="Amount" Caption="Average Amount"
+                            Type="SummaryTypes.Avg"></PivotViewValue>
+            <PivotViewValue Name="Sold" Caption="Units Sold"></PivotViewValue>
+        </PivotViewValues>
+    </PivotViewDataSourceSettings>
+</SfPivotView>
+
+@code {
+    public List<ProductDetails> dataSource { get; set; } = new();
+
+    protected override void OnInitialized()
+    {
+        dataSource = ProductDetails.GetProductData().ToList();
+    }
+
+    public class ProductDetails
+    {
+        public double Amount { get; set; }
+        public int Sold { get; set; }
+        public string Country { get; set; } = string.Empty;
+        public string Products { get; set; } = string.Empty;
+        public string Year { get; set; } = string.Empty;
+        public string Quarter { get; set; } = string.Empty;
+    }
+}
+```
+
 ## Events
 
 ### OnActionBegin
