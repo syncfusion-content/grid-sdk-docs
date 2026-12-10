@@ -173,6 +173,191 @@ When the filtering state changes:
 
 N> The `EnableFilterEditor` property does not control filter synchronization. It controls only the availability of the Filter Editor action in the column filter popup and the Edit Filter icon in the Filter Editor Panel.
 
+## Extended operators
+
+In addition to the basic comparison operators (`Equals`, `NotEquals`, `GreaterThan`, `LessThan`, `Contains`, `StartsWith`, `EndsWith` and their variants), the Filter Editor supports extended operators. The operators listed for a condition depend on the data type of the selected field.
+
+### Operator categories
+
+| Category | Operators | Operands |
+|----------|-----------|----------|
+| Range | `Between`, `NotBetween` | Two values (lower and upper bound, inclusive). |
+| Set membership | `In`, `Not In` | One or more values. |
+| Aggregate (dataset) | `Unique`, `Duplicate`, `TopN`, `BottomN`, `AboveAverage`, `BelowAverage` | `TopN` and `BottomN` take a count and a mode (items or percent). The others take no value. |
+| Pattern | `Like`, `NotLike` | One pattern. Use `*` for zero or more characters and `?` for a single character. Escape them with `\*` and `\?`. |
+| Null, empty and blank | `IsNull`, `IsNotNull`, `IsEmpty`, `IsNotEmpty`, `IsNullOrEmpty`, `IsNotNullOrEmpty`, `IsBlank`, `IsNotBlank` | None. |
+| Boolean | `IsTrue`, `IsFalse` | None. |
+| Date intervals | `BeyondThisYear`, `LaterThisYear`, `LaterThisMonth`, `NextWeek`, `LaterThisWeek`, `Tomorrow`, `Today`, `Yesterday`, `EarlierThisWeek`, `LastWeek`, `EarlierThisMonth`, `EarlierThisYear`, `PriorThisYear` | None. Evaluated relative to the current date. |
+| Time intervals | `ThisHour`, `NextHour`, `LastHour`, `SameHour`, `SameTime` | None for `ThisHour`, `NextHour` and `LastHour`. One time value for `SameHour` and `SameTime`. |
+
+The `AboveAverage`, `BelowAverage`, `Unique`, `Duplicate`, `TopN` and `BottomN` operators are evaluated against the whole source collection instead of a single value.
+
+### Operators by field type
+
+| Field type | Extended operators offered |
+|------------|---------------------------|
+| String | `Like`, `NotLike`, `In`, `Not In`, `IsBlank`, `IsNotBlank`, `IsEmpty`, `IsNotEmpty`, `Unique`, `Duplicate`, `IsNull`, `IsNotNull`. |
+| Numeric (`byte`, `short`, `int`, `long`, `float`, `double`, `decimal` and their unsigned variants) | `Between`, `NotBetween`, `In`, `Not In`, `TopN`, `BottomN`, `AboveAverage`, `BelowAverage`, `Unique`, `Duplicate`. |
+| Boolean | `IsTrue`, `IsFalse`, `Unique`, `Duplicate`. |
+| `DateTime`, `DateTimeOffset`, `DateOnly` | `Between`, `NotBetween`, `In`, `Not In` and the date interval operators. |
+| `TimeSpan`, `TimeOnly` | `In`, `Not In`, `ThisHour`, `NextHour`, `LastHour`, `SameHour`, `SameTime`. |
+| Enum, `char`, `Guid` and other types | `In`, `Not In`, `Unique`, `Duplicate`, `IsNull`, `IsNotNull`. |
+
+For date and time fields, the comparison operators are displayed as `Is`, `Is Not`, `After`, `After Or Equal`, `Before` and `Before Or Equal`.
+
+![Filter Editor Extended Operators Support](Filter-Editor-images/wpf-datagrid-filter-editor-extended-operators.png)
+
+N> For nullable value types and reference types, `IsNull` and `IsNotNull` are offered. They are not offered for non-nullable value types.
+
+## Most recently used filters
+
+The Filter Editor Panel can keep a list of the most recently used filters so you can reapply a previous filter without recreating it.
+
+Enable the list by setting the `FilterEditorPanel.ShowRecentFilters` property to `true`. The default value is `false`. The `FilterEditorPanel.MaxRecentFilterCount` property sets the maximum number of entries. The default value is `10` and the value must be at least `1`.
+
+You can access the panel through the read-only `SfDataGrid.FilterPanel` property, or set the properties through `FilterPanelStyle`.
+
+{% tabs %}
+{% highlight xaml %}
+<Window.Resources>
+    <Style x:Key="recentFilterPanelStyle" TargetType="filtereditor:FilterEditorPanel">
+        <Setter Property="ShowRecentFilters" Value="True" />
+        <Setter Property="MaxRecentFilterCount" Value="5" />
+    </Style>
+</Window.Resources>
+
+<syncfusion:SfDataGrid x:Name="dataGrid"
+                       AllowFiltering="True"
+                       AutoGenerateColumns="True"
+                       EnableFilterEditor="True"
+                       FilterPanelPosition="Top"
+                       FilterPanelStyle="{StaticResource recentFilterPanelStyle}"
+                       ItemsSource="{Binding Orders}" />
+{% endhighlight %}
+{% highlight c# %}
+this.dataGrid.Loaded += DataGrid_Loaded;
+
+private void DataGrid_Loaded(object sender, RoutedEventArgs e)
+{
+    FilterEditorPanel panel = this.dataGrid.FilterPanel;
+    if (panel != null)
+    {
+        panel.ShowRecentFilters = true;
+        panel.MaxRecentFilterCount = 5;
+    }
+}
+{% endhighlight %}
+{% endtabs %}
+
+![Filter Editor MRU Filters](Filter-Editor-images/wpf-datagrid-filter-editor-most-recently-used-filters.png)
+
+The list behaves as follows:
+
+* Each filter applied through the Filter Editor is recorded. Filter changes made in the panel are also recorded when `ShowRecentFilters` is `true`.
+* Selecting an entry applies its filter criteria to the Grid and enables the filter.
+* Applying a filter that already exists in the list moves it to the top instead of adding a duplicate.
+* When the list exceeds `MaxRecentFilterCount`, the oldest entries are removed.
+* You can remove a single entry, or clear the whole list, from the recent filters popup. Removing an entry does not change the active filter.
+
+N> The `FilterPanel` property returns `null` until the DataGrid is loaded.
+
+## Removing conditions and groups from the filter panel
+
+Each condition and group in the filter expression of the Filter Editor Panel has a close button. Click it to remove that condition or group from the filter.
+
+By default, the close button is hidden and appears only when you hover over the right edge of the corresponding condition or group.
+
+* The filter applied to the Grid is updated immediately and the filter condition/group is removed.
+* Removing a group removes the conditions it contains.
+* The panel stays visible when the last condition is removed.
+* The removal is performed by the `FilterExpressionControl.RemoveSegmentCommand` routed command.
+
+You can handle the close button click through the RemoveSegmentCommand to intercept or customize the removal behavior.
+
+{% tabs %}
+this.dataGrid.Loaded += DataGrid_Loaded;
+
+private void DataGrid_Loaded(object sender, RoutedEventArgs e)
+{
+    CommandManager.AddPreviewExecutedHandler(dataGrid.FilterPanel, OnFilterPanelPreviewExecuted);
+}
+
+private void OnFilterPanelPreviewExecuted(object sender, ExecutedRoutedEventArgs e)
+{
+    if (e.Command == FilterExpressionControl.RemoveSegmentCommand)
+    {
+        // Highlight the filter panel when a filter condition or group is removed.
+
+        var brush = new SolidColorBrush(Colors.Orange);
+
+        brush.BeginAnimation(
+            SolidColorBrush.ColorProperty,
+            new ColorAnimation
+            {
+                From = Colors.Orange,
+                To = Colors.Transparent,
+                Duration = TimeSpan.FromMilliseconds(300)
+            });
+
+        this.dataGrid.FilterPanel.Background = brush;
+    }
+}
+{% endtabs %}
+
+![Filter Editor removable segment](Filter-Editor-images/wpf-datagrid-filter-panel-removable-segment.png)
+
+## Filter field customization
+
+You can customize the fields shown in the field selector of the Filter Editor by handling the `SfFilterEditor.QueryFilterFields` event. Access the editor through the `SfDataGrid.FilterEditor` property.
+
+In the handler, `QueryFilterFieldsEventArgs.Fields` provides the fields. You can:
+
+* Change the `Caption` of a field.
+* Remove a field from the selector.
+* Create a group with `new FieldItem("caption")` and add existing fields to it. Groups can be nested up to 32 levels.
+* Change the `ForeColor` of a group caption.
+* Reorder items by using `FieldItemCollection.Move`.
+
+You cannot create new fields or change field definitions. An item can belong to only one collection, so remove a field from its current collection before adding it to a group.
+
+{% tabs %}
+{% highlight c# %}
+this.dataGrid.FilterEditor.QueryFilterFields += OnQueryFilterFields;
+
+private void FilterEditor_QueryFilterFields(object sender, QueryFilterFieldsEventArgs e)
+{
+    e.Fields.Remove(e.Fields["OrderID"]);
+    e.Fields.Remove(e.Fields["CustomerID"]);
+    e.Fields.Remove(e.Fields["CustomerName"]);
+    e.Fields.Remove(e.Fields["Country"]);
+    e.Fields.Remove(e.Fields["ShipCity"]);
+
+    var orderDetails = new FieldItem("Properties") { IsExpanded = true };
+    orderDetails.Children.Add(e.Fields["OrderID"]);
+    e.Fields.Add(orderDetails);
+    orderDetails.Caption = "Order Detail";
+    orderDetails.ForeColor = Colors.DarkOrange;
+
+    var customerInformation = new FieldItem("Properties") { IsExpanded = true };
+    customerInformation.Children.Add(e.Fields["CustomerID"]);
+    customerInformation.Children.Add(e.Fields["CustomerName"]);
+    e.Fields.Add(customerInformation);
+    customerInformation.Caption = "Customer Information";
+    customerInformation.ForeColor = Colors.DarkGreen;
+
+    var shipmentDetails = new FieldItem("Properties") { IsExpanded = true };
+    shipmentDetails.Children.Add(e.Fields["Country"]);
+    shipmentDetails.Children.Add(e.Fields["ShipCity"]);
+    e.Fields.Add(shipmentDetails);
+    shipmentDetails.Caption = "Shipment Details";
+    shipmentDetails.ForeColor = Colors.Blue;
+
+}
+{% endhighlight %}
+{% endtabs %}
+
+![Filter Editor removable segment](Filter-Editor-images/wpf-datagrid-filter-editor-Field-Customization.png)
+
 ## Styling
 
 You can customize the appearance of the Filter Editor and the Filter Editor Panel by using the following `SfDataGrid` properties.
