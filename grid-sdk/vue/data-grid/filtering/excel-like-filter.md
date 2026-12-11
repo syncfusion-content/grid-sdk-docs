@@ -452,6 +452,25 @@ In the provided example, On-Demand Excel filter has been enabled for the Vue Gri
         
 {% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/vue/grid/checkbox-excel-filter" %}
 
+## Array filtering
+
+Array filtering applies filtering to individual values in array-valued columns, such as lists of skills, tags, or departments. The Excel filter dialog lists each distinct array value once. Applying one or more selections matches records containing at least one selected value, with each matching record appearing once. Empty values are skipped, and columns containing both arrays and plain values are supported.
+
+The following example includes the **Skills** and **Departments** array columns. Selecting `Docker` in the **Skills** filter returns matching employee records, while selecting `Operations` in the **Departments** filter returns records for that department. Both columns can be filtered together.
+
+{% tabs %}
+{% highlight html tabtitle="Composition API (~/src/App.vue)" %}
+{% include code-snippet/grid-sdk/vue/grid/filter/array-filter-cs1/app-composition.vue %}
+{% endhighlight %}
+{% highlight html tabtitle="Options API (~/src/App.vue)" %}
+{% include code-snippet/grid-sdk/vue/grid/filter/array-filter-cs1/app.vue %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/vue/grid/filter/array-filter-cs1" %}
+
+The Grid displays array values in cells as a comma-separated list, while the filter dialog lists each value separately. Selected values are applied as `contains` conditions joined with `or`, and reopening the dialog shows the applied selections.
+
 ## See also
 
 * [How to perform filter by using Wildcard and LIKE operator filter](./filtering#wildcard-and-like-operator-filter)

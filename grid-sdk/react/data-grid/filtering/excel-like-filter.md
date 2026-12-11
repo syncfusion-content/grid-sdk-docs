@@ -318,6 +318,31 @@ export default App;
 
  {% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/react/grid/checkbox-excel-filter" %}
 
+## Array filtering
+
+Array filtering applies filtering to individual values in array-valued columns, such as lists of skills, tags, or departments. The Excel filter dialog lists each distinct array value once. Applying one or more selections matches records containing at least one selected value, with each matching record appearing once. Empty values are skipped, and columns containing both arrays and plain values are supported.
+
+The following example includes the **Skills** and **Departments** array columns. Selecting `Docker` in the **Skills** filter returns matching employee records, while selecting `Operations` in the **Departments** filter returns records for that department. Both columns can be filtered together.
+
+{% tabs %}
+{% highlight js tabtitle="App.jsx" %}
+{% include code-snippet/grid-sdk/react/grid/array-filter-cs1/app/App.jsx %}
+{% endhighlight %}
+{% highlight ts tabtitle="App.tsx" %}
+{% include code-snippet/grid-sdk/react/grid/array-filter-cs1/app/App.tsx %}
+{% endhighlight %}
+{% highlight js tabtitle="datasource.jsx" %}
+{% include code-snippet/grid-sdk/react/grid/array-filter-cs1/app/datasource.jsx %}
+{% endhighlight %}
+{% highlight ts tabtitle="datasource.tsx" %}
+{% include code-snippet/grid-sdk/react/grid/array-filter-cs1/app/datasource.tsx %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/react/grid/array-filter-cs1" %}
+
+The Grid displays array values in cells as a comma-separated list, while the filter dialog lists each value separately. Selected values are applied as `contains` conditions joined with `or`, and reopening the dialog shows the applied selections.
+
 ## See also
 
 * [How to perform filter by using Wildcard and LIKE operator filter](./filtering#wildcard-and-like-operator-filter)

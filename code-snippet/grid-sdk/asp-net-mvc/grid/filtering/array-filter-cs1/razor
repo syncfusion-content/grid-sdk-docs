@@ -1,0 +1,8 @@
+@Html.EJS().Grid("grid").DataSource((IEnumerable<object>)ViewBag.dataSource).Height("352px").AllowFiltering(true).AllowPaging().FilterSettings(Filter => Filter.Type(Syncfusion.EJ2.Grids.FilterType.Excel)).PageSettings(page => { page.PageSize(8); }).Columns(col =>
+{
+    col.Field("EmployeeID").HeaderText("Employee ID").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Width("120").IsPrimaryKey(true).Add();
+    col.Field("Name").HeaderText("Name").Width("160").Add();
+    col.Field("Role").HeaderText("Role").Width("180").Add();
+    col.Field("Skills").HeaderText("Skills").Width("220").Add();
+    col.Field("Departments").HeaderText("Departments").Width("200").Add();
+}).Render()
