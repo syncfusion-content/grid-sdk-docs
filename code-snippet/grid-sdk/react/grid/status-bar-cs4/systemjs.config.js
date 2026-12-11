@@ -1,4 +1,4 @@
-System.config({
+﻿System.config({
     transpiler: "ts",
     typescriptOptions: {
         target: "es5",
@@ -14,7 +14,7 @@ System.config({
         }
     },
     paths: {
-        "syncfusion:": "https://cdn.syncfusion.com/ej2/35.1.37/"
+        "syncfusion:": "https://cdn.syncfusion.com/ej2/35.2.17/"
     },
     map: {
         app: 'app',

@@ -5,6 +5,7 @@ var grid = new ej.grids.Grid({
   dataSource: data,
   height: 320,
   allowFiltering: true,
+  clipMode: 'EllipsisWithTooltip',
   filterSettings: {
     type: 'Excel',
     columns: [{ field: 'PaymentStatus', operator: 'equal', value: 'Paid' }]
@@ -20,11 +21,12 @@ var grid = new ej.grids.Grid({
     ]
   },
   columns: [
+    { type: 'checkbox', width: 50 },
     { field: 'BookingID', headerText: 'Booking ID', width: 120, textAlign: 'Left', isPrimaryKey: true },
     { field: 'CustomerName', headerText: 'Customer Name', width: 160 },
-    { field: 'PropertyArea', headerText: 'Property Area', width: 140 },
+    { field: 'PropertyArea', headerText: 'Property Area', width: 140, clipMode: 'EllipsisWithTooltip' },
     { field: 'BookingDate', headerText: 'Booking Date', width: 140, format: 'yMd', textAlign: 'Right' },
-    { field: 'Location', headerText: 'Location', width: 140 },
+    { field: 'Location', headerText: 'Location', width: 110 },
     { field: 'PaymentAmount', headerText: 'Payment Amount', width: 140, format: 'C2', textAlign: 'Right' },
     { field: 'PaymentStatus', headerText: 'Payment Status', width: 140 }
   ],

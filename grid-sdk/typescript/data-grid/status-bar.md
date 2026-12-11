@@ -33,31 +33,42 @@ The following example demonstrates built-in panel rendering and panel placement.
 
 ## Built-in Panels
 
-The Status Bar renders built-in panels by reading each item in `statusBarSettings.items`.
+The Status Bar renders built-in panels based on the items configured in `statusBarSettings.items`.
 
-### Status Bar Item Rendering
-
-1. Iterate through `statusBarSettings.items`.
-2. Read each item's `type`, `position`, `key`, and `statusPanelParams`.
-3. Create the corresponding status panel component.
-
-### Position Handling
-
-- If `position === 'Left'`, render the panel in the left section.
-- If `position === 'Center'`, render the panel in the center section.
-- If `position === 'Right'`, render the panel in the right section.
-
-### Key Registration
-
-Each panel is registered using the configured `key`, which enables runtime access through `getStatusPanel(key)`.
-
-### Built-in Panel Rendering
+**Available Panels**
 
 - `TotalRowCount` Panel: displays the total number of rows in the grid.
 - `FilteredRowCount` Panel: displays the number of rows after filtering.
 - `TotalAndFilteredRowCount` Panel: displays both total and filtered row counts.
 - `SelectedRowCount` Panel: displays the number of selected rows.
 - `SelectedCellAggregates` Panel: displays aggregate values for selected cells.
+
+**Position Handling**
+
+- If `position === 'Left'`, render the panel in the left section.
+- If `position === 'Center'`, render the panel in the center section.
+- If `position === 'Right'`, render the panel in the right section.
+
+**Key Registration**
+
+Each panel is registered using the configured `key`, which enables runtime access through `getStatusPanel(key)`.
+
+## Panel Position
+
+By default, status bar items are displayed on the `Right` side of the status bar when no position is specified. Use the `items.position` property to override the default placement and control where a status bar item is rendered. The supported values are `Left`, `Center`, and `Right`.
+
+In the following example, the `TotalRowCount`, `FilteredRowCount`, and `SelectedRowCount` status bar items are configured to display on the left, center, and right positions respectively.
+
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/grid-sdk/typescript/grid/status-bar-cs5/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/grid-sdk/typescript/grid/status-bar-cs5/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/typescript/grid/status-bar-cs5" %}
 
 ## Aggregates Panel
 

@@ -50,11 +50,12 @@ function App() {
         statusBarSettings={statusBarSettings}
       >
         <ColumnsDirective>
+          <ColumnDirective type='checkbox' width='50' />
           <ColumnDirective field='BookingID' headerText='Booking ID' width='120' textAlign='Left' isPrimaryKey={true} />
           <ColumnDirective field='CustomerName' headerText='Customer Name' width='160' />
-          <ColumnDirective field='PropertyArea' headerText='Property Area' width='140' />
+          <ColumnDirective field='PropertyArea' headerText='Property Area' width='140' clipMode='EllipsisWithTooltip' />
           <ColumnDirective field='BookingDate' headerText='Booking Date' width='140' format='yMd' textAlign='Right' />
-          <ColumnDirective field='Location' headerText='Location' width='140' />
+          <ColumnDirective field='Location' headerText='Location' width='110' />
           <ColumnDirective field='PaymentAmount' headerText='Payment Amount' width='140' format='C2' textAlign='Right' />
           <ColumnDirective field='PaymentStatus' headerText='Payment Status' width='140' />
         </ColumnsDirective>

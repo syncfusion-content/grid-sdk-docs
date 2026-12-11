@@ -1,0 +1,40 @@
+<ejs-grid id="Grid" dataSource="@(ViewBag.DataSource)" height="320" allowFiltering="true" allowSorting="true" allowSelection="true" created="created" dataBound="dataBound">
+    <e-grid-filterSettings type="Excel"></e-grid-filterSettings>
+    <e-grid-selectionsettings mode="Row" type="Multiple"></e-grid-selectionsettings>
+    <e-grid-columns>
+        <e-grid-column type="checkbox" width="50"></e-grid-column>
+        <e-grid-column field="BookingID" headerText="Booking ID" width="120" textAlign="Left" isPrimaryKey="true"></e-grid-column>
+        <e-grid-column field="GuestName" headerText="Name" width="130"></e-grid-column>
+        <e-grid-column field="CheckInDate" headerText="Check In" width="130" format="yMd" textAlign="Right"></e-grid-column>
+        <e-grid-column field="CheckOutDate" headerText="Check Out" width="140" format="yMd" textAlign="Right"></e-grid-column>
+        <e-grid-column field="RoomType" headerText="Room Type" width="130"></e-grid-column>
+        <e-grid-column field="PaymentStatus" headerText="Payment Status" width="140"></e-grid-column>
+    </e-grid-columns>
+</ejs-grid>
+
+<script>
+    var isInitial = true;
+    function created() {
+        var grid = document.getElementById("Grid").ej2_instances[0];
+        grid.enableStatusBar = true;
+        grid.statusBarSettings = {
+            items: [
+                { key: "totalRows", type: "TotalRowCount", position: "Left" },
+                { key: "filteredRows", type: "FilteredRowCount", position: "Center" },
+                { key: "selectedCount", type: "SelectedRowCount", position: "Right" }
+            ]
+        };
+        grid.filterSettings = {
+            type: "Excel",
+            columns: [{ field: "RoomType", operator: "equal", value: "Suite" }]
+        };
+        grid.dataBind();
+    }
+    function dataBound() {
+        if (isInitial) {
+            var grid = document.getElementById("Grid").ej2_instances[0];
+            grid.selectRows([0, 2, 5]);
+            isInitial = false;
+        }
+    }
+</script>

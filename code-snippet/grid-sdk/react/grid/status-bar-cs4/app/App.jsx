@@ -1,8 +1,25 @@
 import { ColumnDirective, ColumnsDirective, Filter, GridComponent, Inject, Selection, Sort, StatusBar } from '@syncfusion/ej2-react-grids';
 import * as React from 'react';
-import { data } from './datasource';
+import { marketStockData } from './datasource';
 
 function App() {
+  const appendConsoleMessage = (message) => {
+    const consoleOutput = document.getElementById('console-output');
+    const placeholder = consoleOutput.querySelector('.console-placeholder');
+    if (placeholder) consoleOutput.removeChild(placeholder);
+    const entry = document.createElement('p');
+    entry.className = 'console-entry';
+    entry.textContent = message;
+    consoleOutput.appendChild(entry);
+  };
+  const clearConsole = () => {
+    const consoleOutput = document.getElementById('console-output');
+    consoleOutput.textContent = '';
+    const placeholder = document.createElement('p');
+    placeholder.className = 'console-placeholder';
+    placeholder.textContent = 'Click the status bar button to view the selected row count.';
+    consoleOutput.appendChild(placeholder);
+  };
   const filterSettings = { type: 'Excel' };
   const selectionSettings = { mode: 'Row', type: 'Multiple' };
   const statusBarSettings = {
@@ -23,12 +40,21 @@ function App() {
       {
         key: 'selectionCount',
         type: 'Custom',
-        position: 'Center',
+        position: 'Right',
         statusPanelParams: {
           template: (context) => {
             const panel = document.createElement('div');
-            panel.textContent = 'Selected Rows: ' + context.selectedCount;
-            panel.style.color = '#ef4444';
+            panel.className = 'selection-status-panel';
+            const label = document.createElement('span');
+            label.className = 'selection-label';
+            label.textContent = 'Selected Records:';
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'log-selected-button';
+            button.textContent = 'Log selected rows';
+            button.addEventListener('click', () => appendConsoleMessage('Selected row count: ' + context.selectedCount));
+            panel.appendChild(label);
+            panel.appendChild(button);
             return panel;
           }
         }
@@ -39,7 +65,7 @@ function App() {
   return (
     <div>
       <GridComponent
-        dataSource={data}
+        dataSource={marketStockData}
         height={320}
         allowFiltering={true}
         filterSettings={filterSettings}
@@ -50,15 +76,25 @@ function App() {
         statusBarSettings={statusBarSettings}
       >
         <ColumnsDirective>
-          <ColumnDirective field='ProductID' headerText='Product ID' width='120' textAlign='Right' />
-          <ColumnDirective field='ProductName' headerText='Product Name' width='160' />
-          <ColumnDirective field='Category' headerText='Category' width='140' />
-          <ColumnDirective field='PurchasePrice' headerText='Purchase Price' width='140' format='C2' textAlign='Right' />
-          <ColumnDirective field='SellingPrice' headerText='Selling Price' width='140' format='C2' textAlign='Right' />
-          <ColumnDirective field='AvailableStock' headerText='Available Stock' width='150' textAlign='Right' />
+          <ColumnDirective type='checkbox' width='50' />
+          <ColumnDirective field='StockId' headerText='Stock ID' width='100' isPrimaryKey={true} />
+          <ColumnDirective field='Symbol' headerText='Symbol' width='100' />
+          <ColumnDirective field='CompanyName' headerText='Company' width='180' clipMode='EllipsisWithTooltip' />
+          <ColumnDirective field='Country' headerText='Country' width='120' />
+          <ColumnDirective field='Price' headerText='Price' width='90' format='C2' textAlign='Right' />
+          <ColumnDirective field='Volume' headerText='Volume' width='100' format='N0' textAlign='Right' />
         </ColumnsDirective>
         <Inject services={[Filter, Selection, Sort, StatusBar]} />
       </GridComponent>
+      <section id="console-panel" aria-label="Console">
+        <header className="console-header">
+          <span>Console</span>
+          <button id="clear-console" type="button" onClick={clearConsole}>Clear</button>
+        </header>
+        <div id="console-output" aria-live="polite">
+          <p className="console-placeholder">Click the status bar button to view the selected row count.</p>
+        </div>
+      </section>
     </div>
   );
 }

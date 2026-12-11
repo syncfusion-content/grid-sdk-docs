@@ -1,12 +1,13 @@
-<ejs-grid id="Grid" dataSource="@(ViewBag.DataSource)" height="320" allowFiltering="true" allowSorting="true" allowSelection="true" created="created">
+<ejs-grid id="Grid" dataSource="@(ViewBag.DataSource)" height="320" allowFiltering="true" allowSorting="true" clipMode="EllipsisWithTooltip" allowSelection="true" created="created">
     <e-grid-filterSettings type="Excel"></e-grid-filterSettings>
     <e-grid-selectionsettings mode="Row" type="Multiple"></e-grid-selectionsettings>
     <e-grid-columns>
+        <e-grid-column type="checkbox" width="50"></e-grid-column>
         <e-grid-column field="BookingID" headerText="Booking ID" width="120" textAlign="Left" isPrimaryKey="true"></e-grid-column>
         <e-grid-column field="CustomerName" headerText="Customer Name" width="160"></e-grid-column>
-        <e-grid-column field="PropertyArea" headerText="Property Area" width="140"></e-grid-column>
+        <e-grid-column field="PropertyArea" headerText="Property Area" width="140" clipMode="EllipsisWithTooltip"></e-grid-column>
         <e-grid-column field="BookingDate" headerText="Booking Date" width="140" format="yMd" textAlign="Right"></e-grid-column>
-        <e-grid-column field="Location" headerText="Location" width="140"></e-grid-column>
+        <e-grid-column field="Location" headerText="Location" width="110"></e-grid-column>
         <e-grid-column field="PaymentAmount" headerText="Payment Amount" width="140" format="C2" textAlign="Right"></e-grid-column>
         <e-grid-column field="PaymentStatus" headerText="Payment Status" width="140"></e-grid-column>
     </e-grid-columns>
@@ -21,14 +22,20 @@
                 {
                     key: "totalRows",
                     type: "TotalRowCount",
-                    position: "Left",
+                    position: "Right",
                     statusPanelParams: {
                         valueFormatter: function (params) { return params.value.toLocaleString() + ' K'; }
                     }
                 },
-                { key: "selectedCount", type: "SelectedRowCount", position: "Center" }
+                {
+                    key: "selectedCount",
+                    type: "SelectedRowCount",
+                    position: "Center",
+                    statusPanelParams: { valueFormatter: function (params) { return '{' + params.value.toLocaleString() + '}'; } }
+                }
             ]
         };
         grid.dataBind();
+        grid.selectRows([0, 2, 5]);
     }
 </script>

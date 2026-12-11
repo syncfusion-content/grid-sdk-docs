@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <title>EJ2 Grid Status Bar</title>
@@ -7,7 +7,7 @@
   <meta name="description" content="TypeScript Grid Status Bar sample" />
   <meta name="author" content="Syncfusion" />
   <link href="index.css" rel="stylesheet" />
-  <link href="https://cdn.syncfusion.com/ej2/35.1.37/material3.css" rel="stylesheet" />
+  <link href="https://cdn.syncfusion.com/ej2/35.2.17/material3.css" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/systemjs/0.19.38/system.js"></script>
   <script src="systemjs.config.js"></script>
 </head>
@@ -15,6 +15,15 @@
   <div id="loader">Loading....</div>
   <div id="container">
     <div id="Grid"></div>
+    <section id="console-panel" aria-label="Console">
+      <header class="console-header">
+        <span>Console</span>
+        <button id="clear-console" type="button">Clear</button>
+      </header>
+      <div id="console-output" aria-live="polite">
+        <p class="console-placeholder">Click the status bar button to view the selected row count.</p>
+      </div>
+    </section>
   </div>
 </body>
 </html>
