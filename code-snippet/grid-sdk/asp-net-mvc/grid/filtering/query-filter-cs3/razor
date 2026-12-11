@@ -1,0 +1,34 @@
+<div style="margin-bottom: 10px;">
+    <button id="applyQuery" class="e-btn">Apply query</button>
+    <button id="getQuery" class="e-btn">Get query</button>
+    <button id="openDialog" class="e-btn">Open Advanced Filter</button>
+</div>
+<div id="queryResult" style="margin-bottom: 10px; font-weight: 500;">Active query: </div>
+
+@Html.EJS().Grid("grid").DataSource((IEnumerable<object>)ViewBag.dataSource).Height("350px").AllowFiltering(true).AllowAdvancedFiltering(true).AllowQueryFilter(true).Toolbar(new List<string>() { "AdvancedFilter" }).Columns(col =>
+{
+    col.Field("OrderID").HeaderText("Order ID").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Width("120").IsPrimaryKey(true).Add();
+    col.Field("CustomerID").HeaderText("Customer ID").Width("140").Add();
+    col.Field("ShipCountry").HeaderText("Ship Country").Width("150").Add();
+    col.Field("ShipCity").HeaderText("Ship City").Width("150").Add();
+    col.Field("Freight").HeaderText("Freight").Format("C2").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Width("120").Add();
+    col.Field("OrderDate").HeaderText("Order Date").Format("yMd").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Width("140").Add();
+}).Render()
+
+<script>
+    document.getElementById('applyQuery').addEventListener('click', function () {
+        var grid = document.getElementById('grid').ej2_instances[0];
+        grid.applyQueryFilter('[Freight] > 50 AND [ShipCountry] = "USA"');
+    });
+
+    document.getElementById('getQuery').addEventListener('click', function () {
+        var grid = document.getElementById('grid').ej2_instances[0];
+        var query = grid.getQueryFilter();
+        document.getElementById('queryResult').textContent = 'Active query: ' + (query || 'No query applied');
+    });
+
+    document.getElementById('openDialog').addEventListener('click', function () {
+        var grid = document.getElementById('grid').ej2_instances[0];
+        grid.openAdvancedFilterDialog();
+    });
+</script>

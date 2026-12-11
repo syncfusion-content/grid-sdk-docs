@@ -1,0 +1,35 @@
+<div style="margin-bottom: 10px;">
+    <button id="applyQuery" class="e-btn">Apply query</button>
+    <button id="getQuery" class="e-btn">Get query</button>
+    <button id="openDialog" class="e-btn">Open Advanced Filter</button>
+</div>
+<div id="queryResult" style="margin-bottom: 10px; font-weight: 500;">Active query: </div>
+
+<ejs-grid id="grid" dataSource="@ViewBag.dataSource" height="350" allowFiltering="true" allowAdvancedFiltering="true" allowQueryFilter="true" toolbar="@(new List<string>() { "AdvancedFilter" })">
+    <e-grid-columns>
+        <e-grid-column field="OrderID" headerText="Order ID" textAlign="Right" width="120" isPrimaryKey="true"></e-grid-column>
+        <e-grid-column field="CustomerID" headerText="Customer ID" width="140"></e-grid-column>
+        <e-grid-column field="ShipCountry" headerText="Ship Country" width="150"></e-grid-column>
+        <e-grid-column field="ShipCity" headerText="Ship City" width="150"></e-grid-column>
+        <e-grid-column field="Freight" headerText="Freight" format="C2" textAlign="Right" width="120"></e-grid-column>
+        <e-grid-column field="OrderDate" headerText="Order Date" format="yMd" textAlign="Right" width="140"></e-grid-column>
+    </e-grid-columns>
+</ejs-grid>
+
+<script>
+    document.getElementById('applyQuery').addEventListener('click', function () {
+        var grid = document.getElementById('grid').ej2_instances[0];
+        grid.applyQueryFilter('[Freight] > 50 AND [ShipCountry] = "USA"');
+    });
+
+    document.getElementById('getQuery').addEventListener('click', function () {
+        var grid = document.getElementById('grid').ej2_instances[0];
+        var query = grid.getQueryFilter();
+        document.getElementById('queryResult').textContent = 'Active query: ' + (query || 'No query applied');
+    });
+
+    document.getElementById('openDialog').addEventListener('click', function () {
+        var grid = document.getElementById('grid').ej2_instances[0];
+        grid.openAdvancedFilterDialog();
+    });
+</script>
