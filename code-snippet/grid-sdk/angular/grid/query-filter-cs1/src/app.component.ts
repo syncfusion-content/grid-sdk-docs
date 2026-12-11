@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import {
   AdvancedFilterService,
+  FilterService,
   QueryFilterService,
   ToolbarService,
   GridModule,
@@ -9,7 +10,7 @@ import { ticketData } from './datasource';
 
 @Component({
   selector: 'app-root',
-  template: `<ejs-grid [dataSource]='data' height='350' [allowFiltering]='true' [allowAdvancedFiltering]='true' [allowQueryFilter]='true'>
+  template: `<ejs-grid [dataSource]='data' height='350' [allowFiltering]='true' [filterSettings]='filterSettings' [allowAdvancedFiltering]='true' [allowQueryFilter]='true'>
         <e-columns>
           <e-column field='TicketID' headerText='Ticket ID' textAlign='Right' width='120' isPrimaryKey='true'></e-column>
           <e-column field='Title' width='260'></e-column>
@@ -20,12 +21,13 @@ import { ticketData } from './datasource';
           <e-column field='DueDate' headerText='Due Date' format='yMd' textAlign='Right' width='140'></e-column>
         </e-columns>
       </ejs-grid>`,
-  providers: [ToolbarService, AdvancedFilterService, QueryFilterService],
+  providers: [ToolbarService, FilterService, AdvancedFilterService, QueryFilterService],
   standalone: true,
   imports: [GridModule],
 })
 export class AppComponent implements OnInit {
   public data?: Object[];
+  public filterSettings = { type: 'Excel' };
 
   public ngOnInit(): void {
     this.data = ticketData;

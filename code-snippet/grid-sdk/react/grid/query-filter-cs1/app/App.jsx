@@ -1,12 +1,12 @@
 import * as React from 'react';
-import { GridComponent, ColumnsDirective, ColumnDirective, Inject, Toolbar, AdvancedFilter, QueryFilter } from '@syncfusion/ej2-react-grids';
+import { GridComponent, ColumnsDirective, ColumnDirective, Inject, Toolbar, Filter, AdvancedFilter, QueryFilter } from '@syncfusion/ej2-react-grids';
 import { ticketData } from './datasource';
 
 function App() {
     return (
         <div className='control-pane'>
             <div className='control-section'>
-                <GridComponent dataSource={ticketData} height={350} allowFiltering={true} allowAdvancedFiltering={true} allowQueryFilter={true}>
+                <GridComponent dataSource={ticketData} height={350} allowFiltering={true} filterSettings={{ type: 'Excel' }} allowAdvancedFiltering={true} allowQueryFilter={true}>
                     <ColumnsDirective>
                         <ColumnDirective field='TicketID' headerText='Ticket ID' textAlign='Right' width='120' isPrimaryKey={true}></ColumnDirective>
                         <ColumnDirective field='Title' width='260'></ColumnDirective>
@@ -16,7 +16,7 @@ function App() {
                         <ColumnDirective field='EstimatedHours' headerText='Estimated Hours' textAlign='Right' width='150'></ColumnDirective>
                         <ColumnDirective field='DueDate' headerText='Due Date' format='yMd' textAlign='Right' width='140'></ColumnDirective>
                     </ColumnsDirective>
-                    <Inject services={[Toolbar, AdvancedFilter, QueryFilter]} />
+                    <Inject services={[Toolbar, Filter, AdvancedFilter, QueryFilter]} />
                 </GridComponent>
             </div>
         </div>

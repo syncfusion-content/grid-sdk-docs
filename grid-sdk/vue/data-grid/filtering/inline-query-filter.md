@@ -54,33 +54,21 @@ The following example loads the Grid with the rule `[Priority] = "High" AND [Sta
 
 ## Methods
 
-The following methods control the Inline Query Filter from code.
+The Data Grid includes the following methods for configuring and managing inline query filters and accessing the Advanced Filter dialog.
 
-### applyQueryFilter
+1. `applyQueryFilter(query)` validates and applies the specified query. It returns `true` when the query is applied; pass an empty string to clear the filter.
+2. `getQueryFilter()` returns the query text for the applied filter, or an empty string if no query is applied.
+3. `openAdvancedFilterDialog()` opens the Advanced Filter dialog to edit the current filter as rules.
 
-The `applyQueryFilter` method validates the given query and applies it to the Grid. It returns `true` when the query is applied. Passing an empty query clears the filter.
-
-```js
-grid.applyQueryFilter('[Priority] = "High" AND [Status] != "Done"');
-```
-
-### getQueryFilter
-
-The `getQueryFilter` method returns the query text of the applied filter. It returns an empty string when no filter is applied.
+Access these APIs to interact with the feature programmatically.
 
 ```js
-const query = grid.getQueryFilter();
+grid.value.applyQueryFilter('[Priority] = "High" AND [Status] != "Done"');
+const query = grid.value.getQueryFilter();
+grid.value.openAdvancedFilterDialog();
 ```
 
-### openAdvancedFilterDialog
-
-The `openAdvancedFilterDialog` method opens the Advanced Filter dialog, where the current filter can be edited as rules.
-
-```js
-grid.openAdvancedFilterDialog();
-```
-
-The following example has a button for each method. It gets the Grid through a template ref.
+The following example demonstrates each method with a corresponding button.
 
 {% tabs %}
 {% highlight html tabtitle="Composition API (~/src/App.vue)" %}

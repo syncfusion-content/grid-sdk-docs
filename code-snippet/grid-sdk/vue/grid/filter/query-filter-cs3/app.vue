@@ -8,7 +8,7 @@
 			</div>
 			<div style="margin-bottom: 10px; font-weight: 500;">Active query: {{ queryResult }}</div>
 			<ejs-grid ref="grid" id="Grid" :dataSource="data" height="350" :allowFiltering="true"
-				:allowAdvancedFiltering="true" :allowQueryFilter="true">
+				:filterSettings="{ type: 'Excel' }" :allowAdvancedFiltering="true" :allowQueryFilter="true">
 				<e-columns>
 					<e-column field="TicketID" headerText="Ticket ID" textAlign="Right" width="120" :isPrimaryKey="true"></e-column>
 					<e-column field="Title" width="260"></e-column>
@@ -24,7 +24,7 @@
 </template>
 
 <script>
-import { GridComponent, ColumnDirective, ColumnsDirective, Toolbar, AdvancedFilter, QueryFilter } from '@syncfusion/ej2-vue-grids';
+import { GridComponent, ColumnDirective, ColumnsDirective, Toolbar, Filter, AdvancedFilter, QueryFilter } from '@syncfusion/ej2-vue-grids';
 import { ticketData } from './datasource.js';
 
 export default {
@@ -49,7 +49,7 @@ export default {
 		}
 	},
 	provide: {
-		grid: [Toolbar, AdvancedFilter, QueryFilter]
+		grid: [Toolbar, Filter, AdvancedFilter, QueryFilter]
 	}
 };
 </script>

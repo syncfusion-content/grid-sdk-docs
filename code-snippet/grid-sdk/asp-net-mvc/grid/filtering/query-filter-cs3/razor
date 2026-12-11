@@ -5,7 +5,7 @@
 </div>
 <div id="queryResult" style="margin-bottom: 10px; font-weight: 500;">Active query: </div>
 
-@Html.EJS().Grid("grid").DataSource((IEnumerable<object>)ViewBag.dataSource).Height("350px").AllowFiltering(true).AllowAdvancedFiltering(true).AllowQueryFilter(true).Toolbar(new List<string>() { "AdvancedFilter" }).Columns(col =>
+@Html.EJS().Grid("grid").DataSource((IEnumerable<object>)ViewBag.dataSource).Height("350px").AllowFiltering(true).FilterSettings(filter => filter.Type(Syncfusion.EJ2.Grids.FilterType.Excel)).AllowAdvancedFiltering(true).AllowQueryFilter(true).Toolbar(new List<string>() { "AdvancedFilter" }).Columns(col =>
 {
     col.Field("TicketID").HeaderText("Ticket ID").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Width("120").IsPrimaryKey(true).Add();
     col.Field("Title").HeaderText("Title").Width("260").Add();

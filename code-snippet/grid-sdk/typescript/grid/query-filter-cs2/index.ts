@@ -1,6 +1,6 @@
-import { Grid, Toolbar, AdvancedFilter, QueryFilter } from '@syncfusion/ej2-grids';
+import { Grid, Toolbar, Filter, AdvancedFilter, QueryFilter } from '@syncfusion/ej2-grids';
 import { ticketData } from './datasource.ts';
-Grid.Inject(Toolbar, AdvancedFilter, QueryFilter);
+Grid.Inject(Toolbar, Filter, AdvancedFilter, QueryFilter);
 
 const initialRule = {
     condition: 'and',
@@ -14,6 +14,7 @@ let grid: Grid = new Grid({
     dataSource: ticketData,
     height: 350,
     allowFiltering: true,
+    filterSettings: { type: 'Excel' },
     allowAdvancedFiltering: true,
     allowQueryFilter: true,
     advancedFilterSettings: {

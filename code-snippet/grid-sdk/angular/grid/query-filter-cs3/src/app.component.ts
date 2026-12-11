@@ -1,6 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import {
   AdvancedFilterService,
+  FilterService,
   QueryFilterService,
   ToolbarService,
   GridComponent,
@@ -16,7 +17,7 @@ import { ticketData } from './datasource';
         <button class="e-btn" (click)="openDialog()">Open Advanced Filter</button>
       </div>
       <div style="margin-bottom: 10px; font-weight: 500;">Active query: {{ queryResult }}</div>
-      <ejs-grid #grid [dataSource]='data' height='350' [allowFiltering]='true' [allowAdvancedFiltering]='true' [allowQueryFilter]='true'>
+      <ejs-grid #grid [dataSource]='data' height='350' [allowFiltering]='true' [filterSettings]='filterSettings' [allowAdvancedFiltering]='true' [allowQueryFilter]='true'>
         <e-columns>
           <e-column field='TicketID' headerText='Ticket ID' textAlign='Right' width='120' isPrimaryKey='true'></e-column>
           <e-column field='Title' width='260'></e-column>
@@ -27,12 +28,13 @@ import { ticketData } from './datasource';
           <e-column field='DueDate' headerText='Due Date' format='yMd' textAlign='Right' width='140'></e-column>
         </e-columns>
       </ejs-grid>`,
-  providers: [ToolbarService, AdvancedFilterService, QueryFilterService],
+  providers: [ToolbarService, FilterService, AdvancedFilterService, QueryFilterService],
   standalone: true,
   imports: [GridModule],
 })
 export class AppComponent implements OnInit {
   public data?: Object[];
+  public filterSettings = { type: 'Excel' };
   public queryResult: string = '';
 
   @ViewChild('grid') public grid?: GridComponent;

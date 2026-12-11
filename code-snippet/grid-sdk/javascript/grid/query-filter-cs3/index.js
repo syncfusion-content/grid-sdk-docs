@@ -1,10 +1,11 @@
 var Grid = ej.grids.Grid;
-ej.grids.Grid.Inject(ej.grids.Toolbar, ej.grids.AdvancedFilter, ej.grids.QueryFilter);
+ej.grids.Grid.Inject(ej.grids.Toolbar, ej.grids.AdvancedFilter, ej.grids.QueryFilter, ej.grids.Filter);
 
 var grid = new Grid({
     dataSource: ticketData,
     height: 350,
     allowFiltering: true,
+    filterSettings: { type:'Excel' },
     allowAdvancedFiltering: true,
     allowQueryFilter: true,
     columns: [

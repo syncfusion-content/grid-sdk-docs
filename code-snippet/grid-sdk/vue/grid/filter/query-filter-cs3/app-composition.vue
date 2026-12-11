@@ -8,7 +8,7 @@
 			</div>
 			<div style="margin-bottom: 10px; font-weight: 500;">Active query: {{ queryResult }}</div>
 			<ejs-grid ref="grid" id="Grid" :dataSource="ticketData" height="350" :allowFiltering="true"
-				:allowAdvancedFiltering="true" :allowQueryFilter="true">
+				:filterSettings="{ type: 'Excel' }" :allowAdvancedFiltering="true" :allowQueryFilter="true">
 				<e-columns>
 					<e-column field="TicketID" headerText="Ticket ID" textAlign="Right" width="120" :isPrimaryKey="true"></e-column>
 					<e-column field="Title" width="260"></e-column>
@@ -25,7 +25,7 @@
 
 <script setup>
 import { provide, ref } from 'vue';
-import { GridComponent as EjsGrid, ColumnDirective as EColumn, ColumnsDirective as EColumns, Toolbar, AdvancedFilter, QueryFilter } from '@syncfusion/ej2-vue-grids';
+import { GridComponent as EjsGrid, ColumnDirective as EColumn, ColumnsDirective as EColumns, Toolbar, Filter, AdvancedFilter, QueryFilter } from '@syncfusion/ej2-vue-grids';
 import { ticketData } from './datasource.js';
 
 const grid = ref(null);
@@ -41,7 +41,7 @@ const openDialog = () => {
 	grid.value.openAdvancedFilterDialog();
 };
 
-provide('grid', [Toolbar, AdvancedFilter, QueryFilter]);
+provide('grid', [Toolbar, Filter, AdvancedFilter, QueryFilter]);
 </script>
 <style>
  @import "../node_modules/@syncfusion/ej2-material3-theme/styles/grid/index.css";
