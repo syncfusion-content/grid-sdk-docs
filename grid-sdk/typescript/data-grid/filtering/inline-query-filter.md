@@ -26,14 +26,14 @@ Type a query in the query row and apply it. The Grid shows only the records that
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}
-{% include code-snippet/grid-sdk/javascript/grid/query-filter-cs1/index.ts %}
+{% include code-snippet/grid-sdk/typescript/grid/query-filter-cs1/index.ts %}
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
-{% include code-snippet/grid-sdk/javascript/grid/query-filter-cs1/index.html %}
+{% include code-snippet/grid-sdk/typescript/grid/query-filter-cs1/index.html %}
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/javascript/grid/query-filter-cs1" %}
+{% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/typescript/grid/query-filter-cs1" %}
 
 ## Initial query and filter configuration
 
@@ -43,14 +43,14 @@ The following example loads the Grid with the rule `[Freight] > 50 AND [ShipCoun
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}
-{% include code-snippet/grid-sdk/javascript/grid/query-filter-cs2/index.ts %}
+{% include code-snippet/grid-sdk/typescript/grid/query-filter-cs2/index.ts %}
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
-{% include code-snippet/grid-sdk/javascript/grid/query-filter-cs2/index.html %}
+{% include code-snippet/grid-sdk/typescript/grid/query-filter-cs2/index.html %}
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/javascript/grid/query-filter-cs2" %}
+{% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/typescript/grid/query-filter-cs2" %}
 
 ## Methods
 
@@ -84,13 +84,13 @@ The following example has a button for each method.
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}
-{% include code-snippet/grid-sdk/javascript/grid/query-filter-cs3/index.ts %}
+{% include code-snippet/grid-sdk/typescript/grid/query-filter-cs3/index.ts %}
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
-{% include code-snippet/grid-sdk/javascript/grid/query-filter-cs3/index.html %}
+{% include code-snippet/grid-sdk/typescript/grid/query-filter-cs3/index.html %}
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/javascript/grid/query-filter-cs3" %}
+{% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/typescript/grid/query-filter-cs3" %}
 
 > The `applyQueryFilter` and `getQueryFilter` methods require the `QueryFilter` module. The `openAdvancedFilterDialog` method requires the `AdvancedFilter` module.
