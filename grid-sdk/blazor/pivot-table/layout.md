@@ -104,7 +104,7 @@ The Flat layout displays relational source records in a grid instead of summariz
 
 N> The Flat layout is supported only for relational data sources. Use the Compact layout for summarized, cross-tab analysis.
 
-The [`Layout`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.PivotView.PivotViewGridSettings.html#Syncfusion_Blazor_PivotView_PivotViewGridSettings_Layout) property in `PivotViewGridSettings` accepts `PivotLayout.Compact` (default), `PivotLayout.Tabular`, or `PivotLayout.Flat`. The `LayoutChanged` callback is raised when the layout changes.
+The [`Layout`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.PivotView.PivotViewGridSettings.html#Syncfusion_Blazor_PivotView_PivotViewGridSettings_Layout) property in `PivotViewGridSettings` accepts `PivotLayout.Compact` (default), `PivotLayout.Tabular`, or `PivotLayout.Flat`.
 
 To enable the Flat layout, set `Layout` in `PivotViewGridSettings` to `PivotLayout.Flat`. Configure optional grid features such as paging, sorting, filtering by assigning a `PivotViewFlatSettings` instance to the `FlatSettings` property.
 
