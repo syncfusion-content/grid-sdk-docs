@@ -106,13 +106,12 @@ N> The Flat layout is supported only for relational data sources. Use the Compac
 
 The [`Layout`](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.PivotView.PivotViewGridSettings.html#Syncfusion_Blazor_PivotView_PivotViewGridSettings_Layout) property in `PivotViewGridSettings` accepts `PivotLayout.Compact` (default), `PivotLayout.Tabular`, or `PivotLayout.Flat`. The `LayoutChanged` callback is raised when the layout changes.
 
-To enable the Flat layout, set `Layout` in `PivotViewGridSettings` to `PivotLayout.Flat`. Configure optional grid features such as paging, sorting, filtering, column selection, and column order with the `PivotViewFlatSettings` child component or by assigning a `PivotViewFlatSettings` instance to the `FlatSettings` property. The example also enables the Layout toolbar item so users can switch layouts at runtime:
+To enable the Flat layout, set `Layout` in `PivotViewGridSettings` to `PivotLayout.Flat`. Configure optional grid features such as paging, sorting, filtering by assigning a `PivotViewFlatSettings` instance to the `FlatSettings` property.
 
 ```cshtml
 @using Syncfusion.Blazor.PivotView
-@using Syncfusion.Blazor.Grids
 
-<SfPivotView TValue="ProductDetails" Height="450" Width="100%" ShowToolbar="true" Toolbar="@toolbar">
+<SfPivotView TValue="PivotProductDetails" Height="450" Width="100%" ShowFieldList="true" ShowToolbar="true" Toolbar="@toolbar" FlatSettings="@flatSettings">
     <PivotViewDataSourceSettings DataSource="@dataSource">
         <PivotViewColumns>
             <PivotViewColumn Name="Year"></PivotViewColumn>
@@ -128,25 +127,13 @@ To enable the Flat layout, set `Layout` in `PivotViewGridSettings` to `PivotLayo
         </PivotViewValues>
     </PivotViewDataSourceSettings>
     <PivotViewGridSettings Layout="PivotLayout.Flat"></PivotViewGridSettings>
-    <PivotViewFlatSettings
-        AllowSorting="true"
-        AllowMultiSorting="true"
-        AllowFiltering="true"
-        FilterType="FilterType.Excel"
-        AllowPaging="true"
-        PageSize="10"
-        ShowColumnChooser="true"
-        IncludeColumnChooserInToolbar="true"
-        ColumnOrder="@columnOrder"
-        ShowGrandTotals="true">
-    </PivotViewFlatSettings>
 </SfPivotView>
 
 @code {
     private List<ToolbarItems> toolbar = new() { ToolbarItems.Layout };
-    private List<string> columnOrder = new()
+    private PivotViewFlatSettings flatSettings = new()
     {
-        "Product_Categories", "Products", "Year", "Quarter", "Sold", "Amount"
+        AllowSorting = true,
     };
     public List<ProductDetails> dataSource { get; set; } = new();
 
