@@ -21,10 +21,16 @@ Enable the Status Bar by setting `enableStatusBar` to **true** and configure bui
 The following example demonstrates built-in panel rendering and panel placement.
 
 {% tabs %}
-{% highlight tsx tabtitle="App.tsx" %}
+{% highlight js tabtitle="App.jsx" %}
+{% include code-snippet/grid-sdk/react/grid/status-bar-cs1/app/App.jsx %}
+{% endhighlight %}
+{% highlight ts tabtitle="App.tsx" %}
 {% include code-snippet/grid-sdk/react/grid/status-bar-cs1/app/App.tsx %}
 {% endhighlight %}
-{% highlight tsx tabtitle="datasource.tsx" %}
+{% highlight js tabtitle="datasource.jsx" %}
+{% include code-snippet/grid-sdk/react/grid/status-bar-cs1/app/datasource.jsx %}
+{% endhighlight %}
+{% highlight ts tabtitle="datasource.tsx" %}
 {% include code-snippet/grid-sdk/react/grid/status-bar-cs1/app/datasource.tsx %}
 {% endhighlight %}
 {% endtabs %}
@@ -33,31 +39,48 @@ The following example demonstrates built-in panel rendering and panel placement.
 
 ## Built-in Panels
 
-The Status Bar renders built-in panels by reading each item in `statusBarSettings.items`.
+The Status Bar renders built-in panels based on the items configured in `statusBarSettings.items`.
 
-### Status Bar Item Rendering
-
-1. Iterate through `statusBarSettings.items`.
-2. Read each item's `type`, `position`, `key`, and `statusPanelParams`.
-3. Create the corresponding status panel component.
-
-### Position Handling
-
-- If `position === 'Left'`, render the panel in the left section.
-- If `position === 'Center'`, render the panel in the center section.
-- If `position === 'Right'`, render the panel in the right section.
-
-### Key Registration
-
-Each panel is registered using the configured `key`, which enables runtime access through `getStatusPanel(key)`.
-
-### Built-in Panel Rendering
+**Available Panels**
 
 - `TotalRowCount` Panel: displays the total number of rows in the grid.
 - `FilteredRowCount` Panel: displays the number of rows after filtering.
 - `TotalAndFilteredRowCount` Panel: displays both total and filtered row counts.
 - `SelectedRowCount` Panel: displays the number of selected rows.
 - `SelectedCellAggregates` Panel: displays aggregate values for selected cells.
+
+**Position Handling**
+
+- If `position === 'Left'`, render the panel in the left section.
+- If `position === 'Center'`, render the panel in the center section.
+- If `position === 'Right'`, render the panel in the right section.
+
+**Key Registration**
+
+Each panel is registered using the configured `key`, which enables runtime access through `getStatusPanel(key)`.
+
+## Panel Position
+
+By default, status bar items are displayed on the `Right` side of the status bar when no position is specified. Use the `items.position` property to override the default placement and control where a status bar item is rendered. The supported values are `Left`, `Center`, and `Right`.
+
+In the following example, the `TotalRowCount`, `FilteredRowCount`, and `SelectedRowCount` status bar items are configured to display on the left, center, and right positions respectively.
+
+{% tabs %}
+{% highlight js tabtitle="App.jsx" %}
+{% include code-snippet/grid-sdk/react/grid/status-bar-cs5/app/App.jsx %}
+{% endhighlight %}
+{% highlight ts tabtitle="App.tsx" %}
+{% include code-snippet/grid-sdk/react/grid/status-bar-cs5/app/App.tsx %}
+{% endhighlight %}
+{% highlight js tabtitle="datasource.jsx" %}
+{% include code-snippet/grid-sdk/react/grid/status-bar-cs5/app/datasource.jsx %}
+{% endhighlight %}
+{% highlight ts tabtitle="datasource.tsx" %}
+{% include code-snippet/grid-sdk/react/grid/status-bar-cs5/app/datasource.tsx %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/react/grid/status-bar-cs5" %}
 
 ## Aggregates Panel
 
@@ -66,10 +89,16 @@ The `SelectedCellAggregates` panel displays aggregate values for selected numeri
 The following example demonstrates displaying selected cell aggregates in the Status Bar. The `aggregateFunctions` property in `statusPanelParams` configures `Avg`, `Min`, and `Max` aggregates for the selected cells.
 
 {% tabs %}
-{% highlight tsx tabtitle="App.tsx" %}
+{% highlight js tabtitle="App.jsx" %}
+{% include code-snippet/grid-sdk/react/grid/status-bar-cs2/app/App.jsx %}
+{% endhighlight %}
+{% highlight ts tabtitle="App.tsx" %}
 {% include code-snippet/grid-sdk/react/grid/status-bar-cs2/app/App.tsx %}
 {% endhighlight %}
-{% highlight tsx tabtitle="datasource.tsx" %}
+{% highlight js tabtitle="datasource.jsx" %}
+{% include code-snippet/grid-sdk/react/grid/status-bar-cs2/app/datasource.jsx %}
+{% endhighlight %}
+{% highlight ts tabtitle="datasource.tsx" %}
 {% include code-snippet/grid-sdk/react/grid/status-bar-cs2/app/datasource.tsx %}
 {% endhighlight %}
 {% endtabs %}
@@ -88,10 +117,16 @@ For example:
 The following example demonstrates formatting the total row count by using the `valueFormatter` property. The formatter converts the row count value to a locale-specific string.
 
 {% tabs %}
-{% highlight tsx tabtitle="App.tsx" %}
+{% highlight js tabtitle="App.jsx" %}
+{% include code-snippet/grid-sdk/react/grid/status-bar-cs3/app/App.jsx %}
+{% endhighlight %}
+{% highlight ts tabtitle="App.tsx" %}
 {% include code-snippet/grid-sdk/react/grid/status-bar-cs3/app/App.tsx %}
 {% endhighlight %}
-{% highlight tsx tabtitle="datasource.tsx" %}
+{% highlight js tabtitle="datasource.jsx" %}
+{% include code-snippet/grid-sdk/react/grid/status-bar-cs3/app/datasource.jsx %}
+{% endhighlight %}
+{% highlight ts tabtitle="datasource.tsx" %}
 {% include code-snippet/grid-sdk/react/grid/status-bar-cs3/app/datasource.tsx %}
 {% endhighlight %}
 {% endtabs %}
@@ -105,10 +140,16 @@ Create a custom Status Bar panel when you need to display application-specific i
 The following example demonstrates creating a custom Status Bar panel by configuring a custom template in `statusPanelParams`. The template displays the total data count based on the panel context.
 
 {% tabs %}
-{% highlight tsx tabtitle="App.tsx" %}
+{% highlight js tabtitle="App.jsx" %}
+{% include code-snippet/grid-sdk/react/grid/status-bar-cs4/app/App.jsx %}
+{% endhighlight %}
+{% highlight ts tabtitle="App.tsx" %}
 {% include code-snippet/grid-sdk/react/grid/status-bar-cs4/app/App.tsx %}
 {% endhighlight %}
-{% highlight tsx tabtitle="datasource.tsx" %}
+{% highlight js tabtitle="datasource.jsx" %}
+{% include code-snippet/grid-sdk/react/grid/status-bar-cs4/app/datasource.jsx %}
+{% endhighlight %}
+{% highlight ts tabtitle="datasource.tsx" %}
 {% include code-snippet/grid-sdk/react/grid/status-bar-cs4/app/datasource.tsx %}
 {% endhighlight %}
 {% endtabs %}

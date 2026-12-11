@@ -45,7 +45,7 @@ export default {
             key: "selectedAgg",
             type: "SelectedCellAggregates",
             position: "Center",
-            statusPanelParams: { aggregateFunctions: ["Avg", "Max", "Max"] }
+            statusPanelParams: { aggregateFunctions: ["Avg", "Min", "Max"] }
           },
           { key: "totalRows", type: "TotalRowCount", position: "Right" }
         ]

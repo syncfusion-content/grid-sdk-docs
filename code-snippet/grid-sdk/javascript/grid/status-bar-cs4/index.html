@@ -5,13 +5,22 @@
     <meta name="description" content="Typescript Grid Control">
     <meta name="author" content="Syncfusion">
     <link href="index.css" rel="stylesheet">
-    <link href="https://cdn.syncfusion.com/ej2/35.1.37/material3.css" rel="stylesheet" />   
-<script src="https://cdn.syncfusion.com/ej2/35.1.37/dist/ej2.min.js" type="text/javascript"></script>
+    <link href="https://cdn.syncfusion.com/ej2/35.2.17/material3.css" rel="stylesheet" />   
+<script src="https://cdn.syncfusion.com/ej2/35.2.17/dist/ej2.min.js" type="text/javascript"></script>
 <script src="es5-datasource.js" type="text/javascript"></script>
 </head>
 <body>
     <div id="container">
         <div id="Grid"></div>
+        <section id="console-panel" aria-label="Console">
+          <header class="console-header">
+            <span>Console</span>
+            <button id="clear-console" type="button">Clear</button>
+          </header>
+          <div id="console-output" aria-live="polite">
+            <p class="console-placeholder">Click the status bar button to view the selected row count.</p>
+          </div>
+        </section>
     </div>
 <script>
 var ele = document.getElementById('container');

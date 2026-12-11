@@ -1,14 +1,63 @@
 @Html.EJS().Grid("Grid").DataSource((IEnumerable<object>)ViewBag.datasource).Height("320px").Columns(col =>
 {
-    col.Field("ProductID").HeaderText("Product ID").Width("120").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).IsPrimaryKey(true).Add();
-    col.Field("ProductName").HeaderText("Product Name").Width("160").Add();
-    col.Field("Category").HeaderText("Category").Width("140").Add();
-    col.Field("PurchasePrice").HeaderText("Purchase Price").Width("140").Format("C2").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add();
-    col.Field("SellingPrice").HeaderText("Selling Price").Width("140").Format("C2").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add();
-    col.Field("AvailableStock").HeaderText("Available Stock").Width("150").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add();
+    col.Type("checkbox").Width("50").Add();
+    col.Field("StockId").HeaderText("Stock ID").Width("100").IsPrimaryKey(true).Add();
+    col.Field("Symbol").HeaderText("Symbol").Width("100").Add();
+    col.Field("CompanyName").HeaderText("Company").Width("180").ClipMode(Syncfusion.EJ2.Grids.ClipMode.EllipsisWithTooltip).Add();
+    col.Field("Country").HeaderText("Country").Width("120").Add();
+    col.Field("Price").HeaderText("Price").Width("90").Format("C2").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add();
+    col.Field("Volume").HeaderText("Volume").Width("100").Format("N0").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add();
 }).AllowFiltering().FilterSettings(filter => filter.Type(Syncfusion.EJ2.Grids.FilterType.Excel)).AllowSorting().AllowSelection(true).SelectionSettings(select => select.Mode(Syncfusion.EJ2.Grids.SelectionMode.Row).Type(Syncfusion.EJ2.Grids.SelectionType.Multiple)).Created("created").Render()
 
+<section id="console-panel" aria-label="Console">
+  <header class="console-header">
+    <span>Console</span>
+    <button id="clear-console" type="button">Clear</button>
+  </header>
+  <div id="console-output" aria-live="polite">
+    <p class="console-placeholder">Click the status bar button to view the selected row count.</p>
+  </div>
+</section>
+
+<style>
+  .selection-status-panel { align-items: center; display: flex; gap: 7px; }
+  .selection-label { color: #ef2929; font-weight: 600; white-space: nowrap; }
+  .log-selected-button, #clear-console {
+    background-color: #0d6efd; border: 0; border-radius: 7px; color: #fff;
+    cursor: pointer; font: inherit; padding: 4px 10px;
+  }
+  .log-selected-button:hover, #clear-console:hover { background-color: #0b5ed7; }
+  #console-panel {
+    border: 1px solid #d5d2dc; color: #303030; display: flex; flex-direction: column;
+    font-family: 'Helvetica Neue', Arial, sans-serif; height: 170px; margin-top: 24px;
+  }
+  .console-header {
+    align-items: center; border-bottom: 1px solid #d5d2dc; display: flex;
+    font-size: 18px; font-weight: 600; flex: 0 0 auto; justify-content: space-between; padding: 4px 20px;
+  }
+  #clear-console { font-size: 15px; }
+  #console-output { flex: 1 1 auto; font-size: 15px; min-height: 0; overflow-y: auto; padding: 0 20px; }
+  .console-placeholder, .console-entry { margin: 6px 0; }
+</style>
+
 <script>
+    var consoleOutput = document.getElementById("console-output");
+    var clearConsoleButton = document.getElementById("clear-console");
+    function appendConsoleMessage(message) {
+        var placeholder = consoleOutput.querySelector(".console-placeholder");
+        if (placeholder) consoleOutput.removeChild(placeholder);
+        var entry = document.createElement("p");
+        entry.className = "console-entry";
+        entry.textContent = message;
+        consoleOutput.appendChild(entry);
+    }
+    clearConsoleButton.addEventListener("click", function () {
+        consoleOutput.textContent = "";
+        var placeholder = document.createElement("p");
+        placeholder.className = "console-placeholder";
+        placeholder.textContent = "Click the status bar button to view the selected row count.";
+        consoleOutput.appendChild(placeholder);
+    });
     let initialGridLoad = true;
     function created() {
         if (initialGridLoad) {
@@ -33,12 +82,23 @@
                     {
                         key: "selectionCount",
                         type: "Custom",
-                        position: "Center",
+                        position: "Right",
                         statusPanelParams: {
                             template: function (context) {
                                 var panel = document.createElement("div");
-                                panel.textContent = "Selected Rows: " + context.selectedCount;
-                                panel.style.color = "#ef4444";
+                                panel.className = "selection-status-panel";
+                                var label = document.createElement("span");
+                                label.className = "selection-label";
+                                label.textContent = "Selected Records:";
+                                var button = document.createElement("button");
+                                button.type = "button";
+                                button.className = "log-selected-button";
+                                button.textContent = "Log selected rows";
+                                button.addEventListener("click", function () {
+                                    appendConsoleMessage("Selected row count: " + context.selectedCount);
+                                });
+                                panel.appendChild(label);
+                                panel.appendChild(button);
                                 return panel;
                             }
                         }
