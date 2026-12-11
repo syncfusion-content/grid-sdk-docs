@@ -220,6 +220,44 @@ In the provided example, On-Demand Excel filter has been enabled for the ASP.NET
 
 ![Filter bar](../images/filtering/excelfilter-animation.gif)
 
+## Array filtering
+
+Array filtering is part of the Excel like filter. It lets users filter records by the values inside a column whose cells hold arrays, such as a list of skills or departments.
+
+### Overview
+
+When a column holds arrays, the Excel filter dialog does not list each array as one item. It lists every distinct value found inside the arrays. For example, the cells `["JavaScript", "TypeScript", "CSS"]` and `["SQL", "CSS"]` add the items `JavaScript`, `TypeScript`, `CSS`, and `SQL` to the dialog, and `CSS` appears once.
+
+When one or more items are selected and applied, the Grid shows every record whose array contains at least one of the selected values. A record with several selected values is shown once.
+
+### Enable array filtering
+
+Array filtering needs no extra property. To use it:
+
+1. Set the `AllowFiltering` property to `true`.
+2. Set the `FilterSettings` `Type` property to `Excel`.
+3. Bind a data source in which the column values are collections, such as `List<string>`.
+
+The following example has two array columns, **Skills** and **Departments**. Open the filter dialog of either column to see the individual values, select one or more of them, and click **OK**. For example, select `Docker` in **Skills** to see all employees who have that skill, or select `Operations` in **Departments** to see everyone who works in that department. Both columns can be filtered together.
+
+{% tabs %}
+{% highlight cshtml tabtitle="CSHTML" %}
+{% include code-snippet/grid-sdk/asp-net-core/grid/filtering/array-filter-cs1/tagHelper %}
+{% endhighlight %}
+{% highlight c# tabtitle="arrayfilter.cs" %}
+{% include code-snippet/grid-sdk/asp-net-core/grid/filtering/array-filter-cs1/arrayfilter.cs %}
+{% endhighlight %}
+{% endtabs %}
+
+### How it works
+
+- Each distinct value inside the arrays is shown once in the filter dialog. Empty values are skipped.
+- Selected values are applied as a `contains` condition joined with `or`, so a record is shown when its array contains any selected value.
+- Columns that mix arrays and plain values are supported. A plain value appears as a single item in the dialog.
+- Reopening the dialog shows only the values that were applied as selected.
+
+> The Grid shows the array values in a cell as a comma-separated list. Only the filter dialog lists them individually.
+
 ## See also
 
 * [How to perform filter by using Wildcard and LIKE operator filter](./filtering#wildcard-and-like-operator-filter)
