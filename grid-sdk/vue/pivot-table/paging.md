@@ -19,7 +19,7 @@ To enable paging, set the [`enablePaging`](https://ej2.syncfusion.com/vue/docume
 * [`rowPageSize`](https://ej2.syncfusion.com/vue/documentation/api/pivotview/iPageSettings#rowpagesize): Allows user to set the total number of records to be displayed on each page of the pivot table's row axis.
 * [`columnPageSize`](https://ej2.syncfusion.com/vue/documentation/api/pivotview/iPageSettings#columnpagesize): Allows user to set the total number of records to be displayed on each page of the pivot table's column axis.
 
-N> The [Virtualization](./virtual-scrolling) and Paging features in the Pivot Table should not be enabled simultaneously. You can use either feature at a time, but not both together, as they are designed to handle data rendering differently and may conflict when used together.
+N> Paging is supported for both relational and OLAP data sources. However, Paging and [Virtualization](./virtual-scrolling) should not be enabled simultaneously. You can use either feature at a time, but not both together, as they are designed to handle data rendering differently and may conflict when used together.
 
 ## Pager UI
 

@@ -23,7 +23,7 @@ Paging can be configured at initial render using the [`pageSettings`](https://ej
 | [`rowPageSize`](https://ej2.syncfusion.com/angular/documentation/api/pivotview/pagesettings#rowpagesize) | `number` | `10` | The number of records displayed on each page of the row axis. |
 | [`columnPageSize`](https://ej2.syncfusion.com/angular/documentation/api/pivotview/pagesettings#columnpagesize) | `number` | `5` | The number of records displayed on each page of the column axis. |
 
-N> The [Virtualization](./virtual-scrolling) and Paging features in the Pivot Table should not be enabled simultaneously. You can use either feature at a time, but not both together, as they are designed to handle data rendering differently and may conflict when used together.
+N> Paging is supported for both relational and OLAP data sources. However, Paging and [Virtualization](./virtual-scrolling) should not be enabled simultaneously. You can use either feature at a time, but not both together, as they are designed to handle data rendering differently and may conflict when used together.
 
 ## Pager UI
 
