@@ -1,26 +1,18 @@
 define(["require", "exports"], function (require, exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.data = [
-        { 'OrderID': 10248, 'CustomerID': 'VINET', 'OrderDate': new Date(8364186e5), 'Freight': 32.38, 'ShipCity': 'Reims', 'ShipCountry': 'France' },
-        { 'OrderID': 10249, 'CustomerID': 'TOMSP', 'OrderDate': new Date(836505e6), 'Freight': 11.61, 'ShipCity': 'Münster', 'ShipCountry': 'Germany' },
-        { 'OrderID': 10250, 'CustomerID': 'HANAR', 'OrderDate': new Date(8367642e5), 'Freight': 65.83, 'ShipCity': 'Rio de Janeiro', 'ShipCountry': 'Brazil' },
-        { 'OrderID': 10251, 'CustomerID': 'VICTE', 'OrderDate': new Date(8367642e5), 'Freight': 41.34, 'ShipCity': 'Lyon', 'ShipCountry': 'France' },
-        { 'OrderID': 10252, 'CustomerID': 'SUPRD', 'OrderDate': new Date(8368506e5), 'Freight': 51.3, 'ShipCity': 'Charleroi', 'ShipCountry': 'Belgium' },
-        { 'OrderID': 10253, 'CustomerID': 'HANAR', 'OrderDate': new Date(836937e6), 'Freight': 58.17, 'ShipCity': 'Rio de Janeiro', 'ShipCountry': 'Brazil' },
-        { 'OrderID': 10254, 'CustomerID': 'CHOPS', 'OrderDate': new Date(8370234e5), 'Freight': 22.98, 'ShipCity': 'Bern', 'ShipCountry': 'Switzerland' },
-        { 'OrderID': 10255, 'CustomerID': 'RICSU', 'OrderDate': new Date(8371098e5), 'Freight': 148.33, 'ShipCity': 'Genève', 'ShipCountry': 'Switzerland' },
-        { 'OrderID': 10256, 'CustomerID': 'WELLI', 'OrderDate': new Date(837369e6), 'Freight': 13.97, 'ShipCity': 'Resende', 'ShipCountry': 'Brazil' },
-        { 'OrderID': 10257, 'CustomerID': 'HILAA', 'OrderDate': new Date(8374554e5), 'Freight': 81.91, 'ShipCity': 'San Cristóbal', 'ShipCountry': 'Venezuela' },
-        { 'OrderID': 10258, 'CustomerID': 'ERNSH', 'OrderDate': new Date(8375418e5), 'Freight': 140.51, 'ShipCity': 'Graz', 'ShipCountry': 'Austria' },
-        { 'OrderID': 10259, 'CustomerID': 'CENTC', 'OrderDate': new Date(8376282e5), 'Freight': 3.25, 'ShipCity': 'México D.F.', 'ShipCountry': 'Mexico' },
-        { 'OrderID': 10260, 'CustomerID': 'OTTIK', 'OrderDate': new Date(8377146e5), 'Freight': 55.09, 'ShipCity': 'Köln', 'ShipCountry': 'Germany' },
-        { 'OrderID': 10261, 'CustomerID': 'QUEDE', 'OrderDate': new Date(8377146e5), 'Freight': 3.05, 'ShipCity': 'Rio de Janeiro', 'ShipCountry': 'Brazil' },
-        { 'OrderID': 10262, 'CustomerID': 'RATTC', 'OrderDate': new Date(8379738e5), 'Freight': 48.29, 'ShipCity': 'Albuquerque', 'ShipCountry': 'USA' },
-        { 'OrderID': 10263, 'CustomerID': 'ERNSH', 'OrderDate': new Date(8364186e5), 'Freight': 146.06, 'ShipCity': 'Graz', 'ShipCountry': 'Austria' },
-        { 'OrderID': 10264, 'CustomerID': 'FOLKO', 'OrderDate': new Date(836505e6), 'Freight': 3.67, 'ShipCity': 'Bräcke', 'ShipCountry': 'Sweden' },
-        { 'OrderID': 10265, 'CustomerID': 'BLONP', 'OrderDate': new Date(8367642e5), 'Freight': 55.28, 'ShipCity': 'Strasbourg', 'ShipCountry': 'France' },
-        { 'OrderID': 10266, 'CustomerID': 'SAVEA', 'OrderDate': new Date(8368506e5), 'Freight': 87.4, 'ShipCity': 'Boise', 'ShipCountry': 'USA' },
-        { 'OrderID': 10267, 'CustomerID': 'LAZYK', 'OrderDate': new Date(836937e6), 'Freight': 72.15, 'ShipCity': 'Walla Walla', 'ShipCountry': 'USA' }
+    exports.ticketData = [
+        { TicketID: 65801, Title: 'Login failure on mobile', Assignee: 'Sarah Lee', Priority: 'High', Status: 'Open', EstimatedHours: 6, DueDate: new Date('2026-08-26') },
+        { TicketID: 65802, Title: 'Update billing address form', Assignee: 'Tom Wilson', Priority: 'Low', Status: 'Done', EstimatedHours: 3, DueDate: new Date('2026-08-20') },
+        { TicketID: 65803, Title: 'Report export times out', Assignee: 'Ana Silva', Priority: 'High', Status: 'In Progress', EstimatedHours: 12, DueDate: new Date('2026-08-28') },
+        { TicketID: 65804, Title: 'Add dark mode setting', Assignee: 'Ravi Kumar', Priority: 'Medium', Status: 'Open', EstimatedHours: 16, DueDate: new Date('2026-09-05') },
+        { TicketID: 65805, Title: 'Payment page crashes', Assignee: 'Sarah Lee', Priority: 'Critical', Status: 'In Progress', EstimatedHours: 8, DueDate: new Date('2026-08-24') },
+        { TicketID: 65806, Title: 'Fix typo in welcome email', Assignee: 'Tom Wilson', Priority: 'Low', Status: 'Open', EstimatedHours: 1, DueDate: new Date('2026-09-10') },
+        { TicketID: 65807, Title: 'Slow dashboard loading', Assignee: 'Ana Silva', Priority: 'High', Status: 'Done', EstimatedHours: 10, DueDate: new Date('2026-08-18') },
+        { TicketID: 65808, Title: 'Password reset link expired', Assignee: 'Ravi Kumar', Priority: 'Medium', Status: 'Done', EstimatedHours: 4, DueDate: new Date('2026-08-19') },
+        { TicketID: 65809, Title: 'Migrate user data to new schema', Assignee: 'Maria Garcia', Priority: 'High', Status: 'Open', EstimatedHours: 24, DueDate: new Date('2026-09-15') },
+        { TicketID: 65810, Title: 'Improve search relevance', Assignee: 'Maria Garcia', Priority: 'Medium', Status: 'In Progress', EstimatedHours: 20, DueDate: new Date('2026-09-12') },
+        { TicketID: 65811, Title: 'Broken link in help center', Assignee: 'Tom Wilson', Priority: 'Low', Status: 'In Progress', EstimatedHours: 2, DueDate: new Date('2026-08-30') },
+        { TicketID: 65812, Title: 'Session timeout too short', Assignee: 'Sarah Lee', Priority: 'Critical', Status: 'Open', EstimatedHours: 5, DueDate: new Date('2026-08-25') }
     ];
 });

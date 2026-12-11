@@ -1,20 +1,21 @@
 import { Grid, Toolbar, AdvancedFilter, QueryFilter } from '@syncfusion/ej2-grids';
-import { data } from './datasource.ts';
+import { ticketData } from './datasource.ts';
 Grid.Inject(Toolbar, AdvancedFilter, QueryFilter);
 
 let grid: Grid = new Grid({
-    dataSource: data,
+    dataSource: ticketData,
     height: 350,
     allowFiltering: true,
     allowAdvancedFiltering: true,
     allowQueryFilter: true,
     columns: [
-        { field: 'OrderID', headerText: 'Order ID', textAlign: 'Right', width: 120, isPrimaryKey: true },
-        { field: 'CustomerID', headerText: 'Customer ID', width: 140 },
-        { field: 'ShipCountry', headerText: 'Ship Country', width: 150 },
-        { field: 'ShipCity', headerText: 'Ship City', width: 150 },
-        { field: 'Freight', headerText: 'Freight', format: 'C2', textAlign: 'Right', width: 120 },
-        { field: 'OrderDate', headerText: 'Order Date', format: 'yMd', textAlign: 'Right', width: 140 }
+        { field: 'TicketID', headerText: 'Ticket ID', textAlign: 'Right', width: 120, isPrimaryKey: true },
+        { field: 'Title', headerText: 'Title', width: 260 },
+        { field: 'Assignee', headerText: 'Assignee', width: 150 },
+        { field: 'Priority', headerText: 'Priority', width: 130 },
+        { field: 'Status', headerText: 'Status', width: 130 },
+        { field: 'EstimatedHours', headerText: 'Estimated Hours', textAlign: 'Right', width: 150 },
+        { field: 'DueDate', headerText: 'Due Date', format: 'yMd', textAlign: 'Right', width: 140 }
     ]
 });
 grid.appendTo('#Grid');

@@ -1,38 +1,35 @@
 public IActionResult Index()
 {
-    ViewBag.dataSource = GetOrderData();
+    ViewBag.dataSource = GetTicketData();
     return View();
 }
 
-private List<OrderData> GetOrderData()
+private List<TicketData> GetTicketData()
 {
-    return new List<OrderData>
+    return new List<TicketData>
     {
-        new OrderData { OrderID = 10248, CustomerID = "VINET", ShipCountry = "France", ShipCity = "Reims", Freight = 32.38, OrderDate = new DateTime(1996, 7, 3) },
-        new OrderData { OrderID = 10249, CustomerID = "TOMSP", ShipCountry = "Germany", ShipCity = "Münster", Freight = 11.61, OrderDate = new DateTime(1996, 7, 4) },
-        new OrderData { OrderID = 10250, CustomerID = "HANAR", ShipCountry = "Brazil", ShipCity = "Rio de Janeiro", Freight = 65.83, OrderDate = new DateTime(1996, 7, 7) },
-        new OrderData { OrderID = 10251, CustomerID = "VICTE", ShipCountry = "France", ShipCity = "Lyon", Freight = 41.34, OrderDate = new DateTime(1996, 7, 7) },
-        new OrderData { OrderID = 10252, CustomerID = "SUPRD", ShipCountry = "Belgium", ShipCity = "Charleroi", Freight = 51.3, OrderDate = new DateTime(1996, 7, 8) },
-        new OrderData { OrderID = 10253, CustomerID = "HANAR", ShipCountry = "Brazil", ShipCity = "Rio de Janeiro", Freight = 58.17, OrderDate = new DateTime(1996, 7, 9) },
-        new OrderData { OrderID = 10254, CustomerID = "CHOPS", ShipCountry = "Switzerland", ShipCity = "Bern", Freight = 22.98, OrderDate = new DateTime(1996, 7, 10) },
-        new OrderData { OrderID = 10255, CustomerID = "RICSU", ShipCountry = "Switzerland", ShipCity = "Genève", Freight = 148.33, OrderDate = new DateTime(1996, 7, 11) },
-        new OrderData { OrderID = 10256, CustomerID = "WELLI", ShipCountry = "Brazil", ShipCity = "Resende", Freight = 13.97, OrderDate = new DateTime(1996, 7, 14) },
-        new OrderData { OrderID = 10257, CustomerID = "HILAA", ShipCountry = "Venezuela", ShipCity = "San Cristóbal", Freight = 81.91, OrderDate = new DateTime(1996, 7, 15) },
-        new OrderData { OrderID = 10258, CustomerID = "ERNSH", ShipCountry = "Austria", ShipCity = "Graz", Freight = 140.51, OrderDate = new DateTime(1996, 7, 16) },
-        new OrderData { OrderID = 10259, CustomerID = "CENTC", ShipCountry = "Mexico", ShipCity = "México D.F.", Freight = 3.25, OrderDate = new DateTime(1996, 7, 17) },
-        new OrderData { OrderID = 10260, CustomerID = "OTTIK", ShipCountry = "Germany", ShipCity = "Köln", Freight = 55.09, OrderDate = new DateTime(1996, 7, 18) },
-        new OrderData { OrderID = 10261, CustomerID = "QUEDE", ShipCountry = "Brazil", ShipCity = "Rio de Janeiro", Freight = 3.05, OrderDate = new DateTime(1996, 7, 18) },
-        new OrderData { OrderID = 10262, CustomerID = "RATTC", ShipCountry = "USA", ShipCity = "Albuquerque", Freight = 48.29, OrderDate = new DateTime(1996, 7, 21) },
-        new OrderData { OrderID = 10263, CustomerID = "ERNSH", ShipCountry = "USA", ShipCity = "Portland", Freight = 98.03, OrderDate = new DateTime(1996, 7, 22) }
+        new TicketData { TicketID = 65801, Title = "Login failure on mobile", Assignee = "Sarah Lee", Priority = "High", Status = "Open", EstimatedHours = 6, DueDate = new DateTime(2026, 8, 26) },
+        new TicketData { TicketID = 65802, Title = "Update billing address form", Assignee = "Tom Wilson", Priority = "Low", Status = "Done", EstimatedHours = 3, DueDate = new DateTime(2026, 8, 20) },
+        new TicketData { TicketID = 65803, Title = "Report export times out", Assignee = "Ana Silva", Priority = "High", Status = "In Progress", EstimatedHours = 12, DueDate = new DateTime(2026, 8, 28) },
+        new TicketData { TicketID = 65804, Title = "Add dark mode setting", Assignee = "Ravi Kumar", Priority = "Medium", Status = "Open", EstimatedHours = 16, DueDate = new DateTime(2026, 9, 5) },
+        new TicketData { TicketID = 65805, Title = "Payment page crashes", Assignee = "Sarah Lee", Priority = "Critical", Status = "In Progress", EstimatedHours = 8, DueDate = new DateTime(2026, 8, 24) },
+        new TicketData { TicketID = 65806, Title = "Fix typo in welcome email", Assignee = "Tom Wilson", Priority = "Low", Status = "Open", EstimatedHours = 1, DueDate = new DateTime(2026, 9, 10) },
+        new TicketData { TicketID = 65807, Title = "Slow dashboard loading", Assignee = "Ana Silva", Priority = "High", Status = "Done", EstimatedHours = 10, DueDate = new DateTime(2026, 8, 18) },
+        new TicketData { TicketID = 65808, Title = "Password reset link expired", Assignee = "Ravi Kumar", Priority = "Medium", Status = "Done", EstimatedHours = 4, DueDate = new DateTime(2026, 8, 19) },
+        new TicketData { TicketID = 65809, Title = "Migrate user data to new schema", Assignee = "Maria Garcia", Priority = "High", Status = "Open", EstimatedHours = 24, DueDate = new DateTime(2026, 9, 15) },
+        new TicketData { TicketID = 65810, Title = "Improve search relevance", Assignee = "Maria Garcia", Priority = "Medium", Status = "In Progress", EstimatedHours = 20, DueDate = new DateTime(2026, 9, 12) },
+        new TicketData { TicketID = 65811, Title = "Broken link in help center", Assignee = "Tom Wilson", Priority = "Low", Status = "In Progress", EstimatedHours = 2, DueDate = new DateTime(2026, 8, 30) },
+        new TicketData { TicketID = 65812, Title = "Session timeout too short", Assignee = "Sarah Lee", Priority = "Critical", Status = "Open", EstimatedHours = 5, DueDate = new DateTime(2026, 8, 25) }
     };
 }
 
-public class OrderData
+public class TicketData
 {
-    public int OrderID { get; set; }
-    public string CustomerID { get; set; }
-    public string ShipCountry { get; set; }
-    public string ShipCity { get; set; }
-    public double Freight { get; set; }
-    public DateTime OrderDate { get; set; }
+    public int TicketID { get; set; }
+    public string Title { get; set; }
+    public string Assignee { get; set; }
+    public string Priority { get; set; }
+    public string Status { get; set; }
+    public int EstimatedHours { get; set; }
+    public DateTime DueDate { get; set; }
 }

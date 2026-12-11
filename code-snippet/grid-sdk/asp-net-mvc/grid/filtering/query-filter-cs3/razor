@@ -7,18 +7,19 @@
 
 @Html.EJS().Grid("grid").DataSource((IEnumerable<object>)ViewBag.dataSource).Height("350px").AllowFiltering(true).AllowAdvancedFiltering(true).AllowQueryFilter(true).Toolbar(new List<string>() { "AdvancedFilter" }).Columns(col =>
 {
-    col.Field("OrderID").HeaderText("Order ID").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Width("120").IsPrimaryKey(true).Add();
-    col.Field("CustomerID").HeaderText("Customer ID").Width("140").Add();
-    col.Field("ShipCountry").HeaderText("Ship Country").Width("150").Add();
-    col.Field("ShipCity").HeaderText("Ship City").Width("150").Add();
-    col.Field("Freight").HeaderText("Freight").Format("C2").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Width("120").Add();
-    col.Field("OrderDate").HeaderText("Order Date").Format("yMd").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Width("140").Add();
+    col.Field("TicketID").HeaderText("Ticket ID").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Width("120").IsPrimaryKey(true).Add();
+    col.Field("Title").HeaderText("Title").Width("260").Add();
+    col.Field("Assignee").HeaderText("Assignee").Width("150").Add();
+    col.Field("Priority").HeaderText("Priority").Width("130").Add();
+    col.Field("Status").HeaderText("Status").Width("130").Add();
+    col.Field("EstimatedHours").HeaderText("Estimated Hours").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Width("150").Add();
+    col.Field("DueDate").HeaderText("Due Date").Format("yMd").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Width("140").Add();
 }).Render()
 
 <script>
     document.getElementById('applyQuery').addEventListener('click', function () {
         var grid = document.getElementById('grid').ej2_instances[0];
-        grid.applyQueryFilter('[Freight] > 50 AND [ShipCountry] = "USA"');
+        grid.applyQueryFilter('[Priority] = "High" AND [Status] != "Done"');
     });
 
     document.getElementById('getQuery').addEventListener('click', function () {

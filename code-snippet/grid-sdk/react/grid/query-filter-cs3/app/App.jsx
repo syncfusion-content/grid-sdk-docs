@@ -1,13 +1,13 @@
 import * as React from 'react';
 import { useRef, useState } from 'react';
 import { GridComponent, ColumnsDirective, ColumnDirective, Inject, Toolbar, AdvancedFilter, QueryFilter } from '@syncfusion/ej2-react-grids';
-import { data } from './datasource';
+import { ticketData } from './datasource';
 
 function App() {
     const gridRef = useRef(null);
     const [queryText, setQueryText] = useState('');
     const applyQuery = () => {
-        gridRef.current.applyQueryFilter('[Freight] > 50 AND [ShipCountry] = "USA"');
+        gridRef.current.applyQueryFilter('[Priority] = "High" AND [Status] != "Done"');
     };
     const getQuery = () => {
         const query = gridRef.current.getQueryFilter();
@@ -25,14 +25,15 @@ function App() {
                     <button className='e-btn' onClick={openDialog}>Open Advanced Filter</button>
                 </div>
                 <div style={{ marginBottom: 10, fontWeight: 500 }}>Active query: {queryText}</div>
-                <GridComponent ref={gridRef} dataSource={data} height={350} allowFiltering={true} allowAdvancedFiltering={true} allowQueryFilter={true}>
+                <GridComponent ref={gridRef} dataSource={ticketData} height={350} allowFiltering={true} allowAdvancedFiltering={true} allowQueryFilter={true}>
                     <ColumnsDirective>
-                        <ColumnDirective field='OrderID' headerText='Order ID' textAlign='Right' width='120' isPrimaryKey={true}></ColumnDirective>
-                        <ColumnDirective field='CustomerID' headerText='Customer ID' width='140'></ColumnDirective>
-                        <ColumnDirective field='ShipCountry' headerText='Ship Country' width='150'></ColumnDirective>
-                        <ColumnDirective field='ShipCity' headerText='Ship City' width='150'></ColumnDirective>
-                        <ColumnDirective field='Freight' headerText='Freight' format='C2' textAlign='Right' width='120'></ColumnDirective>
-                        <ColumnDirective field='OrderDate' headerText='Order Date' format='yMd' textAlign='Right' width='140'></ColumnDirective>
+                        <ColumnDirective field='TicketID' headerText='Ticket ID' textAlign='Right' width='120' isPrimaryKey={true}></ColumnDirective>
+                        <ColumnDirective field='Title' width='260'></ColumnDirective>
+                        <ColumnDirective field='Assignee' width='150'></ColumnDirective>
+                        <ColumnDirective field='Priority' width='130'></ColumnDirective>
+                        <ColumnDirective field='Status' width='130'></ColumnDirective>
+                        <ColumnDirective field='EstimatedHours' headerText='Estimated Hours' textAlign='Right' width='150'></ColumnDirective>
+                        <ColumnDirective field='DueDate' headerText='Due Date' format='yMd' textAlign='Right' width='140'></ColumnDirective>
                     </ColumnsDirective>
                     <Inject services={[Toolbar, AdvancedFilter, QueryFilter]} />
                 </GridComponent>

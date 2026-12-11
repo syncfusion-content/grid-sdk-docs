@@ -1,14 +1,14 @@
 import Vue from "vue";
 import { GridPlugin, Toolbar, AdvancedFilter, QueryFilter } from "@syncfusion/ej2-vue-grids";
-import { data } from './datasource.js';
+import { ticketData } from './datasource.js';
 
 Vue.use(GridPlugin);
 
 const initialRule = {
   condition: 'and',
   rules: [
-    { field: 'Freight', label: 'Freight', type: 'number', operator: 'greaterthan', value: 50 },
-    { field: 'ShipCountry', label: 'Ship Country', type: 'string', operator: 'equal', value: 'USA' }
+    { field: 'Priority', label: 'Priority', type: 'string', operator: 'equal', value: 'High' },
+    { field: 'Status', label: 'Status', type: 'string', operator: 'notequal', value: 'Done' }
   ]
 };
 
@@ -19,19 +19,20 @@ new Vue({
       <ejs-grid ref="grid" id="Grid" :dataSource="data" height="350" :allowFiltering="true"
         :allowAdvancedFiltering="true" :allowQueryFilter="true" :advancedFilterSettings="advancedFilterSettings">
         <e-columns>
-          <e-column field="OrderID" headerText="Order ID" textAlign="Right" width="120" :isPrimaryKey="true"></e-column>
-          <e-column field="CustomerID" headerText="Customer ID" width="140"></e-column>
-          <e-column field="ShipCountry" headerText="Ship Country" width="150"></e-column>
-          <e-column field="ShipCity" headerText="Ship City" width="150"></e-column>
-          <e-column field="Freight" headerText="Freight" format="C2" textAlign="Right" width="120"></e-column>
-          <e-column field="OrderDate" headerText="Order Date" format="yMd" textAlign="Right" width="140"></e-column>
+          <e-column field="TicketID" headerText="Ticket ID" textAlign="Right" width="120" :isPrimaryKey="true"></e-column>
+          <e-column field="Title" width="260"></e-column>
+          <e-column field="Assignee" width="150"></e-column>
+          <e-column field="Priority" width="130"></e-column>
+          <e-column field="Status" width="130"></e-column>
+          <e-column field="EstimatedHours" headerText="Estimated Hours" textAlign="Right" width="150"></e-column>
+          <e-column field="DueDate" headerText="Due Date" format="yMd" textAlign="Right" width="140"></e-column>
         </e-columns>
       </ejs-grid>
     </div>
   `,
   data() {
     return {
-      data: data,
+      data: ticketData,
       advancedFilterSettings: {
         queryBuilderSettings: {
           rule: initialRule

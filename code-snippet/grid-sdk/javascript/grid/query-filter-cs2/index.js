@@ -4,13 +4,13 @@ ej.grids.Grid.Inject(ej.grids.Toolbar, ej.grids.AdvancedFilter, ej.grids.QueryFi
 var initialRule = {
     condition: 'and',
     rules: [
-        { field: 'Freight', label: 'Freight', type: 'number', operator: 'greaterthan', value: 50 },
-        { field: 'ShipCountry', label: 'Ship Country', type: 'string', operator: 'equal', value: 'USA' }
+        { field: 'Priority', label: 'Priority', type: 'string', operator: 'equal', value: 'High' },
+        { field: 'Status', label: 'Status', type: 'string', operator: 'notequal', value: 'Done' }
     ]
 };
 
 var grid = new Grid({
-    dataSource: data,
+    dataSource: ticketData,
     height: 350,
     allowFiltering: true,
     allowAdvancedFiltering: true,
@@ -21,12 +21,13 @@ var grid = new Grid({
         }
     },
     columns: [
-        { field: 'OrderID', headerText: 'Order ID', textAlign: 'Right', width: 120, isPrimaryKey: true },
-        { field: 'CustomerID', headerText: 'Customer ID', width: 140 },
-        { field: 'ShipCountry', headerText: 'Ship Country', width: 150 },
-        { field: 'ShipCity', headerText: 'Ship City', width: 150 },
-        { field: 'Freight', headerText: 'Freight', format: 'C2', textAlign: 'Right', width: 120 },
-        { field: 'OrderDate', headerText: 'Order Date', format: 'yMd', textAlign: 'Right', width: 140 }
+        { field: 'TicketID', headerText: 'Ticket ID', textAlign: 'Right', width: 120, isPrimaryKey: true },
+        { field: 'Title', headerText: 'Title', width: 260 },
+        { field: 'Assignee', headerText: 'Assignee', width: 150 },
+        { field: 'Priority', headerText: 'Priority', width: 130 },
+        { field: 'Status', headerText: 'Status', width: 130 },
+        { field: 'EstimatedHours', headerText: 'Estimated Hours', textAlign: 'Right', width: 150 },
+        { field: 'DueDate', headerText: 'Due Date', format: 'yMd', textAlign: 'Right', width: 140 }
     ]
 });
 grid.appendTo('#Grid');

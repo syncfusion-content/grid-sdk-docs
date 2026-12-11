@@ -10,7 +10,7 @@ domainurl: ##DomainURL##
 
 # Inline Query Filter in JavaScript Data Grid
 
-The Inline Query Filter adds a query row to the Syncfusion<sup style="font-size:70%">&reg;</sup> Grid. Users type a filter expression such as `[Freight] > 50 AND [ShipCountry] = "USA"` and apply it to filter records. Column names are written in square brackets, and conditions are joined with `AND` or `OR`.
+The Inline Query Filter adds a query row to the Syncfusion<sup style="font-size:70%">&reg;</sup> Grid. Users type a filter expression such as `[Priority] = "High" AND [Status] != "Done"` and apply it to filter records. Column names are written in square brackets, and conditions are joined with `AND` or `OR`.
 
 The Inline Query Filter is a separate feature, but it applies its expressions through the [Advanced Filter](./advanced-filter) infrastructure. The query row and the Advanced Filter dialog always show the same filter. A query typed in the row appears as rules in the Advanced Filter dialog, and rules created in the dialog appear as a query in the row.
 
@@ -39,7 +39,7 @@ Type a query in the query row and apply it. The Grid shows only the records that
 
 Predefined conditions can be applied when the Grid is initialized. Define the rule in `advancedFilterSettings.queryBuilderSettings.rule`. The Grid applies the rule on load, the Advanced Filter dialog shows it as rules, and the query row shows the same condition as a query expression.
 
-The following example loads the Grid with the rule `[Freight] > 50 AND [ShipCountry] = "USA"`.
+The following example loads the Grid with the rule `[Priority] = "High" AND [Status] != "Done"`.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
@@ -61,7 +61,7 @@ The following methods control the Inline Query Filter from code.
 The `applyQueryFilter` method validates the given query and applies it to the Grid. It returns `true` when the query is applied. Passing an empty query clears the filter.
 
 ```js
-grid.applyQueryFilter('[Freight] > 50 AND [ShipCountry] = "USA"');
+grid.applyQueryFilter('[Priority] = "High" AND [Status] != "Done"');
 ```
 
 ### getQueryFilter
