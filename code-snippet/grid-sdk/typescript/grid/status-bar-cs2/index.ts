@@ -1,24 +1,27 @@
-import { Grid, Filter, Selection, Sort, StatusBar } from '@syncfusion/ej2-grids';
+import { Grid, Filter, Selection, Sort, Page, StatusBar } from '@syncfusion/ej2-grids';
 import { groceryProducts } from './datasource.ts';
 
-Grid.Inject(Filter, Selection, Sort, StatusBar);
+Grid.Inject(Filter, Selection, Sort, Page, StatusBar);
 
 const grid = new Grid({
   dataSource: groceryProducts,
+  height: 320,
   allowFiltering: true,
   filterSettings: { type: 'Excel' },
   allowSorting: true,
+  allowPaging: true,
   allowSelection: true,
-  selectionSettings: { mode: 'Cell', type: 'Multiple' },
+  selectionSettings: { mode: 'Cell', type: 'Multiple', cellSelectionMode: 'Box' },
   enableStatusBar: true,
   statusBarSettings: {
     items: [
       {
         key: 'selectedAgg',
         type: 'SelectedCellAggregates',
-        position: 'Right',
-        statusPanelParams: { aggregateFunctions: ['Avg', 'Sum', 'Max'] }
-      }
+        position: 'Center',
+        statusPanelParams: { aggregateFunctions: ['Avg', 'Max', 'Max'] }
+      },
+      { key: 'totalRows', type: 'TotalRowCount', position: 'Right' }
     ]
   },
   columns: [

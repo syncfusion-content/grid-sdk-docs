@@ -1,29 +1,39 @@
 ej.grids.Grid.Inject(ej.grids.Filter, ej.grids.Selection, ej.grids.Sort, ej.grids.StatusBar);
 
+var isInitial = true;
 var grid = new ej.grids.Grid({
   dataSource: data,
+  height: 320,
   allowFiltering: true,
-  filterSettings: { type: 'Excel' },
+  filterSettings: {
+    type: 'Excel',
+    columns: [{ field: 'PaymentStatus', operator: 'equal', value: 'Paid' }]
+  },
   allowSorting: true,
   allowSelection: true,
   selectionSettings: { mode: 'Row', type: 'Multiple' },
   enableStatusBar: true,
   statusBarSettings: {
     items: [
-      { key: 'totalRows', type: 'TotalRowCount', position: 'Left' },
-      { key: 'filteredRows', type: 'FilteredRowCount', position: 'Left' },
       { key: 'filteredTotalRows', type: 'TotalAndFilteredRowCount', position: 'Right' },
-      { key: 'selectedCount', type: 'SelectedRowCount', position: 'Center' }
+      { key: 'selectedCount', type: 'SelectedRowCount', position: 'Right' }
     ]
   },
   columns: [
-    { field: 'ProductID', headerText: 'Product ID', textAlign: 'Right', width: 120 },
-    { field: 'ProductName', headerText: 'Product Name', width: 160 },
-    { field: 'Category', headerText: 'Category', width: 140 },
-    { field: 'PurchasePrice', headerText: 'Purchase Price', format: 'C2', textAlign: 'Right', width: 140 },
-    { field: 'SellingPrice', headerText: 'Selling Price', format: 'C2', textAlign: 'Right', width: 140 },
-    { field: 'AvailableStock', headerText: 'Available Stock', textAlign: 'Right', width: 150 }
-  ]
+    { field: 'BookingID', headerText: 'Booking ID', width: 120, textAlign: 'Left', isPrimaryKey: true },
+    { field: 'CustomerName', headerText: 'Customer Name', width: 160 },
+    { field: 'PropertyArea', headerText: 'Property Area', width: 140 },
+    { field: 'BookingDate', headerText: 'Booking Date', width: 140, format: 'yMd', textAlign: 'Right' },
+    { field: 'Location', headerText: 'Location', width: 140 },
+    { field: 'PaymentAmount', headerText: 'Payment Amount', width: 140, format: 'C2', textAlign: 'Right' },
+    { field: 'PaymentStatus', headerText: 'Payment Status', width: 140 }
+  ],
+  dataBound: function () {
+    if (isInitial) {
+      grid.selectRows([0, 2, 5]);
+      isInitial = false;
+    }
+  }
 });
 
 grid.appendTo('#Grid');

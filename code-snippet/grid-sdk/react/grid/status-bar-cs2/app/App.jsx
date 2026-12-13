@@ -1,18 +1,19 @@
-import { ColumnDirective, ColumnsDirective, Filter, GridComponent, Inject, Selection, Sort, StatusBar } from '@syncfusion/ej2-react-grids';
+import { ColumnDirective, ColumnsDirective, Filter, GridComponent, Inject, Page, Selection, Sort, StatusBar } from '@syncfusion/ej2-react-grids';
 import * as React from 'react';
 import { data } from './datasource';
 
 function App() {
-  const selectionSettings = { type: 'Multiple', mode: 'Cell' };
+  const selectionSettings = { type: 'Multiple', mode: 'Cell', cellSelectionMode: 'Box' };
   const filterSettings = { type: 'Excel' };
   const statusBarSettings = {
     items: [
       {
         key: 'selectedAgg',
         type: 'SelectedCellAggregates',
-        position: 'Right',
-        statusPanelParams: { aggregateFunctions: ['Avg', 'Sum', 'Max'] }
-      }
+        position: 'Center',
+        statusPanelParams: { aggregateFunctions: ['Avg', 'Max', 'Max'] }
+      },
+      { key: 'totalRows', type: 'TotalRowCount', position: 'Right' }
     ]
   };
 
@@ -24,6 +25,7 @@ function App() {
         allowFiltering={true}
         filterSettings={filterSettings}
         allowSorting={true}
+        allowPaging={true}
         allowSelection={true}
         selectionSettings={selectionSettings}
         enableStatusBar={true}
@@ -37,7 +39,7 @@ function App() {
           <ColumnDirective field='SellingPrice' headerText='Selling Price' width='140' format='C2' textAlign='Right' />
           <ColumnDirective field='AvailableStock' headerText='Available Stock' width='150' textAlign='Right' />
         </ColumnsDirective>
-        <Inject services={[Filter, Selection, Sort, StatusBar]} />
+        <Inject services={[Filter, Selection, Sort, Page, StatusBar]} />
       </GridComponent>
     </div>
   );

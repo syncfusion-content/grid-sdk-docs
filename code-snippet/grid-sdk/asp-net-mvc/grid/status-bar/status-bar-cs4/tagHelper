@@ -1,5 +1,6 @@
-<ejs-grid id="Grid" dataSource="@ViewBag.datasource" height="320" allowFiltering="true" allowSorting="true" created="created">
+<ejs-grid id="Grid" dataSource="@ViewBag.datasource" height="320" allowFiltering="true" allowSorting="true" allowSelection="true" created="created">
     <e-grid-filterSettings type="Excel"></e-grid-filterSettings>
+    <e-grid-selectionsettings mode="Row" type="Multiple"></e-grid-selectionsettings>
     <e-grid-columns>
         <e-grid-column field="ProductID" headerText="Product ID" width="120" textAlign="Right" isPrimaryKey="true"></e-grid-column>
         <e-grid-column field="ProductName" headerText="Product Name" width="160"></e-grid-column>
@@ -18,18 +19,34 @@
             var grid = document.getElementById("Grid").ej2_instances[0];
             grid.enableStatusBar = true;
             grid.statusBarSettings = {
-                items: [{
-                    key: "custom",
-                    type: "Custom",
-                    position: "Right",
-                    statusPanelParams: {
-                        template: function (context) {
-                            var panel = document.createElement("div");
-                            panel.textContent = "Total Revenue: " + context.totalCount;
-                            return panel;
+                items: [
+                    {
+                        key: "custom",
+                        type: "Custom",
+                        position: "Right",
+                        statusPanelParams: {
+                            template: function (context) {
+                                var panel = document.createElement("div");
+                                panel.textContent = "Total Data Count: " + context.totalCount;
+                                panel.style.color = "#2563eb";
+                                return panel;
+                            }
+                        }
+                    },
+                    {
+                        key: "selectionCount",
+                        type: "Custom",
+                        position: "Center",
+                        statusPanelParams: {
+                            template: function (context) {
+                                var panel = document.createElement("div");
+                                panel.textContent = "Selected Rows: " + context.selectedCount;
+                                panel.style.color = "#ef4444";
+                                return panel;
+                            }
                         }
                     }
-                }]
+                ]
             };
             grid.dataBind();
         }

@@ -1,11 +1,12 @@
 @Html.EJS().Grid("Grid").DataSource((IEnumerable<object>)ViewBag.datasource).Height("320px").Columns(col =>
 {
-    col.Field("ProductID").HeaderText("Product ID").Width("120").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).IsPrimaryKey(true).Add();
-    col.Field("ProductName").HeaderText("Product Name").Width("160").Add();
-    col.Field("Category").HeaderText("Category").Width("140").Add();
-    col.Field("PurchasePrice").HeaderText("Purchase Price").Width("140").Format("C2").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add();
-    col.Field("SellingPrice").HeaderText("Selling Price").Width("140").Format("C2").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add();
-    col.Field("AvailableStock").HeaderText("Available Stock").Width("150").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add();
+    col.Field("BookingID").HeaderText("Booking ID").Width("120").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Left).IsPrimaryKey(true).Add();
+    col.Field("CustomerName").HeaderText("Customer Name").Width("160").Add();
+    col.Field("PropertyArea").HeaderText("Property Area").Width("140").Add();
+    col.Field("BookingDate").HeaderText("Booking Date").Width("140").Format("yMd").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add();
+    col.Field("Location").HeaderText("Location").Width("140").Add();
+    col.Field("PaymentAmount").HeaderText("Payment Amount").Width("140").Format("C2").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add();
+    col.Field("PaymentStatus").HeaderText("Payment Status").Width("140").Add();
 }).AllowFiltering().FilterSettings(filter => filter.Type(Syncfusion.EJ2.Grids.FilterType.Excel)).AllowSorting().AllowSelection(true).SelectionSettings(select => select.Mode(Syncfusion.EJ2.Grids.SelectionMode.Row).Type(Syncfusion.EJ2.Grids.SelectionType.Multiple)).Created("created").Render()
 
 <script>
@@ -22,7 +23,7 @@
                         type: "TotalRowCount",
                         position: "Left",
                         statusPanelParams: {
-                            valueFormatter: function (params) { return params.value.toLocaleString(); }
+                            valueFormatter: function (params) { return params.value.toLocaleString() + ' K'; }
                         }
                     },
                     { key: "selectedCount", type: "SelectedRowCount", position: "Center" }

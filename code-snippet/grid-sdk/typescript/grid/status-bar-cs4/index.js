@@ -1,10 +1,13 @@
-ej.grids.Grid.Inject(ej.grids.Filter, ej.grids.Sort, ej.grids.StatusBar);
+ej.grids.Grid.Inject(ej.grids.Filter, ej.grids.Selection, ej.grids.Sort, ej.grids.StatusBar);
 
 var grid = new ej.grids.Grid({
   dataSource: data,
+  height: 320,
   allowFiltering: true,
   filterSettings: { type: 'Excel' },
   allowSorting: true,
+  allowSelection: true,
+  selectionSettings: { mode: 'Row', type: 'Multiple' },
   enableStatusBar: true,
   statusBarSettings: {
     items: [
@@ -15,7 +18,21 @@ var grid = new ej.grids.Grid({
         statusPanelParams: {
           template: function (context) {
             var panel = document.createElement('div');
-            panel.textContent = 'Total Revenue: ' + context.totalCount;
+            panel.textContent = 'Total Data Count: ' + context.totalCount;
+            panel.style.color = '#2563eb';
+            return panel;
+          }
+        }
+      },
+      {
+        key: 'selectionCount',
+        type: 'Custom',
+        position: 'Center',
+        statusPanelParams: {
+          template: function (context) {
+            var panel = document.createElement('div');
+            panel.textContent = 'Selected Rows: ' + context.selectedCount;
+            panel.style.color = '#ef4444';
             return panel;
           }
         }

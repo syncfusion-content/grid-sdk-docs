@@ -63,7 +63,7 @@ Each panel is registered using the configured `key`, which enables runtime acces
 
 The `SelectedCellAggregates` panel displays aggregate values for selected numeric cells. Enable cell selection and select multiple cells to view aggregate values in the Status Bar. Use the `aggregateFunctions` property within `statusPanelParams` to specify the aggregates to display. The Status Bar dynamically updates the configured aggregate values based on the selected cells.
 
-The following example demonstrates displaying selected cell aggregates in the Status Bar. The `aggregateFunctions` property in `statusPanelParams` configures `Avg`, `Sum`, and `Max` aggregates for the selected cells.
+The following example demonstrates displaying selected cell aggregates in the Status Bar. The `aggregateFunctions` property in `statusPanelParams` configures `Avg`, `Min`, and `Max` aggregates for the selected cells.
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
@@ -102,7 +102,7 @@ The following example demonstrates formatting the total row count by using the `
 
 Create a custom Status Bar panel when you need to display application-specific information. Register the custom panel in `statusBarSettings.items` and use the `statusPanelParams` property to define a custom template and render your own content in the Status Bar.
 
-The following example demonstrates creating a custom Status Bar panel by configuring a custom template in `statusPanelParams`. The template displays the total revenue based on the panel context.
+The following example demonstrates creating a custom Status Bar panel by configuring a custom template in `statusPanelParams`. The template displays the total data count based on the panel context.
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}

@@ -1,7 +1,8 @@
 <template>
   <div id="app">
     <ejs-grid :dataSource="data" :allowFiltering="true" :filterSettings="filterSettings"
-      :allowSorting="true" :enableStatusBar="true" :statusBarSettings="statusBarSettings" height="320px">
+      :allowSorting="true" :allowSelection="true" :selectionSettings="selectionSettings"
+      :enableStatusBar="true" :statusBarSettings="statusBarSettings" height="320px">
       <e-columns>
         <e-column field="ProductID" headerText="Product ID" width="120" textAlign="Right" :isPrimaryKey="true"></e-column>
         <e-column field="ProductName" headerText="Product Name" width="160"></e-column>
@@ -19,6 +20,7 @@ import {
   ColumnsDirective,
   ColumnDirective,
   Filter,
+  Selection,
   Sort,
   StatusBar
 } from "@syncfusion/ej2-vue-grids";
@@ -35,6 +37,7 @@ export default {
     return {
       data: products,
       filterSettings: { type: "Excel" },
+      selectionSettings: { mode: "Row", type: "Multiple" },
       statusBarSettings: {
         items: [
           {
@@ -44,7 +47,21 @@ export default {
             statusPanelParams: {
               template: (context) => {
                 const panel = document.createElement("div");
-                panel.textContent = "Total Revenue: " + context.totalCount;
+                panel.textContent = "Total Data Count: " + context.totalCount;
+                panel.style.color = "#2563eb";
+                return panel;
+              }
+            }
+          },
+          {
+            key: "selectionCount",
+            type: "Custom",
+            position: "Center",
+            statusPanelParams: {
+              template: (context) => {
+                const panel = document.createElement("div");
+                panel.textContent = "Selected Rows: " + context.selectedCount;
+                panel.style.color = "#ef4444";
                 return panel;
               }
             }
@@ -54,7 +71,7 @@ export default {
     };
   },
   provide: {
-    grid: [Filter, Sort, StatusBar]
+    grid: [Filter, Selection, Sort, StatusBar]
   }
 };
 </script>

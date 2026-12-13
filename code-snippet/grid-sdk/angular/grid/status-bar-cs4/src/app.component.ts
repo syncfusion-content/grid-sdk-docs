@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FilterService, StatusBarService, FilterSettingsModel, GridModule, SortService } from '@syncfusion/ej2-angular-grids';
+import { FilterService, StatusBarService, FilterSettingsModel, GridModule, SelectionService, SortService } from '@syncfusion/ej2-angular-grids';
 import { groceryProducts } from './datasource';
 
 @Component({
@@ -9,7 +9,8 @@ import { groceryProducts } from './datasource';
   selector: 'app-root',
   template: `
     <ejs-grid [dataSource]='data' [enableStatusBar]='true' [statusBarSettings]='statusBarSettings'
-      [allowFiltering]='true' [filterSettings]='filterSettings' [allowSorting]='true' height='320px'>
+      [allowFiltering]='true' [filterSettings]='filterSettings' [allowSorting]='true'
+      [allowSelection]='true' [selectionSettings]='selectionSettings' height='320px'>
       <e-columns>
         <e-column field='ProductID' headerText='Product ID' width='120' textAlign='Right' isPrimaryKey='true'></e-column>
         <e-column field='ProductName' headerText='Product Name' width='160'></e-column>
@@ -24,6 +25,7 @@ import { groceryProducts } from './datasource';
 export class AppComponent {
   public data = groceryProducts;
   public filterSettings: FilterSettingsModel = { type: 'Excel' };
+  public selectionSettings = { mode: 'Row', type: 'Multiple' };
   public statusBarSettings = {
     items: [
       {
@@ -33,7 +35,21 @@ export class AppComponent {
         statusPanelParams: {
           template: (context: { totalCount: number }): HTMLElement => {
             const panel = document.createElement('div');
-            panel.textContent = 'Total Revenue: ' + context.totalCount;
+            panel.textContent = 'Total Data Count: ' + context.totalCount;
+            panel.style.color = '#2563eb';
+            return panel;
+          }
+        }
+      },
+      {
+        key: 'selectionCount',
+        type: 'Custom',
+        position: 'Center',
+        statusPanelParams: {
+          template: (context: { selectedCount: number }): HTMLElement => {
+            const panel = document.createElement('div');
+            panel.textContent = 'Selected Rows: ' + context.selectedCount;
+            panel.style.color = '#ef4444';
             return panel;
           }
         }

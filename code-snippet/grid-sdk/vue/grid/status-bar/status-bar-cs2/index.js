@@ -1,5 +1,5 @@
 import Vue from "vue";
-import { GridPlugin, Filter, Selection, Sort, StatusBar } from "@syncfusion/ej2-vue-grids";
+import { GridPlugin, Filter, Page, Selection, Sort, StatusBar } from "@syncfusion/ej2-vue-grids";
 import { data } from "./datasource.js";
 
 Vue.use(GridPlugin);
@@ -9,7 +9,7 @@ new Vue({
   template: `
     <div id="app">
       <ejs-grid :dataSource="data" :allowFiltering="true" :filterSettings="filterSettings"
-        :allowSorting="true" :allowSelection="true" :selectionSettings="selectionSettings"
+        :allowSorting="true" :allowPaging="true" :allowSelection="true" :selectionSettings="selectionSettings"
         :enableStatusBar="true" :statusBarSettings="statusBarSettings" height="320px">
         <e-columns>
           <e-column field="ProductID" headerText="Product ID" width="120" textAlign="Right" :isPrimaryKey="true"></e-column>
@@ -26,20 +26,21 @@ new Vue({
     return {
       data,
       filterSettings: { type: "Excel" },
-      selectionSettings: { mode: "Cell", type: "Multiple" },
+      selectionSettings: { mode: "Cell", type: "Multiple", cellSelectionMode: "Box" },
       statusBarSettings: {
         items: [
           {
             key: "selectedAgg",
             type: "SelectedCellAggregates",
-            position: "Right",
-            statusPanelParams: { aggregateFunctions: ["Avg", "Sum", "Max"] }
-          }
+            position: "Center",
+            statusPanelParams: { aggregateFunctions: ["Avg", "Max", "Max"] }
+          },
+          { key: "totalRows", type: "TotalRowCount", position: "Right" }
         ]
       }
     };
   },
   provide: {
-    grid: [Filter, Selection, Sort, StatusBar]
+    grid: [Filter, Selection, Sort, Page, StatusBar]
   }
 });
