@@ -75,7 +75,6 @@ Column virtualization (`virtualDomType: 'Column'` or `'Both'`) has these require
 
 - Set an explicit numeric pixel `width` on every column. The Grid cannot calculate which columns are visible when widths are automatic.
 - Do not combine `autoRowHeight: true` with column templates. This combination disables column virtualization.
-- Set a fixed `height` on the Grid, as for row virtualization.
 
 The following example virtualizes 42 columns and 100 rows:
 
