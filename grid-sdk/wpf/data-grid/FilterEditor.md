@@ -274,7 +274,7 @@ By default, the close button is hidden and appears only when you hover over the 
 
 You can handle the close button click through the RemoveSegmentCommand to intercept or customize the removal behavior.
 
-{% tabs %}
+{% highlight c# %}
 this.dataGrid.Loaded += DataGrid_Loaded;
 
 private void DataGrid_Loaded(object sender, RoutedEventArgs e)
@@ -302,7 +302,7 @@ private void OnFilterPanelPreviewExecuted(object sender, ExecutedRoutedEventArgs
         this.dataGrid.FilterPanel.Background = brush;
     }
 }
-{% endtabs %}
+{% endhighlight %}
 
 ![Filter Editor removable segment](Filter-Editor-images/wpf-datagrid-filter-panel-removable-segment.png)
 
@@ -320,7 +320,6 @@ In the handler, `QueryFilterFieldsEventArgs.Fields` provides the fields. You can
 
 You cannot create new fields or change field definitions. An item can belong to only one collection, so remove a field from its current collection before adding it to a group.
 
-{% tabs %}
 {% highlight c# %}
 this.dataGrid.FilterEditor.QueryFilterFields += OnQueryFilterFields;
 
@@ -354,7 +353,6 @@ private void FilterEditor_QueryFilterFields(object sender, QueryFilterFieldsEven
 
 }
 {% endhighlight %}
-{% endtabs %}
 
 ![Filter Editor removable segment](Filter-Editor-images/wpf-datagrid-filter-editor-Field-Customization.png)
 
