@@ -67,7 +67,7 @@ Use column virtualization for grids with many columns (50 or more) and a managea
 
 Column virtualization (`'Column'` and `'Both'`) has these requirements:
 
-- Set the column `width` as a numeric pixel value. Automatic widths are not supported. A column without a `width` uses the default width of 200 pixels.
+- Column virtualization does not support `auto` column `width` values. Columns without a `width` use the default width of 200 pixels.
 - Do not combine `autoRowHeight` with column templates. This combination disables column virtualization.
 
 The following example virtualizes 42 columns of 100 rows.
@@ -155,7 +155,7 @@ With very large row counts:
 - **Match the type to the data**: Use `'Row'` for many rows, `'Column'` for many columns, and `'Both'` for many of each.
 - **Tune the buffers**: Use 8-10 for smooth scrolling with local data. Use 2-3 on memory-constrained devices.
 - **Use fixed row height**: Set `rowHeight` to avoid measurement overhead.
-- **Use numeric column widths**: Set `width` as a numeric pixel value, or leave it unset to use the default 200 pixels. Avoid automatic widths.
+- **Avoid automatic column widths**: Column virtualization does not support `auto` widths. Columns without a `width` use the default 200 pixels.
 - **Keep templates light**: Avoid `autoRowHeight` with 100,000 or more rows. Use simple text or light inline elements in column templates.
 
 ## Troubleshooting
@@ -182,7 +182,7 @@ With very large row counts:
 
 **Cause**: A column uses an automatic width, or `autoRowHeight` is enabled with column templates.
 
-**Solution**: Set a numeric pixel `width`, or leave the width unset to use the default 200 pixels. Disable `autoRowHeight` when you use column templates.
+**Solution**: Set a pixel `width`, or leave the width unset to use the default 200 pixels. Disable `autoRowHeight` when you use column templates.
 
 ### The scrollbar position looks wrong
 

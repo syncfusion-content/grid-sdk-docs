@@ -88,7 +88,7 @@ Use column virtualization for grids with many columns (50 or more) and a managea
 
 Column virtualization (`virtualDomType: 'Column'` or `'Both'`) has these requirements:
 
-- Set the column `width` as a numeric pixel value. Automatic widths are not supported. A column without a `width` uses the default width of 200 pixels.
+- Column virtualization does not support `auto` column `width` values. Columns without a `width` use the default width of 200 pixels.
 - Do not combine `autoRowHeight: true` with column templates. This combination disables column virtualization.
 
 The following example virtualizes 42 columns and 100 rows:
@@ -318,7 +318,7 @@ Performance optimization with DOM virtualization requires specific recommended p
 
 - **Choose the virtualization type that matches your data**: Use `'Row'` for many rows with few columns, `'Column'` for many columns with fewer than 5,000 rows, and `'Both'` for many rows and many columns.
 
-- **Use numeric column widths for column virtualization**: Set `width` as a numeric pixel value, or leave it unset to use the default 200 pixels. Avoid automatic widths and avoid `autoRowHeight: true` with column templates, because it disables column virtualization.
+- **Avoid automatic column widths**: Column virtualization does not support `auto` widths, and columns without a `width` use the default 200 pixels. Also avoid `autoRowHeight: true` with column templates, because it disables column virtualization.
 
 - **Use fixed row height for large datasets**: Fixed row height (`rowHeight` property) for very large datasets avoids measurement overhead. This is the recommended approach for optimal performance with DOM virtualization.
 
@@ -358,7 +358,7 @@ This section provides solutions to common issues encountered when using DOM virt
 
 **Cause**: A column uses an automatic width, or `autoRowHeight: true` is used with column templates.
 
-**Solution**: Set a numeric pixel `width`, or leave the width unset to use the default 200 pixels, and remove `autoRowHeight` when column templates are used.
+**Solution**: Set a pixel `width`, or leave the width unset to use the default 200 pixels, and remove `autoRowHeight` when column templates are used.
 
 ### Grid freezes or becomes unresponsive
 
