@@ -46,28 +46,142 @@ Supported guidelines include:
 
 The Blazor DataGrid implements the [WAI-ARIA grid pattern](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) to support accessibility requirements. This ensures compatibility with assistive technologies such as screen readers, including **JAWS** and **NVDA**. WAI-ARIA (Web Accessibility Initiative – Accessible Rich Internet Applications) attributes define roles, states, and properties that make the Blazor DataGrid accessible to individuals with disabilities.
 
-| Attribute | Purpose |
-|-----------|---------|
-| `role=grid` | Identifies the element as a grid container. |
-| `role=row` | Defines a row containing cells within the grid. |
-| `role=rowgroup` | Groups multiple rows, such as in grouped or hierarchical grids. |
-| `role=columnheader` | Specifies a header cell providing column information. |
-| `role=gridcell` | Indicates a data cell within the grid. |
-| `role=button` | Represents interactive elements that function as buttons. |
-| `role=search` | Identifies search regions, such as in the toolbar. |
-| `role=presentation` | Hides elements from assistive technologies when not relevant. |
-| `role=navigation` | Defines pager elements for page navigation. |
-| `aria-colindex` | Specifies the column index relative to the total number of columns. |
-| `aria-rowindex` | Specifies the row index relative to the total number of rows. |
-| `aria-rowspan` | Indicates the number of rows spanned by a cell. |
-| `aria-colspan` | Indicates the number of columns spanned by a cell. |
-| `aria-selected` | Indicates the selection state of rows or cells. |
-| `aria-expanded` | Shows whether expand/collapse icons are expanded in hierarchical or grouped grids. |
-| `aria-sort` | Indicates sorting order (ascending or descending) for columns. |
-| `aria-owns` | Defines relationships between elements for visual or functional context. |
-| `aria-hidden` | Hides elements from assistive technologies. |
-| `aria-labelledby` | Provides accessible names for elements like checkboxes in filters or dialogs. |
-| `aria-describedby` | Describes features enabled in a header cell when it receives focus. |
+### Grid structure and cells
+
+| CSS selector | Attribute | Purpose |
+|---|---|---|
+| `.e-grid` | `role="grid"` | Identifies the DataGrid as a grid. |
+| `.e-gridheader .e-table` | `role="presentation"` | Prevents the header table’s native table semantics from duplicating the Grid’s semantics. |
+| `.e-gridheader thead` | `role="rowgroup"` | Identifies the header row group. |
+| `.e-gridheader tr` | `role="row"` | Identifies a header row. |
+| `.e-gridheader .e-headercell` | `role="columnheader"` | Identifies a column header. |
+|  | `aria-colindex` | Gives the header’s position in the column sequence. |
+|  | `aria-sort` | Reports the sort direction when sorting is applied. |
+| `.e-content .e-table` | `role="presentation"` | Prevents the content table’s native table semantics from duplicating the Grid’s semantics. |
+| `.e-content tbody` | `role="rowgroup"` | Identifies the content row group. |
+| `.e-content tr.e-row` | `role="row"` | Identifies a data row. |
+|  | `aria-rowindex` | Gives the row’s position in the Grid. |
+| `.e-content .e-rowcell` | `role="gridcell"` | Identifies a data cell. |
+|  | `aria-colindex` | Gives the cell’s position in the column sequence. |
+|  | `aria-colspan` | Reports a cell’s column span when applicable. |
+|  | `aria-rowspan` | Reports a cell’s row span when applicable. |
+
+### Grid toolbar
+
+| CSS selector | Attribute | Purpose |
+|---|---|---|
+| `.e-toolbar .e-searchinput` | `role="searchbox"` | Identifies the toolbar Search input. |
+|  | `aria-label` | Names the Search input. |
+| `.e-toolbar .e-clear-icon` | `role="button"` | Identifies the Search-clear control as a button. |
+|  | `aria-label` | Names the Search-clear control. |
+| `.e-find-input-container` | `role="group"` | Groups the Find controls. |
+|  | `aria-label` | Names the Find-control group. |
+| `.e-find-input` | `role="searchbox"` | Identifies the Find input. |
+|  | `aria-label` | Names the Find input. |
+|  | `aria-describedby` | Associates the input with its match status. |
+|  | `aria-controls` | Identifies the Grid controlled by the Find input. |
+| `.e-find-counter` | `aria-live="polite"` | Announces match-count updates without interrupting the user. |
+| `.e-find-clear-btn` | `aria-label` | Names the Find-clear button. |
+| `.e-find-next-btn` | `aria-label` | Names the next-match button. |
+| `.e-find-prev-btn` | `aria-label` | Names the previous-match button. |
+| `.e-find-clear-btn .e-icons` | `aria-hidden="true"` | Hides the decorative icon from assistive technology. |
+| `.e-find-nav-btn .e-icons` | `aria-hidden="true"` | Hides the decorative navigation icon from assistive technology. |
+| `.e-toolbar [aria-disabled]` | `aria-disabled` | Reports a toolbar command’s disabled state when provided. |
+
+### Paging
+
+| CSS selector | Attribute | Purpose |
+|---|---|---|
+| `.e-gridpager` | `role="navigation"` | Identifies the Pager as a page-navigation region. |
+|  | `aria-label="Pager Container"` | Gives the navigation region an accessible name. |
+
+For additional information, see [Accessibility in the Blazor Pager component](https://blazor.syncfusion.com/documentation/pager/accessibility#wai-aria).
+
+### Filtering
+
+| CSS selector | Attribute | Purpose |
+|---|---|---|
+| `.e-filterbar` | `role="row"` | Identifies the filter bar as a row. |
+| `.e-filterbar .e-filterbarcell` | `role="gridcell"` | Identifies a filter-bar cell. |
+| `.e-filterbar input[role="searchbox"]` | `role="searchbox"` | Identifies a filter-bar search input. |
+|  | `aria-label` | Names the filter input. |
+|  | `aria-disabled` | Reports whether the filter input is available. |
+| `.e-filter-popup .e-searchinput` | `aria-label` | Names the filter-popup search input. |
+| `.e-filter-popup .e-checkbox-wrapper input` | `aria-labelledby` | Associates a filter checkbox with its visible label. |
+| `.e-filter-popup .validation-message` | `role="alert"` | Identifies a filter validation message. |
+|  | `aria-live="polite"` | Announces validation-message updates. |
+
+### Selection and selector column
+
+| CSS selector | Attribute | Purpose |
+|---|---|---|
+| `.e-gridchkbox .e-checkselect` | `aria-label` | Names a row-selection checkbox. |
+| `.e-headerchkcelldiv .e-checkselectall` | `aria-label` | Names the header select-all checkbox. |
+| `.e-content .e-row[aria-selected]` | `aria-selected` | Reports the row’s selection state. |
+| `.e-content .e-rowcell[aria-selected]` | `aria-selected` | Reports the cell’s selection state. |
+
+### Grouping and column dragging
+
+| CSS selector | Attribute | Purpose |
+|---|---|---|
+| `.e-groupdroparea` | `aria-dropeffect="copy"` | Indicates that a dragged column can be dropped in the group area. |
+| `.e-headercell[aria-grabbed]` | `aria-grabbed` | Reports whether a column header is being dragged. |
+| `.e-groupcaption` | `aria-label` | Announces the group caption. |
+| `.e-groupheadercell [role="button"]` | `role="button"` | Identifies grouped-column controls, such as sorting or removing a group. |
+
+### Aggregates — Footer, group footer, and group caption
+
+| CSS selector | Attribute | Purpose |
+|---|---|---|
+| `.e-gridfooter .e-table` | `role="presentation"` | Prevents the footer table’s native table semantics from duplicating the Grid’s semantics. |
+| `.e-gridfooter tfoot` | `role="rowgroup"` | Identifies the footer row group. |
+| `.e-gridfooter .e-summaryrow` | `role="row"` | Identifies a footer aggregate row. |
+| `.e-gridfooter .e-summarycell` | `role="gridcell"` | Identifies a footer aggregate cell. |
+| `.e-content .e-summarycell` | `role="gridcell"` | Identifies an aggregate cell in a group caption or group footer. |
+|  | `aria-label` | Announces the aggregate description when the Grid supplies one. |
+
+### Detail rows and expand/collapse
+
+| CSS selector | Attribute | Purpose |
+|---|---|---|
+| `.e-detailrowexpand, .e-detailrowcollapse` | `role="button"` | Identifies the detail-row toggle as a button. |
+|  | `aria-label` | Names the action as expanding or collapsing the row. |
+|  | `aria-expanded` | Reports whether the detail row is expanded. |
+| `.e-recordplusexpand` | `aria-expanded` | Reports that the record or group is expanded. |
+| `.e-recordpluscollapse` | `aria-expanded` | Reports that the record or group is collapsed. |
+| `.e-recordplusexpand .e-icons` | `role="button"` | Identifies the expand icon control as a button. |
+| `.e-recordpluscollapse .e-icons` | `role="button"` | Identifies the collapse icon control as a button. |
+
+### Column chooser
+
+| CSS selector | Attribute | Purpose |
+|---|---|---|
+| `.e-ccsearch` | `aria-labelledby` | Associates the chooser search input with its label. |
+|  | `aria-label` | Names the chooser search input in the adaptive layout. |
+| `.e-cc .e-checkbox-wrapper input` | `aria-labelledby` | Associates a chooser checkbox with its visible label. |
+
+### Editing
+
+| CSS selector | Attribute | Purpose |
+|---|---|---|
+| `.e-checkbox-wrapper.e-wrapper` | `role="checkbox"` | Identifies a Boolean editor as a checkbox. |
+|  | `aria-checked` | Reports the Boolean editor’s checked state. |
+
+### Tooltips
+
+| CSS selector | Attribute | Purpose |
+|---|---|---|
+| `.e-tooltip-wrap` | `role="tooltip"` | Identifies the tooltip content. |
+|  | `aria-hidden="false"` | Exposes the displayed tooltip to assistive technology. |
+| `.e-headercell[aria-describedby]` | `aria-describedby` | Associates a header with its tooltip description when one is displayed. |
+| `.e-rowcell[aria-describedby]` | `aria-describedby` | Associates a data cell with its tooltip description when one is displayed. |
+
+### Clipboard
+
+| CSS selector | Attribute | Purpose |
+|---|---|---|
+| `.e-clipboard` | `aria-label="clipboard"` | Names the Grid’s clipboard helper. |
+|  | `aria-hidden="true"` | Hides the helper from assistive technology. |
 
 The Blazor Data Grid uses a two-table structure for header and content. ARIA roles and attributes are applied to parent and child elements to enhance screen reader support. This structure may trigger warnings in automated accessibility tools, but it does not affect how screen readers interpret the content.
 
@@ -546,6 +660,53 @@ public class OrderData
 }
 {% endhighlight %}
 {% endtabs %}
+
+## Dragging Movements
+
+WCAG 2.2 Success Criterion 2.5.7, [Dragging Movements](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements), requires a single-pointer alternative for any function that uses dragging, unless dragging is essential. Users who cannot drag can use the following alternatives in the Blazor DataGrid.
+
+| Task | Drag-based method | Alternative without dragging |
+|------|-------------------|------------------------------|
+| Group a column | Drag the header to the group drop area. | Open the [Column Menu](https://help.syncfusion.com/grid-sdk/blazor/data-grid/column-menu) and select **Group**, or press <kbd>Ctrl</kbd> + <kbd>Space</kbd> on the focused header. |
+| Ungroup a column | Drag the grouped header out of the group drop area. | Open the Column Menu and select **Ungroup**. |
+| Reorder a column | Drag the header to a new position. | Press <kbd>Ctrl</kbd> + <kbd>←</kbd> or <kbd>Ctrl</kbd> + <kbd>→</kbd> on the focused header, or add a custom context menu item that calls the reorder API (see below). |
+| Reorder a row | Drag the row handle. | Call the `ReorderRowAsync` method. This requires `AllowRowDragAndDrop` to be enabled. |
+
+### Reorder columns from the context menu
+
+The default context menu does not include a column or row reorder item. To add one, define a custom item in the `ContextMenuItems` property. In the `ContextMenuItemClicked` handler, call a reorder API. The example below adds a **Move column to first position** command to the column header context menu. The command calls the `ReorderColumnByTargetIndexAsync` method, which moves the column to the index you pass. For more details, see [Reorder columns via programmatically](https://help.syncfusion.com/grid-sdk/blazor/data-grid/column-reorder#reorder-columns-via-programmatically).
+
+{% tabs %}
+{% highlight razor tabtitle="Index.razor" %}
+
+@using Syncfusion.Blazor.Grids
+
+<SfGrid @ref="Grid" DataSource="@Orders" AllowReordering="true" Height="315"
+        ContextMenuItems="@(new List<object>() { "Copy", new ContextMenuItemModel { Text = "Move column to first position", Target = ".e-headercell", Id = "movecolumnfirst" } })">
+    <GridEvents ContextMenuItemClicked="OnContextMenuClick" TValue="OrderData"></GridEvents>
+    <GridColumns>
+        <GridColumn Field="@nameof(OrderData.OrderID)" HeaderText="Order ID" Width="120"></GridColumn>
+        <GridColumn Field="@nameof(OrderData.CustomerID)" HeaderText="Customer Name" Width="150"></GridColumn>
+        <GridColumn Field="@nameof(OrderData.ShipCity)" HeaderText="Ship City" Width="120"></GridColumn>
+    </GridColumns>
+</SfGrid>
+
+@code {
+    private SfGrid<OrderData>? Grid;
+
+    private async Task OnContextMenuClick(ContextMenuClickEventArgs<OrderData> args)
+    {
+        if (args.Item.Id == "movecolumnfirst" && args.Column != null)
+        {
+            await Grid!.ReorderColumnByTargetIndexAsync(args.Column.Field, 0);
+        }
+    }
+}
+
+{% endhighlight %}
+{% endtabs %}
+
+> **Note:** `OrderData` is your data model with the `OrderID`, `CustomerID`, and `ShipCity` properties. Use the same model in the `DataSource` property.
 
 ## Ensuring accessibility
 
