@@ -117,6 +117,8 @@ For additional information, see [Accessibility in the Blazor Pager component](ht
 |---|---|---|
 | `.e-gridchkbox .e-checkselect` | `aria-label` | Names a row-selection checkbox. |
 | `.e-headerchkcelldiv .e-checkselectall` | `aria-label` | Names the header select-all checkbox. |
+| `.e-content .e-rowcell` (selector column cell) | `role="gridcell"` | Identifies a selector-column cell in the Grid's cell sequence. |
+|  | `aria-colindex` | Gives the selector-column cell's position in the column sequence. |
 | `.e-content .e-row[aria-selected]` | `aria-selected` | Reports the row’s selection state. |
 | `.e-content .e-rowcell[aria-selected]` | `aria-selected` | Reports the cell’s selection state. |
 
@@ -124,7 +126,6 @@ For additional information, see [Accessibility in the Blazor Pager component](ht
 
 | CSS selector | Attribute | Purpose |
 |---|---|---|
-| `.e-groupdroparea` | `aria-dropeffect="copy"` | Indicates that a dragged column can be dropped in the group area. |
 | `.e-headercell[aria-grabbed]` | `aria-grabbed` | Reports whether a column header is being dragged. |
 | `.e-groupcaption` | `aria-label` | Announces the group caption. |
 | `.e-groupheadercell [role="button"]` | `role="button"` | Identifies grouped-column controls, such as sorting or removing a group. |
@@ -175,13 +176,6 @@ For additional information, see [Accessibility in the Blazor Pager component](ht
 |  | `aria-hidden="false"` | Exposes the displayed tooltip to assistive technology. |
 | `.e-headercell[aria-describedby]` | `aria-describedby` | Associates a header with its tooltip description when one is displayed. |
 | `.e-rowcell[aria-describedby]` | `aria-describedby` | Associates a data cell with its tooltip description when one is displayed. |
-
-### Clipboard
-
-| CSS selector | Attribute | Purpose |
-|---|---|---|
-| `.e-clipboard` | `aria-label="clipboard"` | Names the Grid’s clipboard helper. |
-|  | `aria-hidden="true"` | Hides the helper from assistive technology. |
 
 The Blazor Data Grid uses a two-table structure for header and content. ARIA roles and attributes are applied to parent and child elements to enhance screen reader support. This structure may trigger warnings in automated accessibility tools, but it does not affect how screen readers interpret the content.
 
@@ -315,9 +309,11 @@ The supported keyboard shortcuts are listed below.
 
 <b>Sorting</b>
 
-| Windows                                       | Mac                                        | Actions                                                 |
-|-----------------------------------------------|--------------------------------------------|---------------------------------------------------------|
-| <kbd>Ctrl</kbd> + <kbd>←</kbd> / <kbd>→</kbd> | <kbd>⌘</kbd> + <kbd>←</kbd> / <kbd>→</kbd> | Reorder the focused header column to the left or right. |
+| Windows                             | Mac                                 | Actions                                                    |
+|-------------------------------------|-------------------------------------|------------------------------------------------------------|
+| <kbd>Enter</kbd>                    | <kbd>Enter</kbd>                    | Sort the focused header column.                            |
+| <kbd>Ctrl</kbd> + <kbd>Enter</kbd>  | <kbd>⌘</kbd> + <kbd>Enter</kbd>     | Apply the sort with the Ctrl modifier to the focused header column. |
+| <kbd>Shift</kbd> + <kbd>Enter</kbd> | <kbd>⇧</kbd> + <kbd>Enter</kbd>     | Apply the sort with the Shift modifier to the focused header column. |
 <br>
 
 > On Mac devices, the <kbd>Command</kbd> and <kbd>Control</kbd> keys can be interchanged based on system settings. When this switch is active, use the <kbd>Command</kbd> key in place of <kbd>Control</kbd>, and <kbd>Control</kbd> in place of <kbd>Command</kbd> for keyboard interactions.
@@ -331,6 +327,8 @@ For example:
 WCAG 2.2 Success Criterion 2.5.7, [“Dragging Movements”](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements), requires a single-pointer alternative for functionality that uses dragging, unless dragging is essential.
 
 In the Blazor DataGrid, users can group or ungroup columns through the [Column Menu](https://help.syncfusion.com/grid-sdk/blazor/data-grid/column-menu) instead of dragging headers. For column reordering, applications can provide a single-pointer-operable button or custom menu command that invokes a Grid API, allowing users to reorder columns without dragging. See [Reorder columns via programmatically](https://help.syncfusion.com/grid-sdk/blazor/data-grid/column-reorder#reorder-columns-via-programmatically) for details.
+
+The built-in context menu has no column or row reordering command. To offer reordering from the context menu, add a custom item with `ContextMenuItems` and handle `ContextMenuItemClicked`. In the handler, call `ReorderColumnAsync` or `ReorderColumnByTargetIndexAsync`. For details, see [Custom context menu items](https://help.syncfusion.com/grid-sdk/blazor/data-grid/context-menu#custom-context-menu-items).
 
 ## Ensuring accessibility
 
