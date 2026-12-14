@@ -24,14 +24,6 @@ You must define a fixed height using the [height](https://ej2.syncfusion.com/vue
 
 - Virtualization calculations depend on a defined viewport height to determine how many rows are visible
 
-## Column virtualization requirements
-
-Column virtualization (`virtualDomType: 'Column'` or `'Both'`) has these requirements:
-
-- Set an explicit numeric pixel `width` on every column. The Grid cannot calculate which columns are visible when widths are automatic.
-- Do not combine `autoRowHeight: true` with column templates. This combination disables column virtualization.
-- Set a fixed `height` on the Grid, as for row virtualization.
-
 ## Virtualization types and configuration
 
 The Grid supports DOM row virtualization configured via the [domVirtualizationSettings](https://ej2.syncfusion.com/vue/documentation/api/grid/domVirtualizationSettings) property. The virtualization type determines how the grid manages rendering during scrolling.
@@ -80,6 +72,12 @@ Row virtualization is ideal for datasets with many rows (10,000+) but manageable
 Set `virtualDomType: 'Column'` to render only the columns visible in the viewport, plus [columnBuffer](https://ej2.syncfusion.com/vue/documentation/api/grid/domVirtualizationSettings#columnbuffer) columns on each side. All rows stay in the DOM.
 
 Use column virtualization for grids with many columns (50 or more) and a manageable number of rows (fewer than 5,000). The Grid renders at most `maxPoolSize` rows (500 by default), so a larger row count needs `'Both'`. Every column needs an explicit pixel `width`.
+
+Column virtualization (`virtualDomType: 'Column'` or `'Both'`) has these requirements:
+
+- Set an explicit numeric pixel `width` on every column. The Grid cannot calculate which columns are visible when widths are automatic.
+- Do not combine `autoRowHeight: true` with column templates. This combination disables column virtualization.
+- Set a fixed `height` on the Grid, as for row virtualization.
 
 The following example virtualizes 42 columns and 100 rows:
 

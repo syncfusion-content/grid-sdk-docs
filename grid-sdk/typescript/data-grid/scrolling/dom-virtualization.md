@@ -35,14 +35,6 @@ The `domVirtualizationSettings` property allows you to configure various aspects
 | **maxPoolSize** | number | 500 | Maximum number of DOM rows to render at once |
 | **autoRowHeight** | boolean | false | Enable automatic row height measurement for variable-height rows with column templates and text wrap features |
 
-### Constraints for column virtualization
-
-Column virtualization (`'Column'` and `'Both'`) has these requirements:
-
-- Set an explicit numeric pixel `width` on every column, for example `width: 140`. The Grid cannot calculate which columns are visible when widths are automatic.
-- Do not combine `autoRowHeight: true` with column templates. This combination disables column virtualization.
-- Set a fixed `height` on the Grid, as for row virtualization.
-
 ### Row virtualization
 
 DOM row virtualization (`virtualDomType: 'Row'`, the default) renders only rows visible in the viewport, plus configurable buffer rows above and below, while all columns remain in the DOM at all times. This approach improves vertical scrolling while keeping all column headers visible and accessible.
@@ -65,6 +57,12 @@ Row virtualization is ideal for datasets with many rows (10,000+) but manageable
 Column virtualization renders only the columns visible in the viewport, plus [columnBuffer](../../api/grid/domVirtualizationSettings#columnbuffer) columns to the left and right. All rows remain in the DOM, up to the [maxPoolSize](../../api/grid/domVirtualizationSettings#maxpoolsize) limit of 500 rendered rows.
 
 Use column virtualization for grids with many columns (50 or more) and a manageable row count (fewer than 5,000). Set `virtualDomType` to `'Column'` to enable it.
+
+Column virtualization (`'Column'` and `'Both'`) has these requirements:
+
+- Set an explicit numeric pixel `width` on every column, for example `width: 140`. The Grid cannot calculate which columns are visible when widths are automatic.
+- Do not combine `autoRowHeight: true` with column templates. This combination disables column virtualization.
+- Set a fixed `height` on the Grid, as for row virtualization.
 
 The following sample renders 42 columns and 100 rows with `virtualDomType: 'Column'`.
 

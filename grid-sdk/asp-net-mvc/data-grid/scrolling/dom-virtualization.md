@@ -27,10 +27,9 @@ Set the [enableDomVirtualization](https://help.syncfusion.com/cr/aspnetmvc-js2/S
 {% endhighlight %}
 {% endtabs %}
 
-## Height and width requirements
+## Height requirement
 
-- **Height**: Define a fixed height with the [height](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.Grids.Grid.html#Syncfusion_EJ2_Grids_Grid_Height) property. Virtualization uses the viewport height to calculate how many rows are visible.
-- **Column width**: For column virtualization, give every column an explicit numeric pixel `width`. Automatic widths are not supported because the Grid must know each column's width to calculate which columns are visible.
+Define a fixed height with the [height](https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.Grids.Grid.html#Syncfusion_EJ2_Grids_Grid_Height) property. Virtualization uses the viewport height to calculate how many rows are visible.
 
 ## DOM virtualization settings
 
@@ -65,6 +64,12 @@ Use row virtualization for datasets with many rows (10,000 or more) and a modest
 With `virtualDomType: 'Column'`, the Grid renders only the columns in the viewport plus the buffer columns. All rows stay in the DOM.
 
 Use column virtualization for grids with many columns (50 or more) and a manageable number of rows (fewer than 5,000). Because all rows are rendered, the number of rows is limited by [maxPoolSize](#limit-maximum-rendered-rows), which defaults to 500.
+
+Column virtualization (`'Column'` and `'Both'`) has these requirements:
+
+- Set an explicit numeric pixel `width` on every column. The Grid cannot calculate which columns are visible when widths are automatic.
+- Do not combine `autoRowHeight` with column templates. This combination disables column virtualization.
+- Set a fixed `height` on the Grid, as for row virtualization.
 
 The following example virtualizes 42 columns of 100 rows.
 
