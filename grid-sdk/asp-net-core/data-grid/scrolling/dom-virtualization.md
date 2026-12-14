@@ -67,7 +67,7 @@ With `virtualDomType: 'Column'`, the Grid renders only the columns in the viewpo
 
 Use column virtualization for grids with many columns (50 or more) and a manageable number of rows (fewer than 5,000). Because all rows are rendered, the number of rows is limited by [maxPoolSize](#limit-maximum-rendered-rows), which defaults to 500.
 
-The following example virtualizes 50 columns of 1,000 rows.
+The following example virtualizes 42 columns of 100 rows.
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}
@@ -84,7 +84,7 @@ The following example virtualizes 50 columns of 1,000 rows.
 
 With `virtualDomType: 'Both'`, the Grid virtualizes rows and columns at the same time. Only the cells inside the viewport and both buffers are in the DOM.
 
-Use it for large datasets that have many rows and many columns. The following example uses 100,000 rows and 50 columns.
+Use it for large datasets that have many rows and many columns. The following example uses 100,000 rows and 42 columns.
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}

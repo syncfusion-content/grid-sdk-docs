@@ -13,7 +13,7 @@ import { provide } from "vue";
 import { GridComponent as EjsGrid, ColumnDirective as EColumn, ColumnsDirective as EColumns, DomVirtualization } from "@syncfusion/ej2-vue-grids";
 import { generateData, columnDefinitions } from "./datasource.js";
 
-const data = generateData(1000);
+const data = generateData(100);
 const columns = columnDefinitions;
 const domVirtualizationSettings = {
   virtualDomType: 'Column',

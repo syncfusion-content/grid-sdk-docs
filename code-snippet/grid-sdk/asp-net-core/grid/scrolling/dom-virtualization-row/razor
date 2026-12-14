@@ -1,10 +1,13 @@
 @Html.EJS().Grid("rowDomGrid").DataSource((IEnumerable<object>)ViewBag.dataSource).EnableDomVirtualization(true).Height("500").DomVirtualizationSettings(ds => ds.VirtualDomType("Row")).Columns(col =>
 {
-    col.Field("ID").HeaderText("ID").Width("100").IsPrimaryKey(true).Add();
-    col.Field("Name").HeaderText("Name").Width("150").Add();
-    col.Field("OrderDate").HeaderText("Order Date").Width("140").Format("yMd").Add();
-    for (int i = 4; i <= 10; i++)
-    {
-        col.Field("Field" + i).HeaderText("Field " + i).Width("120").Add();
-    }
+    col.Field("EmployeeID").HeaderText("Employee ID").Width("110").IsPrimaryKey(true).Add();
+    col.Field("FirstName").HeaderText("First Name").Width("120").Add();
+    col.Field("LastName").HeaderText("Last Name").Width("120").Add();
+    col.Field("Email").HeaderText("Email").Width("230").Add();
+    col.Field("Phone").HeaderText("Phone").Width("150").Add();
+    col.Field("Department").HeaderText("Department").Width("150").Add();
+    col.Field("JobTitle").HeaderText("Job Title").Width("180").Add();
+    col.Field("Manager").HeaderText("Manager").Width("150").Add();
+    col.Field("Location").HeaderText("Location").Width("130").Add();
+    col.Field("Country").HeaderText("Country").Width("130").Add();
 }).Render()

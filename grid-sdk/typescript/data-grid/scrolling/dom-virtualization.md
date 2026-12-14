@@ -66,7 +66,7 @@ Column virtualization renders only the columns visible in the viewport, plus [co
 
 Use column virtualization for grids with many columns (50 or more) and a manageable row count (fewer than 5,000). Set `virtualDomType` to `'Column'` to enable it.
 
-The following sample renders 60 columns and 1,000 rows with `virtualDomType: 'Column'`.
+The following sample renders 42 columns and 100 rows with `virtualDomType: 'Column'`.
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}
@@ -88,7 +88,7 @@ Row and column virtualization renders only the rows and columns visible in the v
 
 Use this mode for large datasets that have many rows and many columns. Set `virtualDomType` to `'Both'` to enable it.
 
-The following sample renders 100,000 rows and 60 columns with `virtualDomType: 'Both'`.
+The following sample renders 100,000 rows and 42 columns with `virtualDomType: 'Both'`.
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}

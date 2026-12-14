@@ -21,7 +21,7 @@ export default {
   },
   data() {
     return {
-      data: generateData(1000),
+      data: generateData(100),
       columns: columnDefinitions,
       domVirtualizationSettings: {
         virtualDomType: 'Column',

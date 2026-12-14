@@ -1,7 +1,7 @@
 ej.grids.Grid.Inject(ej.grids.Selection, ej.grids.DomVirtualization);
 
-// Generate 100,000 rows and 60 columns
-var wideData = generateWideData(100000);
+// Generate 100,000 rows and 42 columns
+var wideData = generateEmployees(100000);
 
 var grid = new ej.grids.Grid({
     dataSource: wideData,

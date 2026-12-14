@@ -1,10 +1,10 @@
 import { Grid, Selection, DomVirtualization } from '@syncfusion/ej2-grids';
-import { generateWideData, generateColumns } from './datasource.ts';
+import { generateEmployees, generateColumns } from './datasource.ts';
 
 Grid.Inject(Selection, DomVirtualization);
 
-// Generate 100,000 rows and 60 columns
-const wideData: Object[] = generateWideData(100000);
+// Generate 100,000 rows and 42 columns
+const wideData: Object[] = generateEmployees(100000);
 
 let grid: Grid = new Grid({
     dataSource: wideData,

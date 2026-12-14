@@ -1,10 +1,45 @@
 @Html.EJS().Grid("bufferDomGrid").DataSource((IEnumerable<object>)ViewBag.dataSource).EnableDomVirtualization(true).Height("500").DomVirtualizationSettings(ds => ds.VirtualDomType("Both").RowBuffer(10).ColumnBuffer(8)).Columns(col =>
 {
-    col.Field("ID").HeaderText("ID").Width("100").IsPrimaryKey(true).Add();
-    col.Field("Name").HeaderText("Name").Width("150").Add();
-    col.Field("OrderDate").HeaderText("Order Date").Width("140").Format("yMd").Add();
-    for (int i = 4; i <= 50; i++)
-    {
-        col.Field("Field" + i).HeaderText("Field " + i).Width("120").Add();
-    }
+    col.Field("EmployeeID").HeaderText("Employee ID").Width("110").IsPrimaryKey(true).Add();
+    col.Field("FirstName").HeaderText("First Name").Width("120").Add();
+    col.Field("LastName").HeaderText("Last Name").Width("120").Add();
+    col.Field("Email").HeaderText("Email").Width("230").Add();
+    col.Field("Phone").HeaderText("Phone").Width("150").Add();
+    col.Field("Department").HeaderText("Department").Width("150").Add();
+    col.Field("JobTitle").HeaderText("Job Title").Width("180").Add();
+    col.Field("Manager").HeaderText("Manager").Width("150").Add();
+    col.Field("Location").HeaderText("Location").Width("130").Add();
+    col.Field("Country").HeaderText("Country").Width("130").Add();
+    col.Field("HireDate").HeaderText("Hire Date").Width("120").Format("yMd").Add();
+    col.Field("BirthDate").HeaderText("Birth Date").Width("120").Format("yMd").Add();
+    col.Field("Gender").HeaderText("Gender").Width("100").Add();
+    col.Field("MaritalStatus").HeaderText("Marital Status").Width("130").Add();
+    col.Field("EmploymentType").HeaderText("Employment Type").Width("150").Add();
+    col.Field("Status").HeaderText("Status").Width("110").Add();
+    col.Field("Salary").HeaderText("Salary").Width("120").Format("C0").Add();
+    col.Field("Bonus").HeaderText("Bonus").Width("110").Format("C0").Add();
+    col.Field("PayGrade").HeaderText("Pay Grade").Width("100").Add();
+    col.Field("PerformanceRating").HeaderText("Performance Rating").Width("160").Add();
+    col.Field("LastReviewDate").HeaderText("Last Review Date").Width("150").Format("yMd").Add();
+    col.Field("NextReviewDate").HeaderText("Next Review Date").Width("150").Format("yMd").Add();
+    col.Field("VacationDays").HeaderText("Vacation Days").Width("130").Add();
+    col.Field("SickDays").HeaderText("Sick Days").Width("110").Add();
+    col.Field("TrainingHours").HeaderText("Training Hours").Width("130").Add();
+    col.Field("ProjectsAssigned").HeaderText("Projects Assigned").Width("150").Add();
+    col.Field("CertificationCount").HeaderText("Certifications").Width("130").Add();
+    col.Field("OvertimeHours").HeaderText("Overtime Hours").Width("140").Add();
+    col.Field("TeamSize").HeaderText("Team Size").Width("100").Add();
+    col.Field("Team").HeaderText("Team").Width("130").Add();
+    col.Field("ShiftType").HeaderText("Shift Type").Width("120").Add();
+    col.Field("WorkMode").HeaderText("Work Mode").Width("120").Add();
+    col.Field("OfficeFloor").HeaderText("Office Floor").Width("120").Add();
+    col.Field("DeskNumber").HeaderText("Desk Number").Width("120").Add();
+    col.Field("CostCenter").HeaderText("Cost Center").Width("120").Add();
+    col.Field("EmergencyContact").HeaderText("Emergency Contact").Width("170").Add();
+    col.Field("Education").HeaderText("Education").Width("140").Add();
+    col.Field("YearsOfExperience").HeaderText("Years of Experience").Width("160").Add();
+    col.Field("PrimarySkill").HeaderText("Primary Skill").Width("150").Add();
+    col.Field("Language").HeaderText("Language").Width("120").Add();
+    col.Field("NoticePeriodDays").HeaderText("Notice Period (Days)").Width("170").Add();
+    col.Field("TimeZone").HeaderText("Time Zone").Width("150").Add();
 }).Render()

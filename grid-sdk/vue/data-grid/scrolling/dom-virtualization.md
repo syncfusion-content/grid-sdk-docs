@@ -81,7 +81,7 @@ Set `virtualDomType: 'Column'` to render only the columns visible in the viewpor
 
 Use column virtualization for grids with many columns (50 or more) and a manageable number of rows (fewer than 5,000). The Grid renders at most `maxPoolSize` rows (500 by default), so a larger row count needs `'Both'`. Every column needs an explicit pixel `width`.
 
-The following example virtualizes 60 columns and 1,000 rows:
+The following example virtualizes 42 columns and 100 rows:
 
 {% tabs %}
 {% highlight html tabtitle="Composition API (~/src/App.vue)" %}
@@ -103,7 +103,7 @@ Set `virtualDomType: 'Both'` to virtualize rows and columns together. The Grid r
 
 Use this mode for large datasets that have many rows and many columns. Every column needs an explicit pixel `width`.
 
-The following example virtualizes 100,000 rows and 60 columns:
+The following example virtualizes 100,000 rows and 42 columns:
 
 {% tabs %}
 {% highlight html tabtitle="Composition API (~/src/App.vue)" %}
