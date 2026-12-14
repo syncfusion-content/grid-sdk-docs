@@ -93,7 +93,6 @@ The Blazor DataGrid implements the [WAI-ARIA grid pattern](https://www.w3.org/WA
 | CSS selector | Attribute | Purpose |
 |---|---|---|
 | `.e-gridpager` | `role="navigation"` | Identifies the Pager as a page-navigation region. |
-|  | `aria-label="Pager Container"` | Gives the navigation region an accessible name. |
 
 For additional information, see [Accessibility in the Blazor Pager component](https://blazor.syncfusion.com/documentation/pager/accessibility#wai-aria).
 
@@ -124,9 +123,8 @@ For additional information, see [Accessibility in the Blazor Pager component](ht
 
 | CSS selector | Attribute | Purpose |
 |---|---|---|
-| `.e-groupdroparea` | `aria-dropeffect="copy"` | Indicates that a dragged column can be dropped in the group area. |
+| `.e-groupdroparea` | `aria-dropeffect="copy"` | Set when a column drag starts, to indicate that the dragged column can be dropped in the group area. |
 | `.e-headercell[aria-grabbed]` | `aria-grabbed` | Reports whether a column header is being dragged. |
-| `.e-groupcaption` | `aria-label` | Announces the group caption. |
 | `.e-groupheadercell [role="button"]` | `role="button"` | Identifies grouped-column controls, such as sorting or removing a group. |
 
 ### Aggregates — Footer, group footer, and group caption
@@ -663,50 +661,9 @@ public class OrderData
 
 ## Dragging Movements
 
-WCAG 2.2 Success Criterion 2.5.7, [Dragging Movements](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements), requires a single-pointer alternative for any function that uses dragging, unless dragging is essential. Users who cannot drag can use the following alternatives in the Blazor DataGrid.
+WCAG 2.2 Success Criterion 2.5.7, [“Dragging Movements”](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements), requires a single-pointer alternative for functionality that uses dragging, unless dragging is essential.
 
-| Task | Drag-based method | Alternative without dragging |
-|------|-------------------|------------------------------|
-| Group a column | Drag the header to the group drop area. | Open the [Column Menu](https://help.syncfusion.com/grid-sdk/blazor/data-grid/column-menu) and select **Group**, or press <kbd>Ctrl</kbd> + <kbd>Space</kbd> on the focused header. |
-| Ungroup a column | Drag the grouped header out of the group drop area. | Open the Column Menu and select **Ungroup**. |
-| Reorder a column | Drag the header to a new position. | Press <kbd>Ctrl</kbd> + <kbd>←</kbd> or <kbd>Ctrl</kbd> + <kbd>→</kbd> on the focused header, or add a custom context menu item that calls the reorder API (see below). |
-| Reorder a row | Drag the row handle. | Call the `ReorderRowAsync` method. This requires `AllowRowDragAndDrop` to be enabled. |
-
-### Reorder columns from the context menu
-
-The default context menu does not include a column or row reorder item. To add one, define a custom item in the `ContextMenuItems` property. In the `ContextMenuItemClicked` handler, call a reorder API. The example below adds a **Move column to first position** command to the column header context menu. The command calls the `ReorderColumnByTargetIndexAsync` method, which moves the column to the index you pass. For more details, see [Reorder columns via programmatically](https://help.syncfusion.com/grid-sdk/blazor/data-grid/column-reorder#reorder-columns-via-programmatically).
-
-{% tabs %}
-{% highlight razor tabtitle="Index.razor" %}
-
-@using Syncfusion.Blazor.Grids
-
-<SfGrid @ref="Grid" DataSource="@Orders" AllowReordering="true" Height="315"
-        ContextMenuItems="@(new List<object>() { "Copy", new ContextMenuItemModel { Text = "Move column to first position", Target = ".e-headercell", Id = "movecolumnfirst" } })">
-    <GridEvents ContextMenuItemClicked="OnContextMenuClick" TValue="OrderData"></GridEvents>
-    <GridColumns>
-        <GridColumn Field="@nameof(OrderData.OrderID)" HeaderText="Order ID" Width="120"></GridColumn>
-        <GridColumn Field="@nameof(OrderData.CustomerID)" HeaderText="Customer Name" Width="150"></GridColumn>
-        <GridColumn Field="@nameof(OrderData.ShipCity)" HeaderText="Ship City" Width="120"></GridColumn>
-    </GridColumns>
-</SfGrid>
-
-@code {
-    private SfGrid<OrderData>? Grid;
-
-    private async Task OnContextMenuClick(ContextMenuClickEventArgs<OrderData> args)
-    {
-        if (args.Item.Id == "movecolumnfirst" && args.Column != null)
-        {
-            await Grid!.ReorderColumnByTargetIndexAsync(args.Column.Field, 0);
-        }
-    }
-}
-
-{% endhighlight %}
-{% endtabs %}
-
-> **Note:** `OrderData` is your data model with the `OrderID`, `CustomerID`, and `ShipCity` properties. Use the same model in the `DataSource` property.
+In the Blazor DataGrid, users can group or ungroup columns through the [Column Menu](https://help.syncfusion.com/grid-sdk/blazor/data-grid/column-menu) instead of dragging headers. For column reordering, applications can provide a single-pointer-operable button or custom menu command that invokes a Grid API, allowing users to reorder columns without dragging. See [Reorder columns via programmatically](https://help.syncfusion.com/grid-sdk/blazor/data-grid/column-reorder#reorder-columns-via-programmatically) for details.
 
 ## Ensuring accessibility
 
