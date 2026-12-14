@@ -16,7 +16,7 @@ Rendering every row and column in the DOM creates performance and memory challen
 
 To enable DOM virtualization in the Grid, you need to inject the **DomVirtualization** module. This module is responsible for managing the DOM pooling behavior and optimizing the rendering of data to enhance performance.
 
-DOM virtualization can be enabled by setting the [enableDomVirtualization](https://ej2.syncfusion.com/documentation/api/grid#enabledomvirtualization) property to `true`. Then use the `virtualDomType` setting to choose whether the Grid virtualizes rows, columns, or both.
+DOM virtualization can be enabled by setting the [enableDomVirtualization](https://ej2.syncfusion.com/documentation/api/grid#enabledomvirtualization) property to `true`. Then use the `virtualDomType` setting to choose whether the Grid applies virtualization to rows, columns, or both.
 
 ## Height configuration requirement
 
