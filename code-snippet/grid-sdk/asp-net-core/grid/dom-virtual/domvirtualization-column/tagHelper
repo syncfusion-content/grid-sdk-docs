@@ -1,21 +1,55 @@
 <ejs-grid id="Grid" dataSource="@ViewBag.datasource" height="450" enableDomVirtualization="true" allowSorting="true" allowFiltering="true">
     <e-grid-domVirtualizationSettings virtualDomType="Column" columnBuffer="5"></e-grid-domVirtualizationSettings>
     <e-grid-columns>
-        <e-grid-column field="OrderID" headerText="Order ID" width="120" textAlign="Right" isPrimaryKey="true"></e-grid-column>
-        <e-grid-column field="CustomerName" headerText="Customer" width="180"></e-grid-column>
-        <e-grid-column field="Country" headerText="Country" width="150"></e-grid-column>
-        <e-grid-column field="City" headerText="City" width="150"></e-grid-column>
-        <e-grid-column field="ProductName" headerText="Product" width="180"></e-grid-column>
-        <e-grid-column field="Category" headerText="Category" width="150"></e-grid-column>
-        <e-grid-column field="Quantity" headerText="Quantity" width="120" textAlign="Right" type="number"></e-grid-column>
-        <e-grid-column field="UnitPrice" headerText="Unit Price" width="130" textAlign="Right" format="C2" type="number"></e-grid-column>
-        <e-grid-column field="Discount" headerText="Discount %" width="120" textAlign="Right" type="number"></e-grid-column>
-        <e-grid-column field="Freight" headerText="Freight" width="120" textAlign="Right" format="C2" type="number"></e-grid-column>
-        <e-grid-column field="ShipMode" headerText="Ship Mode" width="140"></e-grid-column>
-        <e-grid-column field="OrderDate" headerText="Order Date" width="150" format="yMd" type="date"></e-grid-column>
-        <e-grid-column field="ShipDate" headerText="Ship Date" width="150" format="yMd" type="date"></e-grid-column>
-        <e-grid-column field="Status" headerText="Status" width="140"></e-grid-column>
-        <e-grid-column field="SalesRep" headerText="Sales Rep" width="150"></e-grid-column>
-        <e-grid-column field="Warehouse" headerText="Warehouse" width="150"></e-grid-column>
+        <e-grid-column field="EmployeeID" headerText="Employee ID" width="130" textAlign="Right" isPrimaryKey="true" type="number"></e-grid-column>
+        <e-grid-column field="FirstName" headerText="First Name" width="140"></e-grid-column>
+        <e-grid-column field="LastName" headerText="Last Name" width="140"></e-grid-column>
+        <e-grid-column field="BirthDate" headerText="Birth Date" width="150" type="date" format="yMd"></e-grid-column>
+        <e-grid-column field="HireDate" headerText="Hire Date" width="150" type="date" format="yMd"></e-grid-column>
+        <e-grid-column field="YearsOfService" headerText="Years of Service" width="150" textAlign="Right" type="number"></e-grid-column>
+        <e-grid-column field="PayGrade" headerText="Pay Grade" width="130"></e-grid-column>
+        <e-grid-column field="JobLevel" headerText="Job Level" width="140"></e-grid-column>
+        <e-grid-column field="Department" headerText="Department" width="190"></e-grid-column>
+        <e-grid-column field="JobTitle" headerText="Job Title" width="190"></e-grid-column>
+        <e-grid-column field="EmploymentType" headerText="Employment Type" width="160"></e-grid-column>
+        <e-grid-column field="WorkLocation" headerText="Work Location" width="150"></e-grid-column>
+        <e-grid-column field="StateRegion" headerText="State / Region" width="170"></e-grid-column>
+        <e-grid-column field="Country" headerText="Country" width="160"></e-grid-column>
+        <e-grid-column field="TimeZone" headerText="Time Zone" width="190"></e-grid-column>
+        <e-grid-column field="WorkEmail" headerText="Work Email" width="260"></e-grid-column>
+        <e-grid-column field="ManagerName" headerText="Manager" width="160"></e-grid-column>
+        <e-grid-column field="TeamName" headerText="Team" width="220"></e-grid-column>
+        <e-grid-column field="CostCenter" headerText="Cost Center" width="150"></e-grid-column>
+        <e-grid-column field="BaseSalary" headerText="Base Salary" width="150" textAlign="Right" type="number" format="N0"></e-grid-column>
+        <e-grid-column field="CurrencyCode" headerText="Currency" width="120"></e-grid-column>
+        <e-grid-column field="BonusPercent" headerText="Bonus %" width="120" textAlign="Right" type="number"></e-grid-column>
+        <e-grid-column field="BonusAmount" headerText="Bonus Amount" width="150" textAlign="Right" type="number" format="N0"></e-grid-column>
+        <e-grid-column field="StockOptions" headerText="Stock Options" width="150" textAlign="Right" type="number"></e-grid-column>
+        <e-grid-column field="AnnualLeaveDays" headerText="Annual Leave (days)" width="180" textAlign="Right" type="number"></e-grid-column>
+        <e-grid-column field="SickLeaveDays" headerText="Sick Leave (days)" width="170" textAlign="Right" type="number"></e-grid-column>
+        <e-grid-column field="RemainingLeaveDays" headerText="Remaining Leave (days)" width="210" textAlign="Right" type="number"></e-grid-column>
+        <e-grid-column field="WorkingHoursPerWeek" headerText="Hours per Week" width="160" textAlign="Right" type="number"></e-grid-column>
+        <e-grid-column field="RemoteWorkDays" headerText="Remote Days per Week" width="210" textAlign="Right" type="number"></e-grid-column>
+        <e-grid-column field="PerformanceRating" headerText="Performance Rating" width="180" textAlign="Right" type="number" format="N1"></e-grid-column>
+        <e-grid-column field="LastReviewDate" headerText="Last Review" width="150" type="date" format="yMd"></e-grid-column>
+        <e-grid-column field="NextReviewDate" headerText="Next Review" width="150" type="date" format="yMd"></e-grid-column>
+        <e-grid-column field="LastPromotionDate" headerText="Last Promotion" width="160" type="date" format="yMd"></e-grid-column>
+        <e-grid-column field="TrainingHours" headerText="Training Hours" width="150" textAlign="Right" type="number"></e-grid-column>
+        <e-grid-column field="TrainingBudget" headerText="Training Budget" width="160" textAlign="Right" type="number" format="N0"></e-grid-column>
+        <e-grid-column field="CertificationCount" headerText="Certifications" width="150" textAlign="Right" type="number"></e-grid-column>
+        <e-grid-column field="PrimarySkill" headerText="Primary Skill" width="200"></e-grid-column>
+        <e-grid-column field="SecondarySkill" headerText="Secondary Skill" width="180"></e-grid-column>
+        <e-grid-column field="ProjectsCompleted" headerText="Projects Completed" width="180" textAlign="Right" type="number"></e-grid-column>
+        <e-grid-column field="OnTimeDeliveryPercent" headerText="On-Time Delivery %" width="200" textAlign="Right" type="number"></e-grid-column>
+        <e-grid-column field="CustomerSatisfactionScore" headerText="Customer Satisfaction" width="200" textAlign="Right" type="number" format="N1"></e-grid-column>
+        <e-grid-column field="OfficeFloor" headerText="Office Floor" width="130" textAlign="Right" type="number"></e-grid-column>
+        <e-grid-column field="DeskCode" headerText="Desk" width="130"></e-grid-column>
+        <e-grid-column field="ParkingSpace" headerText="Parking Space" width="150"></e-grid-column>
+        <e-grid-column field="BadgeStatus" headerText="Badge Status" width="150"></e-grid-column>
+        <e-grid-column field="EmergencyContactName" headerText="Emergency Contact" width="190"></e-grid-column>
+        <e-grid-column field="EmergencyContactRelation" headerText="Contact Relation" width="180"></e-grid-column>
+        <e-grid-column field="HealthInsurancePlan" headerText="Health Plan" width="170"></e-grid-column>
+        <e-grid-column field="RetirementPlanEnrollment" headerText="Retirement Plan" width="180"></e-grid-column>
+        <e-grid-column field="PrimaryLanguage" headerText="Primary Language" width="180"></e-grid-column>
     </e-grid-columns>
 </ejs-grid>

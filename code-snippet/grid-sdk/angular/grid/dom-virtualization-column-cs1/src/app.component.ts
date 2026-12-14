@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { GridModule, SortService, FilterService, DomVirtualizationService } from '@syncfusion/ej2-angular-grids';
-import { generateOrders, orderColumns } from './datasource';
+import { generateEmployees, employeeColumns } from './datasource';
 
 @Component({
     imports: [GridModule],
@@ -11,8 +11,8 @@ import { generateOrders, orderColumns } from './datasource';
     styleUrls: ['styles.css']
 })
 export class AppComponent {
-    public data: Object[] = generateOrders(5000);
-    public columns: Object[] = orderColumns;
+    public data: Object[] = generateEmployees(100);
+    public columns: Object[] = employeeColumns;
     public domVirtualizationSettings: Object = {
         virtualDomType: 'Column',
         columnBuffer: 5
