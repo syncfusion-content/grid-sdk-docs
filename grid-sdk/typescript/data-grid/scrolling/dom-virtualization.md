@@ -28,7 +28,7 @@ The `domVirtualizationSettings` property allows you to configure various aspects
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
-| **virtualDomType** | string | 'Row' | Specifies the virtualization dimension. `'Row'` renders only the rows in the viewport and all columns. `'Column'` renders only the columns in the viewport and all rows. `'Both'` virtualizes rows and columns |
+| **virtualDomType** | string | 'Row' | Specifies the virtualization dimension. `'Row'` renders only the rows in the viewport and all columns. `'Column'` renders only the columns in the viewport and all rows. `'Both'` applies virtualization to rows and columns |
 | **rowBuffer** | number | 5 | Number of extra rows to render above and below the viewport |
 | **columnBuffer** | number | 5 | Number of extra columns to render to the left and right of the viewport |
 | **scrollThrottle** | number | 0 | Scroll event debounce in milliseconds |

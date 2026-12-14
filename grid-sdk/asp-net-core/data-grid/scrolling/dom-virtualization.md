@@ -38,7 +38,7 @@ The `domVirtualizationSettings` property configures the virtualization behavior.
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
-| **virtualDomType** | string | 'Row' | Sets the virtualization direction. `'Row'` renders only the visible rows. `'Column'` renders only the visible columns. `'Both'` virtualizes rows and columns. |
+| **virtualDomType** | string | 'Row' | Sets the virtualization direction. `'Row'` renders only the visible rows. `'Column'` renders only the visible columns. `'Both'` applies virtualization to rows and columns. |
 | **rowBuffer** | number | 5 | Number of extra rows to render above and below the viewport. |
 | **columnBuffer** | number | 5 | Number of extra columns to render to the left and right of the viewport. |
 | **scrollThrottle** | number | 0 | Scroll event throttle in milliseconds. |
@@ -71,7 +71,7 @@ Column virtualization (`'Column'` and `'Both'`) has these requirements:
 - Column virtualization does not support `auto` column `width` values. Columns without a `width` use the default width of 200 pixels.
 - Do not combine `autoRowHeight` with column templates. This combination disables column virtualization.
 
-The following example virtualizes 42 columns of 100 rows.
+The following example renders 42 columns of 100 rows with column virtualization.
 
 {% tabs %}
 {% highlight cshtml tabtitle="CSHTML" %}
@@ -86,7 +86,7 @@ The following example virtualizes 42 columns of 100 rows.
 
 ### Row and column virtualization
 
-With `virtualDomType: 'Both'`, the Grid virtualizes rows and columns at the same time. Only the cells inside the viewport and both buffers are in the DOM.
+With `virtualDomType: 'Both'`, the Grid applies virtualization to rows and columns at the same time. Only the cells inside the viewport and both buffers are in the DOM.
 
 Use it for large datasets that have many rows and many columns. The following example uses 100,000 rows and 42 columns.
 

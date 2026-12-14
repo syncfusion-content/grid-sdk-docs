@@ -16,7 +16,7 @@ Rendering every row and column in the DOM creates performance and memory challen
 
 To enable DOM virtualization in the Vue Grid, you need to inject the **DomVirtualization** module. This module is responsible for managing the DOM pooling behavior and optimizing the rendering of data to enhance performance.
 
-DOM virtualization can be enabled by setting the [enableDomVirtualization](https://ej2.syncfusion.com/vue/documentation/api/grid#enabledomvirtualization) property to `true`. Then use the `virtualDomType` setting to choose whether the Grid virtualizes rows, columns, or both. The default is `'Row'`.
+DOM virtualization can be enabled by setting the [enableDomVirtualization](https://ej2.syncfusion.com/vue/documentation/api/grid#enabledomvirtualization) property to `true`. Then use the `virtualDomType` setting to choose whether the Grid applies virtualization to rows, columns, or both. The default is `'Row'`.
 
 ## Height configuration requirement
 
@@ -78,7 +78,7 @@ Column virtualization (`virtualDomType: 'Column'` or `'Both'`) has these require
 - Column virtualization does not support `auto` column `width` values. Columns without a `width` use the default width of 200 pixels.
 - Do not combine `autoRowHeight: true` with column templates. This combination disables column virtualization.
 
-The following example virtualizes 42 columns and 100 rows:
+The following example renders 42 columns and 100 rows with column virtualization:
 
 {% tabs %}
 {% highlight html tabtitle="Composition API (~/src/App.vue)" %}
@@ -100,7 +100,7 @@ Set `virtualDomType: 'Both'` to virtualize rows and columns together. The Grid r
 
 Use this mode for large datasets that have many rows and many columns. Columns without a `width` use the default width of 200 pixels.
 
-The following example virtualizes 100,000 rows and 42 columns:
+The following example renders 100,000 rows and 42 columns with row and column virtualization:
 
 {% tabs %}
 {% highlight html tabtitle="Composition API (~/src/App.vue)" %}

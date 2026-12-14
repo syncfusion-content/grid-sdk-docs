@@ -91,7 +91,7 @@ Column virtualization (`virtualDomType: 'Column'` or `'Both'`) has these require
 - Column virtualization does not support `auto` column `width` values. Columns without a `width` use the default width of 200 pixels.
 - Do not combine `autoRowHeight: true` with column templates. This combination disables column virtualization.
 
-The following example virtualizes 42 columns and 100 rows:
+The following example renders 42 columns and 100 rows with column virtualization:
 
 {% tabs %}
 {% highlight js tabtitle="App.jsx" %}
@@ -113,7 +113,7 @@ Set `virtualDomType: 'Both'` to virtualize rows and columns together. The Grid r
 
 Use this mode for large datasets that have many rows and many columns. Columns without a `width` use the default width of 200 pixels.
 
-The following example virtualizes 100,000 rows and 42 columns:
+The following example renders 100,000 rows and 42 columns with row and column virtualization:
 
 {% tabs %}
 {% highlight js tabtitle="App.jsx" %}
