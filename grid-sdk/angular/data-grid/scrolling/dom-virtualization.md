@@ -10,13 +10,13 @@ domainurl: https://help.syncfusion.com/grid-sdk
 
 # DOM Virtualization in Angular Data Grid
 
-DOM virtualization is a rendering technique that improves performance by displaying only the visible portion of data in the viewport, plus a configurable buffer zone. The Syncfusion<sup style="font-size:70%">&reg;</sup> Angular Grid implements DOM virtualization to handle datasets ranging from thousands to millions of rows while maintaining smooth grid interactions.
+DOM virtualization is a rendering technique that improves performance by displaying only the visible rows and columns in the viewport, plus a configurable buffer zone. The Syncfusion<sup style="font-size:70%">&reg;</sup> Angular Grid implements DOM virtualization to handle datasets ranging from thousands to millions of rows, and grids with many columns, while maintaining smooth grid interactions.
 
 Rendering every row and column in the DOM creates performance and memory challenges. Consider a dataset with 100,000 rows and 50 columns: without virtualization, the grid would create 5 million DOM elements. Modern browsers impose limits on DOM div heights (approximately 17.5-33.5 million pixels depending on the browser), constraining the maximum number of rows displayable at once. DOM virtualization addresses these constraints by rendering only cells within the current viewport, plus configurable buffer rows. Memory and processing requirements remain constant regardless of dataset size since only viewport and buffer cells render at any given time.
 
 To enable DOM virtualization in the Angular Grid, you need to import the **DomVirtualization** module. This module is responsible for managing the DOM pooling behavior and optimizing the rendering of data to enhance performance.
 
-DOM virtualization can be enabled by setting the [enableDomVirtualization](https://ej2.syncfusion.com/angular/documentation/api/grid#enabledomvirtualization) property to `true`.
+DOM virtualization can be enabled by setting the [enableDomVirtualization](https://ej2.syncfusion.com/angular/documentation/api/grid#enabledomvirtualization) property to `true`. Then use the `virtualDomType` setting to choose whether the Grid virtualizes rows, columns, or both. The default is `'Row'`.
 
 The following example demonstrates DOM virtualization with a massive dataset of 100,000 rows:
 
@@ -40,27 +40,86 @@ You must define a fixed height using the [height](https://ej2.syncfusion.com/ang
 
 - Virtualization calculations depend on a defined viewport height to determine how many rows are visible
 
+## Column virtualization requirements
+
+Column virtualization (`virtualDomType: 'Column'` or `'Both'`) has these requirements:
+
+- Set an explicit numeric pixel `width` on every column. The Grid cannot calculate which columns are visible when widths are automatic.
+- Do not combine `autoRowHeight: true` with column templates. This combination disables column virtualization.
+- Set a fixed `height` on the Grid, as for row virtualization.
+
 ## DOM virtualization settings
 
 The `domVirtualizationSettings` property allows you to configure various aspects of Dom virtualization behavior. All settings are optional with sensible defaults.
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
-| **virtualDomType** | string | 'Row' | Specifies the virtualization dimension. Currently supports 'Row' only |
+| **virtualDomType** | string | 'Row' | Specifies the virtualization dimension. Use 'Row' to virtualize rows, 'Column' to virtualize columns, or 'Both' to virtualize rows and columns |
 | **rowBuffer** | number | 5 | Number of extra rows to render above and below the viewport |
+| **columnBuffer** | number | 5 | Number of extra columns to render to the left and right of the viewport |
 | **scrollThrottle** | number | 0 | Scroll event debounce in milliseconds |
 | **maxPoolSize** | number | 500 | Maximum number of DOM rows to render at once |
 | **autoRowHeight** | boolean | false | Enable automatic row height measurement for variable-height rows with column templates and text wrap features |
 
+The `virtualDomType` values work as follows:
+
+- **Row** (default): Renders the viewport rows plus `rowBuffer`. All columns stay in the DOM.
+- **Column**: Renders the viewport columns plus `columnBuffer`. All rows stay in the DOM.
+- **Both**: Renders only the viewport rows and columns, plus both buffers.
+
 ### Row virtualization
 
-DOM row virtualization renders only rows visible in the viewport, plus configurable buffer rows above and below, while all columns remain in the DOM at all times. This approach improves vertical scrolling while keeping all column headers visible and accessible.
+Set `virtualDomType: 'Row'` (the default) for row virtualization. DOM row virtualization renders only rows visible in the viewport, plus configurable buffer rows above and below, while all columns remain in the DOM at all times. This approach improves vertical scrolling while keeping all column headers visible and accessible.
 
 Row virtualization is ideal for datasets with many rows (10,000+) but manageable column counts (fewer than 30). It simplifies horizontal scrolling since no columns are hidden, and ensures all columns remain accessible.
 
+### Column virtualization
+
+Set `virtualDomType: 'Column'` to render only the columns visible in the viewport, plus [columnBuffer](https://ej2.syncfusion.com/angular/documentation/api/grid/domVirtualizationSettings#columnbuffer) columns on each side. All rows stay in the DOM.
+
+Use column virtualization for grids with many columns (50 or more) and a manageable number of rows (fewer than 5,000). The Grid renders at most `maxPoolSize` rows (500 by default), so a larger row count needs `'Both'`. Every column needs an explicit pixel `width`.
+
+The following example virtualizes 60 columns and 1,000 rows:
+
+{% tabs %}
+{% highlight ts tabtitle="app.component.ts" %}
+{% include code-snippet/grid-sdk/angular/grid/dom-virtualization-column-cs1/src/app.component.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="app.component.html" %}
+{% include code-snippet/grid-sdk/angular/grid/dom-virtualization-column-cs1/src/app.component.html %}
+{% endhighlight %}
+{% highlight ts tabtitle="datasource.ts" %}
+{% include code-snippet/grid-sdk/angular/grid/dom-virtualization-column-cs1/src/datasource.ts %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/samples/grid-sdk/angular/data-grid/dom-virtualization-column-cs1" %}
+
+### Row and column virtualization
+
+Set `virtualDomType: 'Both'` to virtualize rows and columns together. The Grid renders only the cells inside the viewport plus `rowBuffer` rows and `columnBuffer` columns around it.
+
+Use this mode for large datasets that have many rows and many columns. Every column needs an explicit pixel `width`.
+
+The following example virtualizes 100,000 rows and 60 columns:
+
+{% tabs %}
+{% highlight ts tabtitle="app.component.ts" %}
+{% include code-snippet/grid-sdk/angular/grid/dom-virtualization-both-cs1/src/app.component.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="app.component.html" %}
+{% include code-snippet/grid-sdk/angular/grid/dom-virtualization-both-cs1/src/app.component.html %}
+{% endhighlight %}
+{% highlight ts tabtitle="datasource.ts" %}
+{% include code-snippet/grid-sdk/angular/grid/dom-virtualization-both-cs1/src/datasource.ts %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/samples/grid-sdk/angular/data-grid/dom-virtualization-both-cs1" %}
+
 ## Viewport buffer configuration
 
-Buffer configuration defines how many extra rows the Grid renders beyond the visible viewport. The [rowBuffer](https://ej2.syncfusion.com/angular/documentation/api/grid/domVirtualizationSettings#rowbuffer) property controls this behavior. The default buffer value is `rowBuffer: 5`, which balances scroll smoothness against DOM size.
+Buffer configuration defines how many extra rows and columns the Grid renders beyond the visible viewport. The [rowBuffer](https://ej2.syncfusion.com/angular/documentation/api/grid/domVirtualizationSettings#rowbuffer) property sets the extra rows above and below the viewport. The [columnBuffer](https://ej2.syncfusion.com/angular/documentation/api/grid/domVirtualizationSettings#columnbuffer) property sets the extra columns to the left and right of the viewport. Both default to `5`, which balances scroll smoothness against DOM size. `columnBuffer` applies only when `virtualDomType` is `'Column'` or `'Both'`.
 
 The following example demonstrates how to configure the buffer size with an interactive slider control for adjusting buffer values from 1 to 20:
 
@@ -79,6 +138,8 @@ The following example demonstrates how to configure the buffer size with an inte
 {% previewsample "https://help.syncfusion.com/samples/grid-sdk/angular/data-grid/dom-virtualization-buffer-cs1" %}
 
 > Buffer Tuning: Larger buffers (5-10) reduce visible gaps during fast scrolling but increase DOM nodes and memory. Smaller buffers (2-3) minimize DOM nodes but may show gaps during very fast scrolling. Start with default values and adjust based on scroll speed and device constraints.
+
+> Column buffer tuning: Use the same approach for `columnBuffer`. Raise it to 8-10 if blank columns appear during fast horizontal scrolling. Lower it to 2-3 to reduce DOM nodes.
 
 ## Row height configuration impact on virtualization
 
@@ -229,6 +290,10 @@ Performance optimization with DOM virtualization requires specific recommended p
 
 - **Adjust buffer size based on dataset characteristics**: Buffer size adjustment based on dataset characteristics: Larger buffers (8-10) reduce visible gaps during fast scrolling with local data. Smaller buffers (2-3) minimize DOM nodes for memory-constrained devices.
 
+- **Choose the virtualization type that matches your data**: Use `'Row'` for many rows with few columns, `'Column'` for many columns with fewer than 5,000 rows, and `'Both'` for many rows and many columns.
+
+- **Set explicit column widths for column virtualization**: Give every column a numeric pixel `width`. Avoid `autoRowHeight: true` with column templates, because it disables column virtualization.
+
 - **Use fixed row height for large datasets**: Fixed row height (`rowHeight` property) for very large datasets avoids measurement overhead. This is the recommended approach for optimal performance with DOM virtualization.
 
 - **Improve column templates**: Avoid `autoRowHeight` with 100,000+ rows when possible. Use simple text or lightweight inline elements in column templates without complex components to reduce render time.
@@ -244,6 +309,30 @@ This section provides solutions to common issues encountered when using DOM virt
 **Cause**: Buffer size configured too small for current scroll pattern.
 
 **Solution**: Increase [rowBuffer](https://ej2.syncfusion.com/angular/documentation/api/grid/domVirtualizationSettings#rowbuffer) property to 8-10 rows.
+
+### Blank columns appear while scrolling horizontally
+
+**Symptoms**: White space or missing columns visible briefly during horizontal scrolling.
+
+**Cause**: Column buffer size configured too small for current scroll pattern.
+
+**Solution**: Increase [columnBuffer](https://ej2.syncfusion.com/angular/documentation/api/grid/domVirtualizationSettings#columnbuffer) property to 8-10 columns.
+
+### Too many DOM nodes with column virtualization
+
+**Symptoms**: Slow rendering or high memory use in a grid with many columns.
+
+**Cause**: Column buffer size is too large.
+
+**Solution**: Reduce [columnBuffer](https://ej2.syncfusion.com/angular/documentation/api/grid/domVirtualizationSettings#columnbuffer) property to 2-3.
+
+### Column virtualization does not take effect
+
+**Symptoms**: All columns render in the DOM even though `virtualDomType` is `'Column'` or `'Both'`.
+
+**Cause**: A column has no numeric pixel `width`, or `autoRowHeight: true` is used with column templates.
+
+**Solution**: Set an explicit pixel `width` on every column, and remove `autoRowHeight` when column templates are used.
 
 ### Grid freezes or becomes unresponsive
 

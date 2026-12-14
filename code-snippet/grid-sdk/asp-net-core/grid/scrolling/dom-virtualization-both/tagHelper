@@ -1,0 +1,12 @@
+<ejs-grid id="bothDomGrid" dataSource="@ViewBag.dataSource" enableDomVirtualization="true" height="500">
+    <e-grid-domVirtualizationSettings virtualDomType="Both" rowBuffer="5" columnBuffer="5"></e-grid-domVirtualizationSettings>
+    <e-grid-columns>
+        <e-grid-column field="ID" headerText="ID" width="100" isPrimaryKey="true"></e-grid-column>
+        <e-grid-column field="Name" headerText="Name" width="150"></e-grid-column>
+        <e-grid-column field="OrderDate" headerText="Order Date" width="140" format="yMd"></e-grid-column>
+        @for (int i = 4; i <= 50; i++)
+        {
+            <e-grid-column field="@("Field" + i)" headerText="@("Field " + i)" width="120"></e-grid-column>
+        }
+    </e-grid-columns>
+</ejs-grid>

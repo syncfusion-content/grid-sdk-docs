@@ -1,0 +1,10 @@
+@Html.EJS().Grid("bothDomGrid").DataSource((IEnumerable<object>)ViewBag.dataSource).EnableDomVirtualization(true).Height("500").DomVirtualizationSettings(ds => ds.VirtualDomType("Both").RowBuffer(5).ColumnBuffer(5)).Columns(col =>
+{
+    col.Field("ID").HeaderText("ID").Width("100").IsPrimaryKey(true).Add();
+    col.Field("Name").HeaderText("Name").Width("150").Add();
+    col.Field("OrderDate").HeaderText("Order Date").Width("140").Format("yMd").Add();
+    for (int i = 4; i <= 50; i++)
+    {
+        col.Field("Field" + i).HeaderText("Field " + i).Width("120").Add();
+    }
+}).Render()
