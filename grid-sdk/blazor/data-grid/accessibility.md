@@ -48,7 +48,7 @@ The Blazor DataGrid implements the [WAI-ARIA grid pattern](https://www.w3.org/WA
 
 ### Grid structure and cells
 
-| CSS selector | Attribute | Purpose |
+| Selector | Attribute | Purpose |
 |---|---|---|
 | `.e-grid` | `role="grid"` | Identifies the DataGrid as a grid. |
 | `.e-gridheader .e-table` | `role="presentation"` | Prevents the header table’s native table semantics from duplicating the Grid’s semantics. |
@@ -68,7 +68,7 @@ The Blazor DataGrid implements the [WAI-ARIA grid pattern](https://www.w3.org/WA
 
 ### Grid toolbar
 
-| CSS selector | Attribute | Purpose |
+| Selector | Attribute | Purpose |
 |---|---|---|
 | `.e-toolbar .e-searchinput` | `role="searchbox"` | Identifies the toolbar Search input. |
 |  | `aria-label` | Names the Search input. |
@@ -90,7 +90,7 @@ The Blazor DataGrid implements the [WAI-ARIA grid pattern](https://www.w3.org/WA
 
 ### Paging
 
-| CSS selector | Attribute | Purpose |
+| Selector | Attribute | Purpose |
 |---|---|---|
 | `.e-gridpager` | `role="navigation"` | Identifies the Pager as a page-navigation region. |
 
@@ -98,7 +98,7 @@ For additional information, see [Accessibility in the Blazor Pager component](ht
 
 ### Filtering
 
-| CSS selector | Attribute | Purpose |
+| Selector | Attribute | Purpose |
 |---|---|---|
 | `.e-filterbar` | `role="row"` | Identifies the filter bar as a row. |
 | `.e-filterbar .e-filterbarcell` | `role="gridcell"` | Identifies a filter-bar cell. |
@@ -112,7 +112,7 @@ For additional information, see [Accessibility in the Blazor Pager component](ht
 
 ### Selection and selector column
 
-| CSS selector | Attribute | Purpose |
+| Selector | Attribute | Purpose |
 |---|---|---|
 | `.e-gridchkbox .e-checkselect` | `aria-label` | Names a row-selection checkbox. |
 | `.e-headerchkcelldiv .e-checkselectall` | `aria-label` | Names the header select-all checkbox. |
@@ -121,7 +121,7 @@ For additional information, see [Accessibility in the Blazor Pager component](ht
 
 ### Grouping and column dragging
 
-| CSS selector | Attribute | Purpose |
+| Selector | Attribute | Purpose |
 |---|---|---|
 | `.e-groupdroparea` | `aria-dropeffect="copy"` | Set when a column drag starts, to indicate that the dragged column can be dropped in the group area. |
 | `.e-headercell[aria-grabbed]` | `aria-grabbed` | Reports whether a column header is being dragged. |
@@ -129,7 +129,7 @@ For additional information, see [Accessibility in the Blazor Pager component](ht
 
 ### Aggregates — Footer, group footer, and group caption
 
-| CSS selector | Attribute | Purpose |
+| Selector | Attribute | Purpose |
 |---|---|---|
 | `.e-gridfooter .e-table` | `role="presentation"` | Prevents the footer table’s native table semantics from duplicating the Grid’s semantics. |
 | `.e-gridfooter tfoot` | `role="rowgroup"` | Identifies the footer row group. |
@@ -140,7 +140,7 @@ For additional information, see [Accessibility in the Blazor Pager component](ht
 
 ### Detail rows and expand/collapse
 
-| CSS selector | Attribute | Purpose |
+| Selector | Attribute | Purpose |
 |---|---|---|
 | `.e-detailrowexpand, .e-detailrowcollapse` | `role="button"` | Identifies the detail-row toggle as a button. |
 |  | `aria-label` | Names the action as expanding or collapsing the row. |
@@ -152,7 +152,7 @@ For additional information, see [Accessibility in the Blazor Pager component](ht
 
 ### Column chooser
 
-| CSS selector | Attribute | Purpose |
+| Selector | Attribute | Purpose |
 |---|---|---|
 | `.e-ccsearch` | `aria-labelledby` | Associates the chooser search input with its label. |
 |  | `aria-label` | Names the chooser search input in the adaptive layout. |
@@ -160,14 +160,14 @@ For additional information, see [Accessibility in the Blazor Pager component](ht
 
 ### Editing
 
-| CSS selector | Attribute | Purpose |
+| Selector | Attribute | Purpose |
 |---|---|---|
 | `.e-checkbox-wrapper.e-wrapper` | `role="checkbox"` | Identifies a Boolean editor as a checkbox. |
 |  | `aria-checked` | Reports the Boolean editor’s checked state. |
 
 ### Tooltips
 
-| CSS selector | Attribute | Purpose |
+| Selector | Attribute | Purpose |
 |---|---|---|
 | `.e-tooltip-wrap` | `role="tooltip"` | Identifies the tooltip content. |
 |  | `aria-hidden="false"` | Exposes the displayed tooltip to assistive technology. |
@@ -176,7 +176,7 @@ For additional information, see [Accessibility in the Blazor Pager component](ht
 
 ### Clipboard
 
-| CSS selector | Attribute | Purpose |
+| Selector | Attribute | Purpose |
 |---|---|---|
 | `.e-clipboard` | `aria-label="clipboard"` | Names the Grid’s clipboard helper. |
 |  | `aria-hidden="true"` | Hides the helper from assistive technology. |
