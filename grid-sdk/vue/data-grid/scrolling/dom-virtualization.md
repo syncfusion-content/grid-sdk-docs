@@ -71,11 +71,11 @@ Row virtualization is ideal for datasets with many rows (10,000+) but manageable
 
 Set `virtualDomType: 'Column'` to render only the columns visible in the viewport, plus [columnBuffer](https://ej2.syncfusion.com/vue/documentation/api/grid/domVirtualizationSettings#columnbuffer) columns on each side. All rows stay in the DOM.
 
-Use column virtualization for grids with many columns (50 or more) and a manageable number of rows (fewer than 5,000). The Grid renders at most `maxPoolSize` rows (500 by default), so a larger row count needs `'Both'`. Every column needs an explicit pixel `width`.
+Use column virtualization for grids with many columns (50 or more) and a manageable number of rows (fewer than 5,000). The Grid renders at most `maxPoolSize` rows (500 by default), so a larger row count needs `'Both'`. Columns without a `width` use the default width of 200 pixels.
 
 Column virtualization (`virtualDomType: 'Column'` or `'Both'`) has these requirements:
 
-- Set an explicit numeric pixel `width` on every column. The Grid cannot calculate which columns are visible when widths are automatic.
+- Set the column `width` as a numeric pixel value. Automatic widths are not supported. A column without a `width` uses the default width of 200 pixels.
 - Do not combine `autoRowHeight: true` with column templates. This combination disables column virtualization.
 
 The following example virtualizes 42 columns and 100 rows:
@@ -98,7 +98,7 @@ The following example virtualizes 42 columns and 100 rows:
 
 Set `virtualDomType: 'Both'` to virtualize rows and columns together. The Grid renders only the cells inside the viewport plus `rowBuffer` rows and `columnBuffer` columns around it.
 
-Use this mode for large datasets that have many rows and many columns. Every column needs an explicit pixel `width`.
+Use this mode for large datasets that have many rows and many columns. Columns without a `width` use the default width of 200 pixels.
 
 The following example virtualizes 100,000 rows and 42 columns:
 
@@ -289,7 +289,7 @@ Performance optimization with DOM virtualization requires specific recommended p
 
 - **Choose the virtualization type that matches your data**: Use `'Row'` for many rows with few columns, `'Column'` for many columns with fewer than 5,000 rows, and `'Both'` for many rows and many columns.
 
-- **Set explicit column widths for column virtualization**: Give every column a numeric pixel `width`. Avoid `autoRowHeight: true` with column templates, because it disables column virtualization.
+- **Use numeric column widths for column virtualization**: Set `width` as a numeric pixel value, or leave it unset to use the default 200 pixels. Avoid automatic widths and avoid `autoRowHeight: true` with column templates, because it disables column virtualization.
 
 - **Use fixed row height for large datasets**: Fixed row height (`rowHeight` property) for very large datasets avoids measurement overhead. This is the recommended approach for optimal performance with DOM virtualization.
 
@@ -327,9 +327,9 @@ This section provides solutions to common issues encountered when using DOM virt
 
 **Symptoms**: All columns render in the DOM even though `virtualDomType` is `'Column'` or `'Both'`.
 
-**Cause**: A column has no numeric pixel `width`, or `autoRowHeight: true` is used with column templates.
+**Cause**: A column uses an automatic width, or `autoRowHeight: true` is used with column templates.
 
-**Solution**: Set an explicit pixel `width` on every column, and remove `autoRowHeight` when column templates are used.
+**Solution**: Set a numeric pixel `width`, or leave the width unset to use the default 200 pixels, and remove `autoRowHeight` when column templates are used.
 
 ### Grid freezes or becomes unresponsive
 
