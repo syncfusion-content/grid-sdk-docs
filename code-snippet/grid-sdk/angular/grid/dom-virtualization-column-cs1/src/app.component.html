@@ -1,0 +1,20 @@
+<div class="control-section">
+    <ejs-grid [dataSource]="data"
+              [height]="450"
+              [enableDomVirtualization]="true"
+              [domVirtualizationSettings]="domVirtualizationSettings"
+              [allowSorting]="true"
+              [allowFiltering]="true">
+        <e-columns>
+            <e-column *ngFor="let column of columns"
+                      [field]="column['field']"
+                      [headerText]="column['headerText']"
+                      [width]="column['width']"
+                      [textAlign]="column['textAlign']"
+                      [format]="column['format']"
+                      [type]="column['type']"
+                      [isPrimaryKey]="column['isPrimaryKey']">
+            </e-column>
+        </e-columns>
+    </ejs-grid>
+</div>

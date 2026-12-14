@@ -28,8 +28,9 @@ The `domVirtualizationSettings` property allows you to configure various aspects
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
-| **virtualDomType** | string | 'Row' | Specifies the virtualization dimension. Currently supports 'Row' only |
+| **virtualDomType** | string | 'Row' | Specifies the virtualization dimension. Use `'Row'` for rows only, `'Column'` for columns only, or `'Both'` for rows and columns |
 | **rowBuffer** | number | 5 | Number of extra rows to render above and below the viewport |
+| **columnBuffer** | number | — | Number of extra columns to render to the left and right of the viewport. Used when `virtualDomType` is `'Column'` or `'Both'` |
 | **scrollThrottle** | number | 0 | Scroll event debounce in milliseconds |
 | **maxPoolSize** | number | 500 | Maximum number of DOM rows to render at once |
 | **autoRowHeight** | boolean | false | Enable automatic row height measurement for variable-height rows with column templates and text wrap features |
@@ -50,6 +51,39 @@ Row virtualization is ideal for datasets with many rows (10,000+) but manageable
 {% endtabs %}
         
 {% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/typescript/grid/dom-virtualization-massive-cs1" %}
+
+### Column virtualization
+
+Column virtualization renders only the columns inside the viewport, plus extra columns on each side. All rows stay in the DOM. Use it for grids with many columns, for example 50 or more, and a few thousand rows or fewer. Set `virtualDomType` to `'Column'` to turn it on.
+
+The `columnBuffer` property sets how many extra columns the Grid renders to the left and right of the viewport. A larger buffer reduces blank areas during fast horizontal scrolling, but it adds DOM cells. Give every column an explicit pixel `width`, because the Grid uses the widths to find the columns inside the viewport.
+
+> Enabling `autoRowHeight` with column templates disables column virtualization. Keep `autoRowHeight` set to `false` in this mode.
+
+The following sample sets `virtualDomType` to `'Column'` and `columnBuffer` to `5`. The grid has 16 columns and 5,000 rows. Scroll horizontally to see the columns render as they enter the viewport.
+
+{% tabs %}
+{% highlight ts tabtitle="index.ts" %}
+{% include code-snippet/grid-sdk/typescript/grid/dom-virtualization-column-cs1/index.ts %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/grid-sdk/typescript/grid/dom-virtualization-column-cs1/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/typescript/grid/dom-virtualization-column-cs1" %}
+
+### Row and column virtualization
+
+Set `virtualDomType` to `'Both'` to virtualize rows and columns together. The Grid renders only the cells inside the viewport, plus the rows set by `rowBuffer` and the columns set by `columnBuffer`. Use this mode for large datasets with many rows and many columns.
+
+```ts
+domVirtualizationSettings: {
+    virtualDomType: 'Both',
+    rowBuffer: 5,
+    columnBuffer: 5
+}
+```
 
 ## Viewport buffer configuration
 
