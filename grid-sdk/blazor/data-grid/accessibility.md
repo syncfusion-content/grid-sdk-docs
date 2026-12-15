@@ -150,9 +150,9 @@ For more about the pager’s roles and attributes, see [Accessibility in the Bla
 |----------|-----------|---------|
 | `.e-detailrowexpand`, `.e-detailrowcollapse` | `role="button"` | Represents interactive elements that function as buttons. |
 | | `aria-label` | Provides an accessible name that shows whether the detail row expands or collapses. |
-| | `aria-expanded` | Shows whether expand/collapse icons are expanded in hierarchical or grouped grids. |
-| `.e-recordplusexpand` | `aria-expanded` | Shows whether expand/collapse icons are expanded in hierarchical or grouped grids. |
-| `.e-recordpluscollapse` | `aria-expanded` | Shows whether expand/collapse icons are expanded in hierarchical or grouped grids. |
+| | `aria-expanded` | Shows whether expand/collapse icons are expanded in hierarchical grids. |
+| `.e-recordplusexpand` | `aria-expanded` | Shows whether expand/collapse icons are expanded in hierarchical grids. |
+| `.e-recordpluscollapse` | `aria-expanded` | Shows whether expand/collapse icons are expanded in hierarchical grids. |
 | `.e-recordplusexpand .e-icons` | `role="button"` | Represents interactive elements that function as buttons. |
 | `.e-recordpluscollapse .e-icons` | `role="button"` | Represents interactive elements that function as buttons. |
 
@@ -162,7 +162,6 @@ For more about the pager’s roles and attributes, see [Accessibility in the Bla
 |----------|-----------|---------|
 | `.e-ccsearch` | `aria-labelledby` | Gives the column chooser search box its accessible name from its label. |
 | | `aria-label` | Provides an accessible name for the chooser search box in the adaptive layout. |
-| `.e-cc .e-checkbox-wrapper input` | `aria-labelledby` | Gives each column chooser checkbox its accessible name from its label. |
 
 ### Editing
 
