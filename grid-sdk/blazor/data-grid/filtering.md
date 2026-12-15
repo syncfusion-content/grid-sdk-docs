@@ -1625,3 +1625,92 @@ public enum FileType : short
 {% endtabs %}
 
 {% previewsample "https://blazorplayground.syncfusion.com/embed/rNhTDiriFpkNhDml?appbar=false&editor=false&result=true&errorlist=false&theme=bootstrap5" %}
+
+## Advanced filtering in Blazor DataGrid
+
+Enable the advanced filter dialog from the toolbar by setting the **AllowAdvancedFiltering** property to `true` and adding `Filter` to the toolbar items. The Query Builder supports conditions and rule groups. Select **Apply** to apply the rules to the DataGrid.
+
+Set `InitialRule` in `GridAdvancedFilterSettings` to show a starting condition when the dialog opens:
+
+{% tabs %}
+{% highlight razor tabtitle="Index.razor" %}
+
+@using Syncfusion.Blazor.Grids
+
+<SfGrid @ref="Grid"
+        DataSource="@GridData"
+        AllowPaging="true"
+        AllowSorting="true"
+        AllowAdvancedFiltering="true"
+        Toolbar="@(new List<string>() { "Filter" })">
+    <GridAdvancedFilterSettings InitialRule="@InitialRule"></GridAdvancedFilterSettings>
+    <GridPageSettings PageSize="6"></GridPageSettings>
+    <GridColumns>
+        <GridColumn Field=@nameof(OrderData.OrderID)
+                    HeaderText="Order ID"
+                    IsPrimaryKey="true"
+                    Width="120"
+                    TextAlign="TextAlign.Right">
+        </GridColumn>
+        <GridColumn Field=@nameof(OrderData.CustomerID)
+                    HeaderText="Customer ID"
+                    Width="150">
+        </GridColumn>
+        <GridColumn Field=@nameof(OrderData.Freight)
+                    HeaderText="Freight"
+                    Format="C2"
+                    Width="130"
+                    TextAlign="TextAlign.Right">
+        </GridColumn>
+        <GridColumn Field=@nameof(OrderData.OrderDate)
+                    HeaderText="Order Date"
+                    Format="d"
+                    Type="ColumnType.Date"
+                    Width="140">
+        </GridColumn>
+    </GridColumns>
+</SfGrid>
+
+@code {
+    private SfGrid<OrderData>? Grid;
+
+    public List<OrderData> GridData { get; set; } = OrderData.GetAllRecords();
+
+    private AdvancedFilterRule InitialRule { get; } = new()
+    {
+        Condition = "and",
+        Rules = new List<AdvancedFilterRule>
+        {
+            new()
+            {
+                Field = nameof(OrderData.CustomerID),
+                Operator = "equal",
+                Value = "HANAR"
+            }
+        }
+    };
+}
+
+{% endhighlight %}
+{% highlight c# tabtitle="OrderData.cs" %}
+
+public class OrderData
+{
+    public int? OrderID { get; set; }
+    public string CustomerID { get; set; }
+    public DateTime? OrderDate { get; set; }
+    public double? Freight { get; set; }
+
+    public static List<OrderData> GetAllRecords() => new()
+    {
+        new() { OrderID = 10248, CustomerID = "VINET", OrderDate = new DateTime(1996, 07, 04), Freight = 32.38 },
+        new() { OrderID = 10249, CustomerID = "TOMSP", OrderDate = new DateTime(1996, 07, 05), Freight = 11.61 },
+        new() { OrderID = 10250, CustomerID = "HANAR", OrderDate = new DateTime(1996, 07, 08), Freight = 65.83 },
+        new() { OrderID = 10251, CustomerID = "VICTE", OrderDate = new DateTime(1996, 07, 08), Freight = 41.34 },
+        new() { OrderID = 10252, CustomerID = "SUPRD", OrderDate = new DateTime(1996, 07, 09), Freight = 51.30 },
+        new() { OrderID = 10253, CustomerID = "HANAR", OrderDate = new DateTime(1996, 07, 10), Freight = 73.02 }
+    };
+}
+
+{% endhighlight %}
+{% endtabs %}
