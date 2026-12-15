@@ -1,0 +1,11 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.e-treegrid .e-treegridexpand::before {
+    content: "\2795";
+}
+
+.e-treegrid .e-treegridcollapse::before {
+    content: "\2796";
+}

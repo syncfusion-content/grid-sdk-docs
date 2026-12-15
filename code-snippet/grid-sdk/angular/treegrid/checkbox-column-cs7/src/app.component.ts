@@ -20,7 +20,7 @@ import { sampleData } from './datasource';
                </div>
                <div style="margin-left:180px"><p style="color:red;" id="message" [innerHTML]="message"></p></div>
           
-                <ejs-treegrid #treegrid [dataSource]='data' height='250' [treeColumnIndex]='1' childMapping='subtasks' autoCheckHierarchy='true' >
+                <ejs-treegrid #treegrid [dataSource]='data' height='250' [treeColumnIndex]='1' childMapping='subtasks' hierarchyCheckboxMode='hierarchy' >
                  <e-columns>
                    <e-column field='taskID' headerText='Task ID' textAlign='Right' width=90></e-column>
                    <e-column field='taskName' headerText='Task Name' textAlign='Left' width=180 [showCheckbox]='true'></e-column>
@@ -49,7 +49,6 @@ export class AppComponent implements OnInit {
             this.treegrid as TreeGridComponent
         ).getCheckedRecords();
 
-        if (this.checked_record.length != 0) debugger;
 
         var content = '';
         for (var i = 0; i < this.checked_record.length; i++) {

@@ -13,7 +13,7 @@ import { TreeGridComponent } from '@syncfusion/ej2-angular-treegrid';
     selector: 'app-container',
     encapsulation: ViewEncapsulation.None,
     template: `<ejs-treegrid #treegrid [dataSource]='data' height='250' [treeColumnIndex]='1' childMapping='subtasks' 
-                autoCheckHierarchy='true' enableCollapseAll="true" (checkboxChange)="checkboxChange($event)">
+                hierarchyCheckboxMode='hierarchy' enableCollapseAll="true" (checkboxChange)="checkboxChange($event)">
                 <e-columns>
                   <e-column field='taskID' headerText='Task ID' textAlign='Right' width=90></e-column>
                   <e-column field='taskName' headerText='Task Name' textAlign='Left' width=180 [showCheckbox]='true'></e-column>

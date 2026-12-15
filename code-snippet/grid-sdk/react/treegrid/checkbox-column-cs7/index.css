@@ -1,0 +1,14 @@
+.e-grid .custom {
+  background-color: #f48fb1 !important;/* csslint allow: important */
+  color: white;
+}
+
+.e-grid .custom {
+  background-color: #fce4ec;
+  color: white;
+}
+
+.bgcolor td {
+  background-color: rgb(207 183 183) !important;/* csslint allow: important */
+  color: white !important;/* csslint allow: important */
+}
