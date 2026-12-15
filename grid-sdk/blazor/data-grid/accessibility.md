@@ -81,7 +81,7 @@ The tables below list each element by its selector, the attribute it uses, and i
 
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
-| `.e-find-input-container` | `role="group"` | Groups related controls. |
+| `.e-find-input-container` | `role="group"` | Groups the Find box and its buttons. |
 | | `aria-label` | Provides an accessible name for the Find controls. |
 | `.e-find-input` | `role="searchbox"` | Identifies search regions, such as in the toolbar. |
 | | `aria-label` | Provides an accessible name for the Find box. |
@@ -99,7 +99,6 @@ The tables below list each element by its selector, the attribute it uses, and i
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
 | `.e-gridpager` | `role="navigation"` | Defines pager elements for page navigation. |
-| | `aria-label="Pager Container"` | Provides an accessible name for the pager navigation region. |
 
 For more about the pager’s roles and attributes, see [Accessibility in the Blazor Pager component](https://blazor.syncfusion.com/documentation/pager/accessibility#wai-aria).
 
@@ -161,9 +160,9 @@ For more about the pager’s roles and attributes, see [Accessibility in the Bla
 
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
-| `.e-ccsearch` | `aria-labelledby` | Provides accessible names for elements like checkboxes in filters or dialogs. |
+| `.e-ccsearch` | `aria-labelledby` | Gives the column chooser search box its accessible name from its label. |
 | | `aria-label` | Provides an accessible name for the chooser search box in the adaptive layout. |
-| `.e-cc .e-checkbox-wrapper input` | `aria-labelledby` | Provides accessible names for elements like checkboxes in filters or dialogs. |
+| `.e-cc .e-checkbox-wrapper input` | `aria-labelledby` | Gives each column chooser checkbox its accessible name from its label. |
 
 ### Editing
 
@@ -178,8 +177,8 @@ For more about the pager’s roles and attributes, see [Accessibility in the Bla
 |----------|-----------|---------|
 | `.e-tooltip-wrap` | `role="tooltip"` | Identifies the tooltip content. |
 | | `aria-hidden="false"` | Makes the shown tooltip available to assistive technologies. |
-| `.e-headercell[aria-describedby]` | `aria-describedby` | Describes features enabled in a header cell when it receives focus. |
-| `.e-rowcell[aria-describedby]` | `aria-describedby` | Describes the data cell with its tooltip text when one is shown. |
+| `.e-headercell[aria-describedby]` | `aria-describedby` | Provides additional descriptive information about the header cell for accessibility. |
+| `.e-rowcell[aria-describedby]` | `aria-describedby` | Provides additional descriptive information about the data cell for accessibility. |
 
 ### Clipboard
 
