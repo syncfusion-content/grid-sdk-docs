@@ -52,55 +52,55 @@ The tables below list each element by its selector, the attribute it uses, and i
 
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
-| `.e-grid` | `role="grid"` | Identifies the Grid. |
-| `.e-gridheader .e-table` | `role="presentation"` | Hides the header table’s default table role. |
-| `.e-gridheader thead` | `role="rowgroup"` | Groups the header rows. |
+| `.e-grid` | `role="grid"` | Identifies the DataGrid as a grid. |
+| `.e-gridheader .e-table` | `role="presentation"` | Prevents the header table’s native table semantics from duplicating the Grid’s semantics. |
+| `.e-gridheader thead` | `role="rowgroup"` | Identifies the header row group. |
 | `.e-gridheader tr` | `role="row"` | Identifies a header row. |
 | `.e-gridheader .e-headercell` | `role="columnheader"` | Identifies a column header. |
-| | `aria-colindex` | Gives the column’s position. |
-| | `aria-sort` | Announces the sort direction. |
-| `.e-content .e-table` | `role="presentation"` | Hides the content table’s default table role. |
-| `.e-content tbody` | `role="rowgroup"` | Groups the data rows. |
+| | `aria-colindex` | Gives the header’s position in the column sequence. |
+| | `aria-sort` | Reports the sort direction when sorting is applied. |
+| `.e-content .e-table` | `role="presentation"` | Prevents the content table’s native table semantics from duplicating the Grid’s semantics. |
+| `.e-content tbody` | `role="rowgroup"` | Identifies the content row group. |
 | `.e-content tr.e-row` | `role="row"` | Identifies a data row. |
-| | `aria-rowindex` | Gives the row’s position. |
+| | `aria-rowindex` | Gives the row’s position in the Grid. |
 | `.e-content .e-rowcell` | `role="gridcell"` | Identifies a data cell. |
-| | `aria-colindex` | Gives the cell’s column position. |
-| | `aria-colspan` | Announces how many columns the cell spans. |
-| | `aria-rowspan` | Announces how many rows the cell spans. |
+| | `aria-colindex` | Gives the cell’s position in the column sequence. |
+| | `aria-colspan` | Reports a cell’s column span when applicable. |
+| | `aria-rowspan` | Reports a cell’s row span when applicable. |
 
 ### Toolbar
 
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
-| `.e-toolbar .e-searchinput` | `role="searchbox"` | Identifies the search box. |
-| | `aria-label` | Names the search box. |
-| `.e-toolbar .e-clear-icon` | `role="button"` | Identifies the clear-search icon as a button. |
-| | `aria-label` | Names the clear-search button. |
-| `.e-toolbar [aria-disabled]` | `aria-disabled` | Shows when a toolbar item is disabled. |
+| `.e-toolbar .e-searchinput` | `role="searchbox"` | Identifies the toolbar Search input. |
+| | `aria-label` | Names the Search input. |
+| `.e-toolbar .e-clear-icon` | `role="button"` | Identifies the Search-clear control as a button. |
+| | `aria-label` | Names the Search-clear control. |
+| `.e-toolbar [aria-disabled]` | `aria-disabled` | Reports a toolbar command’s disabled state when provided. |
 
 ### Find
 
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
-| `.e-find-input-container` | `role="group"` | Groups the find controls. |
-| | `aria-label` | Names the find group. |
-| `.e-find-input` | `role="searchbox"` | Identifies the find box. |
-| | `aria-label` | Names the find box. |
-| | `aria-describedby` | Links the find box to its match count. |
-| | `aria-controls` | Links the find box to the Grid it searches. |
-| `.e-find-counter` | `aria-live="polite"` | Reads out the match count when it changes. |
-| `.e-find-clear-btn` | `aria-label` | Names the clear-find button. |
+| `.e-find-input-container` | `role="group"` | Groups the Find controls. |
+| | `aria-label` | Names the Find-control group. |
+| `.e-find-input` | `role="searchbox"` | Identifies the Find input. |
+| | `aria-label` | Names the Find input. |
+| | `aria-describedby` | Associates the input with its match status. |
+| | `aria-controls` | Identifies the Grid controlled by the Find input. |
+| `.e-find-counter` | `aria-live="polite"` | Announces match-count updates without interrupting the user. |
+| `.e-find-clear-btn` | `aria-label` | Names the Find-clear button. |
 | `.e-find-prev-btn` | `aria-label` | Names the previous-match button. |
 | `.e-find-next-btn` | `aria-label` | Names the next-match button. |
-| `.e-find-clear-btn .e-icons` | `aria-hidden="true"` | Hides the decorative icon. |
-| `.e-find-nav-btn .e-icons` | `aria-hidden="true"` | Hides the decorative icon. |
+| `.e-find-clear-btn .e-icons` | `aria-hidden="true"` | Hides the decorative icon from assistive technology. |
+| `.e-find-nav-btn .e-icons` | `aria-hidden="true"` | Hides the decorative navigation icon from assistive technology. |
 
 ### Paging
 
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
-| `.e-gridpager` | `role="navigation"` | Identifies the pager as a navigation region. |
-| | `aria-label="Pager Container"` | Names the navigation region. |
+| `.e-gridpager` | `role="navigation"` | Identifies the Pager as a page-navigation region. |
+| | `aria-label="Pager Container"` | Gives the navigation region an accessible name. |
 
 For more about the pager’s roles and attributes, see [Accessibility in the Blazor Pager component](https://blazor.syncfusion.com/documentation/pager/accessibility#wai-aria).
 
@@ -109,85 +109,85 @@ For more about the pager’s roles and attributes, see [Accessibility in the Bla
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
 | `.e-filterbar` | `role="row"` | Identifies the filter bar as a row. |
-| `.e-filterbar .e-filterbarcell` | `role="gridcell"` | Identifies a filter cell. |
-| `.e-filterbar input[role="searchbox"]` | `role="searchbox"` | Identifies a filter input. |
+| `.e-filterbar .e-filterbarcell` | `role="gridcell"` | Identifies a filter-bar cell. |
+| `.e-filterbar input[role="searchbox"]` | `role="searchbox"` | Identifies a filter-bar search input. |
 | | `aria-label` | Names the filter input. |
-| | `aria-disabled` | Shows when the filter input is unavailable. |
-| `.e-filter-popup .e-searchinput` | `aria-label` | Names the search box in the filter menu. |
-| `.e-filter-popup .e-checkbox-wrapper input` | `aria-labelledby` | Links a filter checkbox to its label. |
-| `.e-filter-popup .validation-message` | `role="alert"` | Announces a filter validation message. |
-| | `aria-live="polite"` | Reads out changes to the validation message. |
+| | `aria-disabled` | Reports whether the filter input is available. |
+| `.e-filter-popup .e-searchinput` | `aria-label` | Names the filter-popup search input. |
+| `.e-filter-popup .e-checkbox-wrapper input` | `aria-labelledby` | Associates a filter checkbox with its visible label. |
+| `.e-filter-popup .validation-message` | `role="alert"` | Identifies a filter validation message. |
+| | `aria-live="polite"` | Announces validation-message updates. |
 
 ### Selection
 
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
-| `.e-gridchkbox .e-checkselect` | `aria-label` | Names a row selection checkbox. |
-| `.e-headerchkcelldiv .e-checkselectall` | `aria-label` | Names the select-all checkbox. |
-| `.e-content .e-row[aria-selected]` | `aria-selected` | Shows whether the row is selected. |
-| `.e-content .e-rowcell[aria-selected]` | `aria-selected` | Shows whether the cell is selected. |
+| `.e-gridchkbox .e-checkselect` | `aria-label` | Names a row-selection checkbox. |
+| `.e-headerchkcelldiv .e-checkselectall` | `aria-label` | Names the header select-all checkbox. |
+| `.e-content .e-row[aria-selected]` | `aria-selected` | Reports the row’s selection state. |
+| `.e-content .e-rowcell[aria-selected]` | `aria-selected` | Reports the cell’s selection state. |
 
 ### Grouping
 
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
-| `.e-groupdroparea` | `aria-dropeffect="copy"` | Set during a column drag. Shows that the group area accepts a drop. |
-| `.e-headercell[aria-grabbed]` | `aria-grabbed` | Shows whether the column header is being dragged. |
-| `.e-groupheadercell [role="button"]` | `role="button"` | Identifies a grouped column control, such as sort or remove. |
+| `.e-groupdroparea` | `aria-dropeffect="copy"` | Set when a column drag starts, to indicate that the dragged column can be dropped in the group area. |
+| `.e-headercell[aria-grabbed]` | `aria-grabbed` | Reports whether a column header is being dragged. |
+| `.e-groupheadercell [role="button"]` | `role="button"` | Identifies grouped-column controls, such as sorting or removing a group. |
 
 ### Aggregates
 
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
-| `.e-gridfooter .e-table` | `role="presentation"` | Hides the footer table’s default table role. |
-| `.e-gridfooter tfoot` | `role="rowgroup"` | Groups the footer rows. |
+| `.e-gridfooter .e-table` | `role="presentation"` | Prevents the footer table’s native table semantics from duplicating the Grid’s semantics. |
+| `.e-gridfooter tfoot` | `role="rowgroup"` | Identifies the footer row group. |
 | `.e-gridfooter .e-summaryrow` | `role="row"` | Identifies a footer aggregate row. |
 | `.e-gridfooter .e-summarycell` | `role="gridcell"` | Identifies a footer aggregate cell. |
 | `.e-content .e-summarycell` | `role="gridcell"` | Identifies an aggregate cell in a group caption or group footer. |
-| | `aria-label` | Describes the aggregate value. |
+| | `aria-label` | Announces the aggregate description when the Grid supplies one. |
 
 ### Detail rows
 
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
-| `.e-detailrowexpand`, `.e-detailrowcollapse` | `role="button"` | Identifies the detail row toggle as a button. |
-| | `aria-label` | Names the action: Row Expand or Row Collapse. |
-| | `aria-expanded` | Shows whether the detail row is open. |
-| `.e-recordplusexpand` | `aria-expanded` | Shows that the record or group is expanded. |
-| `.e-recordpluscollapse` | `aria-expanded` | Shows that the record or group is collapsed. |
-| `.e-recordplusexpand .e-icons` | `role="button"` | Identifies the expand icon as a button. |
-| `.e-recordpluscollapse .e-icons` | `role="button"` | Identifies the collapse icon as a button. |
+| `.e-detailrowexpand`, `.e-detailrowcollapse` | `role="button"` | Identifies the detail-row toggle as a button. |
+| | `aria-label` | Names the action as expanding or collapsing the row. |
+| | `aria-expanded` | Reports whether the detail row is expanded. |
+| `.e-recordplusexpand` | `aria-expanded` | Reports that the record or group is expanded. |
+| `.e-recordpluscollapse` | `aria-expanded` | Reports that the record or group is collapsed. |
+| `.e-recordplusexpand .e-icons` | `role="button"` | Identifies the expand icon control as a button. |
+| `.e-recordpluscollapse .e-icons` | `role="button"` | Identifies the collapse icon control as a button. |
 
 ### Column chooser
 
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
-| `.e-ccsearch` | `aria-labelledby` | Links the chooser search box to its label. |
-| | `aria-label` | Names the chooser search box in the adaptive layout. |
-| `.e-cc .e-checkbox-wrapper input` | `aria-labelledby` | Links a chooser checkbox to its label. |
+| `.e-ccsearch` | `aria-labelledby` | Associates the chooser search input with its label. |
+| | `aria-label` | Names the chooser search input in the adaptive layout. |
+| `.e-cc .e-checkbox-wrapper input` | `aria-labelledby` | Associates a chooser checkbox with its visible label. |
 
 ### Editing
 
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
 | `.e-checkbox-wrapper.e-wrapper` | `role="checkbox"` | Identifies a Boolean editor as a checkbox. |
-| | `aria-checked` | Shows whether the Boolean editor is checked. |
+| | `aria-checked` | Reports the Boolean editor’s checked state. |
 
 ### Tooltips
 
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
 | `.e-tooltip-wrap` | `role="tooltip"` | Identifies the tooltip content. |
-| | `aria-hidden="false"` | Exposes the shown tooltip to assistive technology. |
-| `.e-headercell[aria-describedby]` | `aria-describedby` | Links a header to its tooltip when one is shown. |
-| `.e-rowcell[aria-describedby]` | `aria-describedby` | Links a data cell to its tooltip when one is shown. |
+| | `aria-hidden="false"` | Exposes the displayed tooltip to assistive technology. |
+| `.e-headercell[aria-describedby]` | `aria-describedby` | Associates a header with its tooltip description when one is displayed. |
+| `.e-rowcell[aria-describedby]` | `aria-describedby` | Associates a data cell with its tooltip description when one is displayed. |
 
 ### Clipboard
 
 | Selector | Attribute | Purpose |
 |----------|-----------|---------|
-| `.e-clipboard` | `aria-label="clipboard"` | Names the clipboard helper. |
-| | `aria-hidden="true"` | Hides the clipboard helper. |
+| `.e-clipboard` | `aria-label="clipboard"` | Names the Grid’s clipboard helper. |
+| | `aria-hidden="true"` | Hides the helper from assistive technology. |
 
 The Blazor Data Grid uses a two-table structure for header and content. ARIA roles and attributes are applied to parent and child elements to enhance screen reader support. This structure may trigger warnings in automated accessibility tools, but it does not affect how screen readers interpret the content.
 
