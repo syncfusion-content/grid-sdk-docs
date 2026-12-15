@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Detail Template in Blazor Tree Grid Component | Syncfusion®
-description: Check out here and learn more details about the Detail Template in the Blazor Tree Grid component and much more details.
+description: Learn how to configure detail templates, control detail-row visibility, and handle detail-template events in the Blazor Tree Grid.
 platform: grid-sdk
 control: Tree Grid
 documentation: ug
@@ -9,28 +9,48 @@ documentation: ug
 
 # Detail Template in Blazor Tree Grid Component
 
-The detail template provides additional information about a particular row. By expanding the parent row, the child rows are expanded along with their detail template. The [DetailTemplate](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.TreeGrid.SfTreeGrid-1.html#Syncfusion_Blazor_TreeGrid_SfTreeGrid_1_DetailTemplate) property accepts either the template string or HTML elements.
+The detail template displays additional information for a record in a separate detail row. The [DetailTemplate](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.TreeGrid.SfTreeGrid-1.html#Syncfusion_Blazor_TreeGrid_SfTreeGrid_1_DetailTemplate) accepts Razor content and provides the original data record as its context.
+
+## Set default detail-row visibility
+
+Use the `DetailTemplateVisibility` property to choose which records display a detail row by default. The default value is `DetailTemplateVisibility.All`.
+
+| Value | Description |
+|---|---|
+| `Parent` | Displays detail rows for root-level records. |
+| `Child` | Displays detail rows for non-root records at any hierarchy depth. |
+| `All` | Displays a detail row for every record by default. |
+| `None` | Does not display detail rows by default. |
+
+Detail-row visibility is separate from the TreeGrid hierarchy's node expansion state. A collapsed ancestor hides its descendants and their detail rows until the ancestor is expanded. With `EnableCollapseAll` enabled and `DetailTemplateVisibility.All`, collapsed records that have children do not display a detail row by default, while leaf records can still display one.
+
+Per-record calls to `ExpandDetailTemplateAsync` and `CollapseDetailTemplateAsync` override the visibility policy for the affected record. Changing `DetailTemplateVisibility` or replacing the data source clears these overrides. During printing, detail rows can be rendered independently of `DetailTemplateVisibility`.
+
+## Define a detail template
+
+The following example configures detail rows for all records and uses the original `Employee` record as the template context.
 
 {% tabs %}
 
 {% highlight razor %}
 
 @using TreeGridComponent.Data
-@using Syncfusion.Blazor.TreeGrid;
+@using Syncfusion.Blazor.TreeGrid
+@using System.Collections.Generic
 @inject Microsoft.AspNetCore.Components.NavigationManager UriHelper
 
-<SfTreeGrid Height="400" DataSource="@TreeData" IdMapping="EmployeeID" ParentIdMapping="ParentId" TreeColumnIndex="0">
+<SfTreeGrid TValue="Employee" Height="400" DataSource="@TreeData" IdMapping="EmployeeID" ParentIdMapping="ParentId" TreeColumnIndex="0" DetailTemplateVisibility="DetailTemplateVisibility.All">
     <TreeGridTemplates>
-        <DetailTemplate>
+        <DetailTemplate Context="item">
             <div style="position: relative; display: inline-block; float: left; font-weight: bold; width: 10%;padding:5px 4px 2px 27px;;">
-                <img src="@UriHelper.ToAbsoluteUri($"images/"+ (context as Employee).Name +".png")" />
+                <img src="@UriHelper.ToAbsoluteUri($"images/{item.Name}.png")" alt="@item.Name" />
             </div>
             <div style="padding-left: 10px; display: inline-block; width: 66%; text-wrap: normal;font-size:13px;font-family:'Segoe UI';">
                 <div class="e-description" style="word-wrap: break-word;">
-                    <b>@((context as Employee).Name)</b> was lives at @((context as Employee).Address), @((context as Employee).Country). @((context as Employee).Name) holds a position of <b>@((context as Employee).Designation)</b> in our WA department, (Seattle USA).
+                    <b>@item.Name</b> lives at @item.Address, @item.Country. @item.Name holds a position of <b>@item.Designation</b> in our WA department, (Seattle USA).
                 </div>
                 <div class="e-description" style="word-wrap: break-word;margin-top:5px;">
-                    <b style="margin-right:10px;">Contact:</b>@((context as Employee).Contact)
+                    <b style="margin-right:10px;">Contact:</b>@item.Contact
                 </div>
             </div>
         </DetailTemplate>
@@ -46,11 +66,10 @@ The detail template provides additional information about a particular row. By e
 
 
 @code{
-    public Employee model = new Employee();
     public IEnumerable<Employee> TreeData { get; set; }
     protected override void OnInitialized()
     {
-        this.TreeData = Employee.GetTemplateData();
+        TreeData = Employee.GetTemplateData();
     }
 }
 
@@ -90,5 +109,99 @@ public class Employee
 {% endhighlight %}
 
 {% endtabs %}
+
+## Show or hide a detail row
+
+To toggle a detail row in the UI, hover over the record to display the eye icon, then select it. The icon expands or collapses that record's detail row without changing the hierarchy node's expansion state.
+
+To control detail rows in code, use `ExpandDetailTemplateAsync` and `CollapseDetailTemplateAsync`. A `DetailTemplate` must be configured. These methods affect the detail row only; they do not expand or collapse the record's hierarchy node.
+
+If a record cannot be resolved or has no data row in the current TreeGrid view, the method has no effect. It does not navigate to another page or virtual window. No lifecycle event is raised when a method is called for a detail row already in the requested state.
+
+```razor
+@using System.Collections.Generic
+@using System.Linq
+@using Syncfusion.Blazor.TreeGrid
+@using TreeGridComponent.Data
+
+<SfTreeGrid @ref="TreeGrid" TValue="Employee" DataSource="@TreeData"
+            IdMapping="EmployeeID" ParentIdMapping="ParentId"
+            DetailTemplateVisibility="DetailTemplateVisibility.None">
+    <TreeGridTemplates>
+        <DetailTemplate Context="item">
+            <div>@item.Name - @item.Designation</div>
+        </DetailTemplate>
+    </TreeGridTemplates>
+    <TreeGridColumns>
+        <TreeGridColumn Field="Name" HeaderText="Name" />
+    </TreeGridColumns>
+</SfTreeGrid>
+
+<button @onclick="() => TreeGrid.ExpandDetailTemplateAsync(TreeData.First())">Show details</button>
+<button @onclick="() => TreeGrid.CollapseDetailTemplateAsync(TreeData.First())">Hide details</button>
+
+@code {
+    private SfTreeGrid<Employee> TreeGrid;
+    private List<Employee> TreeData = Employee.GetTemplateData();
+}
+```
+
+The visibility policy establishes the default state, and per-record calls override it. For a custom toggle control, manage its expanded state in your application and update it from the lifecycle events. The TreeGrid does not provide a public `IsDetailTemplateExpanded` query or `ToggleDetailTemplateAsync` method.
+
+## Detail template events
+
+Lifecycle events are raised only when an expand or collapse request targets a state different from the detail row's current state. The before-events, `DetailTemplateExpanding` and `DetailTemplateCollapsing`, run before the update and can cancel it by setting `Cancel = true`. If an event is canceled, the detail row is not inserted or removed and the corresponding after-event is not raised. The after-events, `DetailTemplateExpanded` and `DetailTemplateCollapsed`, run after the update and cannot cancel it. Each event argument's `Data` property contains the original affected record.
+
+```razor
+@using Syncfusion.Blazor.TreeGrid
+@using System.Collections.Generic
+@using TreeGridComponent.Data
+
+<SfTreeGrid @ref="TreeGrid" TValue="Employee" DataSource="@TreeData"
+            IdMapping="EmployeeID" ParentIdMapping="ParentId">
+    <TreeGridEvents TValue="Employee"
+                    DetailTemplateExpanding="OnDetailTemplateExpanding"
+                    DetailTemplateExpanded="OnDetailTemplateExpanded"
+                    DetailTemplateCollapsing="OnDetailTemplateCollapsing"
+                    DetailTemplateCollapsed="OnDetailTemplateCollapsed" />
+    <TreeGridTemplates>
+        <DetailTemplate Context="item">
+            <div>@item.Name - @item.Designation</div>
+        </DetailTemplate>
+    </TreeGridTemplates>
+    <TreeGridColumns>
+        <TreeGridColumn Field="Name" HeaderText="Name" />
+    </TreeGridColumns>
+</SfTreeGrid>
+
+@code {
+    private SfTreeGrid<Employee> TreeGrid;
+    private List<Employee> TreeData = Employee.GetTemplateData();
+
+    private void OnDetailTemplateExpanding(DetailTemplateExpandingEventArgs<Employee> args)
+    {
+        // Replace this condition with the rule used by your application.
+        if (args.Data.Designation == "Inactive")
+        {
+            args.Cancel = true;
+        }
+    }
+
+    private void OnDetailTemplateExpanded(DetailTemplateExpandedEventArgs<Employee> args)
+    {
+        // The detail row for args.Data has been expanded.
+    }
+
+    private void OnDetailTemplateCollapsing(DetailTemplateCollapsingEventArgs<Employee> args)
+    {
+        // Set args.Cancel = true to prevent this detail row from collapsing.
+    }
+
+    private void OnDetailTemplateCollapsed(DetailTemplateCollapsedEventArgs<Employee> args)
+    {
+        // The detail row for args.Data has been collapsed.
+    }
+}
+```
 
 ![Blazor Tree Grid with Detail Template](../images/blazor-treegrid-detail-template.webp)

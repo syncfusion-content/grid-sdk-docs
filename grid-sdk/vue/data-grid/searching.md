@@ -149,14 +149,15 @@ Search Modes lets you choose how the Data Grid applies search results. Use this 
 The example below uses a dropdown to switch between the two modes at runtime. When **Immediate** is selected, the Data Grid updates `searchSettings.mode` to `Immediate` and sets `immediateModeDelay` to `1500`. When **Default** is selected, the Data Grid updates `searchSettings.mode` to `Default`.
 
 {% tabs %}
-{% highlight vue tabtitle="app.vue" %}
+{% highlight html tabtitle="Composition API (~/src/App.vue)" %}
+{% include code-snippet/grid-sdk/vue/grid/search/default-cs8/app-composition.vue %}
+{% endhighlight %}
+{% highlight html tabtitle="Options API (~/src/App.vue)" %}
 {% include code-snippet/grid-sdk/vue/grid/search/default-cs8/app.vue %}
 {% endhighlight %}
 {% endtabs %}
 
 {% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/vue/grid/search/default-cs8" %}
-```
-
 
 ## Perform search based on column formatting
 

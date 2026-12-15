@@ -10,13 +10,21 @@ domainurl: https://help.syncfusion.com/grid-sdk
 
 # Tool Panel in Vue Grid
 
-The Tool Panel is a side bar in the Grid that gives quick access to column management, filtering, editing and custom content from a single place. Each panel opens from a button on the side bar.
+The Tool Panel is a collapsible side bar at the left or right edge of the Grid. It brings column management, filtering, record editing and custom content into one workspace without separate dialogs or menus.
+
+Each panel appears as a tab button on the side bar. Clicking a button opens or switches to that panel, and clicking the active button collapses the side bar.
+
+Key features of the Tool Panel:
+
+* **Built-in panels**: Includes `Columns` (show/hide, reorder, row grouping and aggregates), `Filters` (column-level filtering) and `Edit` (bulk or single-row editing of selected records).
+* **Custom panels**: Render custom UI or summary content using a `Custom` panel with a `template`.
+* **Flexible layout**: Position the side bar on the `Left` or `Right`, set its `width` and choose `Push` (resizes the Grid) or `Over` (overlays the Grid) display mode.
 
 ## Enable the tool panel
 
-Set the `enableToolPanel` property to `true` and choose the panels to show in the `toolPanelSettings.toolPanels` property. The built-in panels are `Columns`, `Filters` and `Edit`. A `Custom` panel renders your own content through the `template` property.
+Set the `enableToolPanel` property to `true` and choose the panels to show in the `toolPanelSettings.toolPanels` property. The built-in panels are `Columns`, `Filters` and `Edit`. A `Custom` panel renders custom content through the `template` property.
 
-> The tool panel requires the **SideBar** module in addition to the modules of the panels you use. Provide the required modules to the Grid through `provide`.
+> The tool panel requires the **SideBar** module in addition to the modules of the enabled panels. Provide the required modules to the Grid through `provide`.
 
 | Panel | Required modules |
 |-------|------------------|
@@ -36,26 +44,24 @@ Each item in `toolPanels` is either the panel type name (for example `'Columns'`
 
 ## Columns and Filters panel
 
-The **Columns** panel lists the Grid columns with checkboxes. Clear a checkbox to hide a column and select it to show the column again.
+The Columns tool panel provides tools for customizing the Data Grid layout and organizing data. Column visibility, grouping, aggregation, and column reordering are available from a single side bar panel.
 
-The **Filters** panel lists every filterable column. Expand a column, set the filter and apply it.
+The Filters tool panel provides a single interface for managing Data Grid filters. It displays all filterable columns in one panel, making it possible to view, apply, and modify filters without opening individual column filter menus.
 
-To use them, add `Columns` and `Filters` to `toolPanels`, set `allowFiltering` to `true` and inject the `ColumnChooser` and `Filter` modules.
-
-The sample at the end of this section shows both panels with the options described below.
+To use them, add `Columns` and `Filters` to `toolPanels`.
 
 ### Reorder columns
 
-Set `allowReordering` to `true` on the Grid and in `columnChooserSettings`, and inject the `Reorder` module. A drag handle appears beside each column in the panel; drag a column up or down to change its position in the Grid.
+Column reordering places the most important columns first. Open the Columns panel and drag a column to a new position in the list. The Data Grid updates to match.
 
 ### Group and aggregate by drag and drop
 
-When the `Group` and `Aggregate` modules are injected and `allowGrouping` is `true`, the Columns panel also shows two drop areas below the column list:
+Grouping and aggregates summarize records without writing queries. The Columns panel provides two drop areas:
 
-* **Row Groups** - drag a column here to group the Grid by that column. Remove the column from the area to ungroup it.
-* **Values** - drag a column here to add an aggregate for it, and choose the aggregate type (for example Sum or Average) from the menu on the item.
+* **Row Groups** - drop a column here to group the Data Grid by that column. Remove the column to ungroup.
+* **Values** - drop a column here to show a summary such as Sum or Average for it.
 
-The sample below shows both panels with reordering, row grouping and aggregates enabled.
+The sample below shows the Columns and Filters panels together.
 
 {% tabs %}
 {% highlight html tabtitle="Composition API (~/src/App.vue)" %}
@@ -73,7 +79,7 @@ The sample below shows both panels with reordering, row grouping and aggregates 
 
 ## Edit panel
 
-The Edit panel updates the selected records. Select one or more rows, change a value in the panel and it is applied to all selected rows. To use it, set `editSettings.allowEditing` to `true`, set `isPrimaryKey` on a column, set `selectionSettings.type` to `Multiple`, add `Edit` to `toolPanels` and inject the `Edit` and `Selection` modules.
+The **Edit** panel changes records from the side bar. Select one or more rows in the Grid, change a value in the panel and the new value is applied to all selected rows. This is useful for updating many records at once.
 
 {% tabs %}
 {% highlight html tabtitle="Composition API (~/src/App.vue)" %}
@@ -91,7 +97,7 @@ The Edit panel updates the selected records. Select one or more rows, change a v
 
 ## Custom panel
 
-Add an object with `type` set to `Custom` and provide the content in the `template` property. The `id` and `headerText` properties are optional.
+The **Custom** panel shows content defined by the application, such as a summary, notes or links. Add an object with `type` set to `Custom` and define the content in the `template` property. The `id` and `headerText` properties are optional.
 
 {% tabs %}
 {% highlight html tabtitle="Composition API (~/src/App.vue)" %}
@@ -107,6 +113,3 @@ Add an object with `type` set to `Custom` and provide the content in the `templa
 
 {% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/vue/grid/tool-panel-cs3" %}
 
-## Related API
-
-For the complete list of members, see the [Grid API reference](https://ej2.syncfusion.com/vue/documentation/api/grid).

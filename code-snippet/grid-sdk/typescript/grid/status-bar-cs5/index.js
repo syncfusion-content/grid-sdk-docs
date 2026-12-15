@@ -1,0 +1,29 @@
+ej.grids.Grid.Inject(ej.grids.Filter, ej.grids.Selection, ej.grids.Sort, ej.grids.StatusBar);
+var grid = new ej.grids.Grid({
+  dataSource: bookingRecords,
+  height: 320,
+  allowFiltering: true,
+  filterSettings: { type: 'Excel' },
+  allowSorting: true,
+  allowSelection: true,
+  selectionSettings: { mode: 'Row', type: 'Multiple' },
+  enableStatusBar: true,
+  statusBarSettings: {
+    items: [
+      { key: 'totalRows', type: 'TotalRowCount', position: 'Left' },
+      { key: 'filteredRows', type: 'FilteredRowCount', position: 'Center' },
+      { key: 'selectedCount', type: 'SelectedRowCount', position: 'Right' }
+    ]
+  },
+  columns: [
+    { type: 'checkbox', width: 50 },
+    { field: 'BookingID', headerText: 'Booking ID', width: 120, textAlign: 'Left', isPrimaryKey: true },
+    { field: 'GuestName', headerText: 'Name', width: 155 },
+    { field: 'CheckInDate', headerText: 'Check In', width: 180, format: 'yMd', type: 'date', textAlign: 'Right' },
+    { field: 'CheckOutDate', headerText: 'Check Out', width: 180, format: 'yMd', type: 'date', textAlign: 'Right' },
+    { field: 'RoomType', headerText: 'Room Type', width: 140 },
+    { field: 'PaymentStatus', headerText: 'Payment Status', width: 140 }
+  ]
+});
+
+grid.appendTo('#Grid');

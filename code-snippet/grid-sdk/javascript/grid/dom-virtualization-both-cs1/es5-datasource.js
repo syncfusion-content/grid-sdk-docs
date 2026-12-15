@@ -1,0 +1,119 @@
+// Deterministic employee data generator. Every value is derived from the lookup arrays below.
+var firstNames = ['Alex', 'Priya', 'Chen', 'Sofia', 'Liam', 'Aisha', 'Noah', 'Mia', 'Carlos', 'Elena', 'Omar', 'Hannah'];
+var lastNames = ['Morgan', 'Nair', 'Wei', 'Rossi', 'Walker', 'Khan', 'Fischer', 'Torres', 'Silva', 'Ivanova', 'Haddad', 'Larsen', 'Patel'];
+var departments = ['Sales', 'Finance', 'Support', 'Logistics', 'Marketing', 'Engineering', 'Legal', 'Operations'];
+var jobTitles = ['Account Executive', 'Financial Analyst', 'Support Specialist', 'Logistics Coordinator', 'Marketing Manager', 'Software Engineer', 'Legal Counsel', 'Operations Lead'];
+var teams = ['Alpha', 'Bravo', 'Delta', 'Orion', 'Phoenix', 'Vertex'];
+var locations = [
+    { city: 'New York', country: 'United States', timeZone: 'UTC-05:00' },
+    { city: 'London', country: 'United Kingdom', timeZone: 'UTC+00:00' },
+    { city: 'Berlin', country: 'Germany', timeZone: 'UTC+01:00' },
+    { city: 'Mumbai', country: 'India', timeZone: 'UTC+05:30' },
+    { city: 'Singapore', country: 'Singapore', timeZone: 'UTC+08:00' },
+    { city: 'Sydney', country: 'Australia', timeZone: 'UTC+10:00' }
+];
+var genders = ['Female', 'Male', 'Non-binary'];
+var maritalStatuses = ['Single', 'Married', 'Divorced'];
+var employmentTypes = ['Full-time', 'Part-time', 'Contract'];
+var statuses = ['Active', 'On Leave', 'Probation'];
+var payGrades = ['L1', 'L2', 'L3', 'L4', 'L5'];
+var shiftTypes = ['Day', 'Evening', 'Night', 'Rotational'];
+var workModes = ['On-site', 'Hybrid', 'Remote'];
+var educations = ['High School', 'Bachelor', 'Master', 'Doctorate'];
+var skills = ['JavaScript', 'Negotiation', 'Data Analysis', 'Project Planning', 'Customer Care', 'Contract Law', 'SEO', 'Forecasting'];
+var languages = ['English', 'German', 'Hindi', 'Spanish', 'French', 'Mandarin'];
+
+function pick(list, index) {
+    return list[index % list.length];
+}
+
+function generateEmployees(rowCount) {
+    var data = [];
+    for (var i = 1; i <= rowCount; i++) {
+        var first = pick(firstNames, i * 5);
+        var last = pick(lastNames, i * 3 + 1);
+        var location = pick(locations, i * 7);
+        var birthYear = 1960 + (i * 7) % 44;
+        var hireYear = Math.max(2005, birthYear + 22);
+        hireYear += (i * 5) % (2026 - hireYear);
+        var manager = pick(firstNames, i + 4) + ' ' + pick(lastNames, i * 2);
+        var emergency = pick(firstNames, i * 11 + 2) + ' ' + last;
+        data.push({
+            EmployeeID: 1000 + i,
+            FirstName: first,
+            LastName: last,
+            Email: first.toLowerCase() + '.' + last.toLowerCase() + (1000 + i) + '@example.com',
+            Phone: '+1-555-' + (100 + (i * 37) % 900) + '-' + (1000 + (i * 91) % 9000),
+            Department: pick(departments, i),
+            JobTitle: pick(jobTitles, i),
+            Team: pick(teams, i * 5),
+            Manager: manager,
+            Location: location.city,
+            Country: location.country,
+            TimeZone: location.timeZone,
+            HireDate: new Date(hireYear, (i * 5) % 12, 1 + (i * 3) % 28),
+            BirthDate: new Date(birthYear, (i * 7) % 12, 1 + (i * 11) % 28),
+            Gender: pick(genders, i * 2),
+            MaritalStatus: pick(maritalStatuses, i * 3),
+            EmploymentType: pick(employmentTypes, i * 7),
+            Status: pick(statuses, i * 5),
+            Salary: 40000 + (i % 5) * 12000 + (i * 137) % 9000,
+            Bonus: 1000 + (i % 8) * 750 + (i * 53) % 500,
+            PayGrade: pick(payGrades, i),
+            PerformanceRating: 1 + (i * 3) % 5,
+            LastReviewDate: new Date(2025, i % 12, 1 + (i * 3) % 28),
+            NextReviewDate: new Date(2026, (i * 5) % 12, 1 + (i * 7) % 28),
+            VacationDays: 10 + (i * 3) % 16,
+            SickDays: i % 9,
+            TrainingHours: 8 + (i * 7) % 60,
+            ProjectsAssigned: 1 + (i * 5) % 8,
+            CertificationCount: i % 6,
+            OvertimeHours: (i * 13) % 40,
+            TeamSize: 3 + (i * 7) % 18,
+            ShiftType: pick(shiftTypes, i * 3),
+            WorkMode: pick(workModes, i * 2),
+            OfficeFloor: 1 + (i * 3) % 12,
+            DeskNumber: 'D-' + (100 + (i * 17) % 400),
+            CostCenter: 'CC-' + (1000 + (i % 8) * 10 + (i % 3)),
+            EmergencyContact: emergency,
+            Education: pick(educations, i * 5),
+            YearsOfExperience: 2026 - hireYear + (i % 4),
+            PrimarySkill: pick(skills, i * 3),
+            Language: pick(languages, i * 7),
+            NoticePeriodDays: [15, 30, 60, 90][i % 4]
+        });
+    }
+    return data;
+}
+
+// 42 unique columns. Each entry is [field, headerText, width, format, textAlign].
+var columnDefinitions = [
+    ['EmployeeID', 'Employee ID', 120, null, 'Right'],
+    ['FirstName', 'First Name', 130], ['LastName', 'Last Name', 130], ['Email', 'Email', 280], ['Phone', 'Phone', 150],
+    ['Department', 'Department', 130], ['JobTitle', 'Job Title', 190], ['Team', 'Team', 100], ['Manager', 'Manager', 160],
+    ['Location', 'Location', 120], ['Country', 'Country', 140], ['TimeZone', 'Time Zone', 120],
+    ['HireDate', 'Hire Date', 120, 'yMd', 'Right'], ['BirthDate', 'Birth Date', 120, 'yMd', 'Right'],
+    ['Gender', 'Gender', 110], ['MaritalStatus', 'Marital Status', 130], ['EmploymentType', 'Employment Type', 150],
+    ['Status', 'Status', 110], ['Salary', 'Salary', 110, 'C0', 'Right'], ['Bonus', 'Bonus', 100, 'C0', 'Right'],
+    ['PayGrade', 'Pay Grade', 100], ['PerformanceRating', 'Performance Rating', 160, null, 'Right'],
+    ['LastReviewDate', 'Last Review Date', 150, 'yMd', 'Right'], ['NextReviewDate', 'Next Review Date', 150, 'yMd', 'Right'],
+    ['VacationDays', 'Vacation Days', 130, null, 'Right'], ['SickDays', 'Sick Days', 110, null, 'Right'],
+    ['TrainingHours', 'Training Hours', 130, null, 'Right'], ['ProjectsAssigned', 'Projects Assigned', 150, null, 'Right'],
+    ['CertificationCount', 'Certifications', 130, null, 'Right'], ['OvertimeHours', 'Overtime Hours', 140, null, 'Right'],
+    ['TeamSize', 'Team Size', 110, null, 'Right'], ['ShiftType', 'Shift Type', 110], ['WorkMode', 'Work Mode', 110],
+    ['OfficeFloor', 'Office Floor', 120, null, 'Right'], ['DeskNumber', 'Desk Number', 120], ['CostCenter', 'Cost Center', 120],
+    ['EmergencyContact', 'Emergency Contact', 170], ['Education', 'Education', 120],
+    ['YearsOfExperience', 'Years of Experience', 170, null, 'Right'], ['PrimarySkill', 'Primary Skill', 150],
+    ['Language', 'Language', 110], ['NoticePeriodDays', 'Notice Period (Days)', 170, null, 'Right']
+];
+
+function generateColumns() {
+    return columnDefinitions.map(function (definition) {
+        var column = { field: definition[0], headerText: definition[1], width: definition[2] };
+        if (definition[3]) { column.format = definition[3]; }
+        if (/Date$/.test(definition[0])) { column.type = 'date'; }
+        if (definition[4]) { column.textAlign = definition[4]; }
+        if (definition[0] === 'EmployeeID') { column.isPrimaryKey = true; }
+        return column;
+    });
+}

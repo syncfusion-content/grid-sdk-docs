@@ -1,0 +1,12 @@
+<ejs-grid id="grid" dataSource="@ViewBag.dataSource" height="350" allowFiltering="true" allowAdvancedFiltering="true" allowQueryFilter="true" toolbar="@(new List<string>() { "AdvancedFilter" })">
+    <e-grid-filterSettings type="Excel"></e-grid-filterSettings>
+    <e-grid-columns>
+        <e-grid-column field="TicketID" headerText="Ticket ID" textAlign="Right" width="120" isPrimaryKey="true"></e-grid-column>
+        <e-grid-column field="Title" headerText="Title" width="260"></e-grid-column>
+        <e-grid-column field="Assignee" headerText="Assignee" width="150"></e-grid-column>
+        <e-grid-column field="Priority" headerText="Priority" width="130"></e-grid-column>
+        <e-grid-column field="Status" headerText="Status" width="130"></e-grid-column>
+        <e-grid-column field="EstimatedHours" headerText="Estimated Hours" textAlign="Right" width="150"></e-grid-column>
+        <e-grid-column field="DueDate" headerText="Due Date" format="yMd" textAlign="Right" width="140"></e-grid-column>
+    </e-grid-columns>
+</ejs-grid>

@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
-import { FilterService, StatusBarService, FilterSettingsModel, GridModule, SelectionService, SortService } from '@syncfusion/ej2-angular-grids';
-import { groceryProducts } from './datasource';
+import { Component, ViewChild } from '@angular/core';
+import { FilterService, StatusBarService, FilterSettingsModel, GridComponent, GridModule, SelectionService, SortService } from '@syncfusion/ej2-angular-grids';
+import { bookingData } from './datasource';
 
 @Component({
   imports: [GridModule],
@@ -8,35 +8,53 @@ import { groceryProducts } from './datasource';
   standalone: true,
   selector: 'app-root',
   template: `
-    <ejs-grid [dataSource]='data' [enableStatusBar]='true' [statusBarSettings]='statusBarSettings'
+    <ejs-grid #grid [dataSource]='data' [enableStatusBar]='true' [statusBarSettings]='statusBarSettings'
       [allowFiltering]='true' [filterSettings]='filterSettings' [allowSorting]='true'
-      [allowSelection]='true' [selectionSettings]='selectionSettings' height='320px'>
+      [clipMode]='"EllipsisWithTooltip"' [allowSelection]='true' [selectionSettings]='selectionSettings'
+      (dataBound)="onDataBound()" height='320px'>
       <e-columns>
-        <e-column field='ProductID' headerText='Product ID' width='120' textAlign='Right' isPrimaryKey='true'></e-column>
-        <e-column field='ProductName' headerText='Product Name' width='160'></e-column>
-        <e-column field='Category' headerText='Category' width='140'></e-column>
-        <e-column field='PurchasePrice' headerText='Purchase Price' width='140' format='C2' textAlign='Right'></e-column>
-        <e-column field='SellingPrice' headerText='Selling Price' width='140' format='C2' textAlign='Right'></e-column>
-        <e-column field='AvailableStock' headerText='Available Stock' width='150' textAlign='Right'></e-column>
+        <e-column type='checkbox' width='50'></e-column>
+        <e-column field='BookingID' headerText='Booking ID' width='120' textAlign='Left' isPrimaryKey='true'></e-column>
+        <e-column field='CustomerName' headerText='Customer Name' width='160'></e-column>
+        <e-column field='PropertyArea' headerText='Property Area' width='140' clipMode='EllipsisWithTooltip'></e-column>
+        <e-column field='BookingDate' headerText='Booking Date' width='140' format='yMd' textAlign='Right'></e-column>
+        <e-column field='Location' headerText='Location' width='110'></e-column>
+        <e-column field='PaymentAmount' headerText='Payment Amount' width='140' format='C2' textAlign='Right'></e-column>
+        <e-column field='PaymentStatus' headerText='Payment Status' width='140'></e-column>
       </e-columns>
     </ejs-grid>
   `
 })
 export class AppComponent {
-  public data = groceryProducts;
+  @ViewChild('grid') public grid!: GridComponent;
+  public isInitial: boolean = true;
+  public data = bookingData;
   public filterSettings: FilterSettingsModel = { type: 'Excel' };
   public selectionSettings = { mode: 'Row', type: 'Multiple' };
   public statusBarValueFormatter = (params: { value: number }): string =>
-    params.value.toLocaleString();
+    params.value.toLocaleString() + ' K';
+  public selectionValueFormatter = (params: { value: number }): string =>
+    `{${params.value.toLocaleString()}}`;
   public statusBarSettings = {
     items: [
       {
         key: 'totalRows',
         type: 'TotalRowCount',
-        position: 'Left',
+        position: 'Right',
         statusPanelParams: { valueFormatter: this.statusBarValueFormatter }
       },
-      { key: 'selectedCount', type: 'SelectedRowCount', position: 'Center' }
+      {
+        key: 'selectedCount',
+        type: 'SelectedRowCount',
+        position: 'Center',
+        statusPanelParams: { valueFormatter: this.selectionValueFormatter }
+      }
     ]
+  };
+  public onDataBound = (): void => {
+    if (this.isInitial) {
+      this.grid.selectRows([0, 2, 5]);
+      this.isInitial = false;
+    }
   };
 }

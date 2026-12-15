@@ -1,0 +1,41 @@
+@Html.EJS().Grid("Grid").DataSource((IEnumerable<object>)ViewBag.datasource).Height("320px").Columns(col =>
+{
+    col.Type("checkbox").Width("50").Add();
+    col.Field("BookingID").HeaderText("Booking ID").Width("120").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Left).IsPrimaryKey(true).Add();
+    col.Field("GuestName").HeaderText("Name").Width("130").Add();
+    col.Field("CheckInDate").HeaderText("Check In").Width("130").Format("yMd").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add();
+    col.Field("CheckOutDate").HeaderText("Check Out").Width("140").Format("yMd").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add();
+    col.Field("RoomType").HeaderText("Room Type").Width("130").Add();
+    col.Field("PaymentStatus").HeaderText("Payment Status").Width("140").Add();
+}).AllowFiltering().FilterSettings(filter => filter.Type(Syncfusion.EJ2.Grids.FilterType.Excel)).AllowSorting().AllowSelection(true).SelectionSettings(select => select.Mode(Syncfusion.EJ2.Grids.SelectionMode.Row).Type(Syncfusion.EJ2.Grids.SelectionType.Multiple)).Created("created").DataBound("dataBound").Render()
+
+<script>
+    let initialGridLoad = true;
+    let isInitial = true;
+    function created() {
+        if (initialGridLoad) {
+            initialGridLoad = false;
+            var grid = document.getElementById("Grid").ej2_instances[0];
+            grid.enableStatusBar = true;
+            grid.statusBarSettings = {
+                items: [
+                    { key: "totalRows", type: "TotalRowCount", position: "Left" },
+                    { key: "filteredRows", type: "FilteredRowCount", position: "Center" },
+                    { key: "selectedCount", type: "SelectedRowCount", position: "Right" }
+                ]
+            };
+            grid.filterSettings = {
+                type: "Excel",
+                columns: [{ field: "RoomType", operator: "equal", value: "Suite" }]
+            };
+            grid.dataBind();
+        }
+    }
+    function dataBound() {
+            if (isInitial) {
+                var grid = document.getElementById("Grid").ej2_instances[0];
+                grid.selectRows([0, 2, 5]);
+                isInitial = false;
+            }
+    }
+</script>

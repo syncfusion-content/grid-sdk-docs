@@ -50,9 +50,6 @@ To drag and drop rows between multiple TreeGrids, enable the [`allowRowDragAndDr
 {% highlight razor tabtitle="CSHTML" %}
 {% include code-snippet/grid-sdk/asp-net-mvc/tree-grid/row/row-drag-multiple/razor %}
 {% endhighlight %}
-{% highlight taghelper tabtitle="CSHTML" %}
-{% include code-snippet/grid-sdk/asp-net-mvc/tree-grid/row/row-drag-multiple/tagHelper %}
-{% endhighlight %}
 {% highlight c# tabtitle="Dragdrop.cs" %}
 {% include code-snippet/grid-sdk/asp-net-mvc/tree-grid/row/row-drag-multiple/dragdrop.cs %}
 {% endhighlight %}

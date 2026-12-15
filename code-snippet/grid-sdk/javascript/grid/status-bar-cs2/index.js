@@ -1,21 +1,24 @@
-ej.grids.Grid.Inject(ej.grids.Filter, ej.grids.Selection, ej.grids.Sort, ej.grids.StatusBar);
+ej.grids.Grid.Inject(ej.grids.Filter, ej.grids.Selection, ej.grids.Sort, ej.grids.Page, ej.grids.StatusBar);
 
 var grid = new ej.grids.Grid({
   dataSource: data,
+  height: 320,
   allowFiltering: true,
   filterSettings: { type: 'Excel' },
   allowSorting: true,
+  allowPaging: true,
   allowSelection: true,
-  selectionSettings: { mode: 'Cell', type: 'Multiple' },
+  selectionSettings: { mode: 'Cell', type: 'Multiple', cellSelectionMode: 'Box' },
   enableStatusBar: true,
   statusBarSettings: {
     items: [
       {
         key: 'selectedAgg',
         type: 'SelectedCellAggregates',
-        position: 'Right',
-        statusPanelParams: { aggregateFunctions: ['Avg', 'Sum', 'Max'] }
-      }
+        position: 'Center',
+        statusPanelParams: { aggregateFunctions: ['Avg', 'Max', 'Max'] }
+      },
+      { key: 'totalRows', type: 'TotalRowCount', position: 'Right' }
     ]
   },
   columns: [

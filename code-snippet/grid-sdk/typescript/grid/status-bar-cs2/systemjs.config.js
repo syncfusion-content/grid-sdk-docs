@@ -1,4 +1,4 @@
-System.config({
+﻿System.config({
     transpiler: "typescript",
     typescriptOptions: {
         compilerOptions: {
@@ -10,7 +10,7 @@ System.config({
         }
     },
     paths: {
-        "syncfusion:": "https://cdn.syncfusion.com/ej2/35.1.37/"
+        "syncfusion:": "https://cdn.syncfusion.com/ej2/35.2.17/"
     },
     map: {
         main: "index.ts",

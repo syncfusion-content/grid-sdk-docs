@@ -249,7 +249,6 @@ The following tables list the actions in each category and the default shortcuts
 | SelectAll | <kbd>Ctrl</kbd> + <kbd>A</kbd> | <kbd>⌘</kbd> + <kbd>A</kbd> | Select all rows. |
 | PageUp | <kbd>PageUp</kbd> | <kbd>PageUp</kbd> | Move to the previous page. |
 | PageDown | <kbd>PageDown</kbd> | <kbd>PageDown</kbd> | Move to the next page. |
-| SelectToggle | <kbd>Space</kbd> | <kbd>Space</kbd> | Select or clear the focused checkbox row. |
 | Undo | <kbd>Ctrl</kbd> + <kbd>Z</kbd> | <kbd>⌘</kbd> + <kbd>Z</kbd> | Undo the last edit operation. |
 | Redo | <kbd>Ctrl</kbd> + <kbd>Y</kbd> | <kbd>⌘</kbd> + <kbd>⇧</kbd> + <kbd>Z</kbd> | Redo the last undone operation. |
 
