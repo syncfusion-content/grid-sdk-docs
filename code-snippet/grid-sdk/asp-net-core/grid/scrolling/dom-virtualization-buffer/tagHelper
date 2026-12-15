@@ -1,0 +1,47 @@
+<ejs-grid id="bufferDomGrid" dataSource="@ViewBag.dataSource" enableDomVirtualization="true" height="500">
+    <e-grid-domVirtualizationSettings virtualDomType="Both" rowBuffer="10" columnBuffer="8"></e-grid-domVirtualizationSettings>
+    <e-grid-columns>
+        <e-grid-column field="EmployeeID" headerText="Employee ID" width="110" isPrimaryKey="true"></e-grid-column>
+        <e-grid-column field="FirstName" headerText="First Name" width="120"></e-grid-column>
+        <e-grid-column field="LastName" headerText="Last Name" width="120"></e-grid-column>
+        <e-grid-column field="Email" headerText="Email" width="230"></e-grid-column>
+        <e-grid-column field="Phone" headerText="Phone" width="150"></e-grid-column>
+        <e-grid-column field="Department" headerText="Department" width="150"></e-grid-column>
+        <e-grid-column field="JobTitle" headerText="Job Title" width="180"></e-grid-column>
+        <e-grid-column field="Manager" headerText="Manager" width="150"></e-grid-column>
+        <e-grid-column field="Location" headerText="Location" width="130"></e-grid-column>
+        <e-grid-column field="Country" headerText="Country" width="130"></e-grid-column>
+        <e-grid-column field="HireDate" headerText="Hire Date" width="120" format="yMd"></e-grid-column>
+        <e-grid-column field="BirthDate" headerText="Birth Date" width="120" format="yMd"></e-grid-column>
+        <e-grid-column field="Gender" headerText="Gender" width="100"></e-grid-column>
+        <e-grid-column field="MaritalStatus" headerText="Marital Status" width="130"></e-grid-column>
+        <e-grid-column field="EmploymentType" headerText="Employment Type" width="150"></e-grid-column>
+        <e-grid-column field="Status" headerText="Status" width="110"></e-grid-column>
+        <e-grid-column field="Salary" headerText="Salary" width="120" format="C0"></e-grid-column>
+        <e-grid-column field="Bonus" headerText="Bonus" width="110" format="C0"></e-grid-column>
+        <e-grid-column field="PayGrade" headerText="Pay Grade" width="100"></e-grid-column>
+        <e-grid-column field="PerformanceRating" headerText="Performance Rating" width="160"></e-grid-column>
+        <e-grid-column field="LastReviewDate" headerText="Last Review Date" width="150" format="yMd"></e-grid-column>
+        <e-grid-column field="NextReviewDate" headerText="Next Review Date" width="150" format="yMd"></e-grid-column>
+        <e-grid-column field="VacationDays" headerText="Vacation Days" width="130"></e-grid-column>
+        <e-grid-column field="SickDays" headerText="Sick Days" width="110"></e-grid-column>
+        <e-grid-column field="TrainingHours" headerText="Training Hours" width="130"></e-grid-column>
+        <e-grid-column field="ProjectsAssigned" headerText="Projects Assigned" width="150"></e-grid-column>
+        <e-grid-column field="CertificationCount" headerText="Certifications" width="130"></e-grid-column>
+        <e-grid-column field="OvertimeHours" headerText="Overtime Hours" width="140"></e-grid-column>
+        <e-grid-column field="TeamSize" headerText="Team Size" width="100"></e-grid-column>
+        <e-grid-column field="Team" headerText="Team" width="130"></e-grid-column>
+        <e-grid-column field="ShiftType" headerText="Shift Type" width="120"></e-grid-column>
+        <e-grid-column field="WorkMode" headerText="Work Mode" width="120"></e-grid-column>
+        <e-grid-column field="OfficeFloor" headerText="Office Floor" width="120"></e-grid-column>
+        <e-grid-column field="DeskNumber" headerText="Desk Number" width="120"></e-grid-column>
+        <e-grid-column field="CostCenter" headerText="Cost Center" width="120"></e-grid-column>
+        <e-grid-column field="EmergencyContact" headerText="Emergency Contact" width="170"></e-grid-column>
+        <e-grid-column field="Education" headerText="Education" width="140"></e-grid-column>
+        <e-grid-column field="YearsOfExperience" headerText="Years of Experience" width="160"></e-grid-column>
+        <e-grid-column field="PrimarySkill" headerText="Primary Skill" width="150"></e-grid-column>
+        <e-grid-column field="Language" headerText="Language" width="120"></e-grid-column>
+        <e-grid-column field="NoticePeriodDays" headerText="Notice Period (Days)" width="170"></e-grid-column>
+        <e-grid-column field="TimeZone" headerText="Time Zone" width="150"></e-grid-column>
+    </e-grid-columns>
+</ejs-grid>
