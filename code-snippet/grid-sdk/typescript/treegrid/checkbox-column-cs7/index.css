@@ -1,0 +1,8 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.bgcolor td {
+    background-color: rgb(207, 183, 183) !important;
+    color: white !important;
+}

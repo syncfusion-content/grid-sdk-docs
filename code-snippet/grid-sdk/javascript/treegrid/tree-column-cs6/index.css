@@ -1,0 +1,8 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+}
+
+#message {
+    color: red;
+    margin-left: 180px;
+}

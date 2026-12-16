@@ -1,0 +1,50 @@
+<div class="checkboxprop">
+    <div class="checkboxmode">
+        <span>Hierarchy Checkbox Mode</span>
+        <div class="checkboxmode">
+            <ejs-dropdownlist id="hierarchyModes" dataSource="@ViewBag.dropdata" index="0" width="180" change="onModeChange">
+                <e-dropdownlist-fields text="text" value="value"></e-dropdownlist-fields>
+            </ejs-dropdownlist>
+        </div>
+    </div>
+</div>
+
+<ejs-treegrid id="TreeGrid" dataSource="ViewBag.datasource" height="380" treeColumnIndex="1" childMapping="Children" hierarchyCheckboxMode="Self" allowFiltering="true" toolbar="@(new List<string>() { "Search", "Delete" })">
+    <e-treegrid-editsettings allowDeleting="true"></e-treegrid-editsettings>
+    <e-treegrid-columns>
+        <e-treegrid-column field="TaskId" visible="false" isPrimaryKey="true"></e-treegrid-column>
+        <e-treegrid-column field="TaskName" headerText="Task Name" width="270" showCheckbox="true"></e-treegrid-column>
+        <e-treegrid-column field="StartDate" headerText="Start Date" textAlign="Right" format="yMd" type="date" width="120"></e-treegrid-column>
+        <e-treegrid-column field="Duration" headerText="Duration" textAlign="Right" width="110"></e-treegrid-column>
+        <e-treegrid-column field="Progress" headerText="Progress" textAlign="Right" width="120"></e-treegrid-column>
+    </e-treegrid-columns>
+</ejs-treegrid>
+
+<script>
+    function onModeChange(args) {
+        var treegrid = document.getElementById('TreeGrid').ej2_instances[0];
+        treegrid.hierarchyCheckboxMode = args.value;
+        treegrid.dataBind();
+    }
+</script>
+
+<style>
+    .checkboxprop {
+        padding-bottom: 5px;
+    }
+    .checkboxmode {
+        display: inline-block;
+    }
+    .checkboxprop > .checkboxmode {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .checkboxprop > .checkboxmode > span {
+        white-space: nowrap;
+    }
+    .checkboxprop > .checkboxmode > .checkboxmode {
+        flex: 0 0 180px;
+        width: 180px;
+    }
+</style>

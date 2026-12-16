@@ -1,0 +1,33 @@
+<div>
+    <label style="padding: 30px 17px 0 0;">Get the checked record details :</label>
+    <button class="e-btn e-info" onclick="getCheckedRecords()">Checked Records</button>
+    <button class="e-btn e-info" onclick="getCheckedRowIndexes()">Checked Index</button>
+</div>
+<p id="message" style="color: red; margin-left: 180px; white-space: pre-line;"></p>
+
+<ejs-treegrid id="TreeGrid" dataSource="ViewBag.datasource" height="250" treeColumnIndex="1" childMapping="Children" hierarchyCheckboxMode="hierarchy">
+    <e-treegrid-columns>
+        <e-treegrid-column field="TaskId" headerText="Task ID" textAlign="Right" width="90"></e-treegrid-column>
+        <e-treegrid-column field="TaskName" headerText="Task Name" textAlign="Left" width="180" showCheckbox="true"></e-treegrid-column>
+        <e-treegrid-column field="StartDate" headerText="Start Date" textAlign="Right" format="yMd" type="date" width="90"></e-treegrid-column>
+        <e-treegrid-column field="Duration" headerText="Duration" textAlign="Right" width="80"></e-treegrid-column>
+    </e-treegrid-columns>
+</ejs-treegrid>
+
+<script>
+    function getCheckedRecords() {
+        var treegrid = document.getElementById('TreeGrid').ej2_instances[0];
+        var checkedRecords = treegrid.getCheckedRecords();
+        var content = checkedRecords.map(function (record) {
+            return 'TaskID: ' + record.TaskId + ', Task Name: ' + record.TaskName + ', Date: ' +
+                new Date(record.StartDate).toLocaleDateString() + ', Duration: ' + record.Duration;
+        });
+        document.getElementById('message').innerText = content.join('\n');
+    }
+
+    function getCheckedRowIndexes() {
+        var treegrid = document.getElementById('TreeGrid').ej2_instances[0];
+        var checkedIndexes = treegrid.getCheckedRowIndexes();
+        document.getElementById('message').innerText = 'Checked records Index: ' + checkedIndexes;
+    }
+</script>

@@ -1,0 +1,73 @@
+<style>
+    .checkboxprop {
+        padding-bottom: 5px;
+    }
+    .checkboxprop > span {
+        display: inline-block;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+    .status-badge {
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-block;
+    }
+    .completed {
+        background: #dcfce7;
+        color: #15803d;
+    }
+    .in-progress {
+        background: #dbeafe;
+        color: #1d4ed8;
+    }
+    .not-started {
+        background: #f3f4f6;
+        color: #4b5563;
+    }
+    .under-review {
+        background: #fef3c7;
+        color: #b45309;
+    }
+    .blocked {
+        background: #fee2e2;
+        color: #dc2626;
+    }
+</style>
+
+<div class="checkboxprop">
+    <span>Hierarchy Checkbox Mode</span>
+    <ejs-dropdownlist id="hierarchyModes" width="180px" dataSource="ViewBag.modes" value="self" change="onModeChange">
+        <e-dropdownlist-fields text="text" value="value"></e-dropdownlist-fields>
+    </ejs-dropdownlist>
+</div>
+
+<ejs-treegrid id="TreeGrid" dataSource="ViewBag.datasource" height="380" treeColumnIndex="1" childMapping="Children" hierarchyCheckboxMode="self" allowFiltering="true" toolbar="@(new List<string>() { "Search", "Delete" })">
+    <e-treegrid-editsettings allowDeleting="true"></e-treegrid-editsettings>
+    <e-treegrid-columns>
+        <e-treegrid-column field="TaskId" visible="false" isPrimaryKey="true"></e-treegrid-column>
+        <e-treegrid-column field="TaskName" headerText="Task Name" width="270" showCheckbox="true"></e-treegrid-column>
+        <e-treegrid-column field="Assignee" headerText="Employee" width="180"></e-treegrid-column>
+        <e-treegrid-column field="Designation" headerText="Designation" width="220"></e-treegrid-column>
+        <e-treegrid-column field="Priority" headerText="Priority" width="140"></e-treegrid-column>
+        <e-treegrid-column field="Status" headerText="Status" width="120" template="#statusTemplate"></e-treegrid-column>
+        <e-treegrid-column field="Progress" headerText="Progress" width="120" textAlign="Right"></e-treegrid-column>
+    </e-treegrid-columns>
+</ejs-treegrid>
+
+<script type="text/x-template" id="statusTemplate">
+    <span class="status-badge ${getStatusClass(Status)}">${Status}</span>
+</script>
+
+<script>
+    function getStatusClass(status) {
+        return (status || '').toLowerCase().replace(/\s+/g, '-');
+    }
+
+    function onModeChange(args) {
+        var treegrid = document.getElementById('TreeGrid').ej2_instances[0];
+        treegrid.hierarchyCheckboxMode = args.value;
+        treegrid.dataBind();
+    }
+</script>

@@ -1,0 +1,41 @@
+<ejs-treegrid id="TreeGrid" dataSource="ViewBag.datasource" height="250" treeColumnIndex="1" childMapping="Children" hierarchyCheckboxMode="Hierarchy" checkboxChange="checkboxChange">
+    <e-treegrid-columns>
+        <e-treegrid-column field="TaskId" headerText="Task ID" textAlign="Right" width="90"></e-treegrid-column>
+        <e-treegrid-column field="TaskName" headerText="Task Name" textAlign="Left" width="180" showCheckbox="true"></e-treegrid-column>
+        <e-treegrid-column field="StartDate" headerText="Start Date" textAlign="Right" format="yMd" type="date" width="90"></e-treegrid-column>
+        <e-treegrid-column field="Duration" headerText="Duration" textAlign="Right" width="80"></e-treegrid-column>
+    </e-treegrid-columns>
+</ejs-treegrid>
+
+<script>
+    function checkboxChange(args) {
+        var treegrid = document.getElementById('TreeGrid').ej2_instances[0];
+        if (args.checked) {
+            setTimeout(function () {
+                var checkedCells = treegrid.element.querySelectorAll('.e-check');
+                checkedCells.forEach(function (cell) {
+                    var row = cell.closest('tr');
+                    if (row) {
+                        row.classList.add('bgcolor');
+                    }
+                });
+            }, 0);
+        } else {
+            setTimeout(function () {
+                var coloredRows = treegrid.element.querySelectorAll('.bgcolor');
+                coloredRows.forEach(function (row) {
+                    if (row.querySelector('.e-uncheck') || row.querySelector('.e-stop')) {
+                        row.classList.remove('bgcolor');
+                    }
+                });
+            }, 0);
+        }
+    }
+</script>
+
+<style>
+    .bgcolor td {
+        background-color: rgb(207 183 183) !important;
+        color: white !important;
+    }
+</style>
