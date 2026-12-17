@@ -22,13 +22,14 @@ Add a foreign key column with the `TreeGridForeignColumn` component. It supports
 
 ## Binding local data
 
-The following example binds a hierarchical task list and shows the department name for each `DepartmentId`.
+The following example binds 120 hierarchical task records (20 parent tasks with 5 child tasks each) and shows the department name for each `DepartmentId`. Paging is enabled with `PageSizeMode` set to `Root` and `PageSize` set to 2, so each page shows 2 parent tasks with their child tasks.
 
 {% tabs %}
 {% highlight razor tabtitle="Index.razor" %}
 @using Syncfusion.Blazor.TreeGrid
 
-<SfTreeGrid DataSource="@Tasks" IdMapping="TaskId" ParentIdMapping="ParentId" TreeColumnIndex="1" Height="350">
+<SfTreeGrid DataSource="@Tasks" IdMapping="TaskId" ParentIdMapping="ParentId" TreeColumnIndex="1" AllowPaging="true" Height="350">
+    <TreeGridPageSettings PageSize="2" PageSizeMode="PageSizeMode.Root"></TreeGridPageSettings>
     <TreeGridColumns>
         <TreeGridColumn Field="TaskId" HeaderText="Task ID" IsPrimaryKey="true" Width="100"></TreeGridColumn>
         <TreeGridColumn Field="TaskName" HeaderText="Task Name" Width="200"></TreeGridColumn>
@@ -54,13 +55,17 @@ The following example binds a hierarchical task list and shows the department na
             new DepartmentInfo { Id = 2, DepartmentName = "Design" },
             new DepartmentInfo { Id = 3, DepartmentName = "Marketing" }
         };
-        Tasks = new List<TaskData>
+        Tasks = new List<TaskData>();
+        int id = 1;
+        for (int p = 1; p <= 20; p++)
         {
-            new TaskData { TaskId = 1, TaskName = "Product launch", DepartmentId = 3 },
-            new TaskData { TaskId = 2, TaskName = "Build prototype", ParentId = 1, DepartmentId = 1 },
-            new TaskData { TaskId = 3, TaskName = "Create mockups", ParentId = 1, DepartmentId = 2 },
-            new TaskData { TaskId = 4, TaskName = "Review", ParentId = 1, DepartmentId = 9 }
-        };
+            int parentId = id++;
+            Tasks.Add(new TaskData { TaskId = parentId, TaskName = "Project " + p, DepartmentId = p % 4 });
+            for (int c = 1; c <= 5; c++)
+            {
+                Tasks.Add(new TaskData { TaskId = id++, TaskName = $"Project {p} - Task {c}", ParentId = parentId, DepartmentId = (p + c) % 4 });
+            }
+        }
     }
 
     public class TaskData
@@ -80,7 +85,7 @@ The following example binds a hierarchical task list and shows the department na
 {% endhighlight %}
 {% endtabs %}
 
-In this example, the "Review" task uses `DepartmentId` 9, which is not in `Departments`, so the cell shows "Unknown".
+In this example, `DepartmentId` 0 is not in `Departments`, so those cells show "Unknown".
 
 > If several foreign key columns use the same foreign data source and key field, changing a key in one column can also change the text shown in the others.
 
