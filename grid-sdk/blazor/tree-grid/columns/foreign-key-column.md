@@ -85,33 +85,43 @@ The following example binds 120 hierarchical task records (20 parent tasks with 
             new LookupItem { Id = 3, Name = "Low" }
         };
 
+        string[] projects =
+        {
+            "Website Redesign", "Mobile App Launch", "Cloud Migration", "Security Audit",
+            "API Integration", "Customer Portal", "Payment Gateway", "Analytics Dashboard",
+            "Inventory System", "Onboarding Flow", "Search Upgrade", "Notification Service",
+            "Billing Automation", "Data Warehouse", "CRM Integration", "Performance Tuning",
+            "Localization", "Reporting Engine", "User Permissions", "Disaster Recovery"
+        };
+        string[] phases = { "Requirements", "Design", "Implementation", "Testing", "Deployment" };
+
         Tasks = new List<TaskData>();
         int id = 1;
-        for (int p = 1; p <= 20; p++)
+        for (int p = 0; p < projects.Length; p++)
         {
             int parentId = id++;
             Tasks.Add(new TaskData
             {
                 TaskId = parentId,
-                TaskName = "Project " + p,
+                TaskName = projects[p],
                 DepartmentId = p % 3 + 1,
-                AssigneeId = p % 5,
+                AssigneeId = (p + 1) % 5,
                 PriorityId = p % 3 + 1,
                 StartDate = new DateTime(2026, 1, 1).AddDays(p * 7),
-                Progress = p * 4
+                Progress = (p + 1) * 4
             });
-            for (int c = 1; c <= 5; c++)
+            for (int c = 0; c < phases.Length; c++)
             {
                 Tasks.Add(new TaskData
                 {
                     TaskId = id++,
-                    TaskName = $"Project {p} - Task {c}",
+                    TaskName = phases[c],
                     ParentId = parentId,
                     DepartmentId = (p + c) % 3 + 1,
-                    AssigneeId = (p + c) % 5,
+                    AssigneeId = (p + c + 1) % 5,
                     PriorityId = (p + c) % 3 + 1,
-                    StartDate = new DateTime(2026, 1, 1).AddDays(p * 7 + c),
-                    Progress = c * 20
+                    StartDate = new DateTime(2026, 1, 1).AddDays(p * 7 + c + 1),
+                    Progress = (c + 1) * 20
                 });
             }
         }
