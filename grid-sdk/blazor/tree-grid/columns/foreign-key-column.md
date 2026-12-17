@@ -27,6 +27,7 @@ The following example binds 120 hierarchical task records (20 parent tasks with 
 {% tabs %}
 {% highlight razor tabtitle="Index.razor" %}
 @using Syncfusion.Blazor.TreeGrid
+@using Syncfusion.Blazor.Grids
 
 <SfTreeGrid DataSource="@Tasks" IdMapping="TaskId" ParentIdMapping="ParentId" TreeColumnIndex="1" AllowPaging="true" Height="350">
     <TreeGridPageSettings PageSize="2" PageSizeMode="PageSizeMode.Root"></TreeGridPageSettings>
@@ -293,3 +294,5 @@ If you assign an `ObservableCollection<T>` to `ForeignDataSource`, the TreeGrid 
 * If two records in the foreign data source have the same key, the first one is used.
 * Keys of different numeric types, such as `int`, `long` and nullable types, match each other.
 * The key in `ForeignKeyField` should be unique in the foreign data source.
+
+![Blazor TreeGrid with Foreign Key Columns](../images/blazor-treegrid-foreignkey-column.png)
