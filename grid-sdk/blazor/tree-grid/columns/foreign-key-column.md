@@ -22,7 +22,7 @@ Add a foreign key column with the `TreeGridForeignColumn` component. It supports
 
 ## Binding local data
 
-The following example binds 120 hierarchical task records (20 parent tasks with 5 child tasks each) and shows the department name for each `DepartmentId`. Paging is enabled with `PageSizeMode` set to `Root` and `PageSize` set to 2, so each page shows 2 parent tasks with their child tasks.
+The following example binds 120 hierarchical task records (20 parent tasks with 5 child tasks each). The `DepartmentId`, `AssigneeId` and `PriorityId` columns store only numbers, and the TreeGrid shows the matching names. Paging is enabled with `PageSizeMode` set to `Root` and `PageSize` set to 2, so each page shows 2 parent tasks with their child tasks.
 
 {% tabs %}
 {% highlight razor tabtitle="Index.razor" %}
@@ -31,39 +31,88 @@ The following example binds 120 hierarchical task records (20 parent tasks with 
 <SfTreeGrid DataSource="@Tasks" IdMapping="TaskId" ParentIdMapping="ParentId" TreeColumnIndex="1" AllowPaging="true" Height="350">
     <TreeGridPageSettings PageSize="2" PageSizeMode="PageSizeMode.Root"></TreeGridPageSettings>
     <TreeGridColumns>
-        <TreeGridColumn Field="TaskId" HeaderText="Task ID" IsPrimaryKey="true" Width="100"></TreeGridColumn>
-        <TreeGridColumn Field="TaskName" HeaderText="Task Name" Width="200"></TreeGridColumn>
+        <TreeGridColumn Field="TaskId" HeaderText="Task ID" IsPrimaryKey="true" Width="90"></TreeGridColumn>
+        <TreeGridColumn Field="TaskName" HeaderText="Task Name" Width="220"></TreeGridColumn>
         <TreeGridForeignColumn Field="DepartmentId" HeaderText="Department"
                                ForeignDataSource="@Departments"
                                ForeignKeyField="Id"
-                               ForeignKeyValue="DepartmentName"
-                               MissingValueText="Unknown"
-                               Width="150">
+                               ForeignKeyValue="Name"
+                               Width="140">
         </TreeGridForeignColumn>
+        <TreeGridForeignColumn Field="AssigneeId" HeaderText="Assignee"
+                               ForeignDataSource="@Employees"
+                               ForeignKeyField="Id"
+                               ForeignKeyValue="Name"
+                               MissingValueText="Unassigned"
+                               Width="140">
+        </TreeGridForeignColumn>
+        <TreeGridForeignColumn Field="PriorityId" HeaderText="Priority"
+                               ForeignDataSource="@Priorities"
+                               ForeignKeyField="Id"
+                               ForeignKeyValue="Name"
+                               Width="110">
+        </TreeGridForeignColumn>
+        <TreeGridColumn Field="StartDate" HeaderText="Start Date" Format="d" Type="ColumnType.Date" TextAlign="TextAlign.Right" Width="120"></TreeGridColumn>
+        <TreeGridColumn Field="Progress" HeaderText="Progress (%)" TextAlign="TextAlign.Right" Width="120"></TreeGridColumn>
     </TreeGridColumns>
 </SfTreeGrid>
 
 @code {
     public List<TaskData> Tasks { get; set; }
-    public List<DepartmentInfo> Departments { get; set; }
+    public List<LookupItem> Departments { get; set; }
+    public List<LookupItem> Employees { get; set; }
+    public List<LookupItem> Priorities { get; set; }
 
     protected override void OnInitialized()
     {
-        Departments = new List<DepartmentInfo>
+        Departments = new List<LookupItem>
         {
-            new DepartmentInfo { Id = 1, DepartmentName = "Engineering" },
-            new DepartmentInfo { Id = 2, DepartmentName = "Design" },
-            new DepartmentInfo { Id = 3, DepartmentName = "Marketing" }
+            new LookupItem { Id = 1, Name = "Engineering" },
+            new LookupItem { Id = 2, Name = "Design" },
+            new LookupItem { Id = 3, Name = "Marketing" }
         };
+        Employees = new List<LookupItem>
+        {
+            new LookupItem { Id = 1, Name = "Nancy Davolio" },
+            new LookupItem { Id = 2, Name = "Andrew Fuller" },
+            new LookupItem { Id = 3, Name = "Janet Leverling" },
+            new LookupItem { Id = 4, Name = "Margaret Peacock" }
+        };
+        Priorities = new List<LookupItem>
+        {
+            new LookupItem { Id = 1, Name = "High" },
+            new LookupItem { Id = 2, Name = "Normal" },
+            new LookupItem { Id = 3, Name = "Low" }
+        };
+
         Tasks = new List<TaskData>();
         int id = 1;
         for (int p = 1; p <= 20; p++)
         {
             int parentId = id++;
-            Tasks.Add(new TaskData { TaskId = parentId, TaskName = "Project " + p, DepartmentId = p % 4 });
+            Tasks.Add(new TaskData
+            {
+                TaskId = parentId,
+                TaskName = "Project " + p,
+                DepartmentId = p % 3 + 1,
+                AssigneeId = p % 5,
+                PriorityId = p % 3 + 1,
+                StartDate = new DateTime(2026, 1, 1).AddDays(p * 7),
+                Progress = p * 4
+            });
             for (int c = 1; c <= 5; c++)
             {
-                Tasks.Add(new TaskData { TaskId = id++, TaskName = $"Project {p} - Task {c}", ParentId = parentId, DepartmentId = (p + c) % 4 });
+                Tasks.Add(new TaskData
+                {
+                    TaskId = id++,
+                    TaskName = $"Project {p} - Task {c}",
+                    ParentId = parentId,
+                    DepartmentId = (p + c) % 3 + 1,
+                    AssigneeId = (p + c) % 5,
+                    PriorityId = (p + c) % 3 + 1,
+                    StartDate = new DateTime(2026, 1, 1).AddDays(p * 7 + c),
+                    Progress = c * 20
+                });
             }
         }
     }
@@ -74,18 +123,22 @@ The following example binds 120 hierarchical task records (20 parent tasks with 
         public string TaskName { get; set; }
         public int? ParentId { get; set; }
         public int DepartmentId { get; set; }
+        public int AssigneeId { get; set; }
+        public int PriorityId { get; set; }
+        public DateTime StartDate { get; set; }
+        public int Progress { get; set; }
     }
 
-    public class DepartmentInfo
+    public class LookupItem
     {
         public int Id { get; set; }
-        public string DepartmentName { get; set; }
+        public string Name { get; set; }
     }
 }
 {% endhighlight %}
 {% endtabs %}
 
-In this example, `DepartmentId` 0 is not in `Departments`, so those cells show "Unknown".
+In this example, `AssigneeId` 0 is not in `Employees`, so those cells show "Unassigned".
 
 > If several foreign key columns use the same foreign data source and key field, changing a key in one column can also change the text shown in the others.
 
