@@ -1,7 +1,7 @@
 ---
 layout: post
 title: CRUD Operations in WinUI Data Grid | Syncfusion®
-description: Context flyout in WinUI Data Grid provides quick access to commands and actions through a customizable menu for enhanced user interaction.
+description: CRUD Operations in WinUI Data Grid enables creating, reading, updating, and deleting records with flexible editing and data management features.
 platform: grid-sdk
 control: Data Grid
 documentation: ug
