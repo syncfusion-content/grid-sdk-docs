@@ -153,6 +153,82 @@ In this example, `AssigneeId` 0 is not in `Employees`, so those cells show "Unas
 
 > If several foreign key columns use the same foreign data source and key field, changing a key in one column can also change the text shown in the others.
 
+## Binding remote data
+
+You can also use a foreign key column when the TreeGrid is bound to remote data through `SfDataManager` and a `DataAdaptor` (`CustomAdaptor`). The example below loads 10 task records from a custom adaptor and maps `DepartmentId` to `Departments`.
+
+{% tabs %}
+{% highlight razor tabtitle="Index.razor" %}
+@using Syncfusion.Blazor.TreeGrid
+@using Syncfusion.Blazor.Grids
+@using Syncfusion.Blazor.Data
+
+<SfTreeGrid TValue="TaskData" IdMapping="TaskId" ParentIdMapping="ParentId" HasChildMapping="isParent" TreeColumnIndex="1" Height="350">
+    <SfDataManager AdaptorInstance="@typeof(TaskCustomAdaptor)" Adaptor="Adaptors.CustomAdaptor"></SfDataManager>
+    <TreeGridColumns>
+        <TreeGridColumn Field="TaskId" HeaderText="Task ID" IsPrimaryKey="true" Width="90"></TreeGridColumn>
+        <TreeGridColumn Field="TaskName" HeaderText="Task Name" Width="220"></TreeGridColumn>
+        <TreeGridForeignColumn Field="DepartmentId" HeaderText="Department"
+                               ForeignDataSource="@Departments"
+                               ForeignKeyField="Id"
+                               ForeignKeyValue="Name"
+                               Width="150">
+        </TreeGridForeignColumn>
+        <TreeGridColumn Field="Duration" HeaderText="Duration (Days)" TextAlign="TextAlign.Right" Width="130"></TreeGridColumn>
+    </TreeGridColumns>
+</SfTreeGrid>
+
+@code {
+    public List<DepartmentInfo> Departments { get; set; } = new List<DepartmentInfo>
+    {
+        new DepartmentInfo { Id = 1, Name = "Engineering" },
+        new DepartmentInfo { Id = 2, Name = "Design" },
+        new DepartmentInfo { Id = 3, Name = "Marketing" }
+    };
+
+    public class TaskCustomAdaptor : DataAdaptor
+    {
+        public override Task<object> ReadAsync(DataManagerRequest dm, string key = null)
+        {
+            List<TaskData> tasks = new List<TaskData>
+            {
+                new TaskData { TaskId = 1, TaskName = "Website Redesign", DepartmentId = 2, Duration = 12, isParent = true },
+                new TaskData { TaskId = 2, TaskName = "Wireframes", ParentId = 1, DepartmentId = 2, Duration = 4 },
+                new TaskData { TaskId = 3, TaskName = "Visual Design", ParentId = 1, DepartmentId = 2, Duration = 5 },
+                new TaskData { TaskId = 4, TaskName = "Frontend Build", ParentId = 1, DepartmentId = 1, Duration = 6 },
+                new TaskData { TaskId = 5, TaskName = "Launch Campaign", ParentId = 1, DepartmentId = 3, Duration = 3 },
+                new TaskData { TaskId = 6, TaskName = "Mobile App Launch", DepartmentId = 1, Duration = 15, isParent = true },
+                new TaskData { TaskId = 7, TaskName = "API Integration", ParentId = 6, DepartmentId = 1, Duration = 5 },
+                new TaskData { TaskId = 8, TaskName = "UI Polish", ParentId = 6, DepartmentId = 2, Duration = 4 },
+                new TaskData { TaskId = 9, TaskName = "Beta Testing", ParentId = 6, DepartmentId = 1, Duration = 4 },
+                new TaskData { TaskId = 10, TaskName = "App Store Release", ParentId = 6, DepartmentId = 3, Duration = 2 }
+            };
+
+            return Task.FromResult<object>(dm.RequiresCounts
+                ? new DataResult { Result = tasks, Count = tasks.Count }
+                : tasks);
+        }
+    }
+
+    public class TaskData
+    {
+        public int TaskId { get; set; }
+        public string TaskName { get; set; }
+        public int? ParentId { get; set; }
+        public int DepartmentId { get; set; }
+        public int Duration { get; set; }
+        public bool? isParent { get; set; }
+    }
+
+    public class DepartmentInfo
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+    }
+}
+{% endhighlight %}
+{% endtabs %}
+
 ## Editing a foreign key column
 
 When a foreign key column is edited, the cell editor is a drop-down list that shows the display text from the foreign data source. The TreeGrid saves the selected record's key value, not the text, to the data source.
