@@ -73,7 +73,7 @@ The Blazor Data Grid uses a two-table structure for header and content. ARIA rol
 
 Accessibility checker tools may report the following known issues:
 
-* **aria-required-children:** Appears when rendering the Blazor Data Grid without certain features, when toolbar and grouping are enabled, or when the ARIA live region is used for screen reader announcements of Grid operations. Ensure required child roles are present and suppress false positives if the structure is intentional.
+* **aria-required-children:** Appears when rendering the Blazor Data Grid without certain features or when toolbar and grouping are enabled. The Grid also includes an ARIA live region by default to support screen reader announcements of Grid operations, and this triggers the warning. Ensure required child roles are present and suppress false positives if the structure is intentional.
 * **color-contrast:** Can occur when the search item is enabled in the toolbar. Adjust theme variables or apply custom CSS to meet WCAG 2.2 AA contrast requirements.
 * **Invalid explicit ARIA roles on <tr>, <th>, <td>:** These warnings result from applying roles like row, columnheader, and gridcell to support assistive technologies. Confirm that navigation remains functional and document exceptions for audits.
 * **Role inheritance conflicts (role="button" with rowgroup descendants):** May appear when toolbar cells contain buttons. Maintain DOM hierarchy and verify focus order manually.
