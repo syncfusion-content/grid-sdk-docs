@@ -295,4 +295,4 @@ If you assign an `ObservableCollection<T>` to `ForeignDataSource`, the TreeGrid 
 * Keys of different numeric types, such as `int`, `long` and nullable types, match each other.
 * The key in `ForeignKeyField` should be unique in the foreign data source.
 
-![Blazor TreeGrid with Foreign Key Columns](../images/blazor-treegrid-foreignkey-column.png)
+![Blazor TreeGrid with Foreign Key Columns](../images/blazor-treegrid-foreignkey-column.webp)
