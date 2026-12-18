@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Filter Row in WPF Data Grid | Syncfusion®
-description: Filter Row in Data Grid filters data directly within the grid through an interactive row for quick and efficient data refinement.
+description: Filter Row in WPF Data Grid filters data directly within the grid through an interactive row for quick and efficient data refinement.
 platform: grid-sdk
 control: Data Grid
 documentation: ug

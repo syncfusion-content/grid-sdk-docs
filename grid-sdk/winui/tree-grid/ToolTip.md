@@ -1,7 +1,7 @@
 ---
 layout: post
 title: ToolTip in WinUI TreeGrid | Syncfusion®
-description: ToolTip in TreeGrid displays additional information for cells, rows, and headers with customizable tooltip support.
+description: ToolTip in WinUI TreeGrid displays additional information for cells, rows, and headers with customizable tooltip support.
 platform: grid-sdk
 control: TreeGrid
 documentation: ug
