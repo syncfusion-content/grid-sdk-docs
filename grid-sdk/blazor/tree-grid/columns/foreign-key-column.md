@@ -155,10 +155,11 @@ In this example, `AssigneeId` 0 is not in `Employees`, so those cells show "Unas
 
 ## Binding remote data
 
-You can also use a foreign key column when the TreeGrid is bound to remote data through `SfDataManager` and a `DataAdaptor` (`CustomAdaptor`). The example below loads 10 task records from a custom adaptor and maps `DepartmentId` to `Departments`.
+You can also use a foreign key column when the TreeGrid is bound to remote data through `SfDataManager` and a `DataAdaptor` (`CustomAdaptor`). The example below loads 30 task records from a custom adaptor and maps `DepartmentId` to `Departments`.
 
 {% tabs %}
 {% highlight razor tabtitle="Index.razor" %}
+@using Syncfusion.Blazor
 @using Syncfusion.Blazor.TreeGrid
 @using Syncfusion.Blazor.Grids
 @using Syncfusion.Blazor.Data
@@ -201,7 +202,27 @@ You can also use a foreign key column when the TreeGrid is bound to remote data 
                 new TaskData { TaskId = 7, TaskName = "API Integration", ParentId = 6, DepartmentId = 1, Duration = 5 },
                 new TaskData { TaskId = 8, TaskName = "UI Polish", ParentId = 6, DepartmentId = 2, Duration = 4 },
                 new TaskData { TaskId = 9, TaskName = "Beta Testing", ParentId = 6, DepartmentId = 1, Duration = 4 },
-                new TaskData { TaskId = 10, TaskName = "App Store Release", ParentId = 6, DepartmentId = 3, Duration = 2 }
+                new TaskData { TaskId = 10, TaskName = "App Store Release", ParentId = 6, DepartmentId = 3, Duration = 2 },
+                new TaskData { TaskId = 11, TaskName = "Cloud Migration", DepartmentId = 1, Duration = 20, isParent = true },
+                new TaskData { TaskId = 12, TaskName = "Infrastructure Audit", ParentId = 11, DepartmentId = 1, Duration = 5 },
+                new TaskData { TaskId = 13, TaskName = "Database Setup", ParentId = 11, DepartmentId = 1, Duration = 6 },
+                new TaskData { TaskId = 14, TaskName = "Service Cutover", ParentId = 11, DepartmentId = 1, Duration = 5 },
+                new TaskData { TaskId = 15, TaskName = "Monitoring Setup", ParentId = 11, DepartmentId = 1, Duration = 4 },
+                new TaskData { TaskId = 16, TaskName = "Customer Portal", DepartmentId = 2, Duration = 18, isParent = true },
+                new TaskData { TaskId = 17, TaskName = "User Research", ParentId = 16, DepartmentId = 3, Duration = 4 },
+                new TaskData { TaskId = 18, TaskName = "Dashboard Layout", ParentId = 16, DepartmentId = 2, Duration = 5 },
+                new TaskData { TaskId = 19, TaskName = "Authentication Flow", ParentId = 16, DepartmentId = 1, Duration = 5 },
+                new TaskData { TaskId = 20, TaskName = "User Acceptance Testing", ParentId = 16, DepartmentId = 2, Duration = 4 },
+                new TaskData { TaskId = 21, TaskName = "Payment Gateway", DepartmentId = 1, Duration = 16, isParent = true },
+                new TaskData { TaskId = 22, TaskName = "Provider Selection", ParentId = 21, DepartmentId = 3, Duration = 3 },
+                new TaskData { TaskId = 23, TaskName = "Checkout UI", ParentId = 21, DepartmentId = 2, Duration = 4 },
+                new TaskData { TaskId = 24, TaskName = "Webhook Integration", ParentId = 21, DepartmentId = 1, Duration = 5 },
+                new TaskData { TaskId = 25, TaskName = "Security Verification", ParentId = 21, DepartmentId = 1, Duration = 4 },
+                new TaskData { TaskId = 26, TaskName = "Analytics Dashboard", DepartmentId = 3, Duration = 14, isParent = true },
+                new TaskData { TaskId = 27, TaskName = "KPI Definition", ParentId = 26, DepartmentId = 3, Duration = 3 },
+                new TaskData { TaskId = 28, TaskName = "Chart Components", ParentId = 26, DepartmentId = 2, Duration = 4 },
+                new TaskData { TaskId = 29, TaskName = "Data Aggregation", ParentId = 26, DepartmentId = 1, Duration = 4 },
+                new TaskData { TaskId = 30, TaskName = "Stakeholder Review", ParentId = 26, DepartmentId = 3, Duration = 3 }
             };
 
             return Task.FromResult<object>(dm.RequiresCounts
