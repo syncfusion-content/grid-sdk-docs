@@ -10,7 +10,7 @@ appliesto: UI Component Suite, Grid SDK
 
 # Grid Lines Customization in WinUI TreeGrid
 
-SfTreeGrid allows you to customize the grid lines visibility to vertical, horizontal, both or none. To achieve this, use the following properties.
+WinUI TreeGrid allows you to customize the grid lines visibility to vertical, horizontal, both or none. To achieve this, use the following properties.
 
 [SfTreeGrid.GridLinesVisibility](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Grids.SfGridBase.html#Syncfusion_UI_Xaml_Grids_SfGridBase_GridLinesVisibility): To set the border lines for the cells other than header and stacked header cells.
 [SfTreeGrid.HeaderLinesVisibility](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Grids.SfGridBase.html#Syncfusion_UI_Xaml_Grids_SfGridBase_HeaderLinesVisibility): To set the border lines only for header and stacked header cells.
@@ -48,7 +48,7 @@ this.sfTreeGrid.GridLinesVisibility = GridLinesVisibility.Both;
 {% endhighlight %}
 {% endtabs %}
 
-<img src="GridLines_images/GridLines_image1.png" alt="GridLinesVisibility in WinUI TreeGrid" width="100%" Height="Auto"/>
+<img src="GridLines_images/GridLines_image1.png" alt="GridLinesVisibility with Both Options" width="100%" Height="Auto"/>
 
 ### Horizontal
 
@@ -73,7 +73,7 @@ this.sfTreeGrid.GridLinesVisibility = GridLinesVisibility.Horizontal;
 {% endhighlight %}
 {% endtabs %}
 
-<img src="GridLines_images/GridLines_image2.png" alt="Horizontal GridLinesVisibility in WinUI TreeGrid" width="100%" Height="Auto"/>
+<img src="GridLines_images/GridLines_image2.png" alt="Horizontal GridLinesVisibility" width="100%" Height="Auto"/>
 
 ### Vertical
 
@@ -98,7 +98,7 @@ this.sfTreeGrid.GridLinesVisibility = GridLinesVisibility.Vertical;
 {% endhighlight %}
 {% endtabs %}
 
-<img src="GridLines_images/GridLines_image3.png" alt="Vertical GridLinesVisibility in WinUI TreeGrid" width="100%" Height="Auto"/>
+<img src="GridLines_images/GridLines_image3.png" alt="Vertical GridLinesVisibility" width="100%" Height="Auto"/>
 
 ### None
 [GridLinesVisibility.None](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Grids.GridLinesVisibility.html#Syncfusion_UI_Xaml_Grids_GridLinesVisibility_None) displays the TreeGrid without grid lines. By default GridLinesVisibility value set as None.
@@ -126,7 +126,7 @@ this.sfTreeGrid.GridLinesVisibility = GridLinesVisibility.None;
 {% endhighlight %}
 {% endtabs %}
 
-<img src="GridLines_images/GridLines_image4.png" alt="None GridLinesVisibility in WinUI TreeGrid" width="100%" Height="Auto"/>
+<img src="GridLines_images/GridLines_image4.png" alt="None GridLinesVisibility" width="100%" Height="Auto"/>
 
 ## Header rows
 
@@ -151,7 +151,7 @@ this.sfTreeGrid.HeaderLinesVisibility = GridLinesVisibility.Horizontal;
 {% endhighlight %}
 {% endtabs %}
 
-<img src="GridLines_images/GridLines_image5.png" alt="Horizontal HeaderLinesVisibility in WinUI TreeGrid" width="100%" Height="Auto"/>
+<img src="GridLines_images/GridLines_image5.png" alt="Horizontal HeaderLinesVisibility" width="100%" Height="Auto"/>
 
 ## Limitations
 

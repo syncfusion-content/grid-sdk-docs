@@ -10,7 +10,7 @@ appliesto: UI Component Suite, Grid SDK
 
 # Sorting in WinUI TreeGrid
 
-SfTreeGrid allows you to sort the data against one or more columns either in ascending or descending order. When sorting is applied, the rows are rearranged based on sort criteria. You can allow users to sort the data by touching or clicking the column header using [SfTreeGrid.AllowSorting](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Grids.SfGridBase.html#Syncfusion_UI_Xaml_Grids_SfGridBase_AllowSorting) property to `true`.
+WinUI TreeGrid allows you to sort the data against one or more columns either in ascending or descending order. When sorting is applied, the rows are rearranged based on sort criteria. You can allow users to sort the data by touching or clicking the column header using [SfTreeGrid.AllowSorting](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Grids.SfGridBase.html#Syncfusion_UI_Xaml_Grids_SfGridBase_AllowSortingProperty) property to `true`.
 
 {% tabs %}
 {% highlight xaml %}
@@ -63,11 +63,11 @@ this.treeGrid.Columns["EmployeeID"].AllowSorting = false;
 {% endhighlight %}
 {% endtabs %}
 
-N> The[TreeGridColumn.AllowSorting](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Grids.GridColumnBase.html#Syncfusion_UI_Xaml_Grids_GridColumnBase_AllowSorting) takes higher priority than [SfTreeGrid.AllowSorting](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Grids.SfGridBase.html#Syncfusion_UI_Xaml_Grids_SfGridBase_AllowSorting) property.
+N> The[TreeGridColumn.AllowSorting](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Grids.GridColumnBase.html#Syncfusion_UI_Xaml_Grids_GridColumnBase_AllowSorting) takes higher priority than [SfTreeGrid.AllowSorting](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Grids.SfGridBase.html#Syncfusion_UI_Xaml_Grids_SfGridBase_AllowSortingProperty) property.
 
 End users can sort the column by clicking column header cell. Once the columns get sorted, the sort indicator will be displayed on the right side of the column header.
 
-<img src="Sorting-images/winui-treegrid-sorting.png" alt="WinUI TreeGrid Sorting" width="100%" Height="Auto"/>
+<img src="Sorting-images/winui-treegrid-sorting.png" alt="Sorting" width="100%" Height="Auto"/>
 
 ## Sort column in double click
 
@@ -111,7 +111,7 @@ By default, when a column is sorted for the first time by clicking its header, t
 
 N> The `TreeGridColumn.InitialSortDirection` takes higher priority than `SfTreeGrid.InitialSortDirection` property.
 
-### Set initial sort direction at WinUI Tree Grid level
+### Set initial sort direction at WinUI TreeGrid level
 
 Use the [SfTreeGrid.InitialSortDirection](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Grids.SfGridBase.html#Syncfusion_UI_Xaml_Grids_SfGridBase_InitialSortDirection) property to apply the same initial sort direction to all sortable columns.
 
@@ -192,10 +192,10 @@ N> This property affects the initial sort direction only when a column is sorted
 
 ## Multi column sorting
 
-SfTreeGrid control allows you to sort more than one column, where sorting is applied one column against other columns. To apply sorting on multiple columns, user have to click the column header by pressing the <kbd>Ctrl</kbd> key.
+TreeGrid control allows you to sort more than one column, where sorting is applied one column against other columns. To apply sorting on multiple columns, user have to click the column header by pressing the <kbd>Ctrl</kbd> key.
 In the below screen shot, the `First Name` column sorted. Then the `Employee ID` column is sorted against the `First Name` data by clicking column header by pressing <kbd>Ctrl</kbd> key. The sorting state of `First Name` column is preserved and `Employee ID` column sorted against `First Name` column.
 
-<img src="Sorting-images/winui-treegrid-multi-sorting.png" alt="Multi Column Sorting in WinUI TreeGrid" width="100%" Height="Auto"/>
+<img src="Sorting-images/winui-treegrid-multi-sorting.png" alt="Multi Column Sorting" width="100%" Height="Auto"/>
 
 ### Display sort order
 
@@ -222,7 +222,7 @@ this.treeGrid.ShowSortNumbers = true;
 {% endhighlight %}
 {% endtabs %}
 
-<img src="Sorting-images/winui-treegrid-sorting-orders.png" alt="Sorting orders in WinUI TreeGrid" width="100%" Height="Auto"/>
+<img src="Sorting-images/winui-treegrid-sorting-orders.png" alt="Sorting orders" width="100%" Height="Auto"/>
 
 ## Programmatic Sorting
 
@@ -286,7 +286,7 @@ this.treeGrid.SortColumnDescriptions.Clear();
 
 ## Custom sorting
 
-SfTreeGrid allows you to sort the columns based on the custom logic. 
+TreeGrid allows you to sort the columns based on the custom logic. 
 The custom sorting can be applied by adding the [SortComparer](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Data.SortComparer.html) instance to [SfTreeGrid.SortComparers](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.TreeGrid.SfTreeGrid.html#Syncfusion_UI_Xaml_TreeGrid_SfTreeGrid_SortComparers). 
 
 The [SortComparer](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Data.SortComparer.html) have the following properties,
@@ -370,7 +370,7 @@ this.treeGrid.SortComparers.Add(new SortComparer() { Comparer = new CustomSortCo
 
 Sorting `FirstName` column sorts the data using custom sort comparer available in `SfTreeGrid.SortComparers`.
 
-<img src="Sorting-images/winui-treegrid-custom-sorting.png" alt="Custom Sorting in WinUI TreeGrid" width="100%" Height="Auto"/>
+<img src="Sorting-images/winui-treegrid-custom-sorting.png" alt="Custom Sorting" width="100%" Height="Auto"/>
 
 ## Handling events
 

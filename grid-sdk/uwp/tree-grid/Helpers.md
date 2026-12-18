@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Helpers in UWP TreeGrid | Syncfusion®
-description: Helpers in TreeGrid provide index resolver methods to identify rows, columns, and nodes, and include dispose support for efficient memory management.
+description: Helpers in UWP TreeGrid provide index resolver methods to identify rows, columns, and nodes, and include dispose support for efficient memory management.
 platform: grid-sdk
 control: TreeGrid
 documentation: ug

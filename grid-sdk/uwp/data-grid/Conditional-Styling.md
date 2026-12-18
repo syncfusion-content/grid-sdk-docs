@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Conditional Styling in UWP Data Grid | Syncfusion®
-description: Conditional Styling in UWP Data Grid applies custom styles to cells, rows, and columns dynamically based on data values and conditions.
+description: Conditional Styling in Data Grid applies custom styles to cells, rows, and columns dynamically based on data values and conditions.
 platform: grid-sdk
 control: Data Grid
 documentation: ug
@@ -10,7 +10,7 @@ appliesto: UI Component Suite, Grid SDK
 
 # Conditional Styling in UWP Data Grid
 
-You can style the SfDataGrid and its inner elements conditionally based on data in two ways,
+You can style the Data Grid and its inner elements conditionally based on data in two ways,
 
 1. Using Converter
 2. Using StyleSelector
