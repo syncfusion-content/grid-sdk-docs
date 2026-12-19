@@ -9,293 +9,3511 @@ documentation: ug
 domainurl: https://help.syncfusion.com/grid-sdk
 ---
 
-<!-- DRAFT: not for publication. Do not add to grid-toc.html yet. Replace every INSERT placeholder with verified code before review sign-off. -->
-
 # DuckDB Integration in React Data Grid
 
-The React Data Grid can display data that DuckDB-Wasm queries inside the browser. The application loads a Parquet file into DuckDB, runs SQL for each Grid request, and returns only the requested records to the Grid. No separate database server or Web API is required. The Grid uses custom data binding: it raises the `dataStateChange` event for paging, sorting, filtering, and searching, and the application answers with a `result` and a `count`.
+The React Data Grid supports integration with DuckDB-Wasm through custom data binding. DuckDB-Wasm executes SQL queries directly in the browser, allowing applications to process Parquet data without a separate database server.
+
+This guide demonstrates how to integrate DuckDB-Wasm with the React Data Grid to perform paging, sorting, filtering, searching, and CRUD operations using a retail sales dataset.
 
 **What is DuckDB?**
 
-[DuckDB](https://duckdb.org/) is an in-process analytical SQL database. It runs inside the host application instead of as a separate server, and it is designed for analytical queries such as filtering, sorting, grouping, and aggregating large tables. DuckDB can query files such as CSV and Parquet directly.
+[DuckDB](https://duckdb.org/) is an in-process analytical SQL database designed to process analytical queries, including filtering, sorting, grouping, and aggregation. It supports querying structured data from formats such as CSV and Parquet.
 
 **What is DuckDB-Wasm?**
 
-[DuckDB-Wasm](https://duckdb.org/docs/api/wasm/overview) is DuckDB compiled to WebAssembly so that it runs in the browser. The following points describe how it works:
+[DuckDB-Wasm](https://duckdb.org/docs/api/wasm/overview) is the WebAssembly version of DuckDB that runs directly in the browser. It executes SQL queries through a Web Worker, allowing database operations to run without blocking the main user interface thread.
 
-- **WebAssembly execution**: The DuckDB engine is delivered as a WebAssembly module that the browser runs.
-- **Web Worker initialization**: The engine runs in a Web Worker, so SQL execution does not block the user interface thread. The application sends queries to the worker through the `AsyncDuckDB` class and receives the results.
-- **SQL query processing**: The application sends SQL text, and DuckDB parses, plans, and runs it against the registered data.
-- **CSV and Parquet support**: DuckDB-Wasm reads CSV and Parquet files. Parquet is a columnar format, so a query reads only the columns it needs.
-- **Browser-based analytical processing**: Queries run on the user's device, and the data stays in the browser.
+DuckDB-Wasm supports querying CSV and Parquet files without requiring a separate database server.
 
-**How the Grid and DuckDB work together**
-
-1. The application starts DuckDB-Wasm in a Web Worker and registers `retail_sales.parquet`.
-2. The application creates an editable DuckDB table from the Parquet file.
-3. The React Grid raises `dataStateChange` with the current page, sort, filter, and search state.
-4. The application converts that state into a SQL query and runs it in DuckDB.
-5. The application passes the rows and the total record count back to the Grid as `{ result, count }`.
-6. The Grid renders the rows and the pager.
+In this example, the application registers a Parquet file with DuckDB-Wasm and creates an editable DuckDB table from the dataset. The React Data Grid uses custom data binding to request records, execute SQL operations, and display the returned results.
 
 **Key benefits of DuckDB-Wasm:**
 
-- **Efficient analytical queries**: DuckDB is built for analytical SQL such as filtering, sorting, and aggregation.
-- **Direct Parquet querying**: Queries read the Parquet file without a conversion step.
-- **SQL-based data operations**: Paging, sorting, filtering, searching, and editing are expressed as SQL.
-- **On-demand record retrieval**: The Grid requests one page at a time, and only that page is returned to it.
-- **No separate database server required**: The database runs in the browser, so there is nothing to install or host.
+- **Analytical query processing**: Supports SQL operations such as filtering, sorting, grouping, and aggregation.
+- **Parquet integration**: Reads Parquet datasets directly through SQL queries.
+- **Custom data operations**: Processes grid paging, sorting, filtering, and searching requests using SQL.
+- **On-demand data retrieval**: Returns only the records required for the current grid page.
+- **Browser-based execution**: Executes database operations without requiring a separate database server.
 
 ## Prerequisites
 
 Ensure the following software and packages are installed before proceeding:
 
-<!-- VERIFY: confirm every version below against the working sample's package.json before review. -->
-
 | Software/Package | Version | Purpose |
 | ------------------ | -------- | --------- |
-| Node.js | 18.x or later | JavaScript runtime for development |
-| npm | 9.x or later | Package manager |
+| Node.js | 18.x or later | React development runtime |
 | React | 18.x or later | Create and run React apps |
-| TypeScript | 5.x or later | Typed development |
-| Vite | 5.x or later | Development server and build tool |
-| @syncfusion/ej2-react-grids | 33.1.45 or later | React Grid component |
-| @syncfusion/ej2-material3-theme | 33.1.45 or later | Material 3 theme for the Grid |
-| @duckdb/duckdb-wasm | VERIFIED_VERSION or later | DuckDB engine for the browser |
+| @syncfusion/ej2-react-grids | 33.1.45 or later | React Data Grid component |
+| @syncfusion/ej2-material3-theme | 33.1.45 or later | Material 3 theme for the grid |
+| @duckdb/duckdb-wasm | 1.33.1-dev57.0 | DuckDB engine for the browser |
 
 ## Key topics
 
 | # | Topics | Link |
 |---|---------|-------|
-| 1 | Setting up DuckDB-Wasm, the retail sales dataset, and the editable table | [View](#setting-up-the-duckdb-environment) |
-| 2 | Configuring the React Data Grid with custom data binding | [View](#integrating-syncfusion-react-grid) |
-| 3 | Implementing paging, sorting, filtering, and searching with SQL | [View](#step-3-implement-paging) |
-| 4 | Performing Add, Edit, and Delete operations against the DuckDB table | [View](#step-7-perform-crud-operations) |
+| 1 | Setting up DuckDB-Wasm, the retail sales Parquet file, and the editable table | [View](#setting-up-the-duckdb-environment) |
+| 2 | Integrating the React Data Grid with DuckDB using custom data binding | [View](#integrating-syncfusion-react-grid) |
+| 3 | Implementing data operations including paging, sorting, filtering, and searching | [View](#step-3-implement-paging-feature) |
+| 4 | Performing Add, Edit, and Delete operations on the DuckDB table | [View](#step-7-perform-crud-operations) |
 | 5 | Running and testing the application | [View](#running-the-application) |
-| 6 | Explore a complete working sample available on GitHub | [View](#complete-sample-repository) |
+| 6 | Accessing the complete sample implementation | [View](#complete-sample-repository) |
 
 ## Setting up the DuckDB environment
 
-First, create the React application, initialize DuckDB-Wasm, and load the retail sales data into an editable table.
+First, create the React application, start DuckDB-Wasm, and load the retail sales data into an editable table.
 
-### Step 1: Create a React TypeScript project
+### Step 1: Create the React TypeScript project
 
-Create a React application with the TypeScript template by using Vite:
+Create a React application using the Vite TypeScript template by running the following commands in a terminal:
 
 ```bash
-npm create vite@latest duckdb-react-grid -- --template react-ts
-cd duckdb-react-grid
+npm create vite@latest grid_duckdb -- --template react-ts
+cd grid_duckdb
 ```
 
 ### Step 2: Install the required packages
 
-Install the Syncfusion React Grid, the Material 3 theme, and DuckDB-Wasm:
+Install the Syncfusion<sup style="font-size:70%">&reg;</sup> React Data Grid, Material 3 theme, and DuckDB-Wasm packages using the following command:
 
 ```bash
-npm install @syncfusion/ej2-react-grids @syncfusion/ej2-material3-theme @duckdb/duckdb-wasm
+npm install @syncfusion/ej2-react-grids --save
+npm install @syncfusion/ej2-material3-theme --save
+npm install @duckdb/duckdb-wasm --save
 ```
+
+After installation, the necessary CSS files are available in the (**../node_modules/@syncfusion**) directory. Add the required CSS reference to the (**src/index.css**) file to ensure proper styling of the Data Grid component.
+
+```css
+@import '../node_modules/@syncfusion/ej2-material3-theme/styles/grid/index.css';
+```
+
+The Material 3 theme is used in this example. For additional theme customization options, refer to the [Syncfusion<sup style="font-size:70%">&reg;</sup> React Components Appearance](https://ej2.syncfusion.com/react/documentation/appearance/theme-studio) documentation.
 
 ### Step 3: Initialize DuckDB-Wasm
 
-DuckDB-Wasm ships several bundles, each built for different browser features. Initialize it as follows:
+Initialize DuckDB-Wasm in a Web Worker to execute SQL queries without blocking the browser's main thread. The application selects a compatible DuckDB-Wasm bundle from the jsDelivr CDN and creates an `AsyncDuckDB` instance.
 
-1. **Select a compatible bundle**: Pick the bundle that matches the features of the current browser. This sample loads the bundles from a CDN.
-2. **Create a Blob-based Web Worker**: Browsers block creating a worker directly from a cross-origin script URL. Wrap the worker script in a `Blob`, and create the worker from the Blob URL.
-3. **Initialize `AsyncDuckDB`**: Create the `AsyncDuckDB` instance with the worker, and instantiate it with the selected bundle's WebAssembly module.
-4. **Reuse the database instance**: Create the instance once and share it. Starting a new worker for every request is slow and discards the loaded data.
-5. **Release the temporary Blob URL**: Call `URL.revokeObjectURL` after the worker has started to free the URL.
+The database instance is initialized once and reused for subsequent queries.
 
-<!-- INSERT VERIFIED DUCKDB INITIALIZATION CODE HERE -->
+**Instructions:**
+
+1. Create a **duckdb.ts** file inside the **src** folder.
+2. Add the following code to initialize DuckDB-Wasm and execute SQL queries.
+
+```ts
+import * as duckdb from '@duckdb/duckdb-wasm';
+
+let databasePromise: Promise<duckdb.AsyncDuckDB> | undefined;
+
+async function createDatabase(): Promise<duckdb.AsyncDuckDB> {
+
+    // Select a compatible DuckDB-Wasm CDN bundle.
+    const bundle = await duckdb.selectBundle(
+        duckdb.getJsDelivrBundles()
+    );
+
+    if (!bundle.mainWorker || !bundle.mainModule) {
+        throw new Error(
+            'DuckDB-Wasm did not provide a compatible worker bundle.'
+        );
+    }
+
+    // Create a temporary Blob URL for the worker.
+    const workerUrl = URL.createObjectURL(
+        new Blob(
+            [`importScripts("${bundle.mainWorker}");`],
+            { type: 'text/javascript' }
+        )
+    );
+
+    // Start the Web Worker.
+    let worker: Worker;
+
+    try {
+        worker = new Worker(workerUrl);
+    } catch (error) {
+        URL.revokeObjectURL(workerUrl);
+        throw error;
+    }
+
+    // Create the DuckDB database instance.
+    const database = new duckdb.AsyncDuckDB(
+        new duckdb.VoidLogger(),
+        worker
+    );
+
+    try {
+        // Initialize DuckDB-Wasm.
+        await database.instantiate(
+            bundle.mainModule,
+            bundle.pthreadWorker
+        );
+
+        return database;
+
+    } catch (error) {
+        // Stop the worker if initialization fails.
+        worker.terminate();
+        throw error;
+
+    } finally {
+        // Release the temporary Blob URL.
+        URL.revokeObjectURL(workerUrl);
+    }
+}
+
+// Reuse the initialized database.
+export function getDatabase(): Promise<duckdb.AsyncDuckDB> {
+
+    if (!databasePromise) {
+        databasePromise = createDatabase().catch((error) => {
+            databasePromise = undefined;
+            throw error;
+        });
+    }
+
+    return databasePromise;
+}
+
+// Execute SQL queries.
+export async function executeQuery(sql: string) {
+
+    const database = await getDatabase();
+
+    const connection = await database.connect();
+
+    try {
+        const result = await connection.query(sql);
+
+        return result.toArray().map((row) => row.toJSON());
+
+    } finally {
+        await connection.close();
+    }
+}
+```
+
+The `executeQuery` function opens a connection, runs the SQL, converts the Arrow result into plain JavaScript objects, and closes the connection. The remaining steps use it to read data for the grid.
 
 ### Step 4: Prepare the retail sales dataset
 
-The sample uses a **Retail Sales Analytics** scenario. The dataset `retail_sales.parquet` holds order lines from retail stores. The records are synthetic business data created for this guide and do not describe real customers or sales.
+The sample uses a Retail Sales Analytics scenario. The dataset contains order lines from retail stores in several countries. All records are synthetic business data generated for this guide. They do not describe real customers or sales.
 
 The dataset has the following fields:
 
 | Field | Description |
 |-------|-------------|
-| TransactionID | Unique identifier of the transaction. It is the primary key. |
+| TransactionID | Unique transaction identifier used as the grid's primary-key field. |
 | OrderDate | Date of the order. |
+| CustomerID | Identifier of the customer. |
+| CustomerName | Name of the customer. |
 | StoreID | Identifier of the store. |
-| StoreLocation | City or location of the store. |
-| Region | Sales region of the store. |
+| Country | Country of the store. |
+| State | State or province of the store. |
+| StoreLocation | City of the store. |
 | ProductID | Identifier of the product. |
 | ProductName | Name of the product. |
 | Category | Product category. |
 | Quantity | Number of units sold. |
 | UnitPrice | Price of one unit. |
-| TotalAmount | Total value of the order line. |
+| TotalAmount | Quantity multiplied by unit price. |
 | PaymentMethod | Method used to pay. |
 | OrderStatus | Current status of the order. |
 
-<!-- INSERT VERIFIED DATASET PREPARATION CODE HERE -->
+The following code generates 10,000 synthetic records in a DuckDB table named `retail_sales` and exports the table as **retail_sales.parquet**.
 
-### Step 5: Register the Parquet file
+**Instructions:**
 
-DuckDB-Wasm runs in a virtual file system and cannot read files from the device directly. To query the Parquet file, the application fetches it and registers it with the database under a name. SQL statements then read it by that name, for example with `read_parquet`.
+1. Create a new **retailData.ts** file in the **src** folder.
+2. Add the following code inside this file:
 
-<!-- INSERT VERIFIED PARQUET REGISTRATION CODE HERE -->
+```ts
+import { getDatabase } from './duckdb';
 
-### Step 6: Initialize the editable DuckDB table
+export async function createRetailSalesDatabase() {
+    const database = await getDatabase();
+    const connection = await database.connect();
 
-Create a DuckDB table from the registered Parquet file with a `CREATE TABLE ... AS SELECT` statement. The Grid then queries and edits this table instead of the file.
+    try {
+        await connection.query(`
+            CREATE OR REPLACE TABLE retail_sales AS
 
-The original Parquet file remains unchanged. Add, edit, and delete operations change only the DuckDB table in the browser's memory. The table returns to the file's contents when the page reloads.
+            WITH products AS (
+                SELECT *
+                FROM (
+                    VALUES
+                        (501, 'Laptop', 'Electronics', 1200.00),
+                        (502, 'Smartphone', 'Electronics', 850.00),
+                        (503, 'Tablet', 'Electronics', 600.00),
+                        (504, 'Monitor', 'Electronics', 350.00),
+                        (505, 'Keyboard', 'Accessories', 75.00),
+                        (506, 'Mouse', 'Accessories', 45.00),
+                        (507, 'Headphones', 'Accessories', 150.00),
+                        (508, 'Webcam', 'Accessories', 95.00),
+                        (509, 'Printer', 'Electronics', 280.00),
+                        (510, 'Smartwatch', 'Electronics', 320.00),
+                        (511, 'Office Chair', 'Furniture', 450.00),
+                        (512, 'Office Desk', 'Furniture', 650.00),
+                        (513, 'Bookshelf', 'Furniture', 300.00),
+                        (514, 'Desk Lamp', 'Furniture', 85.00),
+                        (515, 'External SSD', 'Storage', 180.00),
+                        (516, 'USB Drive', 'Storage', 35.00),
+                        (517, 'Hard Drive', 'Storage', 140.00),
+                        (518, 'Router', 'Networking', 220.00),
+                        (519, 'WiFi Extender', 'Networking', 90.00),
+                        (520, 'Network Switch', 'Networking', 260.00)
+                ) AS p(
+                    ProductID,
+                    ProductName,
+                    Category,
+                    UnitPrice
+                )
+            ),
 
-<!-- INSERT VERIFIED TABLE INITIALIZATION CODE HERE -->
+            stores AS (
+                SELECT *
+                FROM (
+                    VALUES
+                        (201, 'USA', 'California', 'Los Angeles'),
+                        (202, 'USA', 'Texas', 'Houston'),
+                        (203, 'USA', 'New York', 'New York City'),
+                        (204, 'Canada', 'Ontario', 'Toronto'),
+                        (205, 'Canada', 'Quebec', 'Montreal'),
+                        (206, 'Canada', 'British Columbia', 'Vancouver'),
+                        (207, 'UK', 'England', 'London'),
+                        (208, 'UK', 'Scotland', 'Edinburgh'),
+                        (209, 'UK', 'England', 'Manchester'),
+                        (210, 'Australia', 'New South Wales', 'Sydney'),
+                        (211, 'Australia', 'Victoria', 'Melbourne'),
+                        (212, 'Australia', 'Queensland', 'Brisbane'),
+                        (213, 'Germany', 'Bavaria', 'Munich'),
+                        (214, 'Germany', 'Berlin', 'Berlin'),
+                        (215, 'Germany', 'Hesse', 'Frankfurt'),
+                        (216, 'France', 'Ile-de-France', 'Paris'),
+                        (217, 'France', 'Auvergne-Rhone-Alpes', 'Lyon'),
+                        (218, 'France', 'Provence-Alpes-Cote d Azur', 'Marseille')
+                ) AS s(
+                    StoreID,
+                    Country,
+                    State,
+                    StoreLocation
+                )
+            ),
 
-## Integrating Syncfusion React Grid
+            customers AS (
+                SELECT *
+                FROM (
+                    VALUES
+                        (1, 'James Wilson'),
+                        (2, 'Emma Thompson'),
+                        (3, 'Oliver Brown'),
+                        (4, 'Sophia Martinez'),
+                        (5, 'Noah Johnson'),
+                        (6, 'Isabella Garcia'),
+                        (7, 'Liam Anderson'),
+                        (8, 'Mia Robinson'),
+                        (9, 'Ethan Clark'),
+                        (10, 'Charlotte Lewis'),
+                        (11, 'Lucas Walker'),
+                        (12, 'Amelia Hall'),
+                        (13, 'Benjamin Young'),
+                        (14, 'Harper Allen'),
+                        (15, 'Henry King'),
+                        (16, 'Evelyn Wright'),
+                        (17, 'Alexander Scott'),
+                        (18, 'Abigail Green'),
+                        (19, 'Daniel Adams'),
+                        (20, 'Ella Baker'),
+                        (21, 'Matthew Nelson'),
+                        (22, 'Grace Carter'),
+                        (23, 'Samuel Mitchell'),
+                        (24, 'Chloe Perez'),
+                        (25, 'David Roberts'),
+                        (26, 'Lily Turner'),
+                        (27, 'Joseph Phillips'),
+                        (28, 'Zoe Campbell'),
+                        (29, 'Andrew Parker'),
+                        (30, 'Victoria Evans')
+                ) AS c(
+                    CustomerID,
+                    CustomerName
+                )
+            ),
 
-Next, configure the Grid and connect it to DuckDB through custom data binding.
+            orders AS (
+                SELECT
+                    i,
 
-### Step 1: Configure the React Grid
+                    (1 + (i % 20)) AS ProductIndex,
 
-Build the Grid from these parts:
+                    (1 + ((i * 7) % 18)) AS StoreIndex,
 
-- **`GridComponent`**: The Grid itself.
-- **`ColumnsDirective` and `ColumnDirective`**: Define the columns. Add one `ColumnDirective` for each field in the dataset, and set `TransactionID` as the primary key column.
-- **`Inject`**: Registers the Grid features. Inject the services for the features in use: `Page`, `Sort`, `Filter`, `Toolbar`, and `Edit`.
+                    (1 + ((i * 11) % 30)) AS CustomerIndex,
 
-Import a Syncfusion theme, such as the Material 3 theme from `@syncfusion/ej2-material3-theme`, so the Grid is styled.
+                    (1 + ((i * 13) % 10))::INTEGER AS Quantity,
 
-<!-- INSERT VERIFIED EJ2 GRID CONFIGURATION CODE HERE -->
+                    (
+                        DATE '2024-01-01' +
+                        ((i * 17) % 1096)::INTEGER
+                    ) AS OrderDate
 
-### Step 2: Configure custom data binding
+                FROM generate_series(1, 10000) AS t(i)
+            ),
 
-With custom data binding, the Grid does not process data itself. It reports what the user asked for, and the application supplies the matching records.
+            sales AS (
+                SELECT
+                    (10000 + o.i)::INTEGER AS TransactionID,
 
-- **`dataSource`**: Holds the object `{ result, count }`. It starts empty and is updated after each query.
-- **`dataStateChange`**: Raised when the user pages, sorts, filters, or searches. Its argument describes the requested state: `skip`, `take`, `sorted`, `where`, and `search`.
-- **`result`**: The array of rows for the current page.
-- **`count`**: The total number of records that match the current filter and search. The pager uses it to compute the page count.
+                    o.OrderDate,
 
-The request-response workflow is:
+                    c.CustomerID,
+                    c.CustomerName,
 
-1. The user interacts with the Grid.
-2. The Grid raises `dataStateChange` with the new state.
-3. The application builds a SQL query from the state and runs it in DuckDB.
-4. The application runs a second query that counts the matching records.
-5. The application assigns `{ result, count }` to the Grid's `dataSource`.
+                    s.StoreID,
+                    s.Country,
+                    s.State,
+                    s.StoreLocation,
 
-The application also runs the same query once when the component loads, so the first page appears without a user action.
+                    p.ProductID,
+                    p.ProductName,
+                    p.Category,
 
-<!-- INSERT VERIFIED CUSTOM DATA BINDING CODE HERE -->
+                    o.Quantity,
 
-### Step 3: Implement paging
+                    p.UnitPrice,
 
-Paging uses the `skip` and `take` values from the `dataStateChange` argument:
+                    ROUND(
+                        o.Quantity * p.UnitPrice,
+                        2
+                    ) AS TotalAmount,
 
-- `take` is the page size, and it maps to the SQL `LIMIT` clause.
-- `skip` is the number of records before the current page, and it maps to the SQL `OFFSET` clause.
+                    CASE (o.i % 6)
+                        WHEN 0 THEN 'Credit Card'
+                        WHEN 1 THEN 'Debit Card'
+                        WHEN 2 THEN 'PayPal'
+                        WHEN 3 THEN 'Bank Transfer'
+                        WHEN 4 THEN 'Cash'
+                        ELSE 'Apple Pay'
+                    END AS PaymentMethod,
 
-The query returns only the requested page. A separate `COUNT(*)` query, with the same filter and search conditions, returns the total record count. Pass both values to the Grid.
+                    CASE (o.i % 6)
+                        WHEN 0 THEN 'Pending'
+                        WHEN 1 THEN 'Processing'
+                        WHEN 2 THEN 'Shipped'
+                        WHEN 3 THEN 'Delivered'
+                        WHEN 4 THEN 'Cancelled'
+                        ELSE 'Returned'
+                    END AS OrderStatus
 
-Enable paging with `allowPaging` and set the page size in `pageSettings`.
+                FROM orders o
 
-<!-- INSERT VERIFIED DUCKDB PAGING CODE HERE -->
+                JOIN products p
+                    ON p.ProductID = 500 + o.ProductIndex
 
-### Step 4: Implement sorting
+                JOIN stores s
+                    ON s.StoreID = 200 + o.StoreIndex
 
-Sorting uses `state.sorted`, an array of sort descriptors. Each descriptor has a column `name` and a `direction` of `ascending` or `descending`.
+                JOIN customers c
+                    ON c.CustomerID = o.CustomerIndex
+            )
 
-- Convert each descriptor to an `ORDER BY` item with `ASC` or `DESC`.
-- For multi-column sorting, add the items in the order of the array. Hold the Ctrl key and click additional column headers to add sort columns.
-- Add `TransactionID` as the last `ORDER BY` item. Rows with equal values then keep a stable order, so a record does not appear on two pages or on none while the user pages.
-- Map column names to a fixed list of known columns before placing them in SQL. Never insert request text directly into a query.
+            SELECT *
+            FROM sales
+            ORDER BY TransactionID;
+        `);
 
-Enable sorting with `allowSorting`. Enable `allowMultiSorting` for multi-column sorting.
+        console.log(
+            'Retail sales table created successfully'
+        );
 
-<!-- INSERT VERIFIED DUCKDB SORTING CODE HERE -->
+    } finally {
+        await connection.close();
+    }
+}
 
-### Step 5: Implement filtering
+export async function exportRetailSalesParquet() {
+    const database = await getDatabase();
+    const connection = await database.connect();
 
-Filtering uses the Filter Bar. The Grid sends the conditions in `state.where`.
+    try {
+        await connection.query(`
+            COPY retail_sales
+            TO 'retail_sales.parquet'
+            (FORMAT PARQUET);
+        `);
 
-- `state.where` contains predicates. A predicate can hold nested predicates that are joined by `and` or `or`.
-- Walk the predicate tree and build one SQL `WHERE` expression. Wrap nested groups in parentheses to keep the logic correct.
-- Map each operator to its SQL form, such as `equal` to `=`, and `contains` to `LIKE`.
-- Pass values as query parameters or escape them. Do not concatenate them into the SQL text.
-- Use the same `WHERE` expression in the data query and in the `COUNT(*)` query, so the pager shows the filtered record count.
-- Filtering works together with paging and sorting. The final query applies `WHERE`, then `ORDER BY`, then `LIMIT` and `OFFSET`.
+        const buffer = await database.copyFileToBuffer(
+            'retail_sales.parquet'
+        );
 
-Enable filtering with `allowFiltering` and set `filterSettings` to show the Filter Bar.
+        const blob = new Blob(
+            [new Uint8Array(buffer)],
+            { type: 'application/octet-stream' }
+        );
 
-<!-- INSERT VERIFIED DUCKDB FILTERING CODE HERE -->
+        const url = URL.createObjectURL(blob);
 
-### Step 6: Implement searching
+        try {
+            const link = document.createElement('a');
 
-Searching uses the Grid toolbar's search box. The Grid sends the entered text in `state.search`.
+            link.href = url;
+            link.download = 'retail_sales.parquet';
 
-- Build a SQL condition that matches the search text against the searchable text columns.
-- Use the same condition in the data query and the `COUNT(*)` query, so the pager shows the number of matches.
-- Combine the search condition with the filter condition, sorting, and paging.
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
 
-<!-- VERIFY: list the confirmed searchable columns. Numeric and date column searching is not confirmed, so this guide does not claim it. -->
+        } finally {
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
 
-Add the `Search` item to the `toolbar` property.
+        console.log('Retail sales Parquet file downloaded');
 
-<!-- INSERT VERIFIED DUCKDB SEARCHING CODE HERE -->
+    } finally {
+        await connection.close();
+    }
+}
+```
+
+To generate and download the Parquet file, temporarily update the **src/App.tsx** file with the following code:
+
+```tsx
+import { useState } from 'react';
+import {
+    createRetailSalesDatabase,
+    exportRetailSalesParquet
+} from './retailData';
+
+function App() {
+    const [status, setStatus] = useState('');
+
+    const generateData = async () => {
+        try {
+            setStatus('Generating retail sales data...');
+            await createRetailSalesDatabase();
+            await exportRetailSalesParquet();
+            setStatus('Retail sales dataset generated successfully.');
+        } catch (error) {
+            console.error(error);
+            setStatus('Failed to generate retail sales dataset.');
+        }
+    };
+
+    return (
+        <div style={{ padding: '30px' }}>
+            <h2>Retail Sales Dataset Generator</h2>
+            <button onClick={generateData}>
+                Generate Retail Sales Dataset
+            </button>
+            <p>{status}</p>
+        </div>
+    );
+}
+
+export default App;
+```
+
+Run the application using `npm run dev` and click **Generate Retail Sales Dataset** to download the `retail_sales.parquet` file.
+
+Move the downloaded file to the **public** folder. The temporary `App.tsx` implementation is replaced with the grid configuration in the following steps.
+
+### Step 5: Register the Parquet file and initialize the DuckDB table
+
+Register the `retail_sales.parquet` file with DuckDB-Wasm and create an editable `retail_sales` table using the `read_parquet` function. The Data Grid uses this table to retrieve and modify records without changing the original Parquet file.
+
+Add the following code to the **src/duckdb.ts** file:
+
+```ts
+let retailTablePromise: Promise<void> | undefined;
+
+export async function initializeRetailSalesTable(): Promise<void> {
+    if (retailTablePromise) {
+        return retailTablePromise;
+    }
+
+    retailTablePromise = (async () => {
+        const database = await getDatabase();
+
+        await database.registerFileURL(
+            'retail_sales.parquet',
+            new URL('/retail_sales.parquet', document.baseURI).href,
+            duckdb.DuckDBDataProtocol.HTTP,
+            false
+        );
+
+        const connection = await database.connect();
+
+        try {
+            await connection.query(`
+                CREATE TABLE IF NOT EXISTS retail_sales AS
+                SELECT *
+                FROM read_parquet('retail_sales.parquet')
+            `);
+
+            console.log('Retail sales table initialized successfully');
+
+        } finally {
+            await connection.close();
+        }
+    })().catch((error) => {
+        retailTablePromise = undefined;
+        throw error;
+    });
+
+    return retailTablePromise;
+}
+
+export type RetailSalesQuery = {
+    skip?: number;
+    take?: number;
+};
+
+export async function getRetailSalesData(
+    query: RetailSalesQuery = {}
+) {
+    await initializeRetailSalesTable();
+
+    const {
+        skip = 0,
+        take = 20,
+    } = query;
+
+    const safeSkip = Number.isFinite(skip)
+        ? Math.max(0, Math.floor(skip))
+        : 0;
+
+    const safeTake = Number.isFinite(take)
+        ? Math.min(100, Math.max(1, Math.floor(take)))
+        : 20;
+
+    const records = await executeQuery(`
+    SELECT *
+    FROM retail_sales
+    LIMIT ${safeTake}
+    OFFSET ${safeSkip}
+`);
+
+    const countResult = await executeQuery(`
+        SELECT COUNT(*) AS TotalRecords
+        FROM retail_sales
+    `);
+
+    return {
+        result: records,
+        count: Number(countResult[0].TotalRecords)
+    };
+}
+```
+
+The `retail_sales` table is initialized once and reused for subsequent grid operations. Changes made through CRUD operations are stored in browser memory and are lost when the application reloads.
+
+## Integrating Syncfusion React Data Grid
+
+The React Data Grid uses custom data binding to display DuckDB-Wasm records and handle paging, sorting, filtering, searching, and CRUD operations.
+
+### Step 1: Configure the React Data Grid
+
+Replace the temporary dataset-generation code in **src/App.tsx** with the following React Data Grid configuration.
+
+```ts
+import { GridComponent, ColumnsDirective, ColumnDirective } from '@syncfusion/ej2-react-grids';
+import { useEffect, useState } from 'react';
+import { getRetailSalesData } from './duckdb';
+
+type RetailGridData = {
+  result: Record<string, unknown>[];
+  count: number;
+};
+
+function App() {
+
+  const [gridData, setGridData] = useState<RetailGridData>({
+    result: [],
+    count: 0
+  });
+  const loadData = async () => {
+    try {
+      const data = await getRetailSalesData({});
+      setGridData(data);
+    } catch (err) {
+      console.error('DuckDB query failed:', err);
+    }
+  };
+  useEffect(() => {
+      void loadData();
+  }, []);
+  return (
+      <div>
+          <GridComponent dataSource={gridData}  height={450}>
+              <ColumnsDirective>
+                  <ColumnDirective
+                      field="TransactionID" headerText="Transaction ID" width="130"
+                      type="number" textAlign="Right" isPrimaryKey={true}
+                      validationRules={{ required: true, number: true, min: 1 }}
+                  />
+                  <ColumnDirective
+                      field="CustomerName" headerText="Customer Name" width="140"
+                      validationRules={{ required: true }}
+                  />
+                  {/* Add the remaining columns as needed. */}
+              </ColumnsDirective>
+          </GridComponent>
+      </div>
+  );
+}
+
+export default App;
+```
+
+### Step 2: Custom data binding
+
+Custom data binding allows the React Data Grid to display records retrieved from DuckDB-Wasm. The [dataStateChange](https://ej2.syncfusion.com/react/documentation/api/grid/index-default#datastatechange) event handles paging, sorting, filtering, and searching by passing the grid's current state to DuckDB.
+
+DuckDB processes the request and returns the matching records and total count as `{ result, count }`.
+
+### Step 3: Implement paging feature
+
+Paging retrieves records from DuckDB-Wasm using SQL `LIMIT` and `OFFSET` clauses. The Data Grid passes the `skip` and `take` values through the `dataStateChange` event to retrieve the current page records and total record count.
+
+**Instructions:**
+
+1. Enable paging using the [allowPaging](https://ej2.syncfusion.com/react/documentation/api/grid/index-default#allowpaging) property, configure `pageSettings`, and inject the `Page` service in **src/App.tsx**.
+2. Add the `getRetailSalesData` function to **src/duckdb.ts** to retrieve paged records and the total count.
+
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
+{% raw %}
+
+import { GridComponent, ColumnsDirective, ColumnDirective, Inject, Page } from '@syncfusion/ej2-react-grids';
+import type { DataStateChangeEventArgs } from '@syncfusion/ej2-react-grids';
+import { useEffect, useState } from 'react';
+import { getRetailSalesData } from './duckdb';
+
+type RetailGridData = {
+  result: Record<string, unknown>[];
+  count: number;
+};
+
+function App() {
+
+  const [gridData, setGridData] = useState<RetailGridData>({
+    result: [],
+    count: 0
+  });
+  const loadData = async (skip: number, take: number) => {
+    try {
+      const data = await getRetailSalesData({ skip, take });
+      setGridData(data);
+    } catch (err) {
+      console.error('DuckDB query failed:', err);
+    }
+  };
+  useEffect(() => {
+      void loadData(0,20);
+  }, []);
+  
+const handleDataStateChange = (
+    state: DataStateChangeEventArgs
+) => {
+    const skip = state.skip ?? 0;
+    const take = state.take ?? 20;
+
+    void loadData(skip, take);
+};
+  return (
+      <div>
+          <GridComponent dataSource={gridData} allowPaging={true} pageSettings={{ pageSize: 20 }} dataStateChange={handleDataStateChange} height={450}>
+              <ColumnsDirective>
+                  <ColumnDirective
+                      field="TransactionID" headerText="Transaction ID" width="130"
+                      type="number" textAlign="Right" isPrimaryKey={true}
+                      validationRules={{ required: true, number: true, min: 1 }}
+                  />
+                  <ColumnDirective
+                      field="CustomerName" headerText="Customer Name" width="140"
+                      validationRules={{ required: true }}
+                  />
+                  {/* Add the remaining columns as needed. */}
+              </ColumnsDirective>
+              <Inject services={[Page]} />
+          </GridComponent>
+      </div>
+  );
+}
+
+export default App;
+
+{% endraw %}
+{% endhighlight %}
+{% highlight ts tabtitle="duckdb.ts" %}
+{% raw %}
+
+// Existing duckDB code
+...
+...
+export type RetailSalesQuery = {
+    skip?: number;
+    take?: number;
+};
+
+export async function getRetailSalesData(
+    query: RetailSalesQuery = {}
+) {
+    await initializeRetailSalesTable();
+
+    const {
+        skip = 0,
+        take = 20,
+    } = query;
+
+    const safeSkip = Number.isFinite(skip)
+        ? Math.max(0, Math.floor(skip))
+        : 0;
+
+    const safeTake = Number.isFinite(take)
+        ? Math.min(100, Math.max(1, Math.floor(take)))
+        : 20;
+
+    const records = await executeQuery(`
+    SELECT *
+    FROM retail_sales
+    LIMIT ${safeTake}
+    OFFSET ${safeSkip}
+`);
+
+    const countResult = await executeQuery(`
+        SELECT COUNT(*) AS TotalRecords
+        FROM retail_sales
+    `);
+
+    return {
+        result: records,
+        count: Number(countResult[0].TotalRecords)
+    };
+}
+{% endraw %}
+{% endhighlight %}
+{% endtabs %}
+
+### Step 4: Implement sorting feature
+
+Sorting uses the `sorted` values from the `dataStateChange` event to generate an SQL `ORDER BY` clause. DuckDB sorts the records based on the selected columns and directions, supporting both single and multi-column sorting.
+
+**Instructions:**
+
+1. Enable sorting using the [allowSorting](https://ej2.syncfusion.com/react/documentation/api/grid/index-default#allowsorting) property and inject the `Sort` service in **src/App.tsx**.
+2. Update the `getRetailSalesData` function in **src/duckdb.ts** to apply the sorting conditions to the SQL query.
+
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
+{% raw %}
+
+import { GridComponent, ColumnsDirective, ColumnDirective, Inject, Page, Sort } from '@syncfusion/ej2-react-grids';
+import type { DataStateChangeEventArgs } from '@syncfusion/ej2-react-grids';
+import { useEffect, useState } from 'react';
+import { getRetailSalesData, type GridSort } from './duckdb';
+
+type RetailGridData = {
+  result: Record<string, unknown>[];
+  count: number;
+};
+
+function App() {
+
+  const [gridData, setGridData] = useState<RetailGridData>({
+    result: [],
+    count: 0
+  });
+  const loadData = async (skip: number, take: number, sorted: GridSort[]) => {
+    try {
+      const data = await getRetailSalesData({ skip, take, sorted });
+      setGridData(data);
+    } catch (err) {
+      console.error('DuckDB query failed:', err);
+    }
+  };
+  useEffect(() => {
+      void loadData(0, 20, [])
+  }, []);
+  
+  const handleDataStateChange = (
+    state: DataStateChangeEventArgs
+) => {
+    const skip = state.skip ?? 0;
+    const take = state.take ?? 20;
+    const sorted = (state.sorted ?? []) as GridSort[];
+
+    void loadData(skip, take, sorted);
+};
+  return (
+      <div>
+          <GridComponent dataSource={gridData} allowPaging={true} pageSettings={{ pageSize: 20 }} allowSorting={true} dataStateChange={handleDataStateChange} height={450}>
+              <ColumnsDirective>
+                  <ColumnDirective
+                      field="TransactionID" headerText="Transaction ID" width="130"
+                      type="number" textAlign="Right" isPrimaryKey={true}
+                      validationRules={{ required: true, number: true, min: 1 }}
+                  />
+                  <ColumnDirective
+                      field="CustomerName" headerText="Customer Name" width="140"
+                      validationRules={{ required: true }}
+                  />
+                  {/* Add the remaining columns as needed. */}
+              </ColumnsDirective>
+              <Inject services={[Page, Sort]} />
+          </GridComponent>
+      </div>
+  );
+}
+
+export default App;
+
+{% endraw %}
+{% endhighlight %}
+{% highlight ts tabtitle="duckdb.ts" %}
+{% raw %}
+
+// Existing duckDB code
+...
+...
+export type RetailSalesQuery = {
+    skip?: number;
+    take?: number;
+    sorted?: GridSort[];
+};
+
+export type GridSort = {
+    name?: string;
+    direction?: string;
+};
+
+export async function getRetailSalesData(
+    query: RetailSalesQuery = {}
+) {
+    await initializeRetailSalesTable();
+
+    const {
+        skip = 0,
+        take = 20,
+        sorted = [],
+    } = query;
+
+    const safeSkip = Number.isFinite(skip)
+        ? Math.max(0, Math.floor(skip))
+        : 0;
+
+    const safeTake = Number.isFinite(take)
+        ? Math.min(100, Math.max(1, Math.floor(take)))
+        : 20;
+
+    // Allow only known dataset columns in SQL.
+    const allowedColumns = new Set([
+        'TransactionID',
+        'OrderDate',
+        'CustomerID',
+        'CustomerName',
+        'StoreID',
+        'StoreLocation',
+        'Country',
+        'State',
+        'ProductID',
+        'ProductName',
+        'Category',
+        'Quantity',
+        'UnitPrice',
+        'TotalAmount',
+        'PaymentMethod',
+        'OrderStatus'
+    ]);
+
+    const requestedSorts = sorted
+    .filter(
+        (sort): sort is GridSort & { name: string } =>
+            Boolean(sort.name)
+    )
+    .reverse();
+
+    const orderColumns = requestedSorts
+        .map(sort => {
+            if (!allowedColumns.has(sort.name)) {
+                throw new Error(`Unsupported sort column: ${sort.name}`);
+            }
+
+            const direction = sort.direction?.toLowerCase();
+            if (
+                direction &&
+                direction !== 'ascending' &&
+                direction !== 'descending'
+            ) {
+                throw new Error(`Unsupported sort direction: ${sort.direction}`);
+            }
+
+            const column = sort.name === 'TransactionID'
+                ? 'CAST("TransactionID" AS BIGINT)'
+                : `"${sort.name}"`;
+
+            return {
+                name: sort.name,
+                sql: `${column} ${direction === 'descending' ? 'DESC' : 'ASC'}`
+            };
+        });
+
+    if (!orderColumns.some(sort => sort.name === 'TransactionID')) {
+        orderColumns.push({
+            name: 'TransactionID',
+            sql: 'CAST("TransactionID" AS BIGINT) ASC'
+        });
+    }
+
+    const orderBy = `ORDER BY ${orderColumns.map(sort => sort.sql).join(', ')}`;
+
+    const records = await executeQuery(`
+    SELECT *
+    FROM retail_sales
+    ${orderBy}
+    LIMIT ${safeTake}
+    OFFSET ${safeSkip}
+`);
+
+    const countResult = await executeQuery(`
+        SELECT COUNT(*) AS TotalRecords
+        FROM retail_sales
+    `);
+
+    return {
+        result: records,
+        count: Number(countResult[0].TotalRecords)
+    };
+}
+{% endraw %}
+{% endhighlight %}
+{% endtabs %}
+
+### Step 5: Implement filtering feature
+
+Filtering uses the `where` conditions from the `dataStateChange` event to generate an SQL `WHERE` clause. DuckDB retrieves the matching records based on the applied column filters and updates the total record count.
+
+**Instructions:**
+
+1. Enable filtering using the [allowFiltering](https://ej2.syncfusion.com/react/documentation/api/grid/index-default#allowfiltering) property and inject the `Filter` service in **src/App.tsx**.
+2. Update the `getRetailSalesData` function in **src/duckdb.ts** to apply the filtering conditions to the SQL query.
+
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
+{% raw %}
+
+import { GridComponent, ColumnsDirective, ColumnDirective, Inject, Page, Filter } from '@syncfusion/ej2-react-grids';
+import type { DataStateChangeEventArgs } from '@syncfusion/ej2-react-grids';
+import { useEffect, useState } from 'react';
+import { getRetailSalesData, type GridFilter } from './duckdb';
+
+type RetailGridData = {
+  result: Record<string, unknown>[];
+  count: number;
+};
+
+function App() {
+
+  const [gridData, setGridData] = useState<RetailGridData>({
+    result: [],
+    count: 0
+  });
+  const loadData = async (skip: number, take: number, filters: GridFilter[]) => {
+    try {
+      const data = await getRetailSalesData({ skip, take, filters });
+      setGridData(data);
+    } catch (err) {
+      console.error('DuckDB query failed:', err);
+    }
+  };
+  useEffect(() => {
+      void loadData(0, 20, [])
+  }, []);
+  
+  const handleDataStateChange = (
+    state: DataStateChangeEventArgs
+) => {
+    const skip = state.skip ?? 0;
+    const take = state.take ?? 20;
+    const filters = (state.where ?? []) as GridFilter[];
+
+    void loadData(skip, take, filters);
+};
+  return (
+      <div>
+          <GridComponent dataSource={gridData} allowPaging={true} pageSettings={{ pageSize: 20 }} allowFiltering={true} dataStateChange={handleDataStateChange} height={450}>
+              <ColumnsDirective>
+                  <ColumnDirective
+                      field="TransactionID" headerText="Transaction ID" width="130"
+                      type="number" textAlign="Right" isPrimaryKey={true}
+                      validationRules={{ required: true, number: true, min: 1 }}
+                  />
+                  <ColumnDirective
+                      field="CustomerName" headerText="Customer Name" width="140"
+                      validationRules={{ required: true }}
+                  />
+                  {/* Add the remaining columns as needed. */}
+              </ColumnsDirective>
+              <Inject services={[Page, Filter]} />
+          </GridComponent>
+      </div>
+  );
+}
+
+export default App;
+
+{% endraw %}
+{% endhighlight %}
+{% highlight ts tabtitle="duckdb.ts" %}
+{% raw %}
+
+// Existing duckDB code
+...
+...
+export type RetailSalesQuery = {
+    skip?: number;
+    take?: number;
+    filters?: GridFilter[];
+};
+
+export type GridFilter = {
+    field?: string;
+    operator?: string;
+    value?: unknown;
+    predicate?: string;
+    condition?: string;
+    isComplex?: boolean;
+    predicates?: GridFilter[];
+};
+
+function toSqlValue(value: unknown, field?: string): string {
+    if (value === null || value === undefined) {
+        return 'NULL';
+    }
+
+    if (
+        field === 'OrderDate' &&
+        (value instanceof Date || typeof value === 'string' || typeof value === 'number')
+    ) {
+        if (typeof value === 'string') {
+            const datePrefix = value.match(/^\d{4}-\d{2}-\d{2}/)?.[0];
+            if (datePrefix) {
+                return `'${datePrefix}'`;
+            }
+        }
+
+        const date = value instanceof Date ? value : new Date(value);
+        if (Number.isNaN(date.getTime())) {
+            throw new Error('Invalid date filter value.');
+        }
+
+        return `'${date.toISOString().slice(0, 10)}'`;
+    }
+
+    if (typeof value === 'number') {
+        if (!Number.isFinite(value)) {
+            throw new Error('Invalid numeric filter value.');
+        }
+
+        return String(value);
+    }
+
+    if (typeof value === 'boolean') {
+        return value ? 'TRUE' : 'FALSE';
+    }
+
+    if (value instanceof Date) {
+        if (Number.isNaN(value.getTime())) {
+            throw new Error('Invalid date filter value.');
+        }
+
+        return `'${value.toISOString().slice(0, 10)}'`;
+    }
+
+    return `'${String(value).replaceAll("'", "''")}'`;
+}
+
+function buildFilterCondition(
+    filters: GridFilter[],
+    allowedColumns: Set<string>
+): string {
+    if (!filters.length) {
+        return '';
+    }
+
+    const buildCondition = (filter: GridFilter): string => {
+        if (filter.isComplex && filter.predicates?.length) {
+            const conditions = filter.predicates
+                .map(buildCondition)
+                .filter(Boolean);
+
+            if (!conditions.length) {
+                return '';
+            }
+
+            const operator =
+                filter.condition?.toLowerCase() === 'or'
+                    ? ' OR '
+                    : ' AND ';
+
+            return `(${conditions.join(operator)})`;
+        }
+
+        if (!filter.field || !filter.operator) {
+            return '';
+        }
+
+        if (!allowedColumns.has(filter.field)) {
+            throw new Error(
+                `Unsupported filter column: ${filter.field}`
+            );
+        }
+
+        const column = `"${filter.field}"`;
+        const operator = filter.operator.toLowerCase();
+
+        if (filter.value === null || filter.value === undefined) {
+            if (operator === 'equal') {
+                return `${column} IS NULL`;
+            }
+
+            if (operator === 'notequal') {
+                return `${column} IS NOT NULL`;
+            }
+
+            throw new Error(
+                `Unsupported null filter operator: ${filter.operator}`
+            );
+        }
+
+        const value = toSqlValue(filter.value, filter.field);
+
+        const sqlValue = filter.field === 'OrderDate'
+            ? `CAST(${value} AS DATE)`
+            : value;
+        const comparisonColumn = filter.field === 'OrderDate'
+            ? `CAST(${column} AS VARCHAR)`
+            : column;
+
+        switch (operator) {
+            case 'equal':
+                return `${column} = ${sqlValue}`;
+
+            case 'notequal':
+                return `${column} <> ${sqlValue}`;
+
+            case 'greaterthan':
+                return `${column} > ${sqlValue}`;
+
+            case 'greaterthanorequal':
+                return `${column} >= ${sqlValue}`;
+
+            case 'lessthan':
+                return `${column} < ${sqlValue}`;
+
+            case 'lessthanorequal':
+                return `${column} <= ${sqlValue}`;
+
+            case 'contains':
+                return `${comparisonColumn} ILIKE '%' || ${value} || '%'`;
+
+            case 'startswith':
+                return `${comparisonColumn} ILIKE ${value} || '%'`;
+
+            case 'endswith':
+                return `${comparisonColumn} ILIKE '%' || ${value}`;
+
+            default:
+                throw new Error(
+                    `Unsupported filter operator: ${filter.operator}`
+                );
+        }
+    };
+
+    let condition = '';
+
+    for (const filter of filters) {
+        const nextCondition = buildCondition(filter);
+        if (!nextCondition) {
+            continue;
+        }
+
+        if (!condition) {
+            condition = nextCondition;
+            continue;
+        }
+
+        const operator =
+            filter.predicate?.toLowerCase() === 'or'
+                ? ' OR '
+                : ' AND ';
+
+        condition = `(${condition}${operator}${nextCondition})`;
+    }
+
+    return condition;
+}
+
+export async function getRetailSalesData(
+    query: RetailSalesQuery = {}
+) {
+    await initializeRetailSalesTable();
+
+    const {
+        skip = 0,
+        take = 20,
+        filters = [],
+    } = query;
+
+    const safeSkip = Number.isFinite(skip)
+        ? Math.max(0, Math.floor(skip))
+        : 0;
+
+    const safeTake = Number.isFinite(take)
+        ? Math.min(100, Math.max(1, Math.floor(take)))
+        : 20;
+
+    // Allow only known dataset columns in SQL.
+    const allowedColumns = new Set([
+        'TransactionID',
+        'OrderDate',
+        'CustomerID',
+        'CustomerName',
+        'StoreID',
+        'StoreLocation',
+        'Country',
+        'State',
+        'ProductID',
+        'ProductName',
+        'Category',
+        'Quantity',
+        'UnitPrice',
+        'TotalAmount',
+        'PaymentMethod',
+        'OrderStatus'
+    ]);
+
+    const filterCondition = buildFilterCondition(filters, allowedColumns);
+    const whereClause = filterCondition ? `WHERE ${filterCondition}` : '';
+
+    const records = await executeQuery(`
+    SELECT
+        TransactionID,
+        OrderDate,
+        CustomerID,
+        CustomerName,
+        StoreID,
+        Country,
+        State,
+        StoreLocation,
+        ProductID,
+        ProductName,
+        Category,
+        Quantity,
+        CAST(UnitPrice AS DOUBLE) AS UnitPrice,
+        CAST(TotalAmount AS DOUBLE) AS TotalAmount,
+        PaymentMethod,
+        OrderStatus
+    FROM retail_sales
+    ${whereClause}
+    LIMIT ${safeTake}
+    OFFSET ${safeSkip}
+`);
+
+    const countResult = await executeQuery(`
+        SELECT COUNT(*) AS TotalRecords
+        FROM retail_sales
+        ${whereClause}
+    `);
+
+
+    return {
+        result: records,
+        count: Number(countResult[0].TotalRecords)
+    };
+}
+{% endraw %}
+{% endhighlight %}
+{% endtabs %}
+
+### Step 6: Implement searching feature
+
+Searching uses the `search` values from the `dataStateChange` event to generate an SQL `WHERE` clause. DuckDB searches the configured columns and returns the matching records with the updated record count.
+
+**Instructions:**
+
+1. Enable searching by adding the `Search` item to the `toolbar` property and injecting the `Search` and `Toolbar` services in **src/App.tsx**.
+2. Update the `getRetailSalesData` function in **src/duckdb.ts** to apply the search conditions to the SQL query.
+
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
+{% raw %}
+
+import { GridComponent, ColumnsDirective, ColumnDirective, Inject, Page, Search, Toolbar } from '@syncfusion/ej2-react-grids';
+import type { DataStateChangeEventArgs } from '@syncfusion/ej2-react-grids';
+import { useEffect, useState } from 'react';
+import { getRetailSalesData, type GridSearch } from './duckdb';
+
+type RetailGridData = {
+  result: Record<string, unknown>[];
+  count: number;
+};
+
+function App() {
+
+  const [gridData, setGridData] = useState<RetailGridData>({
+    result: [],
+    count: 0
+  });
+  const loadData = async (skip: number, take: number, searches: GridSearch[]) => {
+    try {
+      const data = await getRetailSalesData({ skip, take, searches });
+      setGridData(data);
+    } catch (err) {
+      console.error('DuckDB query failed:', err);
+    }
+  };
+  useEffect(() => {
+      void loadData(0, 20, [])
+  }, []);
+  
+  const handleDataStateChange = (
+    state: DataStateChangeEventArgs
+) => {
+    const skip = state.skip ?? 0;
+    const take = state.take ?? 20;
+    const searches = (state.search ?? []) as GridSearch[];
+
+    void loadData(skip, take, searches);
+};
+  return (
+      <div>
+          <GridComponent dataSource={gridData} allowPaging={true} pageSettings={{ pageSize: 20 }} toolbar={['Search']} dataStateChange={handleDataStateChange} height={450}>
+              <ColumnsDirective>
+                  <ColumnDirective
+                      field="TransactionID" headerText="Transaction ID" width="130"
+                      type="number" textAlign="Right" isPrimaryKey={true}
+                      validationRules={{ required: true, number: true, min: 1 }}
+                  />
+                  <ColumnDirective
+                      field="CustomerName" headerText="Customer Name" width="140"
+                      validationRules={{ required: true }}
+                  />
+                  {/* Add the remaining columns as needed. */}
+              </ColumnsDirective>
+              <Inject services={[Page, Toolbar, Search]} />
+          </GridComponent>
+      </div>
+  );
+}
+
+export default App;
+
+{% endraw %}
+{% endhighlight %}
+{% highlight ts tabtitle="duckdb.ts" %}
+{% raw %}
+
+// Existing duckDB code
+...
+...
+export type RetailSalesQuery = {
+    skip?: number;
+    take?: number;
+    searches?: GridSearch[];
+};
+
+export type GridSearch = {
+    fields?: string[];
+    key?: string;
+    operator?: string;
+    ignoreCase?: boolean;
+};
+
+function toSqlValue(value: unknown, field?: string): string {
+    if (value === null || value === undefined) {
+        return 'NULL';
+    }
+
+    if (
+        field === 'OrderDate' &&
+        (value instanceof Date || typeof value === 'string' || typeof value === 'number')
+    ) {
+        if (typeof value === 'string') {
+            const datePrefix = value.match(/^\d{4}-\d{2}-\d{2}/)?.[0];
+            if (datePrefix) {
+                return `'${datePrefix}'`;
+            }
+        }
+
+        const date = value instanceof Date ? value : new Date(value);
+        if (Number.isNaN(date.getTime())) {
+            throw new Error('Invalid date filter value.');
+        }
+
+        return `'${date.toISOString().slice(0, 10)}'`;
+    }
+
+    if (typeof value === 'number') {
+        if (!Number.isFinite(value)) {
+            throw new Error('Invalid numeric filter value.');
+        }
+
+        return String(value);
+    }
+
+    if (typeof value === 'boolean') {
+        return value ? 'TRUE' : 'FALSE';
+    }
+
+    if (value instanceof Date) {
+        if (Number.isNaN(value.getTime())) {
+            throw new Error('Invalid date filter value.');
+        }
+
+        return `'${value.toISOString().slice(0, 10)}'`;
+    }
+
+    return `'${String(value).replaceAll("'", "''")}'`;
+}
+
+function buildSearchCondition(
+    searches: GridSearch[],
+    allowedColumns: Set<string>
+): string {
+    if (!searches.length) {
+        return '';
+    }
+
+    const searchConditions = searches
+        .filter(search => String(search.key ?? '').trim() !== '')
+        .map(search => {
+            const fields = (search.fields ?? [])
+                .filter(field => allowedColumns.has(field));
+
+            if (!fields.length) {
+                return '';
+            }
+
+            const value = toSqlValue(String(search.key).trim());
+            const operator = search.operator?.toLowerCase() ?? 'contains';
+            const comparison = search.ignoreCase === false ? 'LIKE' : 'ILIKE';
+
+            const conditions = fields.map(field => {
+                const column = `"${field}"`;
+                const textValue = `CAST(${column} AS VARCHAR)`;
+
+                switch (operator) {
+                    case 'equal':
+                        return `${textValue} ${comparison} ${value}`;
+                    case 'startswith':
+                        return `${textValue} ${comparison} ${value} || '%'`;
+                    case 'endswith':
+                        return `${textValue} ${comparison} '%' || ${value}`;
+                    case 'contains':
+                        return `${textValue} ${comparison} '%' || ${value} || '%'`;
+                    default:
+                        throw new Error(
+                            `Unsupported search operator: ${search.operator}`
+                        );
+                }
+            });
+
+            return conditions.length
+                ? `(${conditions.join(' OR ')})`
+                : '';
+        })
+        .filter(Boolean);
+
+    return searchConditions.join(' AND ');
+}
+
+export async function getRetailSalesData(
+    query: RetailSalesQuery = {}
+) {
+    await initializeRetailSalesTable();
+
+    const {
+        skip = 0,
+        take = 20,
+        searches = [],
+    } = query;
+
+    const safeSkip = Number.isFinite(skip)
+        ? Math.max(0, Math.floor(skip))
+        : 0;
+
+    const safeTake = Number.isFinite(take)
+        ? Math.min(100, Math.max(1, Math.floor(take)))
+        : 20;
+
+    // Allow only known dataset columns in SQL.
+    const allowedColumns = new Set([
+        'TransactionID',
+        'OrderDate',
+        'CustomerID',
+        'CustomerName',
+        'StoreID',
+        'StoreLocation',
+        'Country',
+        'State',
+        'ProductID',
+        'ProductName',
+        'Category',
+        'Quantity',
+        'UnitPrice',
+        'TotalAmount',
+        'PaymentMethod',
+        'OrderStatus'
+    ]);
+
+    const searchCondition = buildSearchCondition(searches, allowedColumns);
+    const whereClause = searchCondition ? `WHERE ${searchCondition}` : '';
+
+    const records = await executeQuery(`
+    SELECT
+        TransactionID,
+        OrderDate,
+        CustomerID,
+        CustomerName,
+        StoreID,
+        Country,
+        State,
+        StoreLocation,
+        ProductID,
+        ProductName,
+        Category,
+        Quantity,
+        CAST(UnitPrice AS DOUBLE) AS UnitPrice,
+        CAST(TotalAmount AS DOUBLE) AS TotalAmount,
+        PaymentMethod,
+        OrderStatus
+    FROM retail_sales
+    ${whereClause}
+    LIMIT ${safeTake}
+    OFFSET ${safeSkip}
+`);
+
+    const countResult = await executeQuery(`
+        SELECT COUNT(*) AS TotalRecords
+        FROM retail_sales
+        ${whereClause}
+    `);
+
+    return {
+        result: records,
+        count: Number(countResult[0].TotalRecords)
+    };
+}
+{% endraw %}
+{% endhighlight %}
+{% endtabs %}
+
+```ts
+export type GridSearch = {
+    fields?: string[];
+    key?: string;
+    operator?: string;
+    ignoreCase?: boolean;
+};
+
+function buildSearchCondition(
+    searches: GridSearch[],
+    allowedColumns: Set<string>
+): string {
+    if (!searches.length) {
+        return '';
+    }
+
+    const searchConditions = searches
+        .filter(search => String(search.key ?? '').trim() !== '')
+        .map(search => {
+            const fields = (search.fields ?? [])
+                .filter(field => allowedColumns.has(field));
+
+            if (!fields.length) {
+                return '';
+            }
+
+            const value = toSqlValue(String(search.key).trim());
+            const operator = search.operator?.toLowerCase() ?? 'contains';
+            const comparison = search.ignoreCase === false ? 'LIKE' : 'ILIKE';
+
+            const conditions = fields.map(field => {
+                const column = `"${field}"`;
+                const textValue = `CAST(${column} AS VARCHAR)`;
+
+                switch (operator) {
+                    case 'equal':
+                        return `${textValue} ${comparison} ${value}`;
+                    case 'startswith':
+                        return `${textValue} ${comparison} ${value} || '%'`;
+                    case 'endswith':
+                        return `${textValue} ${comparison} '%' || ${value}`;
+                    case 'contains':
+                        return `${textValue} ${comparison} '%' || ${value} || '%'`;
+                    default:
+                        throw new Error(
+                            `Unsupported search operator: ${search.operator}`
+                        );
+                }
+            });
+
+            return conditions.length
+                ? `(${conditions.join(' OR ')})`
+                : '';
+        })
+        .filter(Boolean);
+
+    return searchConditions.join(' AND ');
+}
+```
 
 ### Step 7: Perform CRUD operations
 
-This step covers the **Normal** editing mode, where one row is edited at a time.
+CRUD operations allow adding, editing, and deleting records in DuckDB-Wasm using SQL `INSERT`, `UPDATE`, and `DELETE` statements. The [dataSourceChanged](https://ej2.syncfusion.com/react/documentation/api/grid/index-default#datasourcechanged) event handles these operations and refreshes the grid after saving changes.
 
-- **`editSettings`**: Set `allowAdding`, `allowEditing`, and `allowDeleting` to `true`, and set `mode` to `Normal`.
-- **Toolbar**: Add the `Add`, `Edit`, `Delete`, `Update`, and `Cancel` items to the `toolbar` property.
-- **Primary key**: Set `isPrimaryKey` on the `TransactionID` column. The Grid and the SQL statements use it to identify the record.
-- **`dataSourceChanged`**: The Grid raises this event when the user saves an add, edit, or delete. The `action` property of the argument tells which operation to run.
+**Instructions:**
 
-Each action maps to a SQL statement on the DuckDB table:
+1. Enable CRUD operations using the `editSettings` property, add the `Add`, `Edit`, `Delete`, `Update`, and `Cancel` toolbar items, and inject the `Edit` and `Toolbar` services in **src/App.tsx**.
+2. Add the `addRetailRecord`, `updateRetailRecord`, and `deleteRetailRecord` functions to **src/duckdb.ts** to perform the corresponding SQL operations.
 
-| Grid action | SQL statement |
-|-------------|---------------|
-| Add | `INSERT` |
-| Edit | `UPDATE ... WHERE TransactionID = ?` |
-| Delete | `DELETE ... WHERE TransactionID = ?` |
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
+{% raw %}
 
-After the statement finishes, run the current query again and update the Grid's `dataSource`. The Grid then shows the new data, the correct count, and the current page, sort, filter, and search. Call `args.endEdit()` to close the edit form.
+import { GridComponent, ColumnsDirective, ColumnDirective, Inject, Page, Edit, Toolbar } from '@syncfusion/ej2-react-grids';
+import type { DataStateChangeEventArgs, DataSourceChangedEventArgs } from '@syncfusion/ej2-react-grids';
+import { useEffect, useState, useRef } from 'react';
+import { getRetailSalesData, updateRetailRecord, type RetailRecord, deleteRetailRecord, addRetailRecord, type RetailBatchChanges, saveRetailBatchChanges } from './duckdb';
 
-<!-- INSERT VERIFIED DUCKDB CRUD CODE HERE -->
+type RetailGridData = {
+  result: Record<string, unknown>[];
+  count: number;
+};
 
-### Step 8: Complete Grid implementation
+function App() {
 
-The complete `App.tsx` combines the following parts:
+  const [gridData, setGridData] = useState<RetailGridData>({
+    result: [],
+    count: 0
+  });
+  const loadData = async (skip: number, take: number) => {
+    try {
+      const data = await getRetailSalesData({ skip, take });
+      setGridData(data);
+    } catch (err) {
+      console.error('DuckDB query failed:', err);
+    }
+  };
+  useEffect(() => {
+      void loadData(0,20);
+  }, []);
+  
+const handleDataStateChange = (
+    state: DataStateChangeEventArgs
+) => {
+    const skip = state.skip ?? 0;
+    const take = state.take ?? 20;
 
-- The shared DuckDB instance and the editable table.
-- The Grid configuration with the paging, sorting, filtering, searching, and editing options.
-- One function that builds the SQL from the Grid state, used for the initial load, for `dataStateChange`, and for refreshing after CRUD.
-- The `dataSourceChanged` handler for Add, Edit, and Delete.
+    void loadData(skip, take);
+};
 
-<!-- INSERT COMPLETE VERIFIED APP.TSX CODE HERE -->
+const pendingBatchSave = useRef<Promise<void> | null>(null);
+
+const handleDataSourceChanged = (event: DataSourceChangedEventArgs) => {
+        const state = event as DataSourceChangedEventArgs & {
+            action?: string;
+            changes?: RetailBatchChanges;
+            promise?: Promise<unknown>;
+            state?: DataStateChangeEventArgs;
+            endEdit?: () => void;
+            cancelEdit?: () => void;
+        };
+
+        if (state.requestType === 'batchsave') {
+            if (state.changes) {
+                const savePromise = saveRetailBatchChanges(state.changes);
+                pendingBatchSave.current = savePromise;
+
+                void savePromise
+                    .then(() => state.endEdit?.())
+                    .catch((error: unknown) => {
+                        console.error('DuckDB batch save failed:', error);
+                        state.cancelEdit?.();
+                    })
+                    .finally(() => {
+                        if (pendingBatchSave.current === savePromise) {
+                            pendingBatchSave.current = null;
+                        }
+                    });
+
+                return;
+            }
+
+            if (!state.promise || !state.state) {
+                console.error('Batch refresh did not provide a query state.');
+                state.cancelEdit?.();
+                return;
+            }
+
+            void (async () => {
+                try {
+                    await pendingBatchSave.current;
+
+                    await loadData(
+                        state.state?.skip ?? 0,
+                        state.state?.take ?? 20
+                    );
+
+                    state.endEdit?.();
+
+                } catch (error) {
+                    console.error('DuckDB batch refresh failed:', error);
+                    state.cancelEdit?.();
+                }
+            })();
+            return;
+        }
+
+        if (state.requestType === 'save' && state.action === 'add') {
+            void (async () => {
+                try {
+                    const record = state.data as RetailRecord;
+
+                    const newRecord = {
+                        ...record,
+                        TotalAmount:
+                            Number(record.Quantity) *
+                            Number(record.UnitPrice)
+                    };
+
+                    await addRetailRecord(newRecord);
+
+                    state.endEdit?.();
+
+                } catch (error) {
+                    console.error('DuckDB Add Failed:', error);
+                    state.cancelEdit?.();
+                }
+            })();
+
+            return;
+        }
+
+        if (state.requestType === 'delete') {
+            void (async () => {
+                try {
+                    const records = Array.isArray(state.data)
+                        ? state.data as RetailRecord[]
+                        : [state.data as RetailRecord];
+
+                    await Promise.all(records.map(record =>
+                        deleteRetailRecord(Number(record.TransactionID))
+                    ));
+
+                    state.endEdit?.();
+
+                } catch (error) {
+                    console.error('DuckDB Delete Failed:', error);
+                    state.cancelEdit?.();
+                }
+            })();
+
+            return;
+        }
+
+        if (state.requestType === 'save' && state.action === 'edit') {
+            void (async () => {
+                try {
+                    await updateRetailRecord(state.data as RetailRecord);
+                    state.endEdit?.();
+
+                } catch (error) {
+                    console.error('DuckDB update failed:', error);
+                    state.cancelEdit?.();
+                }
+            })();
+        }
+    };
+  return (
+      <div>
+          <GridComponent dataSource={gridData} allowPaging={true} pageSettings={{ pageSize: 20 }} editSettings={{ allowAdding: true, allowEditing: true, allowDeleting: true }}
+                toolbar={[ 'Add', 'Edit', 'Delete', 'Update', 'Cancel' ]} dataStateChange={handleDataStateChange} dataSourceChanged={handleDataSourceChanged} height={450}>
+              <ColumnsDirective>
+                  <ColumnDirective
+                      field="TransactionID" headerText="Transaction ID" width="130"
+                      type="number" textAlign="Right" isPrimaryKey={true}
+                      validationRules={{ required: true, number: true, min: 1 }}
+                  />
+                  <ColumnDirective
+                      field="CustomerName" headerText="Customer Name" width="140"
+                      validationRules={{ required: true }}
+                  />
+                  {/* Add the remaining columns as needed. */}
+              </ColumnsDirective>
+              <Inject services={[Page, Edit, Toolbar]} />
+          </GridComponent>
+      </div>
+  );
+}
+
+export default App;
+
+{% endraw %}
+{% endhighlight %}
+{% highlight ts tabtitle="duckdb.ts" %}
+{% raw %}
+
+// Existing duckDB code
+...
+...
+export type RetailSalesQuery = {
+    skip?: number;
+    take?: number;
+};
+
+export async function getRetailSalesData(
+    query: RetailSalesQuery = {}
+) {
+    await initializeRetailSalesTable();
+
+    const {
+        skip = 0,
+        take = 20,
+    } = query;
+
+    const safeSkip = Number.isFinite(skip)
+        ? Math.max(0, Math.floor(skip))
+        : 0;
+
+    const safeTake = Number.isFinite(take)
+        ? Math.min(100, Math.max(1, Math.floor(take)))
+        : 20;
+
+    const records = await executeQuery(`
+    SELECT *
+    FROM retail_sales
+    LIMIT ${safeTake}
+    OFFSET ${safeSkip}
+`);
+
+    const countResult = await executeQuery(`
+        SELECT COUNT(*) AS TotalRecords
+        FROM retail_sales
+    `);
+
+    return {
+        result: records,
+        count: Number(countResult[0].TotalRecords)
+    };
+}
+
+export type RetailRecord = {
+    State: any;
+    Country: any;
+    CustomerName: any;
+    CustomerID: any;
+    TransactionID: number;
+    OrderDate: string | number | Date;
+    StoreID: number;
+    StoreLocation: string;
+    ProductID: number;
+    ProductName: string;
+    Category: string;
+    Quantity: number;
+    UnitPrice: number;
+    TotalAmount: number;
+    PaymentMethod: string;
+    OrderStatus: string;
+};
+
+function formatRetailDateForSql(value: RetailRecord['OrderDate']): string {
+    if (typeof value === 'string') {
+        const dateOnlyMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+
+        if (dateOnlyMatch) {
+            const [, year, month, day] = dateOnlyMatch;
+            const date = new Date(
+                Date.UTC(Number(year), Number(month) - 1, Number(day))
+            );
+
+            if (
+                date.getUTCFullYear() !== Number(year) ||
+                date.getUTCMonth() !== Number(month) - 1 ||
+                date.getUTCDate() !== Number(day)
+            ) {
+                throw new Error(`Invalid OrderDate: ${value}`);
+            }
+
+            return value;
+        }
+    }
+
+    const date = value instanceof Date
+        ? value
+        : typeof value === 'string' || typeof value === 'number'
+            ? new Date(value)
+            : null;
+
+    if (!date || Number.isNaN(date.getTime())) {
+        throw new Error(`Invalid OrderDate: ${String(value)}`);
+    }
+
+    const year = String(date.getFullYear()).padStart(4, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+
+    return `${year}-${month}-${day}`;
+}
+
+export async function addRetailRecord(
+    record: RetailRecord
+): Promise<void> {
+    await initializeRetailSalesTable();
+
+    const database = await getDatabase();
+    const connection = await database.connect();
+
+    try {
+        const statement = await connection.prepare(`
+            INSERT INTO retail_sales (
+                TransactionID,
+                CustomerName,
+                OrderDate,
+                Country,
+                ProductName,
+                Category,
+                Quantity,
+                UnitPrice,
+                TotalAmount,
+                PaymentMethod,
+                OrderStatus
+            )
+            VALUES (
+                ?, ?, CAST(? AS DATE), ?, ?, ?, ?, ?, ?, ?, ?
+            )
+        `);
+
+        try {
+            const transactionId = Number(record.TransactionID);
+            const quantity = Number(record.Quantity);
+            const unitPrice = Number(record.UnitPrice);
+
+            if (
+                !Number.isFinite(transactionId) ||
+                !Number.isFinite(quantity) ||
+                !Number.isFinite(unitPrice)
+            ) {
+                throw new Error(
+                    'Transaction ID, quantity, and unit price must be valid numbers.'
+                );
+            }
+
+            await statement.query(
+                transactionId,
+                record.CustomerName,
+                formatRetailDateForSql(record.OrderDate),
+                record.Country,
+                record.ProductName,
+                record.Category,
+                quantity,
+                unitPrice,
+                quantity * unitPrice,
+                record.PaymentMethod,
+                record.OrderStatus
+            );
+        } finally {
+            await statement.close();
+        }
+    } finally {
+        await connection.close();
+    }
+}
+
+
+export async function updateRetailRecord(
+    record: RetailRecord
+): Promise<void> {
+    await initializeRetailSalesTable();
+
+    const database = await getDatabase();
+    const connection = await database.connect();
+
+    try {
+        const statement = await connection.prepare(`
+            UPDATE retail_sales
+            SET
+                OrderDate = CAST(? AS DATE),
+                CustomerName = ?,
+                Country = ?,
+                ProductName = ?,
+                Category = ?,
+                Quantity = ?,
+                UnitPrice = ?,
+                TotalAmount = ?,
+                PaymentMethod = ?,
+                OrderStatus = ?
+            WHERE TransactionID = ?
+        `);
+
+        try {
+            await statement.query(
+                formatRetailDateForSql(record.OrderDate),
+                record.CustomerName,
+                record.Country,
+                record.ProductName,
+                record.Category,
+                record.Quantity,
+                record.UnitPrice,
+                record.Quantity * record.UnitPrice,
+                record.PaymentMethod,
+                record.OrderStatus,
+                record.TransactionID
+            );
+        } finally {
+            await statement.close();
+        }
+    } finally {
+        await connection.close();
+    }
+}
+
+export async function deleteRetailRecord(
+    transactionId: number
+): Promise<void> {
+    await initializeRetailSalesTable();
+
+    const database = await getDatabase();
+    const connection = await database.connect();
+
+    try {
+        const statement = await connection.prepare(`
+            DELETE FROM retail_sales
+            WHERE TransactionID = ?
+        `);
+
+        try {
+            await statement.query(transactionId);
+        } finally {
+            await statement.close();
+        }
+    } finally {
+        await connection.close();
+    }
+}
+
+export type RetailBatchChanges = {
+    addedRecords: RetailRecord[];
+    changedRecords: RetailRecord[];
+    deletedRecords: RetailRecord[];
+};
+
+export async function saveRetailBatchChanges(
+    changes: RetailBatchChanges
+): Promise<void> {
+    await initializeRetailSalesTable();
+
+    const database = await getDatabase();
+    const connection = await database.connect();
+
+    let transactionStarted = false;
+
+    try {
+        await connection.query('BEGIN TRANSACTION');
+        transactionStarted = true;
+
+        for (const record of changes.deletedRecords) {
+            const statement = await connection.prepare(`
+                DELETE FROM retail_sales
+                WHERE TransactionID = ?
+            `);
+
+            try {
+                await statement.query(record.TransactionID);
+            } finally {
+                await statement.close();
+            }
+        }
+
+        for (const record of changes.changedRecords) {
+            const statement = await connection.prepare(`
+                UPDATE retail_sales
+                SET
+                    OrderDate = CAST(? AS DATE),
+                    CustomerID = ?,
+                    CustomerName = ?,
+                    StoreID = ?,
+                    Country = ?,
+                    State = ?,
+                    StoreLocation = ?,
+                    ProductID = ?,
+                    ProductName = ?,
+                    Category = ?,
+                    Quantity = ?,
+                    UnitPrice = ?,
+                    TotalAmount = ?,
+                    PaymentMethod = ?,
+                    OrderStatus = ?
+                WHERE TransactionID = ?
+            `);
+
+            try {
+                await statement.query(
+                    formatRetailDateForSql(record.OrderDate),
+                    record.CustomerID,
+                    record.CustomerName,
+                    record.StoreID,
+                    record.Country,
+                    record.State,
+                    record.StoreLocation,
+                    record.ProductID,
+                    record.ProductName,
+                    record.Category,
+                    record.Quantity,
+                    record.UnitPrice,
+                    record.Quantity * record.UnitPrice,
+                    record.PaymentMethod,
+                    record.OrderStatus,
+                    record.TransactionID
+                );
+            } finally {
+                await statement.close();
+            }
+        }
+
+        for (const record of changes.addedRecords) {
+            const statement = await connection.prepare(`
+                INSERT INTO retail_sales (
+                    TransactionID,
+                    OrderDate,
+                    CustomerID,
+                    CustomerName,
+                    StoreID,
+                    Country,
+                    State,
+                    StoreLocation,
+                    ProductID,
+                    ProductName,
+                    Category,
+                    Quantity,
+                    UnitPrice,
+                    TotalAmount,
+                    PaymentMethod,
+                    OrderStatus
+                )
+                VALUES (
+                    ?, CAST(? AS DATE), ?, ?, ?, ?, ?, ?,
+                    ?, ?, ?, ?, ?, ?, ?, ?
+                )
+            `);
+
+            try {
+                await statement.query(
+                    record.TransactionID,
+                    formatRetailDateForSql(record.OrderDate),
+                    record.CustomerID ?? null,
+                    record.CustomerName,
+                    record.StoreID ?? null,
+                    record.Country ?? null,
+                    record.State ?? null,
+                    record.StoreLocation ?? null,
+                    record.ProductID ?? null,
+                    record.ProductName,
+                    record.Category,
+                    record.Quantity,
+                    record.UnitPrice,
+                    record.Quantity * record.UnitPrice,
+                    record.PaymentMethod,
+                    record.OrderStatus
+                );
+            } finally {
+                await statement.close();
+            }
+        }
+
+        await connection.query('COMMIT');
+        transactionStarted = false;
+
+        console.log('DuckDB batch changes saved successfully');
+
+    } catch (error) {
+        if (transactionStarted) {
+            try {
+                await connection.query('ROLLBACK');
+            } catch (rollbackError) {
+                console.error('DuckDB rollback failed:', rollbackError);
+            }
+        }
+
+        throw error;
+
+    } finally {
+        await connection.close();
+    }
+}
+
+{% endraw %}
+{% endhighlight %}
+{% endtabs %}
+
+To perform multiple CRUD operations together, set `editSettings.mode` to `Batch`. The `saveRetailBatchChanges` function processes added, edited, and deleted records within a single DuckDB transaction.
+
+> Changes are stored in the in-memory DuckDB table, not in **retail_sales.parquet**, and are lost when the page reloads.
+
+### Step 8: Complete Data Grid implementation
+
+The following code combines paging, sorting, filtering, searching, and CRUD operations using DuckDB-Wasm. Update **src/App.tsx** and **src/duckdb.ts** with the complete implementation.
+
+{% tabs %}
+{% highlight ts tabtitle="App.tsx" %}
+{% raw %}
+
+import { useEffect, useRef, useState } from 'react';
+
+import {
+    GridComponent,
+    ColumnsDirective,
+    ColumnDirective,
+    Inject,
+    Page,
+    Sort,
+    Filter,
+    Toolbar,
+    Edit,
+    Search,
+} from '@syncfusion/ej2-react-grids';
+
+import type {
+    DataSourceChangedEventArgs,
+    DataStateChangeEventArgs
+} from '@syncfusion/ej2-react-grids';
+
+import {
+    addRetailRecord,
+    deleteRetailRecord,
+    getRetailSalesData,
+    saveRetailBatchChanges,
+    updateRetailRecord,
+    type GridFilter,
+    type GridSearch,
+    type GridSort,
+    type RetailBatchChanges,
+    type RetailRecord
+} from './duckdb';
+
+type RetailGridData = {
+    result: Record<string, unknown>[];
+    count: number;
+    revision: number;
+};
+
+function App() {
+    const [gridData, setGridData] = useState<RetailGridData>({
+        result: [],
+        count: 0,
+        revision: 0
+    });
+    const dataRevision = useRef(0);
+
+    const loadData = async (
+        skip = 0,
+        take = 20,
+        sorted: GridSort[] = [],
+        filters: GridFilter[] = [],
+        searches: GridSearch[] = []
+    ) => {
+        const data = await getRetailSalesData({
+            skip,
+            take,
+            sorted,
+            filters,
+            searches
+        });
+
+        // Syncfusion compares this datasource deeply; bumping revision also settles
+        // requests whose result is identical to the currently displayed page.
+        setGridData({ ...data, revision: ++dataRevision.current });
+    };
+
+    const pendingBatchSave = useRef<Promise<void> | null>(null);
+
+    useEffect(() => {
+        void loadData(0, 20).catch((error: unknown) => {
+            console.error('DuckDB query failed:', error);
+        });
+    }, []);
+
+    const handleDataStateChange = (
+        state: DataStateChangeEventArgs
+    ) => {
+        const skip = state.skip ?? 0;
+        const take = state.take ?? 20;
+        const sorted = (state.sorted ?? []) as GridSort[];
+        const filters = (state.where ?? []) as GridFilter[];
+        const searches = (state.search ?? []) as GridSearch[];
+        void loadData(skip, take, sorted, filters, searches)
+            .catch((error: unknown) => {
+                console.error('DuckDB query failed:', error);
+            });
+    };
+
+    const handleDataSourceChanged = (event: DataSourceChangedEventArgs) => {
+        const state = event as DataSourceChangedEventArgs & {
+            action?: string;
+            changes?: RetailBatchChanges;
+            promise?: Promise<unknown>;
+            state?: DataStateChangeEventArgs;
+            endEdit?: () => void;
+            cancelEdit?: () => void;
+        };
+
+        if (state.requestType === 'batchsave') {
+            if (state.changes) {
+                const savePromise = saveRetailBatchChanges(state.changes);
+                pendingBatchSave.current = savePromise;
+
+                void savePromise
+                    .then(() => state.endEdit?.())
+                    .catch((error: unknown) => {
+                        console.error('DuckDB batch save failed:', error);
+                        state.cancelEdit?.();
+                    })
+                    .finally(() => {
+                        if (pendingBatchSave.current === savePromise) {
+                            pendingBatchSave.current = null;
+                        }
+                    });
+
+                return;
+            }
+
+            if (!state.promise || !state.state) {
+                console.error('Batch refresh did not provide a query state.');
+                state.cancelEdit?.();
+                return;
+            }
+
+            void (async () => {
+                try {
+                    await pendingBatchSave.current;
+
+                    await loadData(
+                        state.state?.skip ?? 0,
+                        state.state?.take ?? 20,
+                        (state.state?.sorted ?? []) as GridSort[],
+                        (state.state?.where ?? []) as GridFilter[],
+                        (state.state?.search ?? []) as GridSearch[]
+                    );
+
+                    state.endEdit?.();
+
+                } catch (error) {
+                    console.error('DuckDB batch refresh failed:', error);
+                    state.cancelEdit?.();
+                }
+            })();
+            return;
+        }
+
+        if (state.requestType === 'save' && state.action === 'add') {
+            void (async () => {
+                try {
+                    const record = state.data as RetailRecord;
+
+                    const newRecord = {
+                        ...record,
+                        TotalAmount:
+                            Number(record.Quantity) *
+                            Number(record.UnitPrice)
+                    };
+
+                    await addRetailRecord(newRecord);
+
+                    state.endEdit?.();
+
+                } catch (error) {
+                    console.error('DuckDB Add Failed:', error);
+                    state.cancelEdit?.();
+                }
+            })();
+
+            return;
+        }
+
+        if (state.requestType === 'delete') {
+            void (async () => {
+                try {
+                    const records = Array.isArray(state.data)
+                        ? state.data as RetailRecord[]
+                        : [state.data as RetailRecord];
+
+                    await Promise.all(records.map(record =>
+                        deleteRetailRecord(Number(record.TransactionID))
+                    ));
+
+                    state.endEdit?.();
+
+                } catch (error) {
+                    console.error('DuckDB Delete Failed:', error);
+                    state.cancelEdit?.();
+                }
+            })();
+
+            return;
+        }
+
+        if (state.requestType === 'save' && state.action === 'edit') {
+            void (async () => {
+                try {
+                    await updateRetailRecord(state.data as RetailRecord);
+                    state.endEdit?.();
+
+                } catch (error) {
+                    console.error('DuckDB update failed:', error);
+                    state.cancelEdit?.();
+                }
+            })();
+        }
+    };
+
+    return (
+        <div style={{ padding: '20px' }}>
+            <GridComponent
+                dataSource={gridData}
+                allowPaging={true}
+                allowSorting={true}
+                allowFiltering={true}
+                editSettings={{
+                    allowAdding: true,
+                    allowEditing: true,
+                    allowDeleting: true,
+                }}
+                toolbar={[
+                    'Add',
+                    'Edit',
+                    'Delete',
+                    'Update',
+                    'Cancel',
+                    'Search'
+                ]}
+                pageSettings={{ pageSize: 20 }}
+                dataStateChange={handleDataStateChange}
+                dataSourceChanged={handleDataSourceChanged}
+                height={450}
+            >
+                <ColumnsDirective>
+                    <ColumnDirective
+                        field="TransactionID"
+                        headerText="Transaction ID"
+                        width="130"
+                        type="number"
+                        textAlign="Right"
+                        isPrimaryKey={true}
+                        validationRules={{ required: true, number: true, min: 1 }}
+                    />
+
+                    <ColumnDirective
+                        field="CustomerName"
+                        headerText="Customer Name"
+                        width="140"
+                        validationRules={{ required: true }}
+                    />
+
+                    <ColumnDirective
+                        field="OrderDate"
+                        headerText="Order Date"
+                        format="yyyy-MM-dd"
+                        editType="datepickeredit"
+                        validationRules={{ required: true }}
+                        type="date"
+                        width="140"
+                    />
+
+                    <ColumnDirective
+                        field="Country"
+                        headerText="Country"
+                        width="120"
+                        validationRules={{ required: true }}
+                    />
+
+                    <ColumnDirective
+                        field="ProductName"
+                        headerText="Product"
+                        width="140"  
+                        validationRules={{ required: true }}                      
+                    />
+
+                    <ColumnDirective
+                        field="Category"
+                        headerText="Category"
+                        width="140"                        
+                    />
+
+                    <ColumnDirective
+                        field="Quantity"
+                        headerText="Quantity"
+                        width="90"
+                        type="number"
+                        textAlign="Right"
+                        editType='numericedit'
+                    />
+
+                    <ColumnDirective
+                        field="UnitPrice"
+                        headerText="Unit Price"
+                        width="120"
+                        textAlign="Right"
+                        format="C2"
+                        editType='numericedit'
+                    />
+
+                    <ColumnDirective
+                        field="TotalAmount"
+                        headerText="Total Amount"
+                        width="140"
+                        textAlign="Right"
+                        format="C2"
+                        editType='numericedit'
+                        validationRules={{ required: true, number: true, min: 0 }}
+                    />
+
+                    <ColumnDirective
+                        field="PaymentMethod"
+                        headerText="Payment Method"
+                        width="140"   
+                        validationRules={{ required: true }}                     
+                    />
+
+                    <ColumnDirective
+                        field="OrderStatus"
+                        headerText="Status"
+                        width="120"
+                    />
+                </ColumnsDirective>
+
+                <Inject services={[Page, Sort, Filter, Toolbar, Edit, Search]} />
+            </GridComponent>
+        </div>
+    );
+}
+
+export default App;
+
+{% endraw %}
+{% endhighlight %}
+{% highlight ts tabtitle="duckdb.ts" %}
+{% raw %}
+
+import * as duckdb from '@duckdb/duckdb-wasm';
+
+let databasePromise: Promise<duckdb.AsyncDuckDB> | undefined;
+
+async function createDatabase(): Promise<duckdb.AsyncDuckDB> {
+
+    // Step 1: Select a compatible DuckDB-Wasm CDN bundle.
+    const bundle = await duckdb.selectBundle(
+        duckdb.getJsDelivrBundles()
+    );
+
+    if (!bundle.mainWorker || !bundle.mainModule) {
+        throw new Error(
+            'DuckDB-Wasm did not provide a compatible worker bundle.'
+        );
+    }
+
+    // Step 2: Create a temporary Blob URL for the worker.
+    const workerUrl = URL.createObjectURL(
+        new Blob(
+            [`importScripts("${bundle.mainWorker}");`],
+            { type: 'text/javascript' }
+        )
+    );
+
+    // Step 3: Start the Web Worker.
+    let worker: Worker;
+
+    try {
+        worker = new Worker(workerUrl);
+    } catch (error) {
+        URL.revokeObjectURL(workerUrl);
+        throw error;
+    }
+
+    // Step 4: Create the DuckDB database instance.
+    const database = new duckdb.AsyncDuckDB(
+        new duckdb.VoidLogger(),
+        worker
+    );
+
+    try {
+        // Step 5: Initialize DuckDB-Wasm.
+        await database.instantiate(
+            bundle.mainModule,
+            bundle.pthreadWorker
+        );
+
+        return database;
+
+    } catch (error) {
+        // Stop the worker if initialization fails.
+        worker.terminate();
+        throw error;
+
+    } finally {
+        // Release the temporary Blob URL.
+        URL.revokeObjectURL(workerUrl);
+    }
+}
+
+// Step 6: Reuse the initialized database.
+export function getDatabase(): Promise<duckdb.AsyncDuckDB> {
+
+    if (!databasePromise) {
+        databasePromise = createDatabase().catch((error) => {
+            databasePromise = undefined;
+            throw error;
+        });
+    }
+
+    return databasePromise;
+}
+
+// Step 7: Execute SQL queries.
+export async function executeQuery(sql: string) {
+
+    const database = await getDatabase();
+
+    const connection = await database.connect();
+
+    try {
+        const result = await connection.query(sql);
+
+        return result.toArray().map((row) => row.toJSON());
+
+    } finally {
+        await connection.close();
+    }
+}
+
+let retailTablePromise: Promise<void> | undefined;
+
+export async function initializeRetailSalesTable(): Promise<void> {
+    if (retailTablePromise) {
+        return retailTablePromise;
+    }
+
+    retailTablePromise = (async () => {
+        const database = await getDatabase();
+
+        await database.registerFileURL(
+            'retail_sales.parquet',
+            new URL('/retail_sales.parquet', document.baseURI).href,
+            duckdb.DuckDBDataProtocol.HTTP,
+            false
+        );
+
+        const connection = await database.connect();
+
+        try {
+            await connection.query(`
+                CREATE TABLE IF NOT EXISTS retail_sales AS
+                SELECT *
+                FROM read_parquet('retail_sales.parquet')
+            `);
+
+            console.log('Retail sales table initialized successfully');
+
+        } finally {
+            await connection.close();
+        }
+    })().catch((error) => {
+        retailTablePromise = undefined;
+        throw error;
+    });
+
+    return retailTablePromise;
+}
+
+export type GridFilter = {
+    field?: string;
+    operator?: string;
+    value?: unknown;
+    predicate?: string;
+    condition?: string;
+    isComplex?: boolean;
+    predicates?: GridFilter[];
+};
+
+export type GridSort = {
+    name?: string;
+    direction?: string;
+};
+
+export type RetailSalesQuery = {
+    skip?: number;
+    take?: number;
+    sorted?: GridSort[];
+    filters?: GridFilter[];
+    searches?: GridSearch[];
+};
+
+function toSqlValue(value: unknown, field?: string): string {
+    if (value === null || value === undefined) {
+        return 'NULL';
+    }
+
+    if (
+        field === 'OrderDate' &&
+        (value instanceof Date || typeof value === 'string' || typeof value === 'number')
+    ) {
+        if (typeof value === 'string') {
+            const datePrefix = value.match(/^\d{4}-\d{2}-\d{2}/)?.[0];
+            if (datePrefix) {
+                return `'${datePrefix}'`;
+            }
+        }
+
+        const date = value instanceof Date ? value : new Date(value);
+        if (Number.isNaN(date.getTime())) {
+            throw new Error('Invalid date filter value.');
+        }
+
+        return `'${date.toISOString().slice(0, 10)}'`;
+    }
+
+    if (typeof value === 'number') {
+        if (!Number.isFinite(value)) {
+            throw new Error('Invalid numeric filter value.');
+        }
+
+        return String(value);
+    }
+
+    if (typeof value === 'boolean') {
+        return value ? 'TRUE' : 'FALSE';
+    }
+
+    if (value instanceof Date) {
+        if (Number.isNaN(value.getTime())) {
+            throw new Error('Invalid date filter value.');
+        }
+
+        return `'${value.toISOString().slice(0, 10)}'`;
+    }
+
+    return `'${String(value).replaceAll("'", "''")}'`;
+}
+
+function buildFilterCondition(
+    filters: GridFilter[],
+    allowedColumns: Set<string>
+): string {
+    if (!filters.length) {
+        return '';
+    }
+
+    const buildCondition = (filter: GridFilter): string => {
+        if (filter.isComplex && filter.predicates?.length) {
+            const conditions = filter.predicates
+                .map(buildCondition)
+                .filter(Boolean);
+
+            if (!conditions.length) {
+                return '';
+            }
+
+            const operator =
+                filter.condition?.toLowerCase() === 'or'
+                    ? ' OR '
+                    : ' AND ';
+
+            return `(${conditions.join(operator)})`;
+        }
+
+        if (!filter.field || !filter.operator) {
+            return '';
+        }
+
+        if (!allowedColumns.has(filter.field)) {
+            throw new Error(
+                `Unsupported filter column: ${filter.field}`
+            );
+        }
+
+        const column = `"${filter.field}"`;
+        const operator = filter.operator.toLowerCase();
+
+        if (filter.value === null || filter.value === undefined) {
+            if (operator === 'equal') {
+                return `${column} IS NULL`;
+            }
+
+            if (operator === 'notequal') {
+                return `${column} IS NOT NULL`;
+            }
+
+            throw new Error(
+                `Unsupported null filter operator: ${filter.operator}`
+            );
+        }
+
+        const value = toSqlValue(filter.value, filter.field);
+
+        const sqlValue = filter.field === 'OrderDate'
+            ? `CAST(${value} AS DATE)`
+            : value;
+        const comparisonColumn = filter.field === 'OrderDate'
+            ? `CAST(${column} AS VARCHAR)`
+            : column;
+
+        switch (operator) {
+            case 'equal':
+                return `${column} = ${sqlValue}`;
+
+            case 'notequal':
+                return `${column} <> ${sqlValue}`;
+
+            case 'greaterthan':
+                return `${column} > ${sqlValue}`;
+
+            case 'greaterthanorequal':
+                return `${column} >= ${sqlValue}`;
+
+            case 'lessthan':
+                return `${column} < ${sqlValue}`;
+
+            case 'lessthanorequal':
+                return `${column} <= ${sqlValue}`;
+
+            case 'contains':
+                return `${comparisonColumn} ILIKE '%' || ${value} || '%'`;
+
+            case 'startswith':
+                return `${comparisonColumn} ILIKE ${value} || '%'`;
+
+            case 'endswith':
+                return `${comparisonColumn} ILIKE '%' || ${value}`;
+
+            default:
+                throw new Error(
+                    `Unsupported filter operator: ${filter.operator}`
+                );
+        }
+    };
+
+    let condition = '';
+
+    for (const filter of filters) {
+        const nextCondition = buildCondition(filter);
+        if (!nextCondition) {
+            continue;
+        }
+
+        if (!condition) {
+            condition = nextCondition;
+            continue;
+        }
+
+        const operator =
+            filter.predicate?.toLowerCase() === 'or'
+                ? ' OR '
+                : ' AND ';
+
+        condition = `(${condition}${operator}${nextCondition})`;
+    }
+
+    return condition;
+}
+
+export type GridSearch = {
+    fields?: string[];
+    key?: string;
+    operator?: string;
+    ignoreCase?: boolean;
+};
+
+function buildSearchCondition(
+    searches: GridSearch[],
+    allowedColumns: Set<string>
+): string {
+    if (!searches.length) {
+        return '';
+    }
+
+    const searchConditions = searches
+        .filter(search => String(search.key ?? '').trim() !== '')
+        .map(search => {
+            const fields = (search.fields ?? [])
+                .filter(field => allowedColumns.has(field));
+
+            if (!fields.length) {
+                return '';
+            }
+
+            const value = toSqlValue(String(search.key).trim());
+            const operator = search.operator?.toLowerCase() ?? 'contains';
+            const comparison = search.ignoreCase === false ? 'LIKE' : 'ILIKE';
+
+            const conditions = fields.map(field => {
+                const column = `"${field}"`;
+                const textValue = `CAST(${column} AS VARCHAR)`;
+
+                switch (operator) {
+                    case 'equal':
+                        return `${textValue} ${comparison} ${value}`;
+                    case 'startswith':
+                        return `${textValue} ${comparison} ${value} || '%'`;
+                    case 'endswith':
+                        return `${textValue} ${comparison} '%' || ${value}`;
+                    case 'contains':
+                        return `${textValue} ${comparison} '%' || ${value} || '%'`;
+                    default:
+                        throw new Error(
+                            `Unsupported search operator: ${search.operator}`
+                        );
+                }
+            });
+
+            return conditions.length
+                ? `(${conditions.join(' OR ')})`
+                : '';
+        })
+        .filter(Boolean);
+
+    return searchConditions.join(' AND ');
+}
+
+
+export async function getRetailSalesData(
+    query: RetailSalesQuery = {}
+) {
+    await initializeRetailSalesTable();
+
+    const {
+        skip = 0,
+        take = 20,
+        sorted = [],
+        filters = [],
+        searches = []
+    } = query;
+
+    const safeSkip = Number.isFinite(skip)
+        ? Math.max(0, Math.floor(skip))
+        : 0;
+
+    const safeTake = Number.isFinite(take)
+        ? Math.min(100, Math.max(1, Math.floor(take)))
+        : 20;
+
+    // Allow only known dataset columns in SQL.
+    const allowedColumns = new Set([
+        'TransactionID',
+        'OrderDate',
+        'CustomerID',
+        'CustomerName',
+        'StoreID',
+        'StoreLocation',
+        'Country',
+        'State',
+        'ProductID',
+        'ProductName',
+        'Category',
+        'Quantity',
+        'UnitPrice',
+        'TotalAmount',
+        'PaymentMethod',
+        'OrderStatus'
+    ]);
+
+    const filterCondition = buildFilterCondition(filters, allowedColumns);
+    const searchCondition = buildSearchCondition(searches, allowedColumns);
+    const conditions = [filterCondition, searchCondition].filter(Boolean);
+    const whereClause = conditions.length
+        ? `WHERE ${conditions.map(condition => `(${condition})`).join(' AND ')}`
+        : '';
+
+    const requestedSorts = sorted
+    .filter(
+        (sort): sort is GridSort & { name: string } =>
+            Boolean(sort.name)
+    )
+    .reverse();
+
+    const orderColumns = requestedSorts
+        .map(sort => {
+            if (!allowedColumns.has(sort.name)) {
+                throw new Error(`Unsupported sort column: ${sort.name}`);
+            }
+
+            const direction = sort.direction?.toLowerCase();
+            if (
+                direction &&
+                direction !== 'ascending' &&
+                direction !== 'descending'
+            ) {
+                throw new Error(`Unsupported sort direction: ${sort.direction}`);
+            }
+
+            const column = sort.name === 'TransactionID'
+                ? 'CAST("TransactionID" AS BIGINT)'
+                : `"${sort.name}"`;
+
+            return {
+                name: sort.name,
+                sql: `${column} ${direction === 'descending' ? 'DESC' : 'ASC'}`
+            };
+        });
+
+    if (!orderColumns.some(sort => sort.name === 'TransactionID')) {
+        orderColumns.push({
+            name: 'TransactionID',
+            sql: 'CAST("TransactionID" AS BIGINT) ASC'
+        });
+    }
+
+    const orderBy = `ORDER BY ${orderColumns.map(sort => sort.sql).join(', ')}`;
+
+    const records = await executeQuery(`
+    SELECT
+        TransactionID,
+        OrderDate,
+        CustomerID,
+        CustomerName,
+        StoreID,
+        Country,
+        State,
+        StoreLocation,
+        ProductID,
+        ProductName,
+        Category,
+        Quantity,
+        CAST(UnitPrice AS DOUBLE) AS UnitPrice,
+        CAST(TotalAmount AS DOUBLE) AS TotalAmount,
+        PaymentMethod,
+        OrderStatus
+    FROM retail_sales
+    ${whereClause}
+    ${orderBy}
+    LIMIT ${safeTake}
+    OFFSET ${safeSkip}
+`);
+
+    const countResult = await executeQuery(`
+        SELECT COUNT(*) AS TotalRecords
+        FROM retail_sales
+        ${whereClause}
+    `);
+
+    return {
+        result: records,
+        count: Number(countResult[0].TotalRecords)
+    };
+}
+
+// CRUD
+
+export type RetailRecord = {
+    State: any;
+    Country: any;
+    CustomerName: any;
+    CustomerID: any;
+    TransactionID: number;
+    OrderDate: string | number | Date;
+    StoreID: number;
+    StoreLocation: string;
+    ProductID: number;
+    ProductName: string;
+    Category: string;
+    Quantity: number;
+    UnitPrice: number;
+    TotalAmount: number;
+    PaymentMethod: string;
+    OrderStatus: string;
+};
+
+function formatRetailDateForSql(value: RetailRecord['OrderDate']): string {
+    if (typeof value === 'string') {
+        const dateOnlyMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+
+        if (dateOnlyMatch) {
+            const [, year, month, day] = dateOnlyMatch;
+            const date = new Date(
+                Date.UTC(Number(year), Number(month) - 1, Number(day))
+            );
+
+            if (
+                date.getUTCFullYear() !== Number(year) ||
+                date.getUTCMonth() !== Number(month) - 1 ||
+                date.getUTCDate() !== Number(day)
+            ) {
+                throw new Error(`Invalid OrderDate: ${value}`);
+            }
+
+            return value;
+        }
+    }
+
+    const date = value instanceof Date
+        ? value
+        : typeof value === 'string' || typeof value === 'number'
+            ? new Date(value)
+            : null;
+
+    if (!date || Number.isNaN(date.getTime())) {
+        throw new Error(`Invalid OrderDate: ${String(value)}`);
+    }
+
+    const year = String(date.getFullYear()).padStart(4, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+
+    return `${year}-${month}-${day}`;
+}
+
+export async function addRetailRecord(
+    record: RetailRecord
+): Promise<void> {
+    await initializeRetailSalesTable();
+
+    const database = await getDatabase();
+    const connection = await database.connect();
+
+    try {
+        const statement = await connection.prepare(`
+            INSERT INTO retail_sales (
+                TransactionID,
+                CustomerName,
+                OrderDate,
+                Country,
+                ProductName,
+                Category,
+                Quantity,
+                UnitPrice,
+                TotalAmount,
+                PaymentMethod,
+                OrderStatus
+            )
+            VALUES (
+                ?, ?, CAST(? AS DATE), ?, ?, ?, ?, ?, ?, ?, ?
+            )
+        `);
+
+        try {
+            const transactionId = Number(record.TransactionID);
+            const quantity = Number(record.Quantity);
+            const unitPrice = Number(record.UnitPrice);
+
+            if (
+                !Number.isFinite(transactionId) ||
+                !Number.isFinite(quantity) ||
+                !Number.isFinite(unitPrice)
+            ) {
+                throw new Error(
+                    'Transaction ID, quantity, and unit price must be valid numbers.'
+                );
+            }
+
+            await statement.query(
+                transactionId,
+                record.CustomerName,
+                formatRetailDateForSql(record.OrderDate),
+                record.Country,
+                record.ProductName,
+                record.Category,
+                quantity,
+                unitPrice,
+                quantity * unitPrice,
+                record.PaymentMethod,
+                record.OrderStatus
+            );
+        } finally {
+            await statement.close();
+        }
+    } finally {
+        await connection.close();
+    }
+}
+
+export async function updateRetailRecord(
+    record: RetailRecord
+): Promise<void> {
+    await initializeRetailSalesTable();
+
+    const database = await getDatabase();
+    const connection = await database.connect();
+
+    try {
+        const statement = await connection.prepare(`
+            UPDATE retail_sales
+            SET
+                OrderDate = CAST(? AS DATE),
+                CustomerName = ?,
+                Country = ?,
+                ProductName = ?,
+                Category = ?,
+                Quantity = ?,
+                UnitPrice = ?,
+                TotalAmount = ?,
+                PaymentMethod = ?,
+                OrderStatus = ?
+            WHERE TransactionID = ?
+        `);
+
+        try {
+            const quantity = Number(record.Quantity);
+            const unitPrice = Number(record.UnitPrice);
+
+            if (!Number.isFinite(quantity) || !Number.isFinite(unitPrice)) {
+                throw new Error('Quantity and unit price must be valid numbers.');
+            }
+
+            await statement.query(
+                formatRetailDateForSql(record.OrderDate),
+                record.CustomerName,
+                record.Country,
+                record.ProductName,
+                record.Category,
+                quantity,
+                unitPrice,
+                quantity * unitPrice,
+                record.PaymentMethod,
+                record.OrderStatus,
+                record.TransactionID
+            );
+        } finally {
+            await statement.close();
+        }
+    } finally {
+        await connection.close();
+    }
+}
+
+export async function deleteRetailRecord(
+    transactionId: number
+): Promise<void> {
+    await initializeRetailSalesTable();
+
+    const database = await getDatabase();
+    const connection = await database.connect();
+
+    try {
+        const statement = await connection.prepare(`
+            DELETE FROM retail_sales
+            WHERE TransactionID = ?
+        `);
+
+        try {
+            await statement.query(transactionId);
+        } finally {
+            await statement.close();
+        }
+    } finally {
+        await connection.close();
+    }
+}
+
+export type RetailBatchChanges = {
+    addedRecords: RetailRecord[];
+    changedRecords: RetailRecord[];
+    deletedRecords: RetailRecord[];
+};
+
+
+
+export async function saveRetailBatchChanges(
+    changes: RetailBatchChanges
+): Promise<void> {
+    await initializeRetailSalesTable();
+
+    const database = await getDatabase();
+    const connection = await database.connect();
+
+    let transactionStarted = false;
+
+    try {
+        await connection.query('BEGIN TRANSACTION');
+        transactionStarted = true;
+
+        // DELETE
+        for (const record of changes.deletedRecords) {
+            const statement = await connection.prepare(`
+                DELETE FROM retail_sales
+                WHERE TransactionID = ?
+            `);
+
+            try {
+                await statement.query(record.TransactionID);
+            } finally {
+                await statement.close();
+            }
+        }
+
+        // UPDATE
+        for (const record of changes.changedRecords) {
+            const statement = await connection.prepare(`
+                UPDATE retail_sales
+                SET
+                    OrderDate = CAST(? AS DATE),
+                    CustomerID = ?,
+                    CustomerName = ?,
+                    StoreID = ?,
+                    Country = ?,
+                    State = ?,
+                    StoreLocation = ?,
+                    ProductID = ?,
+                    ProductName = ?,
+                    Category = ?,
+                    Quantity = ?,
+                    UnitPrice = ?,
+                    TotalAmount = ?,
+                    PaymentMethod = ?,
+                    OrderStatus = ?
+                WHERE TransactionID = ?
+            `);
+
+            try {
+                await statement.query(
+                    formatRetailDateForSql(record.OrderDate),
+                    record.CustomerID,
+                    record.CustomerName,
+                    record.StoreID,
+                    record.Country,
+                    record.State,
+                    record.StoreLocation,
+                    record.ProductID,
+                    record.ProductName,
+                    record.Category,
+                    record.Quantity,
+                    record.UnitPrice,
+                    record.Quantity * record.UnitPrice,
+                    record.PaymentMethod,
+                    record.OrderStatus,
+                    record.TransactionID
+                );
+            } finally {
+                await statement.close();
+            }
+        }
+
+        // INSERT
+        for (const record of changes.addedRecords) {
+            const statement = await connection.prepare(`
+                INSERT INTO retail_sales (
+                    TransactionID,
+                    OrderDate,
+                    CustomerID,
+                    CustomerName,
+                    StoreID,
+                    Country,
+                    State,
+                    StoreLocation,
+                    ProductID,
+                    ProductName,
+                    Category,
+                    Quantity,
+                    UnitPrice,
+                    TotalAmount,
+                    PaymentMethod,
+                    OrderStatus
+                )
+                VALUES (
+                    ?, CAST(? AS DATE), ?, ?, ?, ?, ?, ?,
+                    ?, ?, ?, ?, ?, ?, ?, ?
+                )
+            `);
+
+            try {
+                await statement.query(
+                    record.TransactionID,
+                    formatRetailDateForSql(record.OrderDate),
+                    record.CustomerID ?? null,
+                    record.CustomerName,
+                    record.StoreID ?? null,
+                    record.Country ?? null,
+                    record.State ?? null,
+                    record.StoreLocation ?? null,
+                    record.ProductID ?? null,
+                    record.ProductName,
+                    record.Category,
+                    record.Quantity,
+                    record.UnitPrice,
+                    record.Quantity * record.UnitPrice,
+                    record.PaymentMethod,
+                    record.OrderStatus
+                );
+            } finally {
+                await statement.close();
+            }
+        }
+
+        await connection.query('COMMIT');
+        transactionStarted = false;
+
+        console.log('DuckDB batch changes saved successfully');
+
+    } catch (error) {
+        if (transactionStarted) {
+            try {
+                await connection.query('ROLLBACK');
+            } catch (rollbackError) {
+                console.error('DuckDB rollback failed:', rollbackError);
+            }
+        }
+
+        throw error;
+
+    } finally {
+        await connection.close();
+    }
+}
+{% endraw %}
+{% endhighlight %}
+{% endtabs %}
 
 ## Running the application
 
-Follow these steps to run and test the application:
+Follow these steps to run and verify the DuckDB-Wasm integration.
 
-1. **Install dependencies**: Run `npm install` in the project folder.
-2. **Start the application**: Run the following command to start the Vite development server.
+**Step 1: Install the dependencies:**
 
-    ```bash
-    npm run dev
-    ```
+Run the following command in the project directory:
 
-3. **Open the Grid**: Open the local address that Vite prints in the terminal.
-4. **Verify the Parquet data**: Confirm that the Grid shows retail sales records and that the pager shows the total record count.
-5. **Test paging**: Go to another page and confirm that different records appear.
-6. **Test sorting**: Click a column header to sort ascending, and click it again to sort descending. Hold Ctrl and click a second header to sort by two columns.
-7. **Test filtering**: Enter a value in a Filter Bar cell and confirm that the rows and the record count change.
-8. **Test searching**: Enter text in the toolbar search box and confirm that matching rows appear.
-9. **Test Add, Edit, and Delete**: Add a record, edit it, and delete it. Confirm that the Grid refreshes after each action.
+```bash
+npm install
+```
+
+**Step 2: Start the application:**
+
+Run the following command to start the Vite development server:
+
+```bash
+npm run dev
+```
+
+**Step 3: Open the application:**
+
+Open the local URL displayed in the terminal to view the React Data Grid.
+
+**Step 4: Verify the grid operations**
+
+- **Data loading**: Verify that the grid displays retail sales records from DuckDB.
+- **Paging**: Navigate between pages to retrieve different records.
+- **Sorting**: Click column headers to sort records in ascending or descending order.
+- **Filtering**: Apply column filters to display matching records.
+- **Searching**: Use the toolbar search box to find matching records.
+- **CRUD operations**: Add, edit, and delete records using the grid toolbar.
+- **Batch editing**: When Batch mode is enabled, modify multiple records and select **Update** to save the changes.
+
+> Changes are stored in the in-memory DuckDB table and are lost when the application reloads. The original Parquet file remains unchanged.
 
 ## Complete sample repository
 
-<!-- INSERT VERIFIED SAMPLE REPOSITORY LINK HERE -->
+A complete, working sample implementation is available in the GitHub repository.
+
+The application now provides a complete retail sales workflow using the React Data Grid with browser-based DuckDB processing of Parquet data.
 
 ## See also
 
-- [Data binding in React Grid](https://ej2.syncfusion.com/react/documentation/grid/data-binding/data-binding)
-- [Editing in React Grid](https://ej2.syncfusion.com/react/documentation/grid/editing/edit)
-- [Filtering in React Grid](https://ej2.syncfusion.com/react/documentation/grid/filtering/filtering)
-- [Searching in React Grid](https://ej2.syncfusion.com/react/documentation/grid/searching/search-records)
+- [Data binding](../data-binding/data-binding)
 - [DuckDB-Wasm](https://duckdb.org/docs/api/wasm/overview)
