@@ -1546,3 +1546,66 @@ Then, based on the **Action** parameter (**onPivotExcelExport** or **onPivotCsvE
 ```
 
 ![Export as Pivot](images/export-as-pivot.webp)
+
+## Secure server requests
+
+A Pivot Table wired to a server endpoint may work locally. When pointed at a production API, requests may return 401 errors, not due to invalid queries, but because the server requires credentials. In the Blazor Pivot Table, provide the credentials through the [PivotViewAuthentication](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.PivotView.PivotViewDataSourceSettings-1.html#Syncfusion_Blazor_PivotView_PivotViewDataSourceSettings_1_Authentication) tag within [PivotViewDataSourceSettings](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.PivotView.PivotViewDataSourceSettings-1.html). No endpoint rewrite or custom transport is required.
+
+The [UserName](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.PivotView.PivotAuthentication.html#Syncfusion_Blazor_PivotView_PivotAuthentication_UserName) and [Password](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.PivotView.PivotAuthentication.html#Syncfusion_Blazor_PivotView_PivotAuthentication_Password) properties hold the basic authentication details. The Pivot Table uses them for the requests it sends to the server, such as aggregation, sorting, filtering, grouping, and exporting. On the server, enable `Security:Authorization` and configure the same credentials, as described in [Security Settings](#security-settings).
+
+```cshtml
+@using Syncfusion.Blazor.PivotView
+
+<SfPivotView TValue="PivotViewData" Height="300" ShowFieldList="true">
+    <PivotViewDataSourceSettings TValue="PivotViewData" Url="http://localhost:61379/api/pivot/post" EnableServerSideAggregation="true">
+        <PivotViewRows>
+            <PivotViewRow Name="ProductID" Caption="Product ID"></PivotViewRow>
+        </PivotViewRows>
+        <PivotViewColumns>
+            <PivotViewColumn Name="Year" Caption="Production Year"></PivotViewColumn>
+        </PivotViewColumns>
+        <PivotViewValues>
+            <PivotViewValue Name="Sold" Caption="Units Sold"></PivotViewValue>
+            <PivotViewValue Name="Price" Caption="Sold Amount"></PivotViewValue>
+        </PivotViewValues>
+        <PivotViewFormatSettings>
+            <PivotViewFormatSetting Name="Price" Format="C"></PivotViewFormatSetting>
+        </PivotViewFormatSettings>
+        <PivotViewAuthentication UserName="@AdminUserName"
+                                 Password="@AdminPassword" />
+    </PivotViewDataSourceSettings>
+</SfPivotView>
+
+@code {
+    // Placeholder values. Load real credentials at runtime from a secure source.
+    private const string AdminUserName = "admin";
+    private const string AdminPassword = "YOUR_PASSWORD";
+
+    public class PivotViewData
+    {
+        public string ProductID { get; set; }
+        public string Country { get; set; }
+        public string Product { get; set; }
+        public double Sold { get; set; }
+        public double Price { get; set; }
+        public string Year { get; set; }
+    }
+}
+```
+
+**Production tips**
+- Do not hard-code credentials in source code. Read them at runtime from a secure store, such as user secrets, environment variables, or a key vault, or have a server-side proxy supply them.
+- Use HTTPS so that the credentials are not exposed in transit.
+- In Blazor WebAssembly, values bound to the component are available to the browser. Use a dedicated low-privilege account for the Pivot Table, or route requests through your own authenticated backend.
+- Add the Pivot Table origin to `Security:CORS:AllowOrigin` on the server. When authorization is enabled, `*` is not allowed.
+
+**Troubleshooting**
+- 401: The credentials are missing, expired, or invalid for the server.
+- 403: The credentials are valid, but the account is not permitted to access the requested route or index.
+- CORS preflight error: The server does not allow the origin of the Pivot Table or the `Authorization` header.
+- Missing credentials: Ensure [PivotViewAuthentication](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.PivotView.PivotViewDataSourceSettings-1.html#Syncfusion_Blazor_PivotView_PivotViewDataSourceSettings_1_Authentication) is placed inside the same [PivotViewDataSourceSettings](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.PivotView.PivotViewDataSourceSettings-1.html) that sets the server `Url`.
+
+**Pre-shipment checks**
+- Inspect the request headers in the browser Network panel. The `Authorization` header must be present on every call to the server.
+- Confirm the server reads the same header and maps it to its authentication middleware.
+- Reproduce 401 and 403 responses during testing to validate end-to-end handling and permissions.
