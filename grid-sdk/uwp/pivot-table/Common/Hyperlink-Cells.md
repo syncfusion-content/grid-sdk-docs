@@ -10,7 +10,7 @@ appliesto: UI Component Suite, Grid SDK
 
 # Hyperlink Cells in UWP Pivot Table
 
-The SfPivotGrid allows hyperlinking of cells to retrieve detailed information about a particular cell. Hyperlink can be individually applied to the following cells:
+The Pivot Grid allows hyperlinking of cells to retrieve detailed information about a particular cell. Hyperlink can be individually applied to the following cells:
 
 * Column header cells.
 * Row header cells.
