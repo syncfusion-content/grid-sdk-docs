@@ -74,7 +74,7 @@ The Data Grid includes the following methods for configuring and managing inline
 
 Access these APIs through a `ref` on the `GridComponent`.
 
-```tsx
+```ts
 gridRef.current.applyQueryFilter('[Priority] = "High" AND [Status] != "Done"');
 const query = gridRef.current.getQueryFilter();
 gridRef.current.openAdvancedFilterDialog();

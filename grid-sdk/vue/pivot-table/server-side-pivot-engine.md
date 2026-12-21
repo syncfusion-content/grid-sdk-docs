@@ -939,7 +939,7 @@ Use the following APIs to inspect and change mappings:
 2. Call `GET /api/indexes`. The response reports each index's status (`Ready`, `Refreshing`, `Failed`, or `Disabled`), row count, load time, and last error. Resolve a `Failed` status before connecting the Pivot Table.
 3. Point the Pivot Table to the server endpoint. In this example, `DataServer:DefaultIndexId` is `Sales-Json`, which loads **sales-analysis.json**. Because the request does not specify another index, the controller uses `Sales-Json`. Set the report fields to names that exist in that file. For example, use `Sector` in the [`rows`](https://ej2.syncfusion.com/vue/documentation/api/pivotview/datasourcesettingsmodel#rows) axis, `EnerType` in the [`columns`](https://ej2.syncfusion.com/vue/documentation/api/pivotview/datasourcesettingsmodel#columns) axis, and `PowUnits` in the [`values`](https://ej2.syncfusion.com/vue/documentation/api/pivotview/datasourcesettingsmodel#values) axis of [`dataSourceSettings`](https://ej2.syncfusion.com/vue/documentation/api/pivotview/datasourcesettings):
 
-```vue
+```html
 <template>
     <div id="app">
         <ejs-pivotview :dataSourceSettings="dataSourceSettings" :height="height" :showGroupingBar="showGroupingBar" :showFieldList="showFieldList"> </ejs-pivotview>
