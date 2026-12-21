@@ -1,15 +1,16 @@
 import { data } from './datasource';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ButtonModule } from '@syncfusion/ej2-angular-buttons';
-import { GridComponent, GridModule, SelectionSettingsModel } from '@syncfusion/ej2-angular-grids';
+import { GridComponent, GridModule, SelectionService, SelectionSettingsModel } from '@syncfusion/ej2-angular-grids';
 
 @Component({
     imports: [GridModule, ButtonModule],
+    providers: [SelectionService],
     standalone: true,
     selector: 'app-root',
     template: `<div style="padding: 20px 0px 0px 0px">
                 <label for="rowIndex">Enter the row index:</label>
-                <input id="rowIndex" #rowIndex type="number" min="0" max="4" value="0" required>
+                <input id="rowIndex" #rowIndex type="number" min="0" value="0" required>
                 <button ejs-button id="button" (click)='deselectRow(rowIndex.value)'>Deselect Row</button>
                 </div>
                 <div style="padding: 20px 0px 0px 0px">
@@ -18,7 +19,7 @@ import { GridComponent, GridModule, SelectionSettingsModel } from '@syncfusion/e
                         <e-columns>
                             <e-column type="checkbox" width="50"></e-column>
                             <e-column field='OrderID' headerText='Order ID' textAlign='Right'
-                            width=120></e-column>
+                            width=120 isPrimaryKey=true></e-column>
                             <e-column field='CustomerID' headerText='Customer ID' width=120>
                             </e-column>
                             <e-column field='ShipCountry' headerText='Ship Country' width=130>
@@ -41,7 +42,7 @@ export class AppComponent implements OnInit {
 
     ngOnInit(): void {
         this.data = data;
-        this.selectionOptions = { mode: 'Row', type: 'Multiple', checkboxOnly: true };
+        this.selectionOptions = { mode: 'Row', type: 'Multiple' };
     }
 
     onDataBound(): void {

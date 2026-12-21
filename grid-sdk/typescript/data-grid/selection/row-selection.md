@@ -321,14 +321,14 @@ In the following example, all row checkboxes are selected when the Grid loads. E
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
-{% include code-snippet/grid-sdk/typescript/grid/deselect-row-single/index.js %}
+{% include code-snippet/grid-sdk/javascript/grid/deselect-row-single/index.js %}
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
-{% include code-snippet/grid-sdk/typescript/grid/deselect-row-single/index.html %}
+{% include code-snippet/grid-sdk/javascript/grid/deselect-row-single/index.html %}
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/typescript/grid/deselect-row-single" %}
+{% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/javascript/grid/deselect-row-single" %}
 {% endif %}
 
 ### Deselect multiple rows
@@ -354,14 +354,14 @@ In the following example, all row checkboxes are selected when the Grid loads. C
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
-{% include code-snippet/grid-sdk/typescript/grid/deselect-row-multiple/index.js %}
+{% include code-snippet/grid-sdk/javascript/grid/deselect-row-multiple/index.js %}
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
-{% include code-snippet/grid-sdk/typescript/grid/deselect-row-multiple/index.html %}
+{% include code-snippet/grid-sdk/javascript/grid/deselect-row-multiple/index.html %}
 {% endhighlight %}
 {% endtabs %}
 
-{% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/typescript/grid/deselect-row-multiple" %}
+{% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/javascript/grid/deselect-row-multiple" %}
 {% endif %}
 
 ## Prevent row deselection
@@ -373,9 +373,9 @@ To define non-deselectable rows, use the `isRowNonDeselectable` callback propert
 Return `true` to prevent the row from being deselected.
 Return `false` to allow normal deselection behavior.
 
-## Sample
-
 This sample demonstrates how to prevent specific rows from being deselected by using the `isRowNonDeselectable` callback.
+
+{% if page.publishingplatform == "typescript" %}
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}
@@ -387,9 +387,22 @@ This sample demonstrates how to prevent specific rows from being deselected by u
 {% endhighlight %}
 {% endtabs %}
 
-### Preview
-
 {% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/typescript/grid/selection-row-cs8" %}
+
+{% elsif page.publishingplatform == "javascript" %}
+
+{% tabs %}
+{% highlight js tabtitle="index.js" %}
+{% include code-snippet/grid-sdk/javascript/grid/selection-row-cs8/index.js %}
+{% endhighlight %}
+
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/grid-sdk/javascript/grid/selection-row-cs8/index.html %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/javascript/grid/selection-row-cs8" %}
+{% endif %}
 
 The preview includes an option to open the sample in StackBlitz.
 

@@ -9,7 +9,7 @@ let initialSelectionSet = false;
 
 grid = new Grid({
     dataSource: data,
-    selectionSettings: { type: 'Multiple', mode: 'Row', checkboxOnly: true },
+    selectionSettings: { type: 'Multiple', mode: 'Row' },
     dataBound: function () {
         if (!initialSelectionSet) {
             initialSelectionSet = true;
@@ -18,7 +18,7 @@ grid = new Grid({
     },
     columns: [
         { type: 'checkbox', width: 50 },
-        { field: 'OrderID', headerText: 'Order ID', width: 120, textAlign: 'Right' },
+        { field: 'OrderID', headerText: 'Order ID', width: 120, textAlign: 'Right', isPrimaryKey: true },
         { field: 'CustomerID', headerText: 'Customer ID', width: 120 },
         { field: 'ShipCountry', headerText: 'Ship Country', width: 130 },
         { field: 'Freight', headerText: 'Freight', width: 120, format: 'C2' }
