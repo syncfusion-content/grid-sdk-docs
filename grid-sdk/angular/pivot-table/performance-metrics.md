@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Performance metrics in Angular Pivot Table | Syncfusion
-description: Performance benchmarks for the Syncfusion Angular Pivot Table: initial rendering, sorting, filtering, and drill operations on a 1M-record dataset.
+description: Performance benchmarks for the Syncfusion Angular Pivot Table - initial rendering, sorting, filtering, and drill operations on a 1M-record dataset.
 platform: grid-sdk
 control: Pivot Table
 documentation: ug
