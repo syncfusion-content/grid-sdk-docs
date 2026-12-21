@@ -87,7 +87,7 @@ SmartGrid.EnableSmartActions = true;
 
 ## HighlightBrush
 
-The `HighlightBrush` property is type of `SolidColorBrush` and controls the brush used when smart actions apply visual highlights to rows or cells (for example, when the AI highlights matching records). You can set this in XAML or code-behind.
+The `HighlightBrush` property is of type `SolidColorBrush` and controls the brush used when smart actions apply visual highlights to rows or cells (for example, when the AI highlights matching records). You can set this in XAML or code-behind.
 
 {% tabs %}
 {% highlight xaml %}
