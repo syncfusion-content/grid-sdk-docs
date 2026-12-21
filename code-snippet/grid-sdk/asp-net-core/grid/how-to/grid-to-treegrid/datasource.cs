@@ -17,8 +17,31 @@ public static class TaskDetails
 {
     public static List<TaskData> GetAllRecords()
     {
-        TaskData T(int id, string name, int day, int duration, object progress, string priority, bool approved, string designation, int employeeId = 0, List<TaskData> children = null) =>
-            new TaskData { taskID = id, taskName = name, startDate = new DateTime(2017, 2, day), endDate = new DateTime(2017, 2, day + (duration > 0 ? 0 : 0)), duration = duration, progress = progress, priority = priority, approved = approved, designation = designation, employeeID = employeeId, subtasks = children };
+        TaskData T(
+            int id,
+            string name,
+            int day,
+            int duration,
+            object progress,
+            string priority,
+            bool approved,
+            string designation,
+            int employeeId = 0,
+            List<TaskData> children = null) =>
+            new TaskData
+            {
+                taskID = id,
+                taskName = name,
+                startDate = new DateTime(2017, 2, day),
+                endDate = new DateTime(2017, 2, day + (duration > 0 ? duration - 1 : 0)),
+                duration = duration,
+                progress = progress,
+                priority = priority,
+                approved = approved,
+                designation = designation,
+                employeeID = employeeId,
+                subtasks = children
+            };
         var module1Children = new List<TaskData>
         {
             T(15,"Development Task 1",17,3,"50","High",false,"Sales Representative",15),

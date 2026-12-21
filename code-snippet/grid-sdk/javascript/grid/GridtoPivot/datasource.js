@@ -38,8 +38,6 @@ function createVirtualOrderData() {
                     v = randChoice(alt);
                 }
             }
-
-            createVirtualOrderData();
         }
 
         return v;
@@ -184,3 +182,5 @@ function createVirtualOrderData() {
         });
     }
 }
+
+createVirtualOrderData();

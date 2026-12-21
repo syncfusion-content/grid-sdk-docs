@@ -1,4 +1,69 @@
-<div><h1>Project Tasks</h1><div><span>Data Grid</span><input id="view-switch" type="checkbox" onchange="toggleTaskView(this.checked)"><span>TreeGrid</span></div>
-<div id="data-grid">@(Html.EJS().Grid("Grid").DataSource((IEnumerable<object>)ViewBag.FlatData).AllowPaging().Height("300").PageSettings(page => page.PageSize(10)).Columns(columns => { columns.Add().Field("taskID").HeaderText("Task ID").Width("100").Add(); columns.Add().Field("taskName").HeaderText("Task Name").Width("230").Add(); columns.Add().Field("startDate").HeaderText("Start Date").Width("130").Format("yMd").Type("date").Add(); columns.Add().Field("endDate").HeaderText("End Date").Width("130").Format("yMd").Type("date").Add(); columns.Add().Field("duration").HeaderText("Duration").Width("100").Add(); columns.Add().Field("progress").HeaderText("Progress").Width("110").Add(); columns.Add().Field("priority").HeaderText("Priority").Width("120").Add(); columns.Add().Field("approved").HeaderText("Approved").DisplayAsCheckBox(true).Width("110").Add(); columns.Add().Field("designation").HeaderText("Designation").Width("200").Add(); }).Render())</div>
-<div id="tree-grid" hidden>@(Html.EJS().TreeGrid("TreeGrid").DataSource((IEnumerable<object>)ViewBag.DataSource).ChildMapping("subtasks").TreeColumnIndex(0).AllowPaging().Height("300").PageSettings(page => page.PageSize(10)).Columns(columns => { columns.Add().Field("taskName").HeaderText("Task Name").Width("230").Add(); columns.Add().Field("taskID").HeaderText("Task ID").Width("100").Add(); columns.Add().Field("startDate").HeaderText("Start Date").Width("130").Format("yMd").Type("date").Add(); columns.Add().Field("endDate").HeaderText("End Date").Width("130").Format("yMd").Type("date").Add(); columns.Add().Field("duration").HeaderText("Duration").Width("100").Add(); columns.Add().Field("progress").HeaderText("Progress").Width("110").Add(); columns.Add().Field("priority").HeaderText("Priority").Width("120").Add(); columns.Add().Field("approved").HeaderText("Approved").DisplayAsCheckBox(true).Width("110").Add(); columns.Add().Field("designation").HeaderText("Designation").Width("200").Add(); }).Render())</div></div>
-<script>function toggleTaskView(show){document.getElementById('data-grid').hidden=show;document.getElementById('tree-grid').hidden=!show;if(show)document.getElementById('TreeGrid').ej2_instances[0].refresh();else document.getElementById('Grid').ej2_instances[0].refresh();}</script>
+<main class="sample-container">
+    <h1>Project Tasks</h1>
+    <div class="view-toggle">
+        <span>Data Grid</span>
+        @Html.EJS().Switch("view-switch").Change("toggleTaskView").Render()
+        <span>TreeGrid</span>
+    </div>
+
+    <section id="data-grid" aria-label="Project tasks data grid">
+        @(Html.EJS().Grid("Grid")
+            .DataSource((IEnumerable<object>)ViewBag.FlatData)
+            .Height("300")
+            .AllowPaging()
+            .AllowFiltering(false)
+            .AllowSorting(false)
+            .PageSettings(page => page.PageSize(10))
+            .Columns(columns =>
+            {
+                columns.Add().Field("taskID").HeaderText("Task ID").Width("100").Add();
+                columns.Add().Field("taskName").HeaderText("Task Name").Width("230").Add();
+                columns.Add().Field("startDate").HeaderText("Start Date").Type("date").Format("yMd").Width("130").Add();
+                columns.Add().Field("endDate").HeaderText("End Date").Type("date").Format("yMd").Width("130").Add();
+                columns.Add().Field("duration").HeaderText("Duration").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Width("100").Add();
+                columns.Add().Field("progress").HeaderText("Progress").Width("110").Add();
+                columns.Add().Field("priority").HeaderText("Priority").Width("120").Add();
+                columns.Add().Field("approved").HeaderText("Approved").DisplayAsCheckBox(true).TextAlign(Syncfusion.EJ2.Grids.TextAlign.Center).Width("110").Add();
+                columns.Add().Field("designation").HeaderText("Designation").Width("200").Add();
+            })
+            .Render())
+    </section>
+
+    <section id="tree-grid" aria-label="Project tasks tree grid" hidden>
+        @(Html.EJS().TreeGrid("TreeGrid")
+            .DataSource((IEnumerable<object>)ViewBag.DataSource)
+            .ChildMapping("subtasks")
+            .TreeColumnIndex(0)
+            .Height("300")
+            .AllowPaging()
+            .AllowFiltering(false)
+            .AllowSorting(false)
+            .PageSettings(page => page.PageSize(10))
+            .Columns(columns =>
+            {
+                columns.Add().Field("taskName").HeaderText("Task Name").Width("230").Add();
+                columns.Add().Field("taskID").HeaderText("Task ID").Width("100").Add();
+                columns.Add().Field("startDate").HeaderText("Start Date").Type("date").Format("yMd").Width("130").Add();
+                columns.Add().Field("endDate").HeaderText("End Date").Type("date").Format("yMd").Width("130").Add();
+                columns.Add().Field("duration").HeaderText("Duration").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Width("100").Add();
+                columns.Add().Field("progress").HeaderText("Progress").Width("110").Add();
+                columns.Add().Field("priority").HeaderText("Priority").Width("120").Add();
+                columns.Add().Field("approved").HeaderText("Approved").DisplayAsCheckBox(true).TextAlign(Syncfusion.EJ2.Grids.TextAlign.Center).Width("110").Add();
+                columns.Add().Field("designation").HeaderText("Designation").Width("200").Add();
+            })
+            .Render())
+    </section>
+</main>
+<script>
+    function toggleTaskView(args) {
+        var showTreeGrid = args.checked;
+        document.getElementById('data-grid').hidden = showTreeGrid;
+        document.getElementById('tree-grid').hidden = !showTreeGrid;
+
+        if (showTreeGrid) {
+            document.getElementById('TreeGrid').ej2_instances[0].refresh();
+        } else {
+            document.getElementById('Grid').ej2_instances[0].refresh();
+        }
+    }
+</script>

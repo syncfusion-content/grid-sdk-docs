@@ -19,6 +19,9 @@ The Grid to Pivot Table sample displays order records in a Grid and a Pivot Tabl
 The Pivot Table uses **Category** and **Ship Country** as rows, **Order Status**, **Payment Status**, and **Priority** as columns, **Quantity** and **Total Amount** as values, and **Payment Method** as a filter. It enables the grouping bar and field list and formats **Total Amount** using `C2`.
 
 {% tabs %}
+{% highlight cshtml tabtitle="Razor" %}
+{% include code-snippet/grid-sdk/asp-net-core/grid/how-to/grid-to-pivot/razor %}
+{% endhighlight %}
 {% highlight cshtml tabtitle="Tag Helper" %}
 {% include code-snippet/grid-sdk/asp-net-core/grid/how-to/grid-to-pivot/tagHelper %}
 {% endhighlight %}
@@ -35,6 +38,9 @@ The Pivot Table uses **Category** and **Ship Country** as rows, **Order Status**
 The Grid to TreeGrid sample displays project task records in either a flat Grid or a hierarchical TreeGrid. The Switch determines which view is visible. The Grid converts the hierarchical server data into a flat collection, while the TreeGrid binds the original hierarchy using `subtasks` as `childMapping`.
 
 {% tabs %}
+{% highlight cshtml tabtitle="Razor" %}
+{% include code-snippet/grid-sdk/asp-net-core/grid/how-to/grid-to-treegrid/razor %}
+{% endhighlight %}
 {% highlight cshtml tabtitle="Tag Helper" %}
 {% include code-snippet/grid-sdk/asp-net-core/grid/how-to/grid-to-treegrid/tagHelper %}
 {% endhighlight %}

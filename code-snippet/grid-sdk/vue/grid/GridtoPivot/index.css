@@ -1,0 +1,18 @@
+@import "@syncfusion/ej2-tailwind3-theme/styles/tailwind3.css";
+
+body {
+    margin: 0;
+    padding: 20px;
+}
+
+.sample-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.view-switch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}

@@ -39,5 +39,7 @@ var treeGridContainer = document.getElementById('tree-grid');
 new ej.buttons.Switch({ checked: false, change: function (args) {
     gridContainer.hidden = args.checked;
     treeGridContainer.hidden = !args.checked;
+    gridContainer.style.display = args.checked ? 'none' : 'block';
+    treeGridContainer.style.display = args.checked ? 'block' : 'none';
     args.checked ? treeGrid.refresh() : grid.refresh();
 } }).appendTo('#view-switch');

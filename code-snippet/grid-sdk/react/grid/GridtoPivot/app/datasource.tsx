@@ -1,16 +1,15 @@
-
 export let virtualOrderData: any[] = [];
 
 export function createVirtualOrderData(): void {
     function pmRandom(seed: number) {
-        let t: any = (seed % 2147483647);
+        let t: any = seed % 2147483647;
         if (t <= 0) t += 2147483646;
         return function () {
             t = (t * 16807) % 2147483647;
             return (t - 1) / 2147483646;
         };
     }
-  
+
     const seed: number = 123456789;
     const rand: any = pmRandom(seed);
 
@@ -31,49 +30,131 @@ export function createVirtualOrderData(): void {
             const b = prevItems[virtualOrderData.length - 2][fieldName];
 
             if (a === b && a === v) {
-                const alt = arr.filter(s => s !== v);
+                const alt = arr.filter((s) => s !== v);
                 if (alt.length > 0) {
                     v = randChoice(alt);
                 }
             }
-
-            createVirtualOrderData();
         }
 
         return v;
     }
 
     const names: string[] = [
-        'Maria', 'Ana Trujillo', 'Antonio Moreno', 'Thomas Hardy', 'Christina Berglund',
-        'Hanna Moos', 'Frederique Citeaux', 'Martin Sommer', 'Laurence Lebihan', 'Elizabeth Lincoln',
-        'Victoria Ashworth', 'Patricio Simpson', 'Francisco Chang', 'Yang Wang', 'Pedro Afonso',
-        'Elizabeth Brown', 'Sven Ottlieb', 'Janine Labrune', 'Ann Devon', 'Roland Mendel',
-        'Aria Cruz', 'Diego Roel', 'Martine Rance', 'Maria Larsson', 'Peter Franken',
-        'Carine Schmitt', 'Paolo Accorti', 'Lino Rodriguez', 'Eduardo Saavedra', 'Jose Pedro Freyre',
-        'Andre Fonseca', 'Howard Snyder', 'Manuel Pereira', 'Mario Pontes', 'Carlos Hernández',
-        'Yoshi Latimer', 'Patricia McKenna', 'Helen Bennett', 'Philip Cramer', 'Daniel Tonini',
-        'Annette Roulet', 'Yoshi Tannamuri', 'John Steel', 'Renate Messner', 'Jaime Yorres',
-        'Carlos Gonzalez', 'Felipe Izquierdo', 'Fran Wilson', 'Giovanni Rovelli', 'Catherine Dewey',
-        'Jean Fresnière', 'Alexander Feuer', 'Simon Crowther', 'Yvonne Moncada', 'Rene Phillips',
-        'Henriette Pfalzheim', 'Marie Bertrand', 'Guillermo Fernandez', 'Georg Pipps', 'Isabel de Castro',
-        'Bernardo Batista', 'Lucia Carvalho', 'Horst Kloss', 'Sergio Gutierrez', 'Paula Wilson',
-        'Maurizio Moroni', 'Janete Limeira', 'Michael Holz', 'Alejandra Camino', 'Jonas Bergulfsen',
-        'Jose Pavarotti', 'Hari Kumar', 'Jytte Petersen', 'Dominique Perrier', 'Art Braunschweiger',
-        'Pascale Cartrain', 'Liz Nixon', 'Liu Wong', 'Karin Josephs', 'Miguel Angel Paolino',
-        'Anabela Domingues', 'Helvetius Nagy', 'Palle Ibsen', 'Mary Saveley', 'Paul Henriot',
-        'Rita Muller', 'Pirkko Koskitalo', 'Paula Parente', 'Karl Jablonski', 'Matti Karttunen',
+        'Maria',
+        'Ana Trujillo',
+        'Antonio Moreno',
+        'Thomas Hardy',
+        'Christina Berglund',
+        'Hanna Moos',
+        'Frederique Citeaux',
+        'Martin Sommer',
+        'Laurence Lebihan',
+        'Elizabeth Lincoln',
+        'Victoria Ashworth',
+        'Patricio Simpson',
+        'Francisco Chang',
+        'Yang Wang',
+        'Pedro Afonso',
+        'Elizabeth Brown',
+        'Sven Ottlieb',
+        'Janine Labrune',
+        'Ann Devon',
+        'Roland Mendel',
+        'Aria Cruz',
+        'Diego Roel',
+        'Martine Rance',
+        'Maria Larsson',
+        'Peter Franken',
+        'Carine Schmitt',
+        'Paolo Accorti',
+        'Lino Rodriguez',
+        'Eduardo Saavedra',
+        'Jose Pedro Freyre',
+        'Andre Fonseca',
+        'Howard Snyder',
+        'Manuel Pereira',
+        'Mario Pontes',
+        'Carlos Hernández',
+        'Yoshi Latimer',
+        'Patricia McKenna',
+        'Helen Bennett',
+        'Philip Cramer',
+        'Daniel Tonini',
+        'Annette Roulet',
+        'Yoshi Tannamuri',
+        'John Steel',
+        'Renate Messner',
+        'Jaime Yorres',
+        'Carlos Gonzalez',
+        'Felipe Izquierdo',
+        'Fran Wilson',
+        'Giovanni Rovelli',
+        'Catherine Dewey',
+        'Jean Fresnière',
+        'Alexander Feuer',
+        'Simon Crowther',
+        'Yvonne Moncada',
+        'Rene Phillips',
+        'Henriette Pfalzheim',
+        'Marie Bertrand',
+        'Guillermo Fernandez',
+        'Georg Pipps',
+        'Isabel de Castro',
+        'Bernardo Batista',
+        'Lucia Carvalho',
+        'Horst Kloss',
+        'Sergio Gutierrez',
+        'Paula Wilson',
+        'Maurizio Moroni',
+        'Janete Limeira',
+        'Michael Holz',
+        'Alejandra Camino',
+        'Jonas Bergulfsen',
+        'Jose Pavarotti',
+        'Hari Kumar',
+        'Jytte Petersen',
+        'Dominique Perrier',
+        'Art Braunschweiger',
+        'Pascale Cartrain',
+        'Liz Nixon',
+        'Liu Wong',
+        'Karin Josephs',
+        'Miguel Angel Paolino',
+        'Anabela Domingues',
+        'Helvetius Nagy',
+        'Palle Ibsen',
+        'Mary Saveley',
+        'Paul Henriot',
+        'Rita Muller',
+        'Pirkko Koskitalo',
+        'Paula Parente',
+        'Karl Jablonski',
+        'Matti Karttunen',
         'Zbyszek Piestrzeniewicz'
     ];
 
     const products: string[] = [
-        'Chai', 'Chang', 'Aniseed Syrup', "Chef Anton's Cajun Seasoning",
-        "Grandma's Boysenberry Spread", "Uncle Bob's Organic Dried Pears",
-        'Mishi Kobe Niku', 'Ikura', 'Queso Cabrales', 'Pavlova'
+        'Chai',
+        'Chang',
+        'Aniseed Syrup',
+        "Chef Anton's Cajun Seasoning",
+        "Grandma's Boysenberry Spread",
+        "Uncle Bob's Organic Dried Pears",
+        'Mishi Kobe Niku',
+        'Ikura',
+        'Queso Cabrales',
+        'Pavlova'
     ];
 
     const categories: string[] = [
-        'Beverages', 'Condiments', 'Confections', 'Dairy Products',
-        'Grains/Cereals', 'Meat/Poultry', 'Seafood'
+        'Beverages',
+        'Condiments',
+        'Confections',
+        'Dairy Products',
+        'Grains/Cereals',
+        'Meat/Poultry',
+        'Seafood'
     ];
 
     const paymentMethods: string[] = ['Card', 'Digital', 'Cash'];
@@ -122,7 +203,7 @@ export function createVirtualOrderData(): void {
         const unitPrice = Math.round((rand() * 500 + 5) * 100) / 100;
         const discountPct = randInt(0, 20);
         const taxPct = randInt(0, 18);
-        const shippingFee = Math.round((rand() * 20) * 100) / 100;
+        const shippingFee = Math.round(rand() * 20 * 100) / 100;
 
         const amounts = computeAmounts(qty, unitPrice, discountPct, taxPct, shippingFee);
 
@@ -152,10 +233,10 @@ export function createVirtualOrderData(): void {
             if (rating <= 1) {
                 paymentStatus = 'Failed';
             } else {
-                paymentStatus = (paymentMethod === 'Cash') ? 'Pending' : 'Refunded';  // assuming 'Cash' ≈ COD
+                paymentStatus = paymentMethod === 'Cash' ? 'Pending' : 'Refunded'; // assuming 'Cash' ≈ COD
             }
         } else if (orderStatusVal === 'Packed') {
-            paymentStatus = (paymentMethod === 'Cash') ? 'Pending' : 'Paid';
+            paymentStatus = paymentMethod === 'Cash' ? 'Pending' : 'Paid';
         } else if (orderStatusVal === 'Ordered' || orderStatusVal === 'Processing') {
             paymentStatus = 'Pending';
         }
@@ -190,7 +271,7 @@ export function createVirtualOrderData(): void {
             InventoryCount: inventoryCount,
             Priority: priorityVal,
             OrderStatus: orderStatusVal,
-            Rating: rating,
+            Rating: rating
         });
     }
 }

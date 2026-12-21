@@ -1,5 +1,78 @@
 @using Syncfusion.EJ2.PivotView
-<div><h2>Data Grid / Pivot Table Sample</h2><label for="view-switch">Show Pivot Table</label><input id="view-switch" type="checkbox" onchange="togglePivotView(this.checked)">
-<div id="grid-container"><h3>Data Grid</h3>@(Html.EJS().Grid("Grid").DataSource((IEnumerable<object>)ViewBag.DataSource).AllowPaging().AllowSorting().AllowFiltering().AllowGrouping().Height("350").PageSettings(page => page.PageSize(10)).FilterSettings(filter => filter.Type(Syncfusion.EJ2.Grids.FilterType.Menu)).GroupSettings(group => group.Columns(new string[] { "Category" })).Columns(columns => { columns.Add().Field("OrderID").HeaderText("Order ID").Width("120").IsPrimaryKey(true).Add(); columns.Add().Field("CustomerName").HeaderText("Customer Name").Width("160").Add(); columns.Add().Field("OrderDate").HeaderText("Order Date").Width("130").Format("yMd").Type("date").Add(); columns.Add().Field("ProductName").HeaderText("Product").Width("170").Add(); columns.Add().Field("Category").HeaderText("Category").Width("140").Add(); columns.Add().Field("Quantity").HeaderText("Quantity").Width("100").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add(); columns.Add().Field("TotalAmount").HeaderText("Total Amount").Width("130").Format("C2").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add(); columns.Add().Field("OrderStatus").HeaderText("Status").Width("120").Add(); }).Render())</div>
-<div id="pivot-container" hidden><h3>Pivot Table</h3>@(Html.EJS().PivotView("PivotTable").Height("500").ShowGroupingBar().ShowFieldList().DataSourceSettings(dataSource => dataSource.DataSource((IEnumerable<object>)ViewBag.DataSource).ExpandAll(false).Rows(rows => { rows.Add().Name("Category").Add(); rows.Add().Name("ShipCountry").Add(); }).Columns(columns => { columns.Add().Name("OrderStatus").Add(); columns.Add().Name("PaymentStatus").Add(); columns.Add().Name("Priority").Add(); }).Values(values => { values.Add().Name("Quantity").Caption("Units Sold").Add(); values.Add().Name("TotalAmount").Caption("Sales Amount").Add(); }).Filters(filters => filters.Add().Name("PaymentMethod").Add()).FormatSettings(format => format.Add().Name("TotalAmount").Format("C2").Add())).Render())</div></div>
-<script>function togglePivotView(show){document.getElementById('grid-container').hidden=show;document.getElementById('pivot-container').hidden=!show;if(show)document.getElementById('PivotTable').ej2_instances[0].refresh();else document.getElementById('Grid').ej2_instances[0].refresh();}</script>
+<main class="container">
+    <h2>Data Grid / Pivot Table Sample</h2>
+    <div class="view-switch">
+        <label for="view-switch">Show Pivot Table</label>
+        @Html.EJS().Switch("view-switch").Change("togglePivotView").Render()
+    </div>
+
+    <section id="grid-container" aria-label="Orders data grid">
+        <h3>Data Grid</h3>
+        @(Html.EJS().Grid("Grid")
+            .DataSource((IEnumerable<object>)ViewBag.DataSource)
+            .AllowPaging()
+            .AllowSorting()
+            .AllowFiltering()
+            .AllowGrouping()
+            .Height("350")
+            .PageSettings(page => page.PageSize(10))
+            .FilterSettings(filter => filter.Type(Syncfusion.EJ2.Grids.FilterType.Menu))
+            .GroupSettings(group => group.Columns(new string[] { "Category" }))
+            .Columns(columns =>
+            {
+                columns.Add().Field("OrderID").HeaderText("Order ID").Width("120").IsPrimaryKey(true).Add();
+                columns.Add().Field("CustomerName").HeaderText("Customer Name").Width("160").Add();
+                columns.Add().Field("OrderDate").HeaderText("Order Date").Width("130").Format("yMd").Type("date").Add();
+                columns.Add().Field("ProductName").HeaderText("Product").Width("170").Add();
+                columns.Add().Field("Category").HeaderText("Category").Width("140").Add();
+                columns.Add().Field("Quantity").HeaderText("Quantity").Width("100").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add();
+                columns.Add().Field("TotalAmount").HeaderText("Total Amount").Width("130").Format("C2").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add();
+                columns.Add().Field("OrderStatus").HeaderText("Status").Width("120").Add();
+            })
+            .Render())
+    </section>
+
+    <section id="pivot-container" aria-label="Orders pivot table" hidden>
+        <h3>Pivot Table</h3>
+        @(Html.EJS().PivotView("PivotTable")
+            .Width("100%")
+            .Height("500")
+            .ShowGroupingBar()
+            .ShowFieldList()
+            .DataSourceSettings(dataSource => dataSource
+                .DataSource((IEnumerable<object>)ViewBag.DataSource)
+                .ExpandAll(false)
+                .Rows(rows =>
+                {
+                    rows.Add().Name("Category").Add();
+                    rows.Add().Name("ShipCountry").Add();
+                })
+                .Columns(columns =>
+                {
+                    columns.Add().Name("OrderStatus").Add();
+                    columns.Add().Name("PaymentStatus").Add();
+                    columns.Add().Name("Priority").Add();
+                })
+                .Values(values =>
+                {
+                    values.Add().Name("Quantity").Caption("Units Sold").Add();
+                    values.Add().Name("TotalAmount").Caption("Sales Amount").Add();
+                })
+                .Filters(filters => filters.Add().Name("PaymentMethod").Add())
+                .FormatSettings(format => format.Add().Name("TotalAmount").Format("C2").Add()))
+            .Render())
+    </section>
+</main>
+<script>
+    function togglePivotView(args) {
+        var showPivot = args.checked;
+        document.getElementById('grid-container').hidden = showPivot;
+        document.getElementById('pivot-container').hidden = !showPivot;
+
+        if (showPivot) {
+            document.getElementById('PivotTable').ej2_instances[0].refresh();
+        } else {
+            document.getElementById('Grid').ej2_instances[0].refresh();
+        }
+    }
+</script>

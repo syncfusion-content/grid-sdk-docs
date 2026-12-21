@@ -38,46 +38,126 @@ function createVirtualOrderData() {
                     v = randChoice(alt);
                 }
             }
-
-            createVirtualOrderData();
-
-            export { virtualOrderData };
         }
 
         return v;
     }
 
     var names = [
-        'Maria', 'Ana Trujillo', 'Antonio Moreno', 'Thomas Hardy', 'Christina Berglund',
-        'Hanna Moos', 'Frederique Citeaux', 'Martin Sommer', 'Laurence Lebihan', 'Elizabeth Lincoln',
-        'Victoria Ashworth', 'Patricio Simpson', 'Francisco Chang', 'Yang Wang', 'Pedro Afonso',
-        'Elizabeth Brown', 'Sven Ottlieb', 'Janine Labrune', 'Ann Devon', 'Roland Mendel',
-        'Aria Cruz', 'Diego Roel', 'Martine Rance', 'Maria Larsson', 'Peter Franken',
-        'Carine Schmitt', 'Paolo Accorti', 'Lino Rodriguez', 'Eduardo Saavedra', 'Jose Pedro Freyre',
-        'Andre Fonseca', 'Howard Snyder', 'Manuel Pereira', 'Mario Pontes', 'Carlos Hernández',
-        'Yoshi Latimer', 'Patricia McKenna', 'Helen Bennett', 'Philip Cramer', 'Daniel Tonini',
-        'Annette Roulet', 'Yoshi Tannamuri', 'John Steel', 'Renate Messner', 'Jaime Yorres',
-        'Carlos Gonzalez', 'Felipe Izquierdo', 'Fran Wilson', 'Giovanni Rovelli', 'Catherine Dewey',
-        'Jean Fresnière', 'Alexander Feuer', 'Simon Crowther', 'Yvonne Moncada', 'Rene Phillips',
-        'Henriette Pfalzheim', 'Marie Bertrand', 'Guillermo Fernandez', 'Georg Pipps', 'Isabel de Castro',
-        'Bernardo Batista', 'Lucia Carvalho', 'Horst Kloss', 'Sergio Gutierrez', 'Paula Wilson',
-        'Maurizio Moroni', 'Janete Limeira', 'Michael Holz', 'Alejandra Camino', 'Jonas Bergulfsen',
-        'Jose Pavarotti', 'Hari Kumar', 'Jytte Petersen', 'Dominique Perrier', 'Art Braunschweiger',
-        'Pascale Cartrain', 'Liz Nixon', 'Liu Wong', 'Karin Josephs', 'Miguel Angel Paolino',
-        'Anabela Domingues', 'Helvetius Nagy', 'Palle Ibsen', 'Mary Saveley', 'Paul Henriot',
-        'Rita Muller', 'Pirkko Koskitalo', 'Paula Parente', 'Karl Jablonski', 'Matti Karttunen',
+        'Maria',
+        'Ana Trujillo',
+        'Antonio Moreno',
+        'Thomas Hardy',
+        'Christina Berglund',
+        'Hanna Moos',
+        'Frederique Citeaux',
+        'Martin Sommer',
+        'Laurence Lebihan',
+        'Elizabeth Lincoln',
+        'Victoria Ashworth',
+        'Patricio Simpson',
+        'Francisco Chang',
+        'Yang Wang',
+        'Pedro Afonso',
+        'Elizabeth Brown',
+        'Sven Ottlieb',
+        'Janine Labrune',
+        'Ann Devon',
+        'Roland Mendel',
+        'Aria Cruz',
+        'Diego Roel',
+        'Martine Rance',
+        'Maria Larsson',
+        'Peter Franken',
+        'Carine Schmitt',
+        'Paolo Accorti',
+        'Lino Rodriguez',
+        'Eduardo Saavedra',
+        'Jose Pedro Freyre',
+        'Andre Fonseca',
+        'Howard Snyder',
+        'Manuel Pereira',
+        'Mario Pontes',
+        'Carlos Hernández',
+        'Yoshi Latimer',
+        'Patricia McKenna',
+        'Helen Bennett',
+        'Philip Cramer',
+        'Daniel Tonini',
+        'Annette Roulet',
+        'Yoshi Tannamuri',
+        'John Steel',
+        'Renate Messner',
+        'Jaime Yorres',
+        'Carlos Gonzalez',
+        'Felipe Izquierdo',
+        'Fran Wilson',
+        'Giovanni Rovelli',
+        'Catherine Dewey',
+        'Jean Fresnière',
+        'Alexander Feuer',
+        'Simon Crowther',
+        'Yvonne Moncada',
+        'Rene Phillips',
+        'Henriette Pfalzheim',
+        'Marie Bertrand',
+        'Guillermo Fernandez',
+        'Georg Pipps',
+        'Isabel de Castro',
+        'Bernardo Batista',
+        'Lucia Carvalho',
+        'Horst Kloss',
+        'Sergio Gutierrez',
+        'Paula Wilson',
+        'Maurizio Moroni',
+        'Janete Limeira',
+        'Michael Holz',
+        'Alejandra Camino',
+        'Jonas Bergulfsen',
+        'Jose Pavarotti',
+        'Hari Kumar',
+        'Jytte Petersen',
+        'Dominique Perrier',
+        'Art Braunschweiger',
+        'Pascale Cartrain',
+        'Liz Nixon',
+        'Liu Wong',
+        'Karin Josephs',
+        'Miguel Angel Paolino',
+        'Anabela Domingues',
+        'Helvetius Nagy',
+        'Palle Ibsen',
+        'Mary Saveley',
+        'Paul Henriot',
+        'Rita Muller',
+        'Pirkko Koskitalo',
+        'Paula Parente',
+        'Karl Jablonski',
+        'Matti Karttunen',
         'Zbyszek Piestrzeniewicz'
     ];
 
     var products = [
-        'Chai', 'Chang', 'Aniseed Syrup', "Chef Anton's Cajun Seasoning",
-        "Grandma's Boysenberry Spread", "Uncle Bob's Organic Dried Pears",
-        'Mishi Kobe Niku', 'Ikura', 'Queso Cabrales', 'Pavlova'
+        'Chai',
+        'Chang',
+        'Aniseed Syrup',
+        "Chef Anton's Cajun Seasoning",
+        "Grandma's Boysenberry Spread",
+        "Uncle Bob's Organic Dried Pears",
+        'Mishi Kobe Niku',
+        'Ikura',
+        'Queso Cabrales',
+        'Pavlova'
     ];
 
     var categories = [
-        'Beverages', 'Condiments', 'Confections', 'Dairy Products',
-        'Grains/Cereals', 'Meat/Poultry', 'Seafood'
+        'Beverages',
+        'Condiments',
+        'Confections',
+        'Dairy Products',
+        'Grains/Cereals',
+        'Meat/Poultry',
+        'Seafood'
     ];
 
     var paymentMethods = ['Card', 'Digital', 'Cash'];
@@ -114,7 +194,7 @@ function createVirtualOrderData() {
         var unitPrice = Math.round((rand() * 500 + 5) * 100) / 100;
         var discountPct = randInt(0, 20);
         var taxPct = randInt(0, 18);
-        var shippingFee = Math.round((rand() * 20) * 100) / 100;
+        var shippingFee = Math.round(rand() * 20 * 100) / 100;
 
         var amounts = computeAmounts(qty, unitPrice, discountPct, taxPct, shippingFee);
 
@@ -144,10 +224,10 @@ function createVirtualOrderData() {
             if (rating <= 1) {
                 paymentStatus = 'Failed';
             } else {
-                paymentStatus = (paymentMethod === 'Cash') ? 'Pending' : 'Refunded';
+                paymentStatus = paymentMethod === 'Cash' ? 'Pending' : 'Refunded';
             }
         } else if (orderStatusVal === 'Packed') {
-            paymentStatus = (paymentMethod === 'Cash') ? 'Pending' : 'Paid';
+            paymentStatus = paymentMethod === 'Cash' ? 'Pending' : 'Paid';
         } else if (orderStatusVal === 'Ordered' || orderStatusVal === 'Processing') {
             paymentStatus = 'Pending';
         }
@@ -186,3 +266,5 @@ function createVirtualOrderData() {
         });
     }
 }
+
+export { virtualOrderData, createVirtualOrderData };
