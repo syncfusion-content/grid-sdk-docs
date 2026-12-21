@@ -2,6 +2,7 @@ import { Component, ViewChild } from '@angular/core';
 import { GridModule, GridComponent, PageService, SortService, FilterService, GroupService } from '@syncfusion/ej2-angular-grids';
 import { PivotViewModule, PivotViewComponent, FieldListService, GroupingBarService } from '@syncfusion/ej2-angular-pivotview';
 import { SwitchModule } from '@syncfusion/ej2-angular-buttons';
+import { createVirtualOrderData, virtualOrderData as pivotDataSource } from './datasource';
 
 @Component({
     imports: [GridModule, PivotViewModule, SwitchModule],
@@ -21,13 +22,10 @@ export class AppComponent {
     pageSettings = { pageSize: 10 };
     filterSettings = { type: 'Menu' };
     groupSettings = { columns: ['Category'] };
-    virtualOrderData: any[] = Array.from({ length: 100 }, (_, index) => {
-        const i = index + 1;
-        const status = ['Ordered', 'Processing', 'Packed', 'Shipped', 'Delivered', 'Canceled', 'Returned'][(i * 3) % 7];
-        return { OrderID: `ORD-${1000 + i}`, CustomerName: ['Maria', 'Ana Trujillo', 'Antonio Moreno', 'Thomas Hardy', 'Christina Berglund'][i % 5], OrderDate: new Date(2025, 0, i % 90 + 1), ProductName: ['Chai', 'Chang', 'Aniseed Syrup', "Chef Anton's Cajun Seasoning", "Grandma's Boysenberry Spread"][i % 5], Category: ['Beverages', 'Condiments', 'Confections', 'Dairy Products', 'Grains/Cereals'][i % 5], Quantity: i % 10 + 1, TotalAmount: (i % 10 + 1) * (25 + i % 500), OrderStatus: status, PaymentStatus: status === 'Delivered' || status === 'Shipped' ? 'Paid' : 'Pending', Priority: ['Low', 'Medium', 'High', 'Critical'][i % 4], ShipCountry: ['USA', 'Canada', 'Mexico', 'UK', 'Germany', 'France'][i % 6], PaymentMethod: ['Card', 'Digital', 'Cash'][i % 3] };
-    });
+    virtualOrderData: any[] = pivotDataSource;
     pivotData: any = {};
     ngOnInit() {
+        createVirtualOrderData();
         this.pivotData = { dataSource: this.virtualOrderData, expandAll: false, rows: [{ name: 'Category' }, { name: 'ShipCountry' }], columns: [{ name: 'OrderStatus' }, { name: 'PaymentStatus' }, { name: 'Priority' }], values: [{ name: 'Quantity', caption: 'Units Sold' }, { name: 'TotalAmount', caption: 'Sales Amount' }], filters: [{ name: 'PaymentMethod' }], formatSettings: [{ name: 'TotalAmount', format: 'C2' }] };
     }
     changeView(args: any) { this.showPivot = args.checked; if (args.checked) this.pivot?.refresh(); else this.grid?.refresh(); }

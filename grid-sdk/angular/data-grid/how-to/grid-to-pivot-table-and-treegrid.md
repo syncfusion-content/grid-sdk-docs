@@ -22,6 +22,9 @@ The Grid enables paging, sorting, filtering, grouping, and a page size of 10 rec
 {% highlight ts tabtitle="app.component.ts" %}
 {% include code-snippet/grid-sdk/angular/grid/GridtoPivot/src/app.component.ts %}
 {% endhighlight %}
+{% highlight ts tabtitle="datasource.ts" %}
+{% include code-snippet/grid-sdk/angular/grid/GridtoPivot/src/datasource.ts %}
+{% endhighlight %}
 {% endtabs %}
 
 {% previewsample "https://help.syncfusion.com/samples/grid-sdk/angular/data-grid/GridtoPivot" %}
@@ -35,6 +38,9 @@ The `sampleData` collection contains parent tasks and child tasks in `subtasks`.
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
 {% include code-snippet/grid-sdk/angular/grid/GridtoTreeGrid/src/app.component.ts %}
+{% endhighlight %}
+{% highlight ts tabtitle="datasource.ts" %}
+{% include code-snippet/grid-sdk/angular/grid/GridtoTreeGrid/src/datasource.ts %}
 {% endhighlight %}
 {% endtabs %}
 

@@ -27,6 +27,9 @@ The Pivot Table arranges the order data with **Category** and **Ship Country** a
 {% highlight html tabtitle="index.html" %}
 {% include code-snippet/grid-sdk/javascript/grid/GridtoPivot/index.html %}
 {% endhighlight %}
+{% highlight js tabtitle="datasource.js" %}
+{% include code-snippet/grid-sdk/javascript/grid/GridtoPivot/datasource.js %}
+{% endhighlight %}
 {% endtabs %}
 
 {% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/javascript/grid/GridtoPivot" %}
@@ -43,6 +46,9 @@ The `sampleData` collection contains parent tasks with child tasks in the `subta
 {% endhighlight %}
 {% highlight html tabtitle="index.html" %}
 {% include code-snippet/grid-sdk/javascript/grid/GridtoTreeGrid/index.html %}
+{% endhighlight %}
+{% highlight js tabtitle="datasource.js" %}
+{% include code-snippet/grid-sdk/javascript/grid/GridtoTreeGrid/datasource.js %}
 {% endhighlight %}
 {% endtabs %}
 

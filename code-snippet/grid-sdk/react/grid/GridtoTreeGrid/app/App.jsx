@@ -3,14 +3,7 @@ import { useRef, useState } from 'react';
 import { GridComponent, ColumnsDirective, ColumnDirective, Inject, Page as GridPage } from '@syncfusion/ej2-react-grids';
 import { TreeGridComponent, Inject as TreeInject, Page as TreePage } from '@syncfusion/ej2-react-treegrid';
 import { SwitchComponent } from '@syncfusion/ej2-react-buttons';
-
-const sampleData = [
- { taskID: 1, taskName: 'Planning', startDate: new Date('02/03/2017'), endDate: new Date('02/07/2017'), duration: 5, progress: 100, priority: 'Normal', approved: false, designation: 'Vice President', subtasks: [
-  { taskID: 2, taskName: 'Plan timeline', startDate: new Date('02/03/2017'), endDate: new Date('02/07/2017'), duration: 5, progress: 100, priority: 'Normal', approved: false, designation: 'Chief Executive Officer' },
-  { taskID: 3, taskName: 'Plan budget', startDate: new Date('02/03/2017'), endDate: new Date('02/07/2017'), duration: 5, progress: 100, priority: 'Low', approved: true, designation: 'Chief Executive Officer' }]},
- { taskID: 6, taskName: 'Design', startDate: new Date('02/10/2017'), endDate: new Date('02/14/2017'), duration: 3, progress: 86, priority: 'High', approved: false, designation: 'Vice President', subtasks: [
-  { taskID: 7, taskName: 'Software Specification', startDate: new Date('02/10/2017'), endDate: new Date('02/12/2017'), duration: 3, progress: 60, priority: 'Normal', approved: false, designation: 'Sales Representative' }]}
-];
+import { sampleData } from './datasource';
 function flattenTasks(tasks) { return tasks.flatMap(task => [task, ...(task.subtasks ? flattenTasks(task.subtasks) : [])]); }
 function App() {
  const [showTree, setShowTree] = useState(false); const gridRef = useRef(null); const treeRef = useRef(null);

@@ -25,6 +25,9 @@ The Grid enables paging, sorting, filtering, grouping, and a page size of 10 rec
 {% highlight html tabtitle="Options API (~/src/App.vue)" %}
 {% include code-snippet/grid-sdk/vue/grid/GridtoPivot/app.vue %}
 {% endhighlight %}
+{% highlight js tabtitle="datasource.js" %}
+{% include code-snippet/grid-sdk/vue/grid/GridtoPivot/datasource.js %}
+{% endhighlight %}
 {% endtabs %}
 
 {% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/vue/grid/GridtoPivot" %}
@@ -41,6 +44,9 @@ The `sampleData` collection contains parent tasks and child tasks in `subtasks`.
 {% endhighlight %}
 {% highlight html tabtitle="Options API (~/src/App.vue)" %}
 {% include code-snippet/grid-sdk/vue/grid/GridtoTreeGrid/app.vue %}
+{% endhighlight %}
+{% highlight js tabtitle="datasource.js" %}
+{% include code-snippet/grid-sdk/vue/grid/GridtoTreeGrid/datasource.js %}
 {% endhighlight %}
 {% endtabs %}
 

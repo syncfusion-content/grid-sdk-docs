@@ -25,6 +25,12 @@ The Grid enables paging, sorting, filtering, grouping, and a page size of 10 rec
 {% highlight tsx tabtitle="App.tsx" %}
 {% include code-snippet/grid-sdk/react/grid/GridtoPivot/app/App.tsx %}
 {% endhighlight %}
+{% highlight jsx tabtitle="datasource.jsx" %}
+{% include code-snippet/grid-sdk/react/grid/GridtoPivot/app/datasource.jsx %}
+{% endhighlight %}
+{% highlight tsx tabtitle="datasource.tsx" %}
+{% include code-snippet/grid-sdk/react/grid/GridtoPivot/app/datasource.tsx %}
+{% endhighlight %}
 {% endtabs %}
 
 {% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/react/grid/GridtoPivot" %}
@@ -41,6 +47,12 @@ The `sampleData` collection contains parent tasks and child tasks in `subtasks`.
 {% endhighlight %}
 {% highlight tsx tabtitle="App.tsx" %}
 {% include code-snippet/grid-sdk/react/grid/GridtoTreeGrid/app/App.tsx %}
+{% endhighlight %}
+{% highlight jsx tabtitle="datasource.jsx" %}
+{% include code-snippet/grid-sdk/react/grid/GridtoTreeGrid/app/datasource.jsx %}
+{% endhighlight %}
+{% highlight tsx tabtitle="datasource.tsx" %}
+{% include code-snippet/grid-sdk/react/grid/GridtoTreeGrid/app/datasource.tsx %}
 {% endhighlight %}
 {% endtabs %}
 

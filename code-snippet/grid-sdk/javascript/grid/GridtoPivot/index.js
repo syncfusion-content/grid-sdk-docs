@@ -1,39 +1,3 @@
-var virtualOrderData = [];
-
-function createVirtualOrderData() {
-    var names = ['Maria', 'Ana Trujillo', 'Antonio Moreno', 'Thomas Hardy', 'Christina Berglund'];
-    var products = ['Chai', 'Chang', 'Aniseed Syrup', "Chef Anton's Cajun Seasoning", "Grandma's Boysenberry Spread"];
-    var categories = ['Beverages', 'Condiments', 'Confections', 'Dairy Products', 'Grains/Cereals'];
-    var paymentMethods = ['Card', 'Digital', 'Cash'];
-    var orderStatuses = ['Ordered', 'Processing', 'Packed', 'Shipped', 'Delivered', 'Canceled', 'Returned'];
-    var priorities = ['Low', 'Medium', 'High', 'Critical'];
-    var countries = ['USA', 'Canada', 'Mexico', 'UK', 'Germany', 'France'];
-
-    for (var i = 1; i <= 100; i++) {
-        var status = orderStatuses[(i * 3) % orderStatuses.length];
-        var paymentStatus = (status === 'Delivered' || status === 'Shipped') ? 'Paid'
-            : (status === 'Canceled' || status === 'Returned') ? 'Refunded' : 'Pending';
-        var quantity = (i % 10) + 1;
-        var unitPrice = 25 + (i % 500);
-        virtualOrderData.push({
-            OrderID: 'ORD-' + (1000 + i),
-            CustomerName: names[i % names.length],
-            OrderDate: new Date(2025, 0, i % 90 + 1),
-            ProductName: products[i % products.length],
-            Category: categories[i % categories.length],
-            Quantity: quantity,
-            TotalAmount: quantity * unitPrice,
-            OrderStatus: status,
-            PaymentStatus: paymentStatus,
-            Priority: priorities[i % priorities.length],
-            ShipCountry: countries[i % countries.length],
-            PaymentMethod: paymentMethods[i % paymentMethods.length]
-        });
-    }
-}
-
-createVirtualOrderData();
-
 ej.grids.Grid.Inject(ej.grids.Page, ej.grids.Sort, ej.grids.Filter, ej.grids.Group);
 var grid = new ej.grids.Grid({
     dataSource: virtualOrderData,

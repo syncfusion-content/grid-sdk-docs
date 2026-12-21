@@ -25,6 +25,9 @@ The Pivot Table uses **Category** and **Ship Country** as rows, **Order Status**
 {% highlight c# tabtitle="grid-to-pivot.cs" %}
 {% include code-snippet/grid-sdk/asp-net-mvc/grid/how-to/grid-to-pivot/grid-to-pivot.cs %}
 {% endhighlight %}
+{% highlight c# tabtitle="datasource.cs" %}
+{% include code-snippet/grid-sdk/asp-net-mvc/grid/how-to/grid-to-pivot/datasource.cs %}
+{% endhighlight %}
 {% endtabs %}
 
 ## Grid to TreeGrid
@@ -37,5 +40,8 @@ The Grid to TreeGrid sample displays project task records in either a flat Grid 
 {% endhighlight %}
 {% highlight c# tabtitle="grid-to-treegrid.cs" %}
 {% include code-snippet/grid-sdk/asp-net-mvc/grid/how-to/grid-to-treegrid/grid-to-treegrid.cs %}
+{% endhighlight %}
+{% highlight c# tabtitle="datasource.cs" %}
+{% include code-snippet/grid-sdk/asp-net-mvc/grid/how-to/grid-to-treegrid/datasource.cs %}
 {% endhighlight %}
 {% endtabs %}

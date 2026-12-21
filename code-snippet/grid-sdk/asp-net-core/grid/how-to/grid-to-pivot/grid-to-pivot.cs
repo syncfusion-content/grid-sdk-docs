@@ -1,5 +1,5 @@
 public IActionResult Index()
 {
-    ViewBag.DataSource = OrderDetails.GetAllRecords();
+    ViewBag.DataSource = GridtoPivotDataSource.GetAllRecords();
     return View();
 }
