@@ -466,7 +466,6 @@ To define non-deselectable rows, use the `isRowNonDeselectable` callback propert
 Return `true` to prevent the row from being deselected.
 Return `false` to allow normal deselection behavior.
 
-## Sample
 
 This sample demonstrates how to prevent specific rows from being deselected by using the `isRowNonDeselectable` callback.
 
@@ -480,11 +479,8 @@ This sample demonstrates how to prevent specific rows from being deselected by u
 {% endhighlight %}
 {% endtabs %}
 
-### Preview
+{% previewsample "https://help.syncfusion.com/samples/grid-sdk/angular/data-grid/selection-row-cs8" %}
 
-{% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/angular/grid/selection-row-cs8" %}
-
-The preview includes an option to open the sample in StackBlitz.
 ## Deselect rows programmatically
 
 The Grid provides methods to programmatically deselect rows without requiring user interaction. This is useful when implementing custom selection logic, clearing selections based on business rules, or responding to application events.

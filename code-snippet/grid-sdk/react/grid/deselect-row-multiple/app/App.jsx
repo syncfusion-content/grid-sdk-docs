@@ -18,30 +18,40 @@ function App() {
       grid.selectionModule.deselectRows(rowIndexes);
     }
   };
+  const deselectionGroups = [
+    [1, 3],
+    [0, 2],
+    [2, 4],
+    [0, 5],
+    [1, 6],
+    [0, 7, 8],
+    [1, 9, 10],
+    [4, 7, 12],
+    [2, 5, 6]
+  ];
 
   return (
     <div>
       <div style={{ padding: '0px 0px 20px 0px' }}>
-        <ButtonComponent className="btn" onClick={() => deselectRows([1, 3])}>Deselect [1, 3]</ButtonComponent>
-        <ButtonComponent className="btn" onClick={() => deselectRows([0, 2])}>Deselect [0, 2]</ButtonComponent>
-        <ButtonComponent className="btn" onClick={() => deselectRows([2, 4])}>Deselect [2, 4]</ButtonComponent>
-        <ButtonComponent className="btn" onClick={() => deselectRows([0, 5])}>Deselect [0, 5]</ButtonComponent>
-        <ButtonComponent className="btn" onClick={() => deselectRows([1, 6])}>Deselect [1, 6]</ButtonComponent>
+        {deselectionGroups.slice(0, 5).map((rowIndexes) =>
+          <ButtonComponent className="btn" key={rowIndexes.join('-')} onClick={() => deselectRows(rowIndexes)}>
+            Deselect [{rowIndexes.join(', ')}]
+          </ButtonComponent>)}
       </div>
       <div style={{ padding: '0px 0px 20px 0px' }}>
-        <ButtonComponent className="btn" onClick={() => deselectRows([0, 7, 8])}>Deselect [0, 7, 8]</ButtonComponent>
-        <ButtonComponent className="btn" onClick={() => deselectRows([1, 9, 10])}>Deselect [1, 9, 10]</ButtonComponent>
-        <ButtonComponent className="btn" onClick={() => deselectRows([4, 7, 12])}>Deselect [4, 7, 12]</ButtonComponent>
-        <ButtonComponent className="btn" onClick={() => deselectRows([2, 5, 6])}>Deselect [2, 5, 6]</ButtonComponent>
+        {deselectionGroups.slice(5).map((rowIndexes) =>
+          <ButtonComponent className="btn" key={rowIndexes.join('-')} onClick={() => deselectRows(rowIndexes)}>
+            Deselect [{rowIndexes.join(', ')}]
+          </ButtonComponent>)}
       </div>
       <div style={{ padding: '20px 0px 0px 0px' }}>
         <GridComponent ref={g => { grid = g; }} dataSource={data} selectionSettings={selectionSettings} dataBound={dataBound}>
           <ColumnsDirective>
             <ColumnDirective type="checkbox" width="50" />
             <ColumnDirective field="OrderID" headerText="Order ID" width="120" textAlign="Right" />
-            <ColumnDirective field="CustomerID" headerText="Customer ID" width="150" />
-            <ColumnDirective field="ShipCountry" headerText="Ship Country" width="100" />
-            <ColumnDirective field="Freight" headerText="Freight" width="150" format="C2" textAlign="Right" />
+            <ColumnDirective field="CustomerID" headerText="Customer ID" width="120" />
+            <ColumnDirective field="ShipCountry" headerText="Ship Country" width="130" />
+            <ColumnDirective field="Freight" headerText="Freight" width="120" format="C2" />
           </ColumnsDirective>
         </GridComponent>
       </div>

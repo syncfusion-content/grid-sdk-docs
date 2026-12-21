@@ -16,11 +16,10 @@
 {
   col.Type("checkbox").Width("50").Add();
   col.Field("OrderID").HeaderText("Order ID").Width("120").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add();
-  col.Field("CustomerID").HeaderText("Customer Name").Width("150").Add();
-  col.Field("OrderDate").HeaderText("Order Date").Width("130").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Format("yMd").Add();
-  col.Field("Freight").HeaderText("Freight").Width("120").Format("C2").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add();
-  col.Field("ShipCountry").HeaderText("Ship Country").Width("120").Add();
-}).SelectionSettings(select => select.Type(Syncfusion.EJ2.Grids.SelectionType.Multiple).Mode(Syncfusion.EJ2.Grids.SelectionMode.Row)).Render()
+  col.Field("CustomerID").HeaderText("Customer ID").Width("120").Add();
+  col.Field("ShipCountry").HeaderText("Ship Country").Width("130").Add();
+  col.Field("Freight").HeaderText("Freight").Width("120").Format("C2").Add();
+}).SelectionSettings(select => select.Type(Syncfusion.EJ2.Grids.SelectionType.Multiple).Mode(Syncfusion.EJ2.Grids.SelectionMode.Row).CheckboxOnly(true)).Render()
 </div>
 <script>
   var initialSelectionSet = false;

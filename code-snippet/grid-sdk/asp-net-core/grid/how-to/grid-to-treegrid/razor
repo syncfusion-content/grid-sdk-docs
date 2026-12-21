@@ -1,0 +1,67 @@
+<div class="sample-container">
+    <h2>Data Grid / TreeGrid Sample</h2>
+    <div>
+        <label for="view-switch">Show TreeGrid</label>
+        <input id="view-switch" type="checkbox" />
+    </div>
+
+    <div id="data-grid">
+        <h3>Data Grid</h3>
+        @(Html.EJS().Grid("Grid")
+            .DataSource((IEnumerable<object>)ViewBag.FlatData)
+            .Height(300)
+            .AllowPaging(true)
+            .PageSettings(page => page.PageSize(10))
+            .Columns(col =>
+            {
+                col.Field("taskID").HeaderText("Task ID").Width("100").Add();
+                col.Field("taskName").HeaderText("Task Name").Width("230").Add();
+                col.Field("startDate").HeaderText("Start Date").Format("yMd").Type("date").Width("130").Add();
+                col.Field("endDate").HeaderText("End Date").Format("yMd").Type("date").Width("130").Add();
+                col.Field("duration").HeaderText("Duration").Width("100").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add();
+                col.Field("progress").HeaderText("Progress").Width("110").Add();
+                col.Field("priority").HeaderText("Priority").Width("120").Add();
+                col.Field("approved").HeaderText("Approved").DisplayAsCheckBox(true).TextAlign(Syncfusion.EJ2.Grids.TextAlign.Center).Width("110").Add();
+                col.Field("designation").HeaderText("Designation").Width("200").Add();
+            })
+            .Render())
+    </div>
+
+    <div id="tree-grid" style="display: none;">
+        <h3>TreeGrid</h3>
+        @(Html.EJS().TreeGrid("TreeGrid")
+            .DataSource((IEnumerable<object>)ViewBag.DataSource)
+            .ChildMapping("subtasks")
+            .TreeColumnIndex(0)
+            .Height(300)
+            .AllowPaging(true)
+            .PageSettings(page => page.PageSize(10))
+            .Columns(col =>
+            {
+                col.Field("taskName").HeaderText("Task Name").Width("230").Add();
+                col.Field("taskID").HeaderText("Task ID").Width("100").Add();
+                col.Field("startDate").HeaderText("Start Date").Format("yMd").Type("date").Width("130").Add();
+                col.Field("endDate").HeaderText("End Date").Format("yMd").Type("date").Width("130").Add();
+                col.Field("duration").HeaderText("Duration").Width("100").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add();
+                col.Field("progress").HeaderText("Progress").Width("110").Add();
+                col.Field("priority").HeaderText("Priority").Width("120").Add();
+                col.Field("approved").HeaderText("Approved").DisplayAsCheckBox(true).TextAlign(Syncfusion.EJ2.Grids.TextAlign.Center).Width("110").Add();
+                col.Field("designation").HeaderText("Designation").Width("200").Add();
+            })
+            .Render())
+    </div>
+</div>
+
+<script>
+    document.getElementById("view-switch").addEventListener("change", function (event) {
+        var showTreeGrid = event.target.checked;
+        document.getElementById("data-grid").style.display = showTreeGrid ? "none" : "";
+        document.getElementById("tree-grid").style.display = showTreeGrid ? "" : "none";
+
+        if (showTreeGrid) {
+            document.getElementById("TreeGrid").ej2_instances[0].refresh();
+        } else {
+            document.getElementById("Grid").ej2_instances[0].refresh();
+        }
+    });
+</script>

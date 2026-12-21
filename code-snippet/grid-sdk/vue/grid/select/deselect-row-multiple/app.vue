@@ -14,7 +14,7 @@
       <ejs-button @click="deselectRows([2, 5, 6])">Deselect [2, 5, 6]</ejs-button>
     </div>
     <div style="padding: 20px 0px 0px 0px">
-      <ejs-grid ref="grid" :dataSource="data" :selectionSettings="selectionOptions" :dataBound="dataBound" height="315">
+      <ejs-grid ref="grid" :dataSource="data" :selectionSettings="selectionOptions" :dataBound="dataBound">
         <e-columns>
           <e-column type="checkbox" width="50"></e-column>
           <e-column field='OrderID' headerText='Order ID' textAlign='Right'

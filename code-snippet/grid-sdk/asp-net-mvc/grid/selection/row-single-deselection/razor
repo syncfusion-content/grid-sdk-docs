@@ -1,16 +1,15 @@
 <div style="padding-bottom: 20px">
-  <label style="padding: 30px 5px 0 0">Enter the row index:</label>
+  <label for="inputTextBox" style="padding: 30px 5px 0 0">Enter the row index:</label>
   @Html.EJS().TextBox("inputTextBox").Width("120px").Value("0").Render()
   @Html.EJS().Button("buttons").CssClass("e-primary custom").Content("Deselect Row").Render()
 </div>
 @Html.EJS().Grid("grid").DataSource((IEnumerable<object>)ViewBag.dataSource).Height("348px").DataBound("dataBound").Columns(col =>
 {
   col.Type("checkbox").Width("50").Add();
-  col.Field("OrderID").HeaderText("Order ID").Width("120").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add();
-  col.Field("CustomerID").HeaderText("Customer Name").Width("150").Add();
-  col.Field("OrderDate").HeaderText("Order Date").Width("130").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Format("yMd").Add();
-  col.Field("Freight").HeaderText("Freight").Width("120").Format("C2").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).Add();
-  col.Field("ShipCountry").HeaderText("Ship Country").Width("120").Add();
+  col.Field("OrderID").HeaderText("Order ID").Width("120").TextAlign(Syncfusion.EJ2.Grids.TextAlign.Right).IsPrimaryKey(true).Add();
+  col.Field("CustomerID").HeaderText("Customer ID").Width("120").Add();
+  col.Field("ShipCountry").HeaderText("Ship Country").Width("130").Add();
+  col.Field("Freight").HeaderText("Freight").Width("120").Format("C2").Add();
 }).SelectionSettings(select => select.Type(Syncfusion.EJ2.Grids.SelectionType.Multiple).Mode(Syncfusion.EJ2.Grids.SelectionMode.Row)).Render()
 <script>
   var initialSelectionSet = false;
@@ -27,8 +26,9 @@
   document.getElementById('buttons').onclick = function () {
     var grid = document.getElementById("grid").ej2_instances[0];
     var textBox = document.getElementById("inputTextBox").ej2_instances[0];
-    var rowIndex = parseInt(textBox.element.value, 10);
-    if (!isNaN(rowIndex) && rowIndex >= 0 && rowIndex < grid.getCurrentViewRecords().length) {
+    var value = textBox.element.value.trim();
+    var rowIndex = Number(value);
+    if (value !== '' && Number.isInteger(rowIndex) && rowIndex >= 0 && rowIndex < grid.getCurrentViewRecords().length) {
       grid.selectionModule.deselectRow(rowIndex);
     }
   };

@@ -275,8 +275,6 @@ To define non-deselectable rows, use the `isRowNonDeselectable` callback propert
 Return `true` to prevent the row from being deselected.
 Return `false` to allow normal deselection behavior.
 
-## Sample
-
 This sample demonstrates how to prevent specific rows from being deselected by using the `isRowNonDeselectable` callback.
 
 {% tabs %}
@@ -288,8 +286,6 @@ This sample demonstrates how to prevent specific rows from being deselected by u
 {% include code-snippet/grid-sdk/asp-net-core/grid/selection/selection-row-cs8/row-selection.cs %}
 {% endhighlight %}
 {% endtabs %}
-
-### Preview
 
 {% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/asp-net-core/grid/selection/selection-row-cs8" %}
 

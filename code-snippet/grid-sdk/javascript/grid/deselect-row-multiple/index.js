@@ -46,4 +46,3 @@ deselectionGroups.forEach((rowIndexes, index) => {
         grid.selectionModule.deselectRows(rowIndexes);
     };
 });
-};
