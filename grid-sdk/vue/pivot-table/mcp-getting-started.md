@@ -104,7 +104,7 @@ createApp(App)
 
 In `src/App.vue`, provide the module through Vue's `pivotview` injection key and enable WebMCP:
 
-```vue
+```html
 <script setup>
 import { provide } from 'vue';
 import { WebMcpPivotView } from '@syncfusion/ej2-pivotview';

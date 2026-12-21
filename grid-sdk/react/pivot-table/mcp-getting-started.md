@@ -95,6 +95,7 @@ Set `enableWebMcp` to `true` and configure the PivotView data source. The exampl
 
 `src/App.jsx`:
 
+{% raw %}
 ```jsx
 import { Inject, PivotViewComponent, WebMcpPivotView } from '@syncfusion/ej2-react-pivotview';
 
@@ -128,6 +129,7 @@ export default function App() {
     );
 }
 ```
+{% endraw %}
 
 Run the app with `npm run dev`, then open the local Vite URL in a supported Chrome build with WebMCP enabled. `Inject` supplies the wrapper’s module injection pattern; do not call the core static `PivotView.Inject` in this React example.
 
