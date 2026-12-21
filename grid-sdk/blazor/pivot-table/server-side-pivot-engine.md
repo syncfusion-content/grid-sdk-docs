@@ -923,9 +923,9 @@ Use the following APIs to inspect and change mappings:
 
 ![Pivot Table connected to the Advanced Server Configuration](./images/custom-data-server-pivot-table.png)
 
-> The URL uses the port set in `General:Port` (`6885` in the sample). If you enable HTTPS, use `https://` in the URL. If you change the port, update the URL.
+> The URL uses the port set in `General:Port` (`7800` in the sample). If you enable HTTPS, use `https://` in the URL. If you change the port, update the URL.
 
-To select a different configured index, add its identifier to the endpoint URL, for example `http://localhost:6885/api/pivot/post?index=Data-Csv`. Use field names that exist in that index for [PivotViewRows](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.PivotView.PivotViewDataSourceSettings-1.html#Syncfusion_Blazor_PivotView_PivotViewDataSourceSettings_1_Rows), [PivotViewColumns](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.PivotView.PivotViewDataSourceSettings-1.html#Syncfusion_Blazor_PivotView_PivotViewDataSourceSettings_1_Columns), [PivotViewValues](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.PivotView.PivotViewDataSourceSettings-1.html#Syncfusion_Blazor_PivotView_PivotViewDataSourceSettings_1_Values), and filters. If the Pivot Table is hosted on a different origin, add that origin to `Security:CORS:AllowOrigin`. An unknown index returns HTTP 404 with the list of valid index identifiers.
+To select a different configured index, add its identifier to the endpoint URL, for example `http://localhost:7800/api/pivot/post?index=Data-Csv`. Use field names that exist in that index for [PivotViewRows](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.PivotView.PivotViewDataSourceSettings-1.html#Syncfusion_Blazor_PivotView_PivotViewDataSourceSettings_1_Rows), [PivotViewColumns](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.PivotView.PivotViewDataSourceSettings-1.html#Syncfusion_Blazor_PivotView_PivotViewDataSourceSettings_1_Columns), [PivotViewValues](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.PivotView.PivotViewDataSourceSettings-1.html#Syncfusion_Blazor_PivotView_PivotViewDataSourceSettings_1_Values), and filters. If the Pivot Table is hosted on a different origin, add that origin to `Security:CORS:AllowOrigin`. An unknown index returns HTTP 404 with the list of valid index identifiers.
 
 #### Manage indexes
 
@@ -953,7 +953,7 @@ The `General` section controls the server port, log messages, and data folder. F
 ```json
 {
   "General": {
-    "Port": 6885,
+    "Port": 7800,
     "MinimumLogLevel": "Info",
     "DataFolder": "DataSource"
   }
