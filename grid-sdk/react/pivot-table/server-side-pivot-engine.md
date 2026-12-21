@@ -894,7 +894,7 @@ Use the following APIs to inspect and change mappings:
 2. Call `GET /api/indexes`. The response reports each index's status (`Ready`, `Refreshing`, `Failed`, or `Disabled`), row count, load time, and last error. Resolve a `Failed` status before connecting the Pivot Table.
 3. Point the Pivot Table to the server endpoint. In this example, `DataServer:DefaultIndexId` is `Sales-Json`, which loads **sales-analysis.json**. Because the request does not specify another index, the controller uses `Sales-Json`. Set the report fields to names that exist in that file. For example, use `Sector` in the [`rows`](https://ej2.syncfusion.com/react/documentation/api/pivotview/datasourcesettingsmodel#rows) axis, `EnerType` in the [`columns`](https://ej2.syncfusion.com/react/documentation/api/pivotview/datasourcesettingsmodel#columns) axis, and `PowUnits` in the [`values`](https://ej2.syncfusion.com/react/documentation/api/pivotview/datasourcesettingsmodel#values) axis of [`dataSourceSettings`](https://ej2.syncfusion.com/react/documentation/api/pivotview/datasourcesettings):
 
-```tsx
+```ts
 import { type IDataSet, PivotViewComponent, Inject, GroupingBar, FieldList} from '@syncfusion/ej2-react-pivotview';
 import type { DataSourceSettingsModel } from '@syncfusion/ej2-pivotview/src/model/datasourcesettings-model';
 
@@ -1066,7 +1066,7 @@ Enter each origin with its `http://` or `https://` scheme and host. Include the 
 
 When `Authorization:Enabled` is `true`, each request must include an `Authorization` header that uses the `Basic` scheme. To add the header to Pivot Table requests, use the [`beforeServiceInvoke`](https://ej2.syncfusion.com/react/documentation/api/pivotview/beforeserviceinvokeeventargs) event as described in [Secure server requests with beforeServiceInvoke](#secure-server-requests-with-beforeserviceinvoke). That section uses a Bearer token example. The Data Server does not accept Bearer tokens, so use the `Basic` scheme instead:
 
-```tsx
+```ts
 function beforeServiceInvoke(args: any) {
     const credentials: string = getServerCredentials(); // "username:password", obtained securely at runtime
     args.internalProperties = args.internalProperties || {};
