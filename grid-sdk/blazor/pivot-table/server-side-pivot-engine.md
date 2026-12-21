@@ -896,7 +896,7 @@ Use the following APIs to inspect and change mappings:
 @using Syncfusion.Blazor.PivotView
 
 <SfPivotView TValue="PivotViewData" Height="350" Width="100%" ShowGroupingBar="true" ShowFieldList="true" AllowCalculatedField="true">
-    <PivotViewDataSourceSettings TValue="PivotViewData" Url="http://localhost:6885/api/pivot/post" Type="Syncfusion.Blazor.PivotView.DataSourceType.JSON" EnableServerSideAggregation="true">
+    <PivotViewDataSourceSettings TValue="PivotViewData" Url="http://localhost:7800/api/pivot/post" Type="Syncfusion.Blazor.PivotView.DataSourceType.JSON" EnableServerSideAggregation="true">
         <PivotViewRows>
             <PivotViewRow Name="Sector"></PivotViewRow>
         </PivotViewRows>
@@ -911,6 +911,7 @@ Use the following APIs to inspect and change mappings:
 </SfPivotView>
 
 @code {
+
     public class PivotViewData
     {
         public string Sector { get; set; }
@@ -1073,11 +1074,8 @@ When `Authorization:Enabled` is `true`, each request must include an `Authorizat
 @using Syncfusion.Blazor.PivotView
 
 <SfPivotView TValue="PivotViewData" Height="300" ShowFieldList="true">
-    <PivotViewDataSourceSettings TValue="PivotViewData"
-                                 Url="https://localhost:9834/api/pivot/post"
-                                 EnableServerSideAggregation="true">
-        <PivotViewAuthentication UserName="@AdminUserName"
-                                 Password="@AdminPassword" />
+    <PivotViewDataSourceSettings TValue="PivotViewData" Url="http://localhost:7800/api/pivot/post" Type="Syncfusion.Blazor.PivotView.DataSourceType.JSON" EnableServerSideAggregation="true">
+        <PivotViewAuthentication UserName="@AdminUserName" Password="@AdminPassword" />
     </PivotViewDataSourceSettings>
 </SfPivotView>
 
