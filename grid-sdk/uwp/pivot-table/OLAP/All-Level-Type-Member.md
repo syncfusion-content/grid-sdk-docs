@@ -16,7 +16,7 @@ To display the “All” level type member, set the `ShowLevelTypeAll` property 
 
 {% tabs %}
 
-{% highlight c# %}
+{% highlight csharp %}
 
 pivotGrid1.OlapDataManager.ShowLevelTypeAll = true;
 
