@@ -52,7 +52,7 @@ Ensure the following software and packages are installed before proceeding:
 | # | Topics | Link |
 |---|---------|-------|
 | 1 | Setting up DuckDB-Wasm, the retail sales Parquet file, and the editable table | [View](#setting-up-the-duckdb-environment) |
-| 2 | Integrating the React Data Grid with DuckDB using custom data binding | [View](#integrating-syncfusion-react-grid) |
+| 2 | Integrating the React Data Grid with DuckDB using custom data binding | [View](#integrating-syncfusion-react-data-grid) |
 | 3 | Implementing data operations including paging, sorting, filtering, and searching | [View](#step-3-implement-paging-feature) |
 | 4 | Performing Add, Edit, and Delete operations on the DuckDB table | [View](#step-7-perform-crud-operations) |
 | 5 | Running and testing the application | [View](#running-the-application) |
@@ -548,6 +548,11 @@ export async function initializeRetailSalesTable(): Promise<void> {
                 CREATE TABLE IF NOT EXISTS retail_sales AS
                 SELECT *
                 FROM read_parquet('retail_sales.parquet')
+            `);
+
+            await connection.query(`
+                CREATE UNIQUE INDEX IF NOT EXISTS idx_retail_transaction_id
+                ON retail_sales (TransactionID)
             `);
 
             console.log('Retail sales table initialized successfully');
@@ -1609,66 +1614,6 @@ export async function getRetailSalesData(
 {% endhighlight %}
 {% endtabs %}
 
-```ts
-export type GridSearch = {
-    fields?: string[];
-    key?: string;
-    operator?: string;
-    ignoreCase?: boolean;
-};
-
-function buildSearchCondition(
-    searches: GridSearch[],
-    allowedColumns: Set<string>
-): string {
-    if (!searches.length) {
-        return '';
-    }
-
-    const searchConditions = searches
-        .filter(search => String(search.key ?? '').trim() !== '')
-        .map(search => {
-            const fields = (search.fields ?? [])
-                .filter(field => allowedColumns.has(field));
-
-            if (!fields.length) {
-                return '';
-            }
-
-            const value = toSqlValue(String(search.key).trim());
-            const operator = search.operator?.toLowerCase() ?? 'contains';
-            const comparison = search.ignoreCase === false ? 'LIKE' : 'ILIKE';
-
-            const conditions = fields.map(field => {
-                const column = `"${field}"`;
-                const textValue = `CAST(${column} AS VARCHAR)`;
-
-                switch (operator) {
-                    case 'equal':
-                        return `${textValue} ${comparison} ${value}`;
-                    case 'startswith':
-                        return `${textValue} ${comparison} ${value} || '%'`;
-                    case 'endswith':
-                        return `${textValue} ${comparison} '%' || ${value}`;
-                    case 'contains':
-                        return `${textValue} ${comparison} '%' || ${value} || '%'`;
-                    default:
-                        throw new Error(
-                            `Unsupported search operator: ${search.operator}`
-                        );
-                }
-            });
-
-            return conditions.length
-                ? `(${conditions.join(' OR ')})`
-                : '';
-        })
-        .filter(Boolean);
-
-    return searchConditions.join(' AND ');
-}
-```
-
 ### Step 7: Perform CRUD operations
 
 CRUD operations allow adding, editing, and deleting records in DuckDB-Wasm using SQL `INSERT`, `UPDATE`, and `DELETE` statements. The [dataSourceChanged](https://ej2.syncfusion.com/react/documentation/api/grid/index-default#datasourcechanged) event handles these operations and refreshes the grid after saving changes.
@@ -2722,6 +2667,11 @@ export async function initializeRetailSalesTable(): Promise<void> {
                 FROM read_parquet('retail_sales.parquet')
             `);
 
+            await connection.query(`
+                CREATE UNIQUE INDEX IF NOT EXISTS idx_retail_transaction_id
+                ON retail_sales (TransactionID)
+            `);
+
             console.log('Retail sales table initialized successfully');
 
         } finally {
@@ -3509,7 +3459,7 @@ Open the local URL displayed in the terminal to view the React Data Grid.
 
 ## Complete sample repository
 
-A complete, working sample implementation is available in the GitHub repository.
+A complete, working sample implementation is available in the [GitHub repository](https://github.com/SyncfusionExamples/ej2-react-grid-samples/tree/master/connecting-to-database/syncfusion-react-grid-duckDB).
 
 The application now provides a complete retail sales workflow using the React Data Grid with browser-based DuckDB processing of Parquet data.
 
