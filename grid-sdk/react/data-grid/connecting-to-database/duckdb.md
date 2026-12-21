@@ -1,7 +1,7 @@
 ---
 layout: post
 title: React Grid DuckDB Integration | Syncfusion
-description: Learn how to bind React Data Grid to DuckDB-Wasm in the browser, query Parquet data with SQL, and perform paging, sorting, filtering, searching, and CRUD operations.
+description: Learn how to integrate React Data Grid with DuckDB-Wasm and Parquet data using SQL for paging, sorting, filtering, searching, and CRUD operations.
 control: grid
 keywords: customdatabinding, datastatechange, duckdb, duckdb-wasm, parquet, remotedata
 platform: grid-sdk
