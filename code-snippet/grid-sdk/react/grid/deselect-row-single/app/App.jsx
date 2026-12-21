@@ -7,7 +7,7 @@ function App() {
   let grid;
   let rowIndexInput;
   let initialSelectionSet = false;
-  const selectionSettings = { mode: 'Row', type: 'Multiple', checkboxOnly: true };
+  const selectionSettings = { mode: 'Row', type: 'Multiple' };
   const dataBound = () => {
     if (!initialSelectionSet && grid) {
       initialSelectionSet = true;
@@ -35,10 +35,10 @@ function App() {
         <GridComponent ref={g => { grid = g; }} dataSource={data} selectionSettings={selectionSettings} dataBound={dataBound}>
           <ColumnsDirective>
             <ColumnDirective type="checkbox" width="50" />
-            <ColumnDirective field="OrderID" headerText="Order ID" width="120" textAlign="Right" />
-            <ColumnDirective field="CustomerID" headerText="Customer ID" width="150" />
-            <ColumnDirective field="ShipCountry" headerText="Ship Country" width="100" />
-            <ColumnDirective field="Freight" headerText="Freight" width="150" format="C2" textAlign="Right" />
+            <ColumnDirective field="OrderID" headerText="Order ID" width="120" textAlign="Right" isPrimaryKey={true} />
+            <ColumnDirective field="CustomerID" headerText="Customer ID" width="120" />
+            <ColumnDirective field="ShipCountry" headerText="Ship Country" width="130" />
+            <ColumnDirective field="Freight" headerText="Freight" width="120" format="C2" />
           </ColumnsDirective>
         </GridComponent>
       </div>
