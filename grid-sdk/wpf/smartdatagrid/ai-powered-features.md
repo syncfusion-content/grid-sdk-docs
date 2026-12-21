@@ -5,7 +5,7 @@ description: The AI-powered features in Smart Data Grid provide natural language
 platform: grid-sdk
 control: Smart Data Grid
 documentation: ug
-keywords : WPF smart data grid,wpf smart grid, wpf datagrid, ai assist, natural language commands, sorting, grouping, filtering, highlighting
+keywords : WPF smart data grid, wpf smart grid, ai assist, natural language commands, sorting, grouping, filtering, highlighting
 appliesto: UI Component Suite, Grid SDK
 ---
 

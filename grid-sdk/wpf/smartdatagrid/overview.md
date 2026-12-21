@@ -5,7 +5,7 @@ description: Learn about the introduction of Syncfusion® Essential Studio WPF S
 platform: grid-sdk
 control: Smart Data Grid
 documentation: ug
-keywords: wpf smart datagrid, ai datagrid wpf, smart grid wpf, ai gridview wpf, wpf smart datagrid, wpf ai grid
+keywords: wpf smart data grid, ai data grid wpf, smart grid wpf, ai gridview wpf, wpf ai grid
 appliesto: UI Component Suite, Grid SDK
 ---
 

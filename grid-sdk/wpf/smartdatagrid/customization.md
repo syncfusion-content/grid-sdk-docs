@@ -5,7 +5,7 @@ description: The customization options in Smart Data Grid enable configuration o
 platform: grid-sdk
 control: Smart Data Grid
 documentation: ug
-keywords : WPF smart data grid,wpf smart grid, wpf datagrid, customization, assistview, prompts, smart actions
+keywords : WPF smart data grid, wpf smart grid, customization, assistview, prompts, smart actions
 appliesto: UI Component Suite, Grid SDK
 ---
 

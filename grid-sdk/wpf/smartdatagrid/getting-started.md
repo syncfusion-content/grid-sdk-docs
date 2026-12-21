@@ -5,6 +5,7 @@ description: Learn how to get started with the Syncfusion® WPF Smart Data Grid 
 platform: grid-sdk
 control: Smart Data Grid
 documentation: ug
+keywords : WPF smart data grid, wpf smart grid, ai assist, natural language commands
 appliesto: UI Component Suite, Grid SDK
 ---
 
