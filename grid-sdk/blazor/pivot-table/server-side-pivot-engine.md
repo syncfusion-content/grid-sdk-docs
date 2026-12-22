@@ -936,7 +936,7 @@ Use the following APIs to manage indexes at runtime. Index changes made through 
 | `GET /api/indexes` | Lists all indexes with their status. |
 | `GET /api/indexes/{index}` | Returns the status of one index. |
 | `POST /api/indexes` | Creates an index from an index definition in the request body. Returns HTTP 409 if the index already exists. |
-| `PUT /api/indexes/{index}` | Edits an index. Only the properties in the request body are changed. |
+| `PUT /api/indexes/{index}` | Edits an index. For CSV indexes, include the existing `CsvDecimalSeparator` and `CsvThousandsSeparator` values when updating other properties; omitted values are reset to `Dot` and `Comma`, respectively. |
 | `POST /api/indexes/{index}/reload` | Reloads the data source immediately. |
 | `POST /api/indexes/{index}/enable` | Enables the index and loads its data. |
 | `POST /api/indexes/{index}/disable` | Disables the index. Requests for it return HTTP 423. |
@@ -1596,7 +1596,7 @@ The [UserName](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.PivotView
 **Production tips**
 - Do not hard-code credentials in source code. Read them at runtime from a secure store, such as user secrets, environment variables, or a key vault, or have a server-side proxy supply them.
 - Use HTTPS so that the credentials are not exposed in transit.
-- In Blazor WebAssembly, values bound to the component are available to the browser. Use a dedicated low-privilege account for the Pivot Table, or route requests through your own authenticated backend.
+- In Blazor WebAssembly, values bound to the component are available to the browser. Do not send this sample's shared credentials to the browser: they authorize all `/api` endpoints, including administrative operations such as index deletion and security configuration. Route requests through your own authenticated backend, or implement separate server-side authorization that restricts operations before exposing credentials.
 - Add the Pivot Table origin to `Security:CORS:AllowOrigin` on the server. When authorization is enabled, `*` is not allowed.
 
 **Troubleshooting**
