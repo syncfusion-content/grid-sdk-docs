@@ -20,7 +20,7 @@ this.dataGrid.SearchHelper.Search(TextBox.Text);
 {% endhighlight %}
 {% endtabs %}
 
-![Search Panel](Search_images/wpf-Data Grid-search-panel.png)
+![Search Panel](Search_images/wpf-datagrid-search-panel.png)
 
 
 ## Filtering
@@ -62,7 +62,7 @@ this.dataGrid.SearchHelper.Search(TextBox.Text);
 {% endhighlight %}
 {% endtabs %}
 
-![Changing Search Text Highlighting Color](Search_images/wpf-Data Grid-highlight-search-color.png)
+![Changing Search Text Highlighting Color](Search_images/wpf-datagrid-highlight-search-color.png)
 
 ### Changing foreground for search highlight
 
@@ -155,7 +155,7 @@ Master-details view allows you to search the data by using [SearchHelper.Search]
 {% endhighlight %}
 {% endtabs %}
 
-![Displays Searched Data](Search_images/wpf-Data Grid-search-data.png)
+![Displays Searched Data](Search_images/wpf-datagrid-search-data.png)
 
 
 ### Navigating cells based on search text in DetailsViewDataGrid
