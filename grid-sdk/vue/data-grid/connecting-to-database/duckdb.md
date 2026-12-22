@@ -3616,7 +3616,7 @@ Open the local URL displayed in the terminal to view the Vue Data Grid.
 
 ## Complete sample repository
 
-A complete, working sample implementation is available in the [GitHub repository](https://github.com/SyncfusionExamples/ej2-react-grid-samples/tree/master/connecting-to-database/syncfusion-react-grid-duckDB).
+A complete, working sample implementation is available in the [GitHub repository](https://github.com/SyncfusionExamples/connecting-databases-to-vue-grid/syncfusion-vue-grid-DuckDB).
 
 The application now provides a complete retail sales workflow using the Vue Data Grid with browser-based DuckDB processing of Parquet data.
 
