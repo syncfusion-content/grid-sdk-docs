@@ -19,7 +19,7 @@ This section explains about the information required to create a simple Pivot Gr
 
 Open Visual Studio IDE and select **File > New > Project** to open the new project dialog.
 
-Select **Installed > Templates > Visual C# > Windows > Universal > Blank APP(Universal Windows)** to create a new UWP application and name the project as "Pivot GridDemo".
+Select **Installed > Templates > Visual C# > Windows > Universal > Blank APP(Universal Windows)** to create a new UWP application and name the project as "SfPivotGridDemo".
 
 The target version/minimum version dialog appears, in which you should change the target version of the application as **"Windows 10 (10.0; Build 10240)".**
 
@@ -33,7 +33,7 @@ The Pivot Grid control can be initialized and added to the application through a
 
 Double-click on MainPage.xaml from the solution explorer to open it in the design view.
 
-Click the toolbox and drag the **Pivot Grid** control from the “Syncfusion Controls for UWP XAML” group to drop it on the middle of the design canvas.
+Click the toolbox and drag the **SfPivotGrid** control from the “Syncfusion Controls for UWP XAML” group to drop it on the middle of the design canvas.
 
 Now, the Pivot Grid control will be added to the designer as follows.
 
