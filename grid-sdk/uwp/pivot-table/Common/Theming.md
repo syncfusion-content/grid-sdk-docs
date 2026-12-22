@@ -10,7 +10,7 @@ appliesto: UI Component Suite, Grid SDK
 
 # Theming in UWP Pivot Table
 
-Theming is the process of applying particular settings to visual elements of a control. Following built-in themes are supported in the SfPivotGrid control.
+Theming is the process of applying particular settings to visual elements of a control. Following built-in themes are supported in the Pivot Grid control.
 
 * Blend
 * Lime
@@ -29,7 +29,7 @@ Theming is the process of applying particular settings to visual elements of a c
 * VisualStudio2013
 * VisualStudio2015
 
-By using the `GridVisualStyle` property in the SfPivotGrid, you can set the visual style of the control. By default, the `Metro` theme is applied. The following code snippet shows how to change the visual style for the SfPivotGrid.
+By using the `GridVisualStyle` property in the Pivot Grid, you can set the visual style of the control. By default, the `Metro` theme is applied. The following code snippet shows how to change the visual style for the Pivot Grid.
 
 {% tabs %}
 
