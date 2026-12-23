@@ -414,7 +414,7 @@ N> Add the `xmlns:filtereditor="clr-namespace:Syncfusion.Data.FilterEditor;assem
 
 ### Customize the Filter Editor Panel
 
-You can set the [SfDataGrid.FilterPanelStyle](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html) property to customize the Filter Editor Panel without replacing the panel instance. The style is reapplied when the Grid template is reapplied. Setting the property to `null` restores the default style.
+You can set the [SfDataGrid.FilterPanelStyle](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_FilterPanelStyle) property to customize the Filter Editor Panel without replacing the panel instance. The style is reapplied when the Grid template is reapplied. Setting the property to `null` restores the default style.
 
 The `FilterEditorPanel` control exposes the following properties for the filter expression tokens.
 
