@@ -108,7 +108,7 @@ private void RowDragDropController_DragLeave(object sender, GridRowDragLeaveEven
 
 ### Drop event
 
-[Drop](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridRowDragDropController.html) event occurs when a record is dropped within the target Data Grid.The  [GridRowDropEventArgs](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridRowDropEventArgs.html) has the following members, which provide information for the `Drop` event.
+[Drop](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridRowDragDropController.html) event occurs when a record is dropped within the target Data Grid. The [GridRowDropEventArgs](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridRowDropEventArgs.html) has the following members, which provide information for the `Drop` event.
 * [Data](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridRowDragDropEventArgsBase.html#Syncfusion_UI_Xaml_Grid_GridRowDragDropEventArgsBase_Data) : Gets a data object that contains the data associated while dragging the rows. 
 * [DraggingRecords](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridRowDragStartEventArgs.html#Syncfusion_UI_Xaml_Grid_GridRowDragStartEventArgs_DraggingRecords) : Gets the Records which contains the data associated while dragging the rows. 
 * [DropPosition](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridRowDragDropEventArgsBase.html#Syncfusion_UI_Xaml_Grid_GridRowDragDropEventArgsBase_DropPosition) : Gets a value indicating the drop position which is based on dropped location 
@@ -129,7 +129,7 @@ private void RowDragDropController_Drop(object sender, GridRowDropEventArgs e)
 
 ### Dropped event
 
-[Dropped](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridRowDragDropController.html) event occurs when a record is dropped within the target Data Grid.The [GridRowDroppedEventArgs](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridRowDroppedEventArgs.html) has the following members, which provide information for the `Drop` event.
+[Dropped](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridRowDragDropController.html) event occurs when a record is dropped within the target Data Grid. The [GridRowDroppedEventArgs](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridRowDroppedEventArgs.html) has the following members, which provide information for the `Drop` event.
 * [Data](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridRowDragDropEventArgsBase.html#Syncfusion_UI_Xaml_Grid_GridRowDragDropEventArgsBase_Data) : Gets a data object that contains the data associated while dragging the rows. 
 * [DropPosition](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridRowDragDropEventArgsBase.html#Syncfusion_UI_Xaml_Grid_GridRowDragDropEventArgsBase_DropPosition) : Gets a value indicating the drop position which is based on dropped location 
 * [IsFromOutSideSource](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridRowDragDropEventArgsBase.html#Syncfusion_UI_Xaml_Grid_GridRowDragDropEventArgsBase_IsFromOutSideSource) : Gets a value indicating whether the dragging item is from the same Data Grid or not.

@@ -11,7 +11,7 @@ appliesto: UI Component Suite, Grid SDK
 
 # Summaries in WPF Data Grid
 
-[WPF DataGrid](https://www.syncfusion.com/wpf-controls/datagrid) provides support to display the concise information about the data objects using summaries. Data Grid provides below three different types of summary rows.
+[WPF Data Grid](https://www.syncfusion.com/wpf-controls/datagrid) provides support to display the concise information about the data objects using summaries. Data Grid provides below three different types of summary rows.
 
 * **Table Summary** – Used to display summary information of table either at top or bottom of Data Grid. 
 

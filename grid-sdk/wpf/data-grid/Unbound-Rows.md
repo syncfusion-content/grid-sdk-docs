@@ -11,7 +11,7 @@ appliesto: UI Component Suite, Grid SDK
 
 # Unbound Rows in WPF Data Grid
 
-[WPF DataGrid](https://www.syncfusion.com/wpf-controls/datagrid) allows you to add **additional rows** at top and also bottom of the Data Grid which are **not bound with data object** from underlying data source. You can add unbound rows using [SfDataGrid.UnBoundRows](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_UnBoundRows) collection property. You can add any no of unbound rows to the control. Unbound rows can be exported and printed.
+[WPF Data Grid](https://www.syncfusion.com/wpf-controls/datagrid) allows you to add **additional rows** at top and also bottom of the Data Grid which are **not bound with data object** from underlying data source. You can add unbound rows using [SfDataGrid.UnBoundRows](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_UnBoundRows) collection property. You can add any no of unbound rows to the control. Unbound rows can be exported and printed.
 
 {% tabs %}
 {% highlight xaml %}
