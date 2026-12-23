@@ -14,7 +14,7 @@ appliesto: UI Component Suite, Grid SDK
 
 ## Getting started
 
-Follow the below steps to bind Data Grid with SfDataPager.
+Follow the below steps to bind the Data Grid with SfDataPager.
  
 1. Create `IEnumerable` collection that you want to bind and set it to [SfDataPager.Source](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Controls.DataPager.SfDataPager.html#Syncfusion_UI_Xaml_Controls_DataPager_SfDataPager_Source) property.
 

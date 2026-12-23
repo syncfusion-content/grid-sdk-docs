@@ -17,11 +17,11 @@ The appearance of [WPF Data Grid](https://www.syncfusion.com/wpf-controls/datagr
 ![Control structure of WPF Data Grid](styles-and-templates_images/wpf-datagrid-structure.png)
 
 ## Customizing Default Containers
-WPF Data Grid arranges the cell and row content using cell and row containers. Below screenshot shows the `VisualTree` of Data Grid where `HeaderCell` is loaded into the `HeaderCellControl` and data cells are loaded into the [VirtualizingCellsControl](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.VirtualizingCellsControl.html) container. `VirtualizingCellsControl` container uses [GridCell](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCell.html) to load the cell content.
+The WPF Data Grid arranges the cell and row content using cell and row containers. Below screenshot shows the `VisualTree` of the Data Grid where `HeaderCell` is loaded into the `HeaderCellControl` and data cells are loaded into the [VirtualizingCellsControl](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.VirtualizingCellsControl.html) container. `VirtualizingCellsControl` container uses [GridCell](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCell.html) to load the cell content.
 
 ![Tree Structure of WPF DataGrid](styles-and-templates_images/wpf-datagrid-tree-structure.png)
 
-[RowGenerator](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.RowGenerator.html) class processes the creation and re-using of containers for Data Grid. You create your own containers by overriding `RowGenerator` class and setting it to [SfDataGrid.RowGenerator](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_RowGenerator). Using this method to customize the row and cell containers allows for customizations that aren’t possible through styling and conditional styling.
+[RowGenerator](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.RowGenerator.html) class processes the creation and re-using of containers for the Data Grid. You create your own containers by overriding `RowGenerator` class and setting it to [SfDataGrid.RowGenerator](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_RowGenerator). Using this method to customize the row and cell containers allows for customizations that aren’t possible through styling and conditional styling.
 
 ### Row containers
 Below table shows the different types of grid rows and its container.
@@ -352,7 +352,7 @@ You can edit the Data Grid style in Visual Studio Designer by right clicking it 
 
 ![WPF DataGrid displays Editing Style in Visual Studio Designer](styles-and-templates_images/wpf-datagrid-editing-style.png)
 
-By clicking **Edit a Copy**, it will generate default template of Data Grid in **XAML view** and you can edit the default style.
+By clicking **Edit a Copy**, it will generate default template of the Data Grid in **XAML view** and you can edit the default style.
 
 ## Editing DataGrid Elements Style in Visual Studio Designer
 

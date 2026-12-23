@@ -38,7 +38,7 @@ If you drop above the targeted record, it will be added above the targeted recor
 
 ## Dragging multiple rows
 
-Data Grid allows dragging multiple selected rows. To enable multiple selection, set the [SfDataGrid.SelectionMode](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfGridBase.html#Syncfusion_UI_Xaml_Grid_SfGridBase_SelectionMode) as `Multiple` or `Extended`. 
+The Data Grid allows dragging multiple selected rows. To enable multiple selection, set the [SfDataGrid.SelectionMode](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfGridBase.html#Syncfusion_UI_Xaml_Grid_SfGridBase_SelectionMode) as `Multiple` or `Extended`. 
 
 N> The drag selection cannot be performed while the [AllowDraggingRows](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_AllowDraggingRows) enabled as `true` in the Data Grid.
 
@@ -46,7 +46,7 @@ N> The drag selection cannot be performed while the [AllowDraggingRows](https://
 
 ## Drag and drop events
 
-Data Grid triggers the following events when drag and drop:
+The Data Grid triggers the following events when drag and drop:
 
 ### Drag start event
 

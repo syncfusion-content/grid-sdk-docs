@@ -12,7 +12,7 @@ appliesto: UI Component Suite, Grid SDK
 
 ## SelectedItem Binding
 
-You can bind the [SelectedItem](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfGridBase.html#Syncfusion_UI_Xaml_Grid_SfGridBase_SelectedItem) property directly to Data Grid by setting the `SfDataGrid.SelectedItem` property.
+You can bind the [SelectedItem](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfGridBase.html#Syncfusion_UI_Xaml_Grid_SfGridBase_SelectedItem) property directly to the Data Grid by setting the `SfDataGrid.SelectedItem` property.
 
 {% tabs %}
 {% highlight xaml %}
@@ -52,9 +52,9 @@ public class PersonModel : INotifyPropertyChanged
 
 You can download the sample [here](https://www.syncfusion.com/downloads/support/directtrac/general/ze/SelectedItem-1872250691.zip).
 
-## Data Grid SelectedItems Binding
+## SelectedItems Binding
 
-You can bind the [SelectedItems](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfGridBase.html#Syncfusion_UI_Xaml_Grid_SfGridBase_SelectedItem) property directly to Data Grid by setting the `SfDataGrid.SelectedItems` property.
+You can bind the [SelectedItems](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfGridBase.html#Syncfusion_UI_Xaml_Grid_SfGridBase_SelectedItem) property directly to the Data Grid by setting the `SfDataGrid.SelectedItems` property.
 
 {% tabs %}
 {% highlight xaml %}
@@ -97,7 +97,7 @@ You can download the sample [here](https://www.syncfusion.com/downloads/support/
 
 ## Button command binding to ViewModel
 
-You can load a button for the columns in Data Grid by using [GridTemplateColumn](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridTemplateColumn.html). When loading the buttons, you can bind command in `ViewModel` by using `ElementName` binding.
+You can load a button for the columns in the Data Grid by using [GridTemplateColumn](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridTemplateColumn.html). When loading the buttons, you can bind command in `ViewModel` by using `ElementName` binding.
 
 In the following example, `ViewModel` command receives the underlying data object as command parameter since the `DataContext` is binding as command parameter.
 
@@ -206,7 +206,7 @@ You can download the sample [here](https://www.syncfusion.com/downloads/support/
 
 ## Binding Data Grid Columns from ViewModel
 
-You can bind the [SfDataGrid.Columns](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_Columns) to a property in the `ViewModel` by having the `binding` property of type `Syncfusion.SfGrid.UI.Xaml.Grid.Columns`. Thus, you can set binding to the `SfDataGrid.Columns` property that provides `DataContext` of Data Grid is `ViewModel`.
+You can bind the [SfDataGrid.Columns](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_Columns) to a property in the `ViewModel` by having the `binding` property of type `Syncfusion.SfGrid.UI.Xaml.Grid.Columns`. Thus, you can set binding to the `SfDataGrid.Columns` property that provides `DataContext` of the Data Grid is `ViewModel`.
 
 {% tabs %}
 {% highlight xaml %}

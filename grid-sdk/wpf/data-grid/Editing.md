@@ -278,7 +278,7 @@ public class NotificationObject : INotifyPropertyChanged
 
 ## Edit events
 
-Data Grid triggers the following events during editing. 
+The Data Grid triggers the following events during editing. 
 
 ### CurrentCellBeginEdit Event
 
@@ -643,7 +643,7 @@ public class CellStyleSelector : StyleSelector
 
 ### Allow editing when pressing minus key
 
-Data Grid does not allow the cell to get into the edit mode while pressing the <kbd>Minus</kbd> key or any special character. You can overcome this behavior by customizing the `SfDataGrid` class, and overriding its `OnTextInput()` method.
+The Data Grid does not allow the cell to get into the edit mode while pressing the <kbd>Minus</kbd> key or any special character. You can overcome this behavior by customizing the `SfDataGrid` class, and overriding its `OnTextInput()` method.
 
 {% tabs %}
 {% highlight c# %}
@@ -697,9 +697,9 @@ public class SfDataGridExt : SfDataGrid
 
 ## See Also
 
-[How to change row background based on RowState.Modified when underlying itemsSource is DataTable in Data Grid?](https://support.syncfusion.com/kb/article/8757/how-to-change-row-background-based-on-row-state-when-underlying-source-is-data-table-in-wpf)
+[How to change row background based on RowState.Modified when underlying itemsSource is DataTable in the Data Grid?](https://support.syncfusion.com/kb/article/8757/how-to-change-row-background-based-on-row-state-when-underlying-source-is-data-table-in-wpf)
 
-[How to show different controls in same column of Data Grid?](https://support.syncfusion.com/kb/article/6667/how-to-show-different-controls-in-same-column-of-wpf-datagrid-sfdatagrid)
+[How to show different controls in same column of the Data Grid?](https://support.syncfusion.com/kb/article/6667/how-to-show-different-controls-in-same-column-of-wpf-datagrid-sfdatagrid)
 
 [How to edit GridHyperLinkColumn?](https://support.syncfusion.com/kb/article/6115/how-to-edit-gridhyperlinkcolumn-in-wpf-datagrid-sfdatagrid)
 
@@ -715,7 +715,7 @@ public class SfDataGridExt : SfDataGrid
 
 [How to change the CheckBox value for all SelectedItems when any selected CheckBox value changed?](https://support.syncfusion.com/kb/article/5755/how-to-change-the-checkbox-value-for-all-selecteditems-when-any-selected-checkbox-value-changed-in-wpf-datagrid)
 
-[How to fire RowValidating event for GridCheckBoxColumn in Data Grid](https://support.syncfusion.com/kb/article/5634/how-to-fire-rowvalidating-event-for-gridcheckboxcolumn-in-sfdatagrid-in-wpf-)
+[How to fire RowValidating event for GridCheckBoxColumn in the Data Grid](https://support.syncfusion.com/kb/article/5634/how-to-fire-rowvalidating-event-for-gridcheckboxcolumn-in-sfdatagrid-in-wpf-)
 
 [How to create ReadOnly UnboundRows?](https://support.syncfusion.com/kb/article/5257/how-to-create-readonly-unboundrows)
 
@@ -723,9 +723,9 @@ public class SfDataGridExt : SfDataGrid
 
 [How to move the CurrentCell to the first column of the AddNewRow when the Tab key is pressed from the last column and its position is at the Bottom of the Data Grid?](https://support.syncfusion.com/kb/article/4551/how-to-move-the-currentcell-to-the-first-column-in-wpf-datagrid)
 
-[How to customize edit mode behavior of GridCell in Data Grid?](https://support.syncfusion.com/kb/article/3838/how-to-customize-edit-mode-behavior-of-gridcell-in-sfdatagrid)
+[How to customize edit mode behavior of GridCell in the Data Grid?](https://support.syncfusion.com/kb/article/3838/how-to-customize-edit-mode-behavior-of-gridcell-in-sfdatagrid)
 
-[How to change the Enter key behavior in Data Grid?](https://support.syncfusion.com/kb/article/3830/how-to-change-the-enter-key-behavior-in-sfdatagrid)
+[How to change the Enter key behavior in the Data Grid?](https://support.syncfusion.com/kb/article/3830/how-to-change-the-enter-key-behavior-in-sfdatagrid)
 
 [How to change the Enter key behavior to insert line break when the CurrentCell is in the edit mode?](https://support.syncfusion.com/kb/article/3874/how-to-change-the-enter-key-behavior-to-insert-line-break-when-the-currentcell-is-in-the-edit-mode-for-wpf-grid)
 
@@ -733,15 +733,15 @@ public class SfDataGridExt : SfDataGrid
 
 [How to set the Copy and Paste option of the Grid by using ContextMenu and SfRibbon?](https://support.syncfusion.com/kb/article/3306/how-to-set-the-copy-and-paste-option-of-the-grid-by-using-contextmenu-and-sfribbion)
 
-[How to hide the rows based on condition in Data Grid?](https://support.syncfusion.com/kb/article/3324/how-to-hide-the-rows-based-on-condition-in-wpf-datagrid)
+[How to hide the rows based on condition in the Data Grid?](https://support.syncfusion.com/kb/article/3324/how-to-hide-the-rows-based-on-condition-in-wpf-datagrid)
 
-[How to disable Edit mode for cells in Data Grid with different background for those disabled cells?](https://support.syncfusion.com/kb/article/2981/how-to-disable-edit-mode-for-cells-in-sfdatagrid-with-different-background-for-those-disabled-cells-in-wpf)
+[How to disable Edit mode for cells in the Data Grid with different background for those disabled cells?](https://support.syncfusion.com/kb/article/2981/how-to-disable-edit-mode-for-cells-in-sfdatagrid-with-different-background-for-those-disabled-cells-in-wpf)
 
 [How to focus a particular UIElement inside DataTemplate after calling CurrentCell.BeginEdit() or when entering edit mode?](https://support.syncfusion.com/kb/article/2835/how-to-focus-a-particular-uielement-inside-datatemplate-after-calling-currentcellbeginedit-or-when-entering-edit-mode-in-wpf-grid)
 
 [How to change the same values in all records when the ComboBox column value is changed?](https://support.syncfusion.com/kb/article/2893/how-to-change-the-same-values-in-all-records-when-the-combobox-column-value-is-changed-in-wpf-datagrid)
 
-[How to disable the edit mode of AddNewRow in Data Grid when AllowEditing is set as False?](https://support.syncfusion.com/kb/article/2931/how-to-disable-the-edit-mode-of-addnewrow-in-wpf-sfdatagrid-when-allowediting-is-set-as-false-)
+[How to disable the edit mode of AddNewRow in the Data Grid when AllowEditing is set as False?](https://support.syncfusion.com/kb/article/2931/how-to-disable-the-edit-mode-of-addnewrow-in-wpf-sfdatagrid-when-allowediting-is-set-as-false-)
 
 [How to get the parent grid while editing the child grid?](https://support.syncfusion.com/kb/article/2795/how-to-get-the-parent-grid-while-editing-the-child-grid-in-wpf-datagrid)
 

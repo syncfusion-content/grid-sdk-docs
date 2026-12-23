@@ -108,7 +108,7 @@ All the data operations (sorting, grouping, filtering and etc.) are supported wh
 
 ## Defining source data type
 
-Based on type of data item bound to Data Grid, the data operations and column auto generation are carried out. You can specify the type of underlying data item explicitly for doing data operation by setting [SfDataGrid.SourceType](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_SourceType) property.
+Based on type of data item bound to the Data Grid, the data operations and column auto generation are carried out. You can specify the type of underlying data item explicitly for doing data operation by setting [SfDataGrid.SourceType](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_SourceType) property.
 
 {% tabs %}
 {% highlight xaml %}
@@ -278,7 +278,7 @@ N> View has properties that already defined in SfDataGrid. It recommended settin
 
 ## Binding data from WCF service
 
-In this walkthrough, you will learn about how to create a WCF service and load it to Data Grid control. 
+In this walkthrough, you will learn about how to create a WCF service and load it to the Data Grid control. 
 Below are the topics,
 
 1. Creating the WCF data service 
@@ -799,7 +799,7 @@ void dataGrid_Loaded(object sender, RoutedEventArgs e)
 {% endcapture %}
 {{ codesnippet4 | OrderList_Indent_Level_1 }}
 
-Now, run the application and you can see the following screenshot shows the Data Grid control populated with data from Microsoft Access database.
+7. Now, run the application and you can see the following screenshot shows the Data Grid control populated with data from Microsoft Access database.
 <br/>    
     ![Loaded with data from Microsoft Access](Data-Binding_images/Data-Binding_img22.png)
 

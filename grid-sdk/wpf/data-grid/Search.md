@@ -172,7 +172,7 @@ You can navigate to the cells contains the SearchText using [SearchHelper.FindNe
 {% endtabs %}
 You can get the sample from [here](https://www.syncfusion.com/downloads/support/directtrac/general/ze/MasterDetailsViewSearch-140489943.zip).
 
-N> It is not possible to Navigate with the two Data Grid at a time.
+N> It is not possible to Navigate with two Data Grids at a time.
 
 ## Search customization
 
@@ -250,7 +250,7 @@ this.dataGrid.SelectedIndex = recordIndex;
 
 ### Search with the GridComboBoxColumn
 
-You can search the data in Data Grid with all the GridColumns which loads TextBlock as display element. To perform the search operation in the [GridComboBoxColumn](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridComboBoxColumn.html) you need to customize the `GridComboBoxColumn`.  As it loads the ContentControl in display mode. 
+You can search the data in the Data Grid with all the GridColumns which loads TextBlock as display element. To perform the search operation in the [GridComboBoxColumn](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridComboBoxColumn.html) you need to customize the `GridComboBoxColumn`.  As it loads the ContentControl in display mode. 
 
 {% tabs %}
 {% highlight c# %}
@@ -378,8 +378,8 @@ public class ComboBoxRendererExt : GridVirtualizingCellRenderer<TextBlock, Combo
 
 ## See Also
 
-[How to apply search and filter for one column in Data Grid?](https://support.syncfusion.com/kb/article/7984/how-to-apply-search-and-filter-for-one-column-in-wpf-datagrid-sfdatagrid)
+[How to apply search and filter for one column in the Data Grid?](https://support.syncfusion.com/kb/article/7984/how-to-apply-search-and-filter-for-one-column-in-wpf-datagrid-sfdatagrid)
 
-[How to filter the records with searching when underlying items source is DataTable in Data Grid?](https://support.syncfusion.com/kb/article/7966/how-to-filter-the-records-with-searching-when-underlying-items-source-is-datatable-in-wpf)
+[How to filter the records with searching when underlying items source is DataTable in the Data Grid?](https://support.syncfusion.com/kb/article/7966/how-to-filter-the-records-with-searching-when-underlying-items-source-is-datatable-in-wpf)
 
 [How to perform incremental search ?](https://support.syncfusion.com/kb/article/7649/how-to-perform-the-incremental-search-in-wpf-datagrid-sfdatagrid)

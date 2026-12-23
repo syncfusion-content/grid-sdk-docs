@@ -12,7 +12,7 @@ appliesto: UI Component Suite, Grid SDK
 
 [WPF Data Grid](https://www.syncfusion.com/wpf-controls/datagrid) allows you to group the data against one or more columns. When grouping is applied, the data is organized into a hierarchical structure based on matching column values and it is sorted by ascending order.
  
-The Data Grid allows you to group the data in below way,
+The Data Grid allows you to group the data in the following ways:
 
 * UI Grouping
 * Programmatic Grouping

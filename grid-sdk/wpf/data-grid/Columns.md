@@ -12,7 +12,7 @@ appliesto: UI Component Suite, Grid SDK
 
 [WPF Data Grid](https://www.syncfusion.com/wpf-controls/datagrid) (SfDataGrid) allows you to add or remove columns using [SfDataGrid.Columns](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_Columns) property. You can choose the columns to be added from built-in column types, or you can create your own column and add it to the `SfDataGrid.Columns`.
 
-Below are the built-in column types supported in Data Grid. Each column has its own properties to handle different types of data.
+Below are the built-in column types supported in the Data Grid. Each column has its own properties to handle different types of data.
 
 <table>
 <tr>
@@ -139,7 +139,7 @@ Use to display the IEnumerable data using SfMultiColumnDropdownControl.
 
 ## Defining columns
 
-You can let Data Grid create the columns, or you can manually define the columns to be displayed. The sections below explain both approaches.
+You can let the Data Grid create the columns, or you can manually define the columns to be displayed. The sections below explain both approaches.
 
 1. Automatically generating columns
 2. Manually define columns
@@ -210,7 +210,7 @@ GridTimeSpanColumn
 </table>
 
 
-N> The order of columns in the collection determines the order in which they will appear in Data Grid.
+N> The order of columns in the collection determines the order in which they will appear in the Data Grid.
 
 #### AutoGenerateColumns with different modes
 
@@ -272,7 +272,7 @@ Clear all the columns including the columns defined manually and creates new col
 Columns will not be generated.
 </td>
 <td>
-Keeps old columns in the Data Grid Columns collection.
+Keeps old columns in the `SfDataGrid.Columns` collection.
 </td>
 </tr>
 </table>
@@ -357,7 +357,7 @@ void dataGrid_AutoGeneratingColumn(object sender, AutoGeneratingColumnArgs e)
 
 ##### Cancel column generation for particular property
 
-You can cancel a specific column being added to Data Grid by handling the `AutoGeneratingColumn` event.
+You can cancel a specific column being added to the Data Grid by handling the `AutoGeneratingColumn` event.
 
 In the below code, column generation for `OrderID` property is canceled by setting `Cancel` property to `true`. 
 
@@ -376,7 +376,7 @@ void dataGrid_AutoGeneratingColumn(object sender, AutoGeneratingColumnArgs e)
 
 ##### Changing column type
 
-You can change the type of column added to Data Grid by setting the instance of the column you want to add in the `AutoGeneratingColumn` event.
+You can change the type of column added to the Data Grid by setting the instance of the column you want to add in the `AutoGeneratingColumn` event.
 
 In the below code, column type for `UnitPrice` property is changed to `GridTextColumn` by setting instance of GridTextColumn to `Column` property. 
 
@@ -584,7 +584,7 @@ public string Country
 
 ##### Format Data Grid columns using DisplayFormat attribute
 
-The auto-generated columns will be formatted using the [DataFormatString](https://learn.microsoft.com/en-us/previous-versions/windows/silverlight/dotnet-windows-silverlight/cc679306%28v%3dvs.95%29) property in the [DisplayFormat](https://learn.microsoft.com/en-us/previous-versions/windows/silverlight/dotnet-windows-silverlight/cc679253%28v%3dvs.95%29) attribute when the `DisplayFormat` attribute is defined for the properties defined in the view model. If the `DisplayFormat` attribute is defined with the `DataFormatString` property, Data Grid formats the column only based on `DataFormatString`, without considering other formatting property settings of columns.
+The auto-generated columns will be formatted using the [DataFormatString](https://learn.microsoft.com/en-us/previous-versions/windows/silverlight/dotnet-windows-silverlight/cc679306%28v%3dvs.95%29) property in the [DisplayFormat](https://learn.microsoft.com/en-us/previous-versions/windows/silverlight/dotnet-windows-silverlight/cc679253%28v%3dvs.95%29) attribute when the `DisplayFormat` attribute is defined for the properties defined in the view model. If the `DisplayFormat` attribute is defined with the `DataFormatString` property, the Data Grid formats the column only based on `DataFormatString`, without considering other formatting property settings of columns.
 
 {% tabs %}
 {% highlight c# %}
@@ -872,11 +872,11 @@ You can freeze the columns in view at the left and right side like in excel by s
 
 ### Limitations
 
-1. Data Grid has support to freeze the number of columns from the left or right. There is no support to freeze a specific column.
+1. The Data Grid has support to freeze the number of columns from the left or right. There is no support to freeze a specific column.
 
 ## Binding column properties with ViewModel
 
-Data Grid provides MVVM support for binding `GridColumn` properties with ViewModel properties
+The Data Grid provides MVVM support for binding `GridColumn` properties with ViewModel properties
 . 
 {% tabs %}
 {% highlight c# %}

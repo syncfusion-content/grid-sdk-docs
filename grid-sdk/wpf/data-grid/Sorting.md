@@ -245,7 +245,7 @@ this.dataGrid.SortColumnDescriptions.Clear();
 
 ## Custom sorting
 
-Data Grid allows you to sort the columns based on the custom logic. The custom sorting can be applied by adding the [SortComparer](https://help.syncfusion.com/cr/wpf/Syncfusion.Data.SortComparer.html) instance to [SfDataGrid.SortComparers](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_SortComparers). 
+The Data Grid allows you to sort the columns based on the custom logic. The custom sorting can be applied by adding the [SortComparer](https://help.syncfusion.com/cr/wpf/Syncfusion.Data.SortComparer.html) instance to [SfDataGrid.SortComparers](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_SortComparers). 
 
 The [SortComparer](https://help.syncfusion.com/cr/wpf/Syncfusion.Data.SortComparer.html) have the following properties,
 
@@ -355,7 +355,7 @@ Sorting CustomerName column sorts the data using custom comparer available in `S
 
 ## Sorting the underlying collection
 
-Data Grid sorts the records in UI and maintains in its internal CollectionView and it will not change the order of data in underlying collection. 
+The Data Grid sorts the records in UI and maintains in its internal CollectionView and it will not change the order of data in underlying collection. 
 
 You can get sorted data from `SfDataGrid.View.Records` when groups is not in place and `SfDataGrid.View.TopLevelGroup.DisplayElements` when grouping in place. 
 

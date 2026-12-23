@@ -10,7 +10,7 @@ appliesto: UI Component Suite, Grid SDK
 
 # Rows in WPF Data Grid
 
-This section explains about various row types in [WPF Data Grid](https://www.syncfusion.com/wpf-controls/datagrid) (Data Grid).
+This section explains about various row types in [WPF Data Grid](https://www.syncfusion.com/wpf-controls/datagrid).
 
 [StackedHeaderRow](https://help.syncfusion.com/wpf/datagrid/columns#stacked-headers)
 
@@ -295,7 +295,7 @@ You can also hide the header row of DetailsViewDataGrid by setting `HeaderRowHei
 
 ## Freeze panes
 
-Data Grid provides support to freeze the rows and columns at top and bottom similar to excel. You can freeze the rows and columns by setting following properties,
+The Data Grid provides support to freeze the rows and columns at top and bottom similar to excel. You can freeze the rows and columns by setting following properties,
 
 <table>
 <tr>
@@ -486,7 +486,7 @@ void dataGrid_QueryColumnDragging(object sender, QueryColumnDraggingEventArgs e)
 
 2. When `AllowFrozenGroupHeaders` is true, frozen rows will not be considered.
 
-3. Data Grid has support to freeze the number of rows from top or bottom. There is no support to freeze a specific row.
+3. The Data Grid has support to freeze the number of rows from top or bottom. There is no support to freeze a specific row.
 
 N> 1. Header rows, table summary rows and row header are frozen regardless of `FrozenRowsCount` and `FooterRowsCount`.
    2. `FrozenRowsCount` and `FooterRowsCount` values should be less than the number of rows and column visible.

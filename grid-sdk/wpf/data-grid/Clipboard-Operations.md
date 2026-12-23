@@ -11,7 +11,7 @@ appliesto: UI Component Suite, Grid SDK
 
 # Clipboard Operations in WPF Data Grid
 
-[WPF Data Grid](https://www.syncfusion.com/wpf-controls/datagrid) (SfDataGrid) provides support for clipboard operations such as cut, copy, and paste of data within the control and between other applications such as Notepad and Excel. Clipboard operations copy and paste are enabled by default. You can copy selected records/cells from Data Grid by pressing <kbd>Ctrl+C</kbd>, and you can also paste the content from [Clipboard](https://learn.microsoft.com/en-us/dotnet/api/system.windows.clipboard?view=windowsdesktop-7.0&viewFallbackFrom=net-5.0) to the control by pressing <kbd>Ctrl+V</kbd>.
+[WPF Data Grid](https://www.syncfusion.com/wpf-controls/datagrid) (SfDataGrid) provides support for clipboard operations such as cut, copy, and paste of data within the control and between other applications such as Notepad and Excel. Clipboard operations copy and paste are enabled by default. You can copy selected records/cells from the Data Grid by pressing <kbd>Ctrl+C</kbd>, and you can also paste the content from [Clipboard](https://learn.microsoft.com/en-us/dotnet/api/system.windows.clipboard?view=windowsdesktop-7.0&viewFallbackFrom=net-5.0) to the control by pressing <kbd>Ctrl+V</kbd>.
 
 N> Clipboard operations is not supported for the summary rows, add new row and unbound rows.
 
@@ -24,7 +24,7 @@ Copy operation works based on [GridCopyOption](https://help.syncfusion.com/cr/wp
 
 * [None](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCopyOption.html) – Disables copy in the control.
 
-* [CopyData](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCopyOption.html) – Enables copy in Data Grid.
+* [CopyData](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCopyOption.html) – Enables copy in the Data Grid.
 
 * [IncludeHeaders](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCopyOption.html) – Column header also copied along with data.
  
@@ -59,7 +59,7 @@ Paste operation works based on [GridPasteOption](https://help.syncfusion.com/cr/
 
 * [None](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridPasteOption.html) – Disables paste in the control.
 
-* [PasteData](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridPasteOption.html) – Enables paste in Data Grid, and when an incompatible value is pasted into a record/cell, the pasting operation is skipped for that particular record/cell.
+* [PasteData](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridPasteOption.html) – Enables paste in the Data Grid, and when an incompatible value is pasted into a record/cell, the pasting operation is skipped for that particular record/cell.
 
 * [ExcludeFirstLine](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridPasteOption.html) – This can be used when pasting data copied with [IncludeHeader](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCopyOption.html) copy option.
  
@@ -90,7 +90,7 @@ Cut operation works based on [GridCopyOption](https://help.syncfusion.com/cr/wpf
 
 * [None](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCopyOption.html) – Disables cut in the control.
 
-* [CutData](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCopyOption.html) – Enables cut in Data Grid.
+* [CutData](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCopyOption.html) – Enables cut in the Data Grid.
 
 * [IncludeHeaders](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCopyOption.html) – Column header also copied along with data.
  
@@ -121,7 +121,7 @@ N> `IncludeHiddenColumn` is not supported when `SelectionUnit` is [Cell](https:/
 
 ### GridCopyContent
 
-[GridCopyContent](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html) event occurs when copy/cut the cells in Data Grid. [GridCopyPasteEventArgs](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCopyPasteEventArgs.html) provides information for the `GridCopyContent` event. You can cancel the copy operation by handling this event.
+[GridCopyContent](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html) event occurs when copy/cut the cells in the Data Grid. [GridCopyPasteEventArgs](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCopyPasteEventArgs.html) provides information for the `GridCopyContent` event. You can cancel the copy operation by handling this event.
 
 {% tabs %}
 {% highlight c# %}
@@ -138,7 +138,7 @@ void dataGrid_GridCopyContent(object sender, GridCopyPasteEventArgs e)
 
 ### GridPasteContent
 
-[GridPasteContent](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html) event occurs when pasting the clipboard value into Data Grid. [GridCopyPasteEventArgs](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCopyPasteEventArgs.html) provides information for the `GridPasteContent` event. You can cancel the paste operation by handling this event.
+[GridPasteContent](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html) event occurs when pasting the clipboard value into the Data Grid. [GridCopyPasteEventArgs](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCopyPasteEventArgs.html) provides information for the `GridPasteContent` event. You can cancel the paste operation by handling this event.
 
 {% tabs %}
 {% highlight c# %}
@@ -177,7 +177,7 @@ void dataGrid_CopyGridCellContent(object sender, GridCopyPasteCellEventArgs e)
 {% endhighlight %}
 {% endtabs %}
 
-The below code example changes the clipboard value to 100 instead of the cell value 1003 in Data Grid.
+The below code example changes the clipboard value to 100 instead of the cell value 1003 in the Data Grid.
 
 {% tabs %}
 {% highlight c# %}
@@ -222,7 +222,7 @@ With CopyData or CutData (without headers), the event fires only for data rows, 
 
 * [OriginalSender](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridEventArgs.html#Syncfusion_UI_Xaml_Grid_GridEventArgs_OriginalSender) – Returns the SfDataGrid.
 
-You can change the text pasted to Data Grid by changing the `ClipBoardValue`.
+You can change the text pasted to the Data Grid by changing the `ClipBoardValue`.
 
 {% tabs %}
 {% highlight c# %}
@@ -269,7 +269,7 @@ void dataGrid_PasteGridCellContent(object sender, GridCopyPasteCellEventArgs e)
 
 ### Programmatically Copy to Clipboard in WPF Data Grid
 
-Copy the selected records/cells in Data Grid by using the [Copy](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCutCopyPaste.html#Syncfusion_UI_Xaml_Grid_GridCutCopyPaste_Copy) method in [GridCopyPaste](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_GridCopyPaste) of the control.
+Copy the selected records/cells in the Data Grid by using the [Copy](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCutCopyPaste.html#Syncfusion_UI_Xaml_Grid_GridCutCopyPaste_Copy) method in [GridCopyPaste](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_GridCopyPaste) of the control.
 
 {% tabs %}
 {% highlight c# %}
@@ -298,7 +298,7 @@ this.dataGrid.GridCopyPaste.Copy();
 {% endhighlight %}
 {% endtabs %}
 
-Copy the multiple cells by selecting a group of cells using the [SelectCells](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_SelectCells_System_Object_Syncfusion_UI_Xaml_Grid_GridColumn_System_Object_Syncfusion_UI_Xaml_Grid_GridColumn_System_Boolean_) method and the `Copy` method in `GridCopyPaste` of Data Grid.
+Copy the multiple cells by selecting a group of cells using the [SelectCells](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_SelectCells_System_Object_Syncfusion_UI_Xaml_Grid_GridColumn_System_Object_Syncfusion_UI_Xaml_Grid_GridColumn_System_Boolean_) method and the `Copy` method in `GridCopyPaste` of the Data Grid.
 
 {% tabs %}
 {% highlight c# %}
@@ -309,7 +309,7 @@ this.dataGrid.GridCopyPaste.Copy();
 
 ### Copy rows without selecting in WPF Data Grid
 
-You can copy the records without selection by using the [CopyRowsToClipboard](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCutCopyPaste.html#Syncfusion_UI_Xaml_Grid_GridCutCopyPaste_CopyRowsToClipboard_System_Int32_System_Int32_) method in `GridCopyPaste` of Data Grid.
+You can copy the records without selection by using the [CopyRowsToClipboard](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCutCopyPaste.html#Syncfusion_UI_Xaml_Grid_GridCutCopyPaste_CopyRowsToClipboard_System_Int32_System_Int32_) method in `GridCopyPaste` of the Data Grid.
  
 {% tabs %}
 {% highlight c# %}
@@ -319,7 +319,7 @@ this.dataGrid.GridCopyPaste.CopyRowsToClipboard(2, 4);
 
 ### Programmatically Cut Data to Clipboard in WPF Data Grid
 
-Cut the selected records/cells in Data Grid by using the [Cut](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCutCopyPaste.html#Syncfusion_UI_Xaml_Grid_GridCutCopyPaste_Cut) method in [GridCopyPaste](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_GridCopyPaste) of the control.
+Cut the selected records/cells in the Data Grid by using the [Cut](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCutCopyPaste.html#Syncfusion_UI_Xaml_Grid_GridCutCopyPaste_Cut) method in [GridCopyPaste](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_GridCopyPaste) of the control.
 
 {% tabs %}
 {% highlight c# %}
@@ -327,7 +327,7 @@ this.dataGrid.GridCopyPaste.Cut();
 {% endhighlight %}
 {% endtabs %}
 
-Cut the entire record in Data Grid by selecting the whole control using the [SelectAll](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_SelectAll_System_Boolean_) method and the `Cut` method in [GridCopyPaste](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_GridCopyPaste) of the control.
+Cut the entire record in the Data Grid by selecting the whole control using the [SelectAll](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_SelectAll_System_Boolean_) method and the `Cut` method in [GridCopyPaste](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_GridCopyPaste) of the control.
 
 {% tabs %}
 {% highlight c# %}
@@ -336,7 +336,7 @@ this.dataGrid.GridCopyPaste.Cut();
 {% endhighlight %}
 {% endtabs %}
 
-Cut the entire column in Data Grid by using the [SelectCells](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_SelectCells_System_Object_Syncfusion_UI_Xaml_Grid_GridColumn_System_Object_Syncfusion_UI_Xaml_Grid_GridColumn_System_Boolean_) method and the `Cut` method in `GridCopyPaste` of the control.
+Cut the entire column in the Data Grid by using the [SelectCells](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_SelectCells_System_Object_Syncfusion_UI_Xaml_Grid_GridColumn_System_Object_Syncfusion_UI_Xaml_Grid_GridColumn_System_Boolean_) method and the `Cut` method in `GridCopyPaste` of the control.
 
 {% tabs %}
 {% highlight c# %}
@@ -349,7 +349,7 @@ this.dataGrid.GridCopyPaste.Cut();
 
 ### Programmatically Paste in Data Grid   
 
-Paste the clipboard value into Data Grid by using the [Paste](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCutCopyPaste.html#Syncfusion_UI_Xaml_Grid_GridCutCopyPaste_Paste) method in [GridCopyPaste](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_GridCopyPaste) of the control.
+Paste the clipboard value into the Data Grid by using the [Paste](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCutCopyPaste.html#Syncfusion_UI_Xaml_Grid_GridCutCopyPaste_Paste) method in [GridCopyPaste](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_GridCopyPaste) of the control.
 
 {% tabs %}
 {% highlight c# %}
@@ -396,9 +396,9 @@ public MainWindow()
 {% endhighlight %}
 {% endtabs %}
 
-### Paste a cell into many cells in WPF DataGrid
+### Paste a cell into many cells in WPF Data Grid
 
-By default, you can copy one cell and paste it into another cell when Cell Selection is enabled in Data Grid. The below code shows how to copy one cell and paste it into all the selected cells by overriding the [PasteToCell](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCutCopyPaste.html#Syncfusion_UI_Xaml_Grid_GridCutCopyPaste_PasteToCell_System_Object_Syncfusion_UI_Xaml_Grid_GridColumn_System_Object_) method in the [GridCutCopyPaste](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCutCopyPaste.html) class.
+By default, you can copy one cell and paste it into another cell when Cell Selection is enabled in the Data Grid. The below code shows how to copy one cell and paste it into all the selected cells by overriding the [PasteToCell](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCutCopyPaste.html#Syncfusion_UI_Xaml_Grid_GridCutCopyPaste_PasteToCell_System_Object_Syncfusion_UI_Xaml_Grid_GridColumn_System_Object_) method in the [GridCutCopyPaste](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCutCopyPaste.html) class.
 
 {% tabs %}
 {% highlight c# %}
@@ -450,7 +450,7 @@ public class CustomCopyPaste : GridCutCopyPaste
 
 ### Paste a record into many rows in WPF Data Grid
 
-By default, you can copy one row and paste it into another row when Row Selection is enabled in Data Grid. The below code shows how to copy one row and paste it into all selected rows by overriding the [PasteToRow](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCutCopyPaste.html#Syncfusion_UI_Xaml_Grid_GridCutCopyPaste_PasteToRow_System_Object_System_Object_) method in the [GridCutCopyPaste](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCutCopyPaste.html) class.
+By default, you can copy one row and paste it into another row when Row Selection is enabled in the Data Grid. The below code shows how to copy one row and paste it into all selected rows by overriding the [PasteToRow](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCutCopyPaste.html#Syncfusion_UI_Xaml_Grid_GridCutCopyPaste_PasteToRow_System_Object_System_Object_) method in the [GridCutCopyPaste](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCutCopyPaste.html) class.
 
 {% tabs %}
 {% highlight c# %}
@@ -493,7 +493,7 @@ public class CustomCopyPaste : GridCutCopyPaste
 
 ### Select pasted records in WPF Data Grid
 
-By default, after pasting the clipboard value into Data Grid, the selection on previously selected records is maintained as is. The below code shows how to select the pasted records after the Paste operation by overriding the [PasteToRows](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCutCopyPaste.html#Syncfusion_UI_Xaml_Grid_GridCutCopyPaste_PasteToRows_System_Object_) and [PasteToRow](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCutCopyPaste.html#Syncfusion_UI_Xaml_Grid_GridCutCopyPaste_PasteToRow_System_Object_System_Object_) methods in the [GridCutCopyPaste](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCutCopyPaste.html) class. This code is applicable when [SelectionUnit](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_SelectionUnit) is [Row](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridSelectionUnit.html).
+By default, after pasting the clipboard value into the Data Grid, the selection on previously selected records is maintained as is. The below code shows how to select the pasted records after the Paste operation by overriding the [PasteToRows](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCutCopyPaste.html#Syncfusion_UI_Xaml_Grid_GridCutCopyPaste_PasteToRows_System_Object_) and [PasteToRow](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCutCopyPaste.html#Syncfusion_UI_Xaml_Grid_GridCutCopyPaste_PasteToRow_System_Object_System_Object_) methods in the [GridCutCopyPaste](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCutCopyPaste.html) class. This code is applicable when [SelectionUnit](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_SelectionUnit) is [Row](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridSelectionUnit.html).
 
 {% tabs %}
 {% highlight c# %}
@@ -529,7 +529,7 @@ public class CustomCopyPaste : GridCutCopyPaste
 
 ### Create new records while pasting in WPF Data Grid
 
-By default, when you paste the clipboard value into Data Grid, it changes the values of the already existing records. The below code example shows how to add the copied records as new rows in the control by overriding the [PasteToRows](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCutCopyPaste.html#Syncfusion_UI_Xaml_Grid_GridCutCopyPaste_PasteToRows_System_Object_) method in the [GridCutCopyPaste](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCutCopyPaste.html) class.
+By default, when you paste the clipboard value into the Data Grid, it changes the values of the already existing records. The below code example shows how to add the copied records as new rows in the control by overriding the [PasteToRows](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCutCopyPaste.html#Syncfusion_UI_Xaml_Grid_GridCutCopyPaste_PasteToRows_System_Object_) method in the [GridCutCopyPaste](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridCutCopyPaste.html) class.
 
 {% tabs %}
 {% highlight c# %}
