@@ -236,7 +236,7 @@ The Edit panel follows the Data Grid edit settings, column edit configurations, 
 Create a custom panel by using `GridToolPanel` with `Type="ToolPanelType.Custom"` (the default value) and supply content through `GridToolPanelTemplate`.
 Assign a unique `Id` if the panel needs to be opened programmatically. Custom panels support any application-defined content, such as summaries, analytics, settings, or custom actions.
 
-```razor
+```cs
 <SfGrid TValue="OrderData" DataSource="@Orders" EnableToolPanel="true" AllowPaging="true" Height="400px">
     <GridToolPanelSettings DefaultToolPanel="summary">
         <GridToolPanels>
