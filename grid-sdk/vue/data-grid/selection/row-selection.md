@@ -495,11 +495,11 @@ Return `false` to allow normal deselection behavior.
 This sample demonstrates how to prevent specific rows from being deselected by using the `isRowNonDeselectable` callback.
 
 {% tabs %}
-{% highlight vue tabtitle="App.vue" %}
+{% highlight html tabtitle="App.vue" %}
 {% include code-snippet/grid-sdk/vue/grid/select/selection-row-cs8/app.vue %}
 {% endhighlight %}
 
-{% highlight vue tabtitle="App-composition.vue" %}
+{% highlight html tabtitle="App-composition.vue" %}
 {% include code-snippet/grid-sdk/vue/grid/select/selection-row-cs8/app-composition.vue %}
 {% endhighlight %}
 {% endtabs %}
