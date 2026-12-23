@@ -10,7 +10,7 @@ appliesto: UI Component Suite, Grid SDK
 
 # Search in WPF Data Grid
 
-[WPF DataGrid](https://www.syncfusion.com/wpf-controls/datagrid) control allows you to search the data displayed in the Data Grid. You can search the data by using [SearchHelper.Search](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SearchHelper.html#Syncfusion_UI_Xaml_Grid_SearchHelper_Search_System_String_) method.
+[WPF Data Grid](https://www.syncfusion.com/wpf-controls/datagrid) control allows you to search the data displayed in the Data Grid. You can search the data by using [SearchHelper.Search](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SearchHelper.html#Syncfusion_UI_Xaml_Grid_SearchHelper_Search_System_String_) method.
 
 {% tabs %}
 {% highlight c# %}
@@ -51,7 +51,7 @@ this.dataGrid.SearchHelper.AllowCaseSensitiveSearch = true;
 
 ### Changing Search Highlight Background
 
-In WPF DataGrid you can change the search text highlighting color by setting [SearchHelper.SearchBrush](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SearchHelper.html#Syncfusion_UI_Xaml_Grid_SearchHelper_SearchBrush) property. 
+In WPF Data Grid you can change the search text highlighting color by setting [SearchHelper.SearchBrush](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SearchHelper.html#Syncfusion_UI_Xaml_Grid_SearchHelper_SearchBrush) property. 
 
 {% tabs %}
 {% highlight c# %}
@@ -66,7 +66,7 @@ this.dataGrid.SearchHelper.Search(TextBox.Text);
 
 ### Changing foreground for search highlight
 
-In WPF DataGrid you can change the foreground color for search text by setting the [SearchHelper.SearchForegroundBrush](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SearchHelper.html#Syncfusion_UI_Xaml_Grid_SearchHelper_SearchForegroundBrush) property. 
+In WPF Data Grid you can change the foreground color for search text by setting the [SearchHelper.SearchForegroundBrush](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SearchHelper.html#Syncfusion_UI_Xaml_Grid_SearchHelper_SearchForegroundBrush) property. 
 
 {% tabs %}
 {% highlight c# %}
@@ -176,7 +176,7 @@ N> It is not possible to Navigate with the two Data Grid at a time.
 
 ## Search customization
 
-WPF DataGrid process the search operations in [SearchHelper](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SearchHelper.html) class. You can change the default search behaviors by overriding `SearchHelper` class and set to `Data Grid.SearchHelper`.
+WPF Data Grid process the search operations in [SearchHelper](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SearchHelper.html) class. You can change the default search behaviors by overriding `SearchHelper` class and set to `SfDataGrid.SearchHelper`.
 
 {% tabs %}
 {% highlight c# %}
@@ -378,7 +378,7 @@ public class ComboBoxRendererExt : GridVirtualizingCellRenderer<TextBlock, Combo
 
 ## See Also
 
-[How to apply search and filter for one column in Data Grid?](https://support.syncfusion.com/kb/article/7984/how-to-apply-search-and-filter-for-one-column-in-wpf-datagrid-Data Grid)
+[How to apply search and filter for one column in Data Grid?](https://support.syncfusion.com/kb/article/7984/how-to-apply-search-and-filter-for-one-column-in-wpf-datagrid-sfdatagrid)
 
 [How to filter the records with searching when underlying items source is DataTable in Data Grid?](https://support.syncfusion.com/kb/article/7966/how-to-filter-the-records-with-searching-when-underlying-items-source-is-datatable-in-wpf)
 
