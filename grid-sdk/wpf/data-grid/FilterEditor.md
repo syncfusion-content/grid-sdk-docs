@@ -213,7 +213,7 @@ N> For nullable value types and reference types, `IsNull` and `IsNotNull` are of
 
 The Filter Editor Panel can keep a list of the most recently used filters so you can reapply a previous filter without recreating it.
 
-Enable the list by setting the `FilterEditorPanel.ShowRecentFilters` property to `true`. The default value is `false`. The `FilterEditorPanel.MaxRecentFilterCount` property sets the maximum number of entries. The default value is `10` and the value must be at least `1`.
+Enable the list by setting the [FilterEditorPanel.ShowRecentFilters](https://help.syncfusion.com/cr/wpf/Syncfusion.Data.FilterEditor.FilterEditorPanel.html#Syncfusion_Data_FilterEditor_FilterEditorPanel_ShowRecentFilters) property to `true`. The default value is `false`. The [FilterEditorPanel.MaxRecentFilterCount](https://help.syncfusion.com/cr/wpf/Syncfusion.Data.FilterEditor.FilterEditorPanel.html#Syncfusion_Data_FilterEditor_FilterEditorPanel_MaxRecentFilterCount) property sets the maximum number of entries. The default value is `10` and the value must be at least `1`.
 
 You can access the panel through the read-only `SfDataGrid.FilterPanel` property, or set the properties through `FilterPanelStyle`.
 
@@ -270,11 +270,11 @@ By default, the close button is hidden and appears only when you hover over the 
 * The filter applied to the Grid is updated immediately and the filter condition/group is removed.
 * Removing a group removes the conditions it contains.
 * The panel stays visible when the last condition is removed.
-* The removal is performed by the `FilterExpressionControl.RemoveSegmentCommand` routed command.
+* The removal is performed by the [FilterExpressionControl.RemoveSegmentCommand](https://help.syncfusion.com/cr/wpf/Syncfusion.Data.FilterEditor.FilterExpressionControl.html#Syncfusion_Data_FilterEditor_FilterExpressionControl_RemoveSegmentCommand) routed command.
 
 You can handle the close button click through the RemoveSegmentCommand to intercept or customize the removal behavior.
 
-{% tabs %}
+{% highlight c# %}
 this.dataGrid.Loaded += DataGrid_Loaded;
 
 private void DataGrid_Loaded(object sender, RoutedEventArgs e)
@@ -302,25 +302,24 @@ private void OnFilterPanelPreviewExecuted(object sender, ExecutedRoutedEventArgs
         this.dataGrid.FilterPanel.Background = brush;
     }
 }
-{% endtabs %}
+{% endhighlight %}
 
 ![Filter Editor removable segment](Filter-Editor-images/wpf-datagrid-filter-panel-removable-segment.png)
 
 ## Filter field customization
 
-You can customize the fields shown in the field selector of the Filter Editor by handling the `SfFilterEditor.QueryFilterFields` event. Access the editor through the `SfDataGrid.FilterEditor` property.
+You can customize the fields shown in the field selector of the Filter Editor by handling the [SfFilterEditor.QueryFilterFields](https://help.syncfusion.com/cr/wpf/Syncfusion.Data.FilterEditor.SfFilterEditor.html#Syncfusion_Data_FilterEditor_SfFilterEditor_QueryFilterFields) event. Access the editor through the `SfDataGrid.FilterEditor` property.
 
-In the handler, `QueryFilterFieldsEventArgs.Fields` provides the fields. You can:
+In the handler, [QueryFilterFieldsEventArgs.Fields](https://help.syncfusion.com/cr/wpf/Syncfusion.Data.FilterEditor.QueryFilterFieldsEventArgs.html#Syncfusion_Data_FilterEditor_QueryFilterFieldsEventArgs_Fields) provides the fields. You can:
 
-* Change the `Caption` of a field.
+* Change the [Caption](https://help.syncfusion.com/cr/wpf/Syncfusion.Data.FilterEditor.FieldItem.html#Syncfusion_Data_FilterEditor_FieldItem_Caption) of a field.
 * Remove a field from the selector.
 * Create a group with `new FieldItem("caption")` and add existing fields to it. Groups can be nested up to 32 levels.
-* Change the `ForeColor` of a group caption.
+* Change the [ForeColor](https://help.syncfusion.com/cr/wpf/Syncfusion.Data.FilterEditor.FieldItem.html#Syncfusion_Data_FilterEditor_FieldItem_ForeColor) of a group caption.
 * Reorder items by using `FieldItemCollection.Move`.
 
 You cannot create new fields or change field definitions. An item can belong to only one collection, so remove a field from its current collection before adding it to a group.
 
-{% tabs %}
 {% highlight c# %}
 this.dataGrid.FilterEditor.QueryFilterFields += OnQueryFilterFields;
 
@@ -354,7 +353,6 @@ private void FilterEditor_QueryFilterFields(object sender, QueryFilterFieldsEven
 
 }
 {% endhighlight %}
-{% endtabs %}
 
 ![Filter Editor removable segment](Filter-Editor-images/wpf-datagrid-filter-editor-Field-Customization.png)
 
@@ -369,18 +367,18 @@ You can customize the appearance of the Filter Editor and the Filter Editor Pane
 
 ### Customize the Filter Editor
 
-You can set the `SfDataGrid.FilterEditorStyle` property to customize the Filter Editor opened by the Grid. The style must target `SfFilterEditor`. The style is applied each time the Filter Editor is opened.
+You can set the [SfDataGrid.FilterEditorStyle](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_FilterEditorStyle) property to customize the Filter Editor opened by the Grid. The style must target `SfFilterEditor`. The style is applied each time the Filter Editor is opened.
 
 The `SfFilterEditor` control exposes the following brush properties.
 
 | Property | Description |
 |----------|-------------|
-| `FieldForeground` | Foreground of the field selector. |
-| `OperatorForeground` | Foreground of the operator selector. |
-| `ValueForeground` | Foreground of the value editor. |
-| `NodeBorderBrush` | Border brush of the condition and group nodes. |
-| `ConnectorBrush` | Brush of the connector lines between nodes. |
-| `ValidationBrush` | Brush used to indicate an invalid value. |
+| [FieldForeground](https://help.syncfusion.com/cr/wpf/Syncfusion.Data.FilterEditor.SfFilterEditor.html#Syncfusion_Data_FilterEditor_SfFilterEditor_FieldForeground) | Foreground of the field selector. |
+| [OperatorForeground](https://help.syncfusion.com/cr/wpf/Syncfusion.Data.FilterEditor.SfFilterEditor.html#Syncfusion_Data_FilterEditor_SfFilterEditor_OperatorForeground) | Foreground of the operator selector. |
+| [ValueForeground](https://help.syncfusion.com/cr/wpf/Syncfusion.Data.FilterEditor.SfFilterEditor.html#Syncfusion_Data_FilterEditor_SfFilterEditor_ValueForeground) | Foreground of the value editor. |
+| [NodeBorderBrush](https://help.syncfusion.com/cr/wpf/Syncfusion.Data.FilterEditor.SfFilterEditor.html#Syncfusion_Data_FilterEditor_SfFilterEditor_NodeBorderBrush) | Border brush of the condition and group nodes. |
+| [ConnectorBrush](https://help.syncfusion.com/cr/wpf/Syncfusion.Data.FilterEditor.SfFilterEditor.html#Syncfusion_Data_FilterEditor_SfFilterEditor_ConnectorBrush) | Brush of the connector lines between nodes. |
+| [ValidationBrush](https://help.syncfusion.com/cr/wpf/Syncfusion.Data.FilterEditor.SfFilterEditor.html#Syncfusion_Data_FilterEditor_SfFilterEditor_ValidationBrush) | Brush used to indicate an invalid value. |
 
 The `Background`, `Foreground`, `BorderBrush` and `BorderThickness` properties are also set by the default style.
 
@@ -416,16 +414,16 @@ N> Add the `xmlns:filtereditor="clr-namespace:Syncfusion.Data.FilterEditor;assem
 
 ### Customize the Filter Editor Panel
 
-You can set the `SfDataGrid.FilterPanelStyle` property to customize the Filter Editor Panel without replacing the panel instance. The style is reapplied when the Grid template is reapplied. Setting the property to `null` restores the default style.
+You can set the [SfDataGrid.FilterPanelStyle](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_FilterPanelStyle) property to customize the Filter Editor Panel without replacing the panel instance. The style is reapplied when the Grid template is reapplied. Setting the property to `null` restores the default style.
 
 The `FilterEditorPanel` control exposes the following properties for the filter expression tokens.
 
 | Property | Description |
 |----------|-------------|
-| `MemberBackground` | Background of the field name tokens. |
-| `MemberForeground` | Foreground of the field name tokens. |
-| `ValueBackground` | Background of the value tokens. |
-| `ValueForeground` | Foreground of the value tokens. |
+| [MemberBackground](https://help.syncfusion.com/cr/wpf/Syncfusion.Data.FilterEditor.FilterEditorPanel.html#Syncfusion_Data_FilterEditor_FilterEditorPanel_MemberBackground) | Background of the field name tokens. |
+| [MemberForeground](https://help.syncfusion.com/cr/wpf/Syncfusion.Data.FilterEditor.FilterEditorPanel.html#Syncfusion_Data_FilterEditor_FilterEditorPanel_MemberForeground) | Foreground of the field name tokens. |
+| [ValueBackground](https://help.syncfusion.com/cr/wpf/Syncfusion.Data.FilterEditor.FilterEditorPanel.html#Syncfusion_Data_FilterEditor_FilterEditorPanel_ValueBackground) | Background of the value tokens. |
+| [ValueForeground](https://help.syncfusion.com/cr/wpf/Syncfusion.Data.FilterEditor.FilterEditorPanel.html#Syncfusion_Data_FilterEditor_FilterEditorPanel_ValueForeground) | Foreground of the value tokens. |
 
 {% tabs %}
 {% highlight xaml %}
@@ -458,7 +456,7 @@ this.dataGrid.FilterPanelStyle = this.FindResource("customFilterPanelStyle") as 
 
 ### Customize the Filter Editor Panel at runtime
 
-You can access the Filter Editor Panel hosted by the DataGrid through the read-only `SfDataGrid.FilterPanel` property and customize its appearance at runtime.
+You can access the Filter Editor Panel hosted by the DataGrid through the read-only [SfDataGrid.FilterPanel](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_FilterPanel) property and customize its appearance at runtime.
 
 The Filter Editor Panel instance is created and managed by the DataGrid and cannot be replaced. However, you can modify its public appearance properties after the panel is created.
 
@@ -520,7 +518,7 @@ N> The Filter Editor Panel uses the theme applied to the `SfDataGrid`. The Filte
 
 The Filter Editor is hosted in a separate window. Hence, the theme applied to the `SfDataGrid` is not automatically applied to the Filter Editor window.
 
-You can apply the current `SfDataGrid` theme to the Filter Editor window by handling the `FilterEditorWindow.Loaded` event and calling the `SfSkinManager.SetTheme` method.
+You can apply the current `SfDataGrid` theme to the Filter Editor window by handling the [SfDataGrid.FilterEditorWindowLoaded](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_FilterEditorWindowLoaded) event and calling the `SfSkinManager.SetTheme` method.
 
 The theme applied to the `SfDataGrid` can be retrieved by using the `SfSkinManager.GetTheme` method and applied to the Filter Editor window when it is loaded.
 
@@ -542,6 +540,8 @@ private void OnFilterEditorWindowLoaded(object sender, FilterEditorWindowEventAr
 {% endtabs %}
 
 ![Theme applied to Filter Editor Window](Filter-Editor-images\wpf-datagrid-filter-editor-window-theme.png)
+
+You can download the sample [here](https://github.com/SyncfusionExamples/Build-Complex-Filters-Visually-with-the-Filter-Editor-in-WPF-DataGrid).
 
 ## Limitations
 

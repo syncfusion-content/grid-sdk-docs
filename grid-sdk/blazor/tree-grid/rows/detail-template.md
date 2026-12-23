@@ -118,7 +118,7 @@ To control detail rows in code, use `ExpandDetailTemplateAsync` and `CollapseDet
 
 If a record cannot be resolved or has no data row in the current TreeGrid view, the method has no effect. It does not navigate to another page or virtual window. No lifecycle event is raised when a method is called for a detail row already in the requested state.
 
-```razor
+```cshtml
 @using System.Collections.Generic
 @using System.Linq
 @using Syncfusion.Blazor.TreeGrid
@@ -152,7 +152,7 @@ The visibility policy establishes the default state, and per-record calls overri
 
 Lifecycle events are raised only when an expand or collapse request targets a state different from the detail row's current state. The before-events, `DetailTemplateExpanding` and `DetailTemplateCollapsing`, run before the update and can cancel it by setting `Cancel = true`. If an event is canceled, the detail row is not inserted or removed and the corresponding after-event is not raised. The after-events, `DetailTemplateExpanded` and `DetailTemplateCollapsed`, run after the update and cannot cancel it. Each event argument's `Data` property contains the original affected record.
 
-```razor
+```cshtml
 @using Syncfusion.Blazor.TreeGrid
 @using System.Collections.Generic
 @using TreeGridComponent.Data
