@@ -477,7 +477,7 @@ export async function exportRetailSalesParquet() {
 
 To generate and download the Parquet file, temporarily update the **src/App.tsx** file with the following code:
 
-```tsx
+```ts
 import { useState } from 'react';
 import {
     createRetailSalesDatabase,
