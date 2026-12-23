@@ -10,11 +10,11 @@ appliesto: UI Component Suite, Grid SDK
 
 # Search in WinUI Data Grid
 
-SfDataGrid allows you to search the data displayed in the grid and highlight the matching text in cells. The search operation is performed by the `SearchHelper` class, which is available through the `SfDataGrid.SearchHelper` property.
+WinUI Data Grid allows you to search the data displayed in the grid and highlight the matching text in cells. The search operation is performed by the [SearchHelper](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.DataGrid.SearchHelper.html) class, which is available through the [SfDataGrid.SearchHelper](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.DataGrid.SfDataGrid.html#Syncfusion_UI_Xaml_DataGrid_SfDataGrid_SearchHelper) property.
 
 ## Enable searching
 
-Searching is disabled by default. Enable it for all columns by setting `SearchHelper.AllowSearching` to `true`, and then call the `SearchHelper.Search` method with the text to find.
+Searching is disabled by default. Enable it for all columns by setting [SearchHelper.AllowSearching](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.DataGrid.SearchHelper.html#Syncfusion_UI_Xaml_DataGrid_SearchHelper_AllowSearching) to `true`, and then call the [SearchHelper.Search](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.DataGrid.SearchHelper.html#Syncfusion_UI_Xaml_DataGrid_SearchHelper_Search_System_String_) method with the text to find.
 
 {% tabs %}
 {% highlight c# %}
@@ -23,13 +23,13 @@ this.sfDataGrid.SearchHelper.Search(searchTextBox.Text);
 {% endhighlight %}
 {% endtabs %}
 
-![WinUI DataGrid with Search Panel](Search_images/winui-datagrid-search-panel.png)
+![WinUI Data Grid with Search Panel](Search_images/winui-datagrid-search-panel.png)
 
 N> If `SearchHelper.AllowSearching` is `false` and no column sets `GridColumn.AllowSearching` to `true`, the `Search`, `FindNext` and `FindPrevious` methods do nothing.
 
 ### Enable searching for specific columns
 
-You can include or exclude individual columns by setting the `GridColumn.AllowSearching` property.
+You can include or exclude individual columns by setting the [GridColumn.AllowSearching](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.DataGrid.GridColumn.html#Syncfusion_UI_Xaml_DataGrid_GridColumn_AllowSearching) property.
 
 {% tabs %}
 {% highlight xaml %}
@@ -53,7 +53,7 @@ N> `GridColumn.AllowSearching` takes higher priority than `SearchHelper.AllowSea
 
 ## Search type
 
-Use the `SearchHelper.SearchType` property to specify how the cell text is compared with the search text. The default value is `SearchType.Contains`.
+Use the [SearchHelper.SearchType](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.DataGrid.SearchHelper.html#Syncfusion_UI_Xaml_DataGrid_SearchHelper_SearchType) property to specify how the cell text is compared with the search text. The default value is [SearchType.Contains](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.Grids.SearchType.html#Syncfusion_UI_Xaml_Grids_SearchType_Contains).
 
 | SearchType | Description |
 |---|---|
@@ -71,7 +71,7 @@ this.sfDataGrid.SearchHelper.Search(searchTextBox.Text);
 
 ## Case-sensitive search
 
-Search is case-insensitive by default. Set `SearchHelper.AllowCaseSensitiveSearch` to `true` to match the case of the search text. If search text is already applied, changing this property re-runs the search.
+Search is case-insensitive by default. Set [SearchHelper.AllowCaseSensitiveSearch](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.DataGrid.SearchHelper.html#Syncfusion_UI_Xaml_DataGrid_SearchHelper_AllowCaseSensitiveSearch) to `true` to match the case of the search text. If search text is already applied, changing this property re-runs the search.
 
 {% tabs %}
 {% highlight c# %}
@@ -81,7 +81,7 @@ this.sfDataGrid.SearchHelper.AllowCaseSensitiveSearch = true;
 
 ## Filtering based on search
 
-Set `SearchHelper.AllowFiltering` to `true` to display only the rows that contain the search text. The default value is `false`.
+Set [SearchHelper.AllowFiltering](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.DataGrid.SearchHelper.html#Syncfusion_UI_Xaml_DataGrid_SearchHelper_AllowFiltering) to `true` to display only the rows that contain the search text. The default value is `false`.
 
 {% tabs %}
 {% highlight c# %}
@@ -91,13 +91,13 @@ this.sfDataGrid.SearchHelper.Search(searchTextBox.Text);
 {% endhighlight %}
 {% endtabs %}
 
-![Enabling Filter based on Search in WinUI DataGrid](Search_images/winui-datagrid-filter-based-on-search.png)
+![Enabling Filter based on Search in WinUI Data Grid](Search_images/winui-datagrid-filter-based-on-search.png)
 
 N> Setting `AllowFiltering` assigns the search filter to `SfDataGrid.View.Filter`. Setting it back to `false` removes the view filter.
 
 ## Changing Search Highlight Background
 
-In WinUI DataGrid (SfDataGrid), you can change the search text highlighting color by setting `SearchHelper.SearchBrush` property. 
+In WinUI Data Grid, you can change the search text highlighting color by setting [SearchHelper.SearchBrush](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.DataGrid.SearchHelper.html#Syncfusion_UI_Xaml_DataGrid_SearchHelper_SearchBrush) property. 
 
 {% tabs %}
 {% highlight c# %}
@@ -108,11 +108,11 @@ this.sfDataGrid.SearchHelper.Search(searchTextBox.Text);
 {% endhighlight %}
 {% endtabs %}
 
-![Changing Search Text Highlighting Color in WinUI DataGrid](Search_images/winui-datagrid-highlight-search-color.png)
+![Changing Search Text Highlighting Color in WinUI Data Grid](Search_images/winui-datagrid-highlight-search-color.png)
 
 ## Changing foreground for search highlight
 
-In WinUI DataGrid (SfDataGrid), you can change the foreground color for search text by setting the `SearchHelper.SearchForegroundBrush` property. 
+In WinUI Data Grid, you can change the foreground color for search text by setting the [SearchHelper.SearchForegroundBrush](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.DataGrid.SearchHelper.html#Syncfusion_UI_Xaml_DataGrid_SearchHelper_SearchForegroundBrush) property. 
 
 {% tabs %}
 {% highlight c# %}
@@ -122,11 +122,11 @@ this.sfDataGrid.SearchHelper.SearchForegroundBrush = new SolidColorBrush(Colors.
 {% endhighlight %}
 {% endtabs %}
 
-![Changing Fore Color of Search Text  in WinUI DataGrid](Search_images/winui-datagrid-search-text-fore-color.png)
+![Changing Fore Color of Search Text  in WinUI Data Grid](Search_images/winui-datagrid-search-text-fore-color.png)
 
 ## Navigating between matches
 
-Use the `SearchHelper.FindNext` and `SearchHelper.FindPrevious` methods to move to the next or previous matching cell. Both methods return `true` when a matching cell is found, scroll the cell into view when needed, and highlight it by using `SearchHighlightBrush`.
+Use the [SearchHelper.FindNext](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.DataGrid.SearchHelper.html#Syncfusion_UI_Xaml_DataGrid_SearchHelper_FindNext_System_String_) and [SearchHelper.FindPrevious](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.DataGrid.SearchHelper.html#Syncfusion_UI_Xaml_DataGrid_SearchHelper_FindPrevious_System_String_) methods to move to the next or previous matching cell. Both methods return `true` when a matching cell is found, scroll the cell into view when needed, and highlight it by using [SearchHighlightBrush](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.DataGrid.SearchHelper.html#Syncfusion_UI_Xaml_DataGrid_SearchHelper_SearchHighlightBrush).
 
 {% tabs %}
 {% highlight c# %}
@@ -136,7 +136,7 @@ this.sfDataGrid.SearchHelper.FindPrevious(searchTextBox.Text);
 {% endhighlight %}
 {% endtabs %}
 
-The position of the current match is available in the `SearchHelper.CurrentRowColumnIndex` property.
+The position of the current match is available in the [SearchHelper.CurrentRowColumnIndex](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.DataGrid.SearchHelper.html#Syncfusion_UI_Xaml_DataGrid_SearchHelper_CurrentRowColumnIndex) property.
 
 You can highlight the currently navigated search text using `SearchHelper.SearchHighlightBrush` property.
 
@@ -150,9 +150,9 @@ this.sfDataGrid.SearchHelper.FindNext(searchTextBox.Text);
 {% endhighlight %}
 {% endtabs %}
 
-![Highlighting Navigated Search Text in WinUI DataGrid](Search_images/winui-datagrid-highlight-navigate-search-text.png)
+![Highlighting Navigated Search Text in WinUI Data Grid](Search_images/winui-datagrid-highlight-navigate-search-text.png)
 
-You can highlight the foreground color of current navigated search text by using the `SearchHelper.SearchForegroundHighlightBrush` property.
+You can highlight the foreground color of current navigated search text by using the [SearchHelper.SearchForegroundHighlightBrush](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.DataGrid.SearchHelper.html#Syncfusion_UI_Xaml_DataGrid_SearchHelper_SearchForegroundHighlightBrush) property.
 
 {% tabs %}
 {% highlight c# %}
@@ -162,7 +162,7 @@ this.sfDataGrid.SearchHelper.SearchForegroundHighlightBrush = new SolidColorBrus
 {% endhighlight %}
 {% endtabs %}
 
-![Highlighting Current Navigated Search Text Color in WinUI DataGrid](Search_images/winui-datagrid-navigated-search-text-color.png)
+![Highlighting Current Navigated Search Text Color in WinUI Data Grid](Search_images/winui-datagrid-navigated-search-text-color.png)
 
 ### Moving the current cell to the match
 
@@ -179,7 +179,7 @@ N> `MoveCurrentCell` is not applicable when `SelectionUnit` and `NavigationMode`
 
 ## Clearing search
 
-Call `SearchHelper.ClearSearch` to remove the highlighting and reset `CurrentRowColumnIndex`. Calling `Search` with an empty string also clears the search.
+Call [SearchHelper.ClearSearch](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.DataGrid.SearchHelper.html#Syncfusion_UI_Xaml_DataGrid_SearchHelper_ClearSearch) to remove the highlighting and reset `CurrentRowColumnIndex`. Calling `Search` with an empty string also clears the search.
 
 {% tabs %}
 {% highlight c# %}
@@ -189,7 +189,7 @@ this.sfDataGrid.SearchHelper.ClearSearch();
 
 ## Getting the matching records
 
-The `SearchHelper.GetSearchRecords` method returns a `List<GridSearchCellInfo>`. Each item contains the matching `Record` and the `ColumnCollection` of columns in which the text matched. The method returns `null` when no search text is applied.
+The [SearchHelper.GetSearchRecords](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.DataGrid.SearchHelper.html#Syncfusion_UI_Xaml_DataGrid_SearchHelper_GetSearchRecords) method returns a `List<GridSearchCellInfo>`. Each item contains the matching [Record](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.DataGrid.GridSearchCellInfo.html#Syncfusion_UI_Xaml_DataGrid_GridSearchCellInfo_Record) and the [ColumnCollection](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.DataGrid.GridSearchCellInfo.html#Syncfusion_UI_Xaml_DataGrid_GridSearchCellInfo_ColumnCollection) of columns in which the text matched. The method returns `null` when no search text is applied.
 
 {% tabs %}
 {% highlight c# %}
@@ -215,7 +215,7 @@ Master-details view allows you to search the data by using `SearchHelper.Search`
 {% endhighlight %}
 {% endtabs %}
 
-![WinUI DataGrid displays Searched Data](Search_images/winui-datagrid-search-data.png)
+![WinUI Data Grid displays Searched Data](Search_images/winui-datagrid-search-data.png)
 
 N> In a Master-Details view, each DetailsViewDataGrid maintains its own SearchHelper instance. SearchHelper settings defined on the parent grid are **not inherited** by child detail grids. Therefore, all SearchHelper-related properties (such as AllowCaseSensitiveSearch, AllowSearching, SearchType, brushes, and other search customization settings) must be configured separately for each details grid.
 
@@ -233,11 +233,11 @@ You can navigate to the cells contains the SearchText using `SearchHelper.FindNe
 {% endhighlight %}
 {% endtabs %}
 
-N> It is not possible to navigate two DataGrid controls at the same time.
+N> It is not possible to navigate two Data Grid controls at the same time.
 
 ## Search customization
 
-You can change the default search behavior by deriving from `SearchHelper` and assigning the instance to `SfDataGrid.SearchHelper`.
+You can change the default search behavior by deriving from [SearchHelper](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.DataGrid.SearchHelper.html) and assigning the instance to `SfDataGrid.SearchHelper`.
 
 {% tabs %}
 {% highlight c# %}
@@ -272,11 +272,11 @@ if (list != null && list.Count > 0)
 {% endhighlight %}
 {% endtabs %}
 
-![Select Record based on SearchText in WinUI DataGrid](Search_images/winui-datagrid-select-record-based-on-search.png)
+![Select Record based on SearchText in WinUI Data Grid](Search_images/winui-datagrid-select-record-based-on-search.png)
 
 ### Search in GridComboBoxColumn
 
-Search highlights text only in cells that display a `TextBlock`. `GridComboBoxColumn` loads a `ContentControl` in display mode, so its cells are not searched by default. To search a `GridComboBoxColumn`, create a column and a renderer that display a `TextBlock`.
+Search highlights text only in cells that display a `TextBlock`. [GridComboBoxColumn](https://help.syncfusion.com/cr/winui/Syncfusion.UI.Xaml.DataGrid.GridComboBoxColumn.html) loads a `ContentControl` in display mode, so its cells are not searched by default. To search a `GridComboBoxColumn`, create a column and a renderer that display a `TextBlock`.
 
 **Step 1:** Derive from `GridComboBoxColumn` and set a new cell type. 
 
