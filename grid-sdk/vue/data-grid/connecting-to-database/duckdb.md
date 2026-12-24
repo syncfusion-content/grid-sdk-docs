@@ -2015,7 +2015,23 @@ export async function getRetailSalesData(
         : 20;
 
     const records = await executeQuery(`
-    SELECT *
+    SELECT
+        TransactionID,
+        OrderDate,
+        CustomerID,
+        CustomerName,
+        StoreID,
+        Country,
+        State,
+        StoreLocation,
+        ProductID,
+        ProductName,
+        Category,
+        Quantity,
+        CAST(UnitPrice AS DOUBLE) AS UnitPrice,
+        CAST(TotalAmount AS DOUBLE) AS TotalAmount,
+        PaymentMethod,
+        OrderStatus
     FROM retail_sales
     LIMIT ${safeTake}
     OFFSET ${safeSkip}
