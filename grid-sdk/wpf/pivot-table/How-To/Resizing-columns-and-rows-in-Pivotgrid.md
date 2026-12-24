@@ -10,7 +10,7 @@ appliesto: UI Component Suite, Grid SDK
 
 # How to Resize columns and Rows in WPF Pivot Table
 
-PivotGridControl supports resizing of rows and columns dynamically. In this topic, on-demand resizing of rows and columns is discussed.
+The Pivot Grid Control supports resizing of rows and columns dynamically. In this topic, on-demand resizing of rows and columns is discussed.
 
 ## Resizing the columns
 
