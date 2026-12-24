@@ -10,11 +10,11 @@ appliesto: UI Component Suite, Grid SDK
 
 # Paging in WPF TreeGrid
 
-SfTreeGrid provides support to manipulate the nodes using SfDataPager control. You can refer [SfDataPager](https://help.syncfusion.com/wpf/datapager/overview) control user guide for more information.
+WPF TreeGrid provides support to manipulate the nodes using SfDataPager control. You can refer [SfDataPager](https://help.syncfusion.com/wpf/datapager/overview) control user guide for more information.
 
 ## Getting started
 
-Follow the below steps to bind SfTreeGrid with SfDataPager.
+Follow the below steps to bind TreeGrid with SfDataPager.
  
 1. Create `IEnumerable` collection that you want to bind and set it to [SfDataPager.Source](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Controls.DataPager.SfDataPager.html#Syncfusion_UI_Xaml_Controls_DataPager_SfDataPager_Source) property.
 
@@ -22,7 +22,7 @@ Follow the below steps to bind SfTreeGrid with SfDataPager.
 
 3. Bind [SfDataPager.PagedSource](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Controls.DataPager.SfDataPager.html#Syncfusion_UI_Xaml_Controls_DataPager_SfDataPager_PagedSource) to [SfTreeGrid.ItemsSource](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.TreeGrid.SfTreeGrid.html#Syncfusion_UI_Xaml_TreeGrid_SfTreeGrid_ItemsSource) property. So whenever the page is changed, `PagedSource` will be update based on current page.
 
-N> Paging supports all types of [TreeGridView](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.TreeGrid.TreeGridView.html), except when using `SfTreeGrid` in unbound mode ([TreeGridUnBoundView](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.TreeGrid.TreeGridUnboundView.html)). The following code snippet demonstrates the [TreeGridSelfRelationalView](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.TreeGrid.TreeGridSelfRelationalView.html) type.
+N> Paging supports all types of [TreeGridView](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.TreeGrid.TreeGridView.html), except when using `TreeGrid` in unbound mode ([TreeGridUnBoundView](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.TreeGrid.TreeGridUnboundView.html)). The following code snippet demonstrates the [TreeGridSelfRelationalView](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.TreeGrid.TreeGridSelfRelationalView.html) type.
 Similarly, paging support can be implemented for [TreeGridNestedView](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.TreeGrid.TreeGridNestedView.html).
 
 {% capture codesnippet1 %}
@@ -175,7 +175,7 @@ public class EmployeeInfo
 {% endcapture %}
 {{ codesnippet1 | OrderList_Indent_Level_1 }}
 
-![WPF TreeGrid diplays Multiple Pages using SfDataPager](paging_images/wpf-treeGrid-multiple-page.png)
+![displays Multiple Pages using SfDataPager](paging_images/wpf-treeGrid-multiple-page.png)
 
 ## Page size mode
 
@@ -220,7 +220,7 @@ The [PageSizeMode](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.TreeGri
 
 ## Limitations
 
-1. Paging is not supported when using `SfTreeGrid` in unbound mode (TreeGridUnBoundView).
+1. Paging is not supported when using `TreeGrid` in unbound mode (TreeGridUnBoundView).
 2. `SfDataPager`’s on‑demand loading functionality is not supported.
 3. Selection should not be maintained when moving from one page to another.
 4. **Sorting and Filtering** are applied across all pages. However, node reordering occurs only within each individual page.

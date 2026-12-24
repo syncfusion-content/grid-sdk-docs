@@ -51,7 +51,7 @@ It affects scrolling performance while styling more number of columns based on n
 </tr>
 </table>
 
-## Conditional Styling in WPF TreeGrid (SfTreeGrid)
+## Conditional Styling in WPF TreeGrid
 
 ## Style cells using converter
 
@@ -101,7 +101,7 @@ internal class StyleConverter : IValueConverter
 {% endhighlight %}
 {% endtabs %}
 
-![WPF TreeGrid Conditional Cell Styling based on Data using Converter](Conditional-Styling_images/wpf-treegrid-conditional-styling.jpeg)
+![Conditional Cell Styling based on Data using Converter](Conditional-Styling_images/wpf-treegrid-conditional-styling.jpeg)
 
 ## Style cells based on record using converter
 
@@ -144,7 +144,7 @@ internal class StyleConverter : IValueConverter
 {% endhighlight %}
 {% endtabs %}
 
-![WPF TreeGrid Conditional Cell Styling based on Record using Converter](Conditional-Styling_images/wpf-treegrid-conditional-style-for-record.jpeg)
+![Conditional Cell Styling based on Record using Converter](Conditional-Styling_images/wpf-treegrid-conditional-style-for-record.jpeg)
 
 ## Style cells using triggers
 
@@ -177,7 +177,7 @@ The record cells ([TreeGridCell](https://help.syncfusion.com/cr/wpf/Syncfusion.U
 {% endhighlight %}
 {% endtabs %}
 
-![Customizing Cells Style using Triggers in WPF TreeGrid](Conditional-Styling_images/wpf-treegrid-cell-style-customization.jpeg)
+![Customizing Cells Style using Triggers](Conditional-Styling_images/wpf-treegrid-cell-style-customization.jpeg)
 
 ## Style cells using style selector
 
@@ -216,7 +216,7 @@ public class SelectorClass : StyleSelector
 {% endhighlight %}
 {% endtabs %}
 
-![WPF TreeGrid Conditional Cell Styling based on Data using Style Selector](Conditional-Styling_images/wpf-treegrid-cell-style.jpeg)
+![Conditional Cell Styling based on Data using Style Selector](Conditional-Styling_images/wpf-treegrid-cell-style.jpeg)
 
 ## Add image to cell
 
@@ -250,11 +250,11 @@ public class StringToImageConverter : IValueConverter
 {% endhighlight %}
 {% endtabs %}
 
-![WPF TreeGrid Column with Image](Conditional-Styling_images/wpf-treegrid-with-image.jpeg)
+![Column with Image](Conditional-Styling_images/wpf-treegrid-with-image.jpeg)
 
 You can download the sample [here](https://github.com/SyncfusionExamples/how-to-load-images-in-a-cell-in-wpf-and-uwp-treegrid/tree/master/WPF).
 
-## Conditional Styling in WPF TreeGrid (SfTreeGrid)
+## Conditional Styling in WPF TreeGrid
 
 ## Style rows using converter
 
@@ -296,7 +296,7 @@ public class StyleConverter : IValueConverter
 {% endhighlight %}
 {% endtabs %}
 
-![WPF TreeGrid Condition Row Styling based on Data using Converter](Conditional-Styling_images/wpf-treegrid-conditional-row-style.jpeg)
+![Condition Row Styling based on Data using Converter](Conditional-Styling_images/wpf-treegrid-conditional-row-style.jpeg)
 
 ## Style rows using style selector
 
@@ -330,9 +330,9 @@ public class SelectorClass : StyleSelector
 {% endhighlight %}
 {% endtabs %}
 
-![WPF TreeGrid Condition Row Styling based on Data using Style Selector](Conditional-Styling_images/wpf-treegrid-row-style.jpeg)
+![Condition Row Styling based on Data using Style Selector](Conditional-Styling_images/wpf-treegrid-row-style.jpeg)
 
-## Conditional Styling in WPF TreeGrid (SfTreeGrid)
+## Conditional Styling in WPF TreeGrid
 
 The appearance of row header ([GridRowHeaderCell](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.TreeGrid.TreeGridRowHeaderCell.html)) can be customized conditionally by changing its property value based on ‘cell value’ or ‘data object’ by using converter,where converter returns the value based on Underlying record.
 
@@ -369,7 +369,7 @@ public class StyleConverter : IValueConverter
 {% endhighlight %}
 {% endtabs %}
 
-![Customizing Row Header Style in WPF TreeGrid](Conditional-Styling_images/wpf-treegrid-row-style-customization.jpeg)
+![Customizing Row Header Style](Conditional-Styling_images/wpf-treegrid-row-style-customization.jpeg)
 
 
-N> You can refer to our [WPF TreeGrid](https://www.syncfusion.com/wpf-controls/treegrid) feature tour page for its groundbreaking feature representations. You can also explore our [WPF TreeGrid example](https://github.com/syncfusion/wpf-demos) to know how to render and configure the treegrid.
+N> You can refer to our [WPF TreeGrid](https://www.syncfusion.com/wpf-controls/treegrid) feature tour page for its groundbreaking feature representations. You can also explore our [WPF TreeGrid example](https://github.com/syncfusion/wpf-demos) to know how to render and configure the control.
