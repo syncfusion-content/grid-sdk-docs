@@ -35,7 +35,7 @@ The available built-in command buttons are:
 
 ## Custom command
 
- The custom command buttons can be added in a column by using the [`column.commands`](https://ej2.syncfusion.com/javascript/documentation/api/treegrid/column#commands) property and the action for the custom buttons can be defined in the [`buttonOption.click`](https://ej2.syncfusion.com/javascript/documentation/api/grid/commandButtonOptions#click) event.
+ The custom command buttons can be added in a column by using the [`column.commands`](https://ej2.syncfusion.com/javascript/documentation/api/treegrid/column#commands) property and the action for the custom buttons can be defined in the [`buttonOption.click`](https://ej2.syncfusion.com/javascript/documentation/api/grid/commandbuttonoptions#click) event.
 
 
 {% tabs %}

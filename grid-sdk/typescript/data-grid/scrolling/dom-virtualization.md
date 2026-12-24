@@ -16,11 +16,11 @@ Rendering every row and column in the DOM creates performance and memory challen
 
 To enable DOM virtualization in the Grid, you need to inject the **DomVirtualization** module. This module is responsible for managing the DOM pooling behavior and optimizing the rendering of data to enhance performance.
 
-DOM virtualization can be enabled by setting the [enableDomVirtualization](https://ej2.syncfusion.com/documentation/api/grid#enabledomvirtualization) property to `true`. Then use the `virtualDomType` setting to choose whether the Grid applies virtualization to rows, columns, or both.
+DOM virtualization can be enabled by setting the [enableDomVirtualization](https://ej2.syncfusion.com/documentation/api/grid/#enabledomvirtualization) property to `true`. Then use the `virtualDomType` setting to choose whether the Grid applies virtualization to rows, columns, or both.
 
 ## Height configuration requirement
 
-You must define a fixed height using the [height](../../api/grid#height) property in the Grid configuration. The height property is mandatory for DOM virtualization because virtualization calculations depend on a defined viewport height to determine how many rows are visible.
+You must define a fixed height using the [height](https://ej2.syncfusion.com/documentation/api/grid/#height) property in the Grid configuration. The height property is mandatory for DOM virtualization because virtualization calculations depend on a defined viewport height to determine how many rows are visible.
 
 ## DOM virtualization settings
 
@@ -54,7 +54,7 @@ Row virtualization is ideal for datasets with many rows (10,000+) but manageable
 
 ### Column virtualization
 
-Column virtualization renders only the columns visible in the viewport, plus [columnBuffer](../../api/grid/domVirtualizationSettings#columnbuffer) columns to the left and right. All rows remain in the DOM, up to the [maxPoolSize](../../api/grid/domVirtualizationSettings#maxpoolsize) limit of 500 rendered rows.
+Column virtualization renders only the columns visible in the viewport, plus [columnBuffer](https://ej2.syncfusion.com/documentation/api/grid/domvirtualizationsettings#columnbuffer) columns to the left and right. All rows remain in the DOM, up to the [maxPoolSize](https://ej2.syncfusion.com/documentation/api/grid/domvirtualizationsettings#maxpoolsize) limit of 500 rendered rows.
 
 Use column virtualization for grids with many columns (50 or more) and a manageable row count (fewer than 5,000). Set `virtualDomType` to `'Column'` to enable it.
 
@@ -103,7 +103,7 @@ The following sample renders 100,000 rows and 42 columns with `virtualDomType: '
 
 ## Viewport buffer configuration
 
-Buffer configuration defines how many extra rows and columns the Grid renders beyond the visible viewport. The [rowBuffer](../../api/grid/domVirtualizationSettings#rowbuffer) property sets the extra rows above and below the viewport. The [columnBuffer](../../api/grid/domVirtualizationSettings#columnbuffer) property sets the extra columns to the left and right of the viewport. The default values are `rowBuffer: 5` and `columnBuffer: 5`, which balance scroll smoothness against DOM size.
+Buffer configuration defines how many extra rows and columns the Grid renders beyond the visible viewport. The [rowBuffer](https://ej2.syncfusion.com/documentation/api/grid/domvirtualizationsettings#rowbuffer) property sets the extra rows above and below the viewport. The [columnBuffer](https://ej2.syncfusion.com/documentation/api/grid/domvirtualizationsettings#columnbuffer) property sets the extra columns to the left and right of the viewport. The default values are `rowBuffer: 5` and `columnBuffer: 5`, which balance scroll smoothness against DOM size.
 
 `rowBuffer` applies when `virtualDomType` is `'Row'` or `'Both'`. `columnBuffer` applies when `virtualDomType` is `'Column'` or `'Both'`.
 
@@ -128,7 +128,7 @@ Row height configuration affects how virtualization performs. Different row heig
 
 ### Static row height
 
-The [rowHeight](../../api/grid#rowheight) property allows you to set a fixed height for all rows in the Grid. This performs virtualization calculations instantly without measurement overhead, ideal for large datasets since all rows have equal height.
+The [rowHeight](https://ej2.syncfusion.com/documentation/api/grid/#rowheight) property allows you to set a fixed height for all rows in the Grid. This performs virtualization calculations instantly without measurement overhead, ideal for large datasets since all rows have equal height.
 
 ### Dynamic row height with lazy height calculation
 
@@ -136,7 +136,7 @@ DOM virtualization also supports variable row heights through automatic height m
 
 #### Automatic row height measurement
 
-Enable [autoRowHeight](../../api/grid/domVirtualizationSettings#autorowheight) to have the Grid automatically measure each visible row's height after rendering. This is useful when using column templates or text wrap features that result in varying row heights.
+Enable [autoRowHeight](https://ej2.syncfusion.com/documentation/api/grid/domvirtualizationsettings#autorowheight) to have the Grid automatically measure each visible row's height after rendering. This is useful when using column templates or text wrap features that result in varying row heights.
 
 **Scenarios with lazy height calculation:**
 
@@ -153,7 +153,7 @@ These behaviors are inherent to lazy height calculation and occur because height
 
 #### Custom row height callback
 
-Use the [setRowHeight](../../api/grid#setrowheight) callback to programmatically define row heights based on row data. This approach provides control over row sizing logic without DOM measurement overhead.
+Use the [setRowHeight](https://ej2.syncfusion.com/documentation/api/grid/#setrowheight) callback to programmatically define row heights based on row data. This approach provides control over row sizing logic without DOM measurement overhead.
 
 ```javascript
 var grid = new ej.grids.Grid({
@@ -169,7 +169,7 @@ grid.appendTo('#Grid');
 
 ## Limit maximum rendered rows
 
-The [maxPoolSize](../../api/grid/domVirtualizationSettings#maxpoolsize) property sets a hard cap on the maximum number of DOM rows rendered at any time, preventing performance issues from excessive DOM nodes. The default value is `500`.
+The [maxPoolSize](https://ej2.syncfusion.com/documentation/api/grid/domvirtualizationsettings#maxpoolsize) property sets a hard cap on the maximum number of DOM rows rendered at any time, preventing performance issues from excessive DOM nodes. The default value is `500`.
 
 When `maxPoolSize: 500` (default), the Grid automatically limits DOM rendering to 500 rows maximum. If `rowBuffer` is set, calculated buffer rows are capped at 500.
 
@@ -181,7 +181,7 @@ Configuration options:
 
 ## Scroll event throttling
 
-The [scrollThrottle](../../api/grid/domVirtualizationSettings#scrollthrottle) property controls the debounce delay for scroll events in milliseconds, reducing re-render frequency during fast scrolling. The default value is `0` (synchronous, no throttle).
+The [scrollThrottle](https://ej2.syncfusion.com/documentation/api/grid/domvirtualizationsettings#scrollthrottle) property controls the debounce delay for scroll events in milliseconds, reducing re-render frequency during fast scrolling. The default value is `0` (synchronous, no throttle).
 
 When `scrollThrottle: 0` (default), DOM virtualization uses synchronous scroll handling for immediate responsiveness, ideal for local data on modern devices.
 
@@ -195,15 +195,15 @@ Configuration options:
 
 ## Virtual scroll mode
 
-Virtual scroll mode seamlessly enables server-side data loading for handling massive datasets by calculating row positions mathematically and loading only visible data from the server. Set [enableVirtualization](../../api/grid#enablevirtualization) to `true` when working with datasets exceeding browser DOM height limits or implementing server-side pagination.
+Virtual scroll mode seamlessly enables server-side data loading for handling massive datasets by calculating row positions mathematically and loading only visible data from the server. Set [enableVirtualization](https://ej2.syncfusion.com/documentation/api/grid/#enablevirtualization) to `true` when working with datasets exceeding browser DOM height limits or implementing server-side pagination.
 
 ### Configuration
 
-Virtual scroll mode calculates all row positions mathematically without rendering rows initially. Set [enableVirtualization](../../api/grid#enablevirtualization) to `true` to enable server-side data loading for massive datasets.
+Virtual scroll mode calculates all row positions mathematically without rendering rows initially. Set [enableVirtualization](https://ej2.syncfusion.com/documentation/api/grid/#enablevirtualization) to `true` to enable server-side data loading for massive datasets.
 
 #### Request size configuration
 
-Request size configuration controls the batch size of requests (rows fetched per scroll request) using [pageSettings.pageSize](../../api/grid/pageSettings#pagesize).
+Request size configuration controls the batch size of requests (rows fetched per scroll request) using [pageSettings.pageSize](https://ej2.syncfusion.com/documentation/api/grid/pagesettings#pagesize).
 
 Configuration guidance:
 
@@ -239,7 +239,7 @@ This section describes recommended patterns for achieving robust server-side vir
 
 ## Detail template support
 
-DOM virtualization supports detail templates with proper height configuration. You must specify the [detailTemplateHeight](../../api/grid#detailtemplateheight) property in pixels to ensure correct virtual height calculations.
+DOM virtualization supports detail templates with proper height configuration. You must specify the [detailTemplateHeight](https://ej2.syncfusion.com/documentation/api/grid/#detailtemplateheight) property in pixels to ensure correct virtual height calculations.
 
 The `detailTemplateHeight` property is required when using detail templates with DOM virtualization because the grid needs to know the height of detail rows to calculate scroll positions and determine which rows to render in the viewport.
 
@@ -264,7 +264,7 @@ When datasets exceed these browser limits, virtualization alone is insufficient.
 
 Massive row count handling is a core DOM virtualization capability. The grid uses row offset calculations to map logical row positions to physical screen positions, enabling support for 100,000+ rows while remaining within browser DOM height constraints.
 
-Configuration approach: Enable DOM row virtualization with minimal buffer size using the [rowBuffer](../../api/grid/domVirtualizationSettings#rowbuffer) property to reduce DOM node count while maintaining smooth scrolling performance.
+Configuration approach: Enable DOM row virtualization with minimal buffer size using the [rowBuffer](https://ej2.syncfusion.com/documentation/api/grid/domvirtualizationsettings#rowbuffer) property to reduce DOM node count while maintaining smooth scrolling performance.
 
 ### Constraints with massive datasets
 
@@ -303,7 +303,7 @@ This section provides solutions to common issues encountered when using DOM virt
 
 **Cause**: Buffer size configured too small for current scroll pattern.
 
-**Solution**: Increase [rowBuffer](../../api/grid/domVirtualizationSettings#rowbuffer) property to 8-10 rows.
+**Solution**: Increase [rowBuffer](https://ej2.syncfusion.com/documentation/api/grid/domvirtualizationsettings#rowbuffer) property to 8-10 rows.
 
 ### Blank columns appear while scrolling horizontally
 
@@ -311,7 +311,7 @@ This section provides solutions to common issues encountered when using DOM virt
 
 **Cause**: `columnBuffer` is too small for the scroll speed.
 
-**Solution**: Increase [columnBuffer](../../api/grid/domVirtualizationSettings#columnbuffer) to 8-10.
+**Solution**: Increase [columnBuffer](https://ej2.syncfusion.com/documentation/api/grid/domvirtualizationsettings#columnbuffer) to 8-10.
 
 ### Too many DOM nodes with column virtualization
 
@@ -319,7 +319,7 @@ This section provides solutions to common issues encountered when using DOM virt
 
 **Cause**: `columnBuffer` is too large, so each row renders many extra cells.
 
-**Solution**: Reduce [columnBuffer](../../api/grid/domVirtualizationSettings#columnbuffer) to 2-3.
+**Solution**: Reduce [columnBuffer](https://ej2.syncfusion.com/documentation/api/grid/domvirtualizationsettings#columnbuffer) to 2-3.
 
 ### Column virtualization does not take effect
 
@@ -335,7 +335,7 @@ This section provides solutions to common issues encountered when using DOM virt
 
 **Cause**: Too many DOM nodes being rendered due to buffer being too large.
 
-**Solution**: For datasets exceeding 100,000 rows, reduce [rowBuffer](../../api/grid/domVirtualizationSettings#rowbuffer) property to 2-3.
+**Solution**: For datasets exceeding 100,000 rows, reduce [rowBuffer](https://ej2.syncfusion.com/documentation/api/grid/domvirtualizationsettings#rowbuffer) property to 2-3.
 
 ### Scrollbar position appears incorrect
 
@@ -343,7 +343,7 @@ This section provides solutions to common issues encountered when using DOM virt
 
 **Cause**: Row heights are inconsistent or dynamic height calculations conflict with virtualization.
 
-**Solution**: Use consistent row heights with fixed [rowHeight](../../api/grid#rowheight) property or implement [setRowHeight](../../api/grid#setrowheight) callback that returns consistent values based on row data.
+**Solution**: Use consistent row heights with fixed [rowHeight](https://ej2.syncfusion.com/documentation/api/grid/#rowheight) property or implement [setRowHeight](https://ej2.syncfusion.com/documentation/api/grid/#setrowheight) callback that returns consistent values based on row data.
 
 ### Memory usage increases during extended scrolling
 
@@ -351,7 +351,7 @@ This section provides solutions to common issues encountered when using DOM virt
 
 **Cause**: Buffer size too large.
 
-**Solution**: Reduce [rowBuffer](../../api/grid/domVirtualizationSettings#rowbuffer) property to 2-3 for very large datasets.
+**Solution**: Reduce [rowBuffer](https://ej2.syncfusion.com/documentation/api/grid/domvirtualizationsettings#rowbuffer) property to 2-3 for very large datasets.
 
 ### Data misalignment after sorting or filtering
 
@@ -359,4 +359,4 @@ This section provides solutions to common issues encountered when using DOM virt
 
 **Cause**: Virtualization state not synchronized with data changes.
 
-**Solution**: Force grid re-render by calling the [refresh](../../api/grid#refresh) method when data changes.
+**Solution**: Force grid re-render by calling the [refresh](https://ej2.syncfusion.com/documentation/api/grid/#refresh) method when data changes.

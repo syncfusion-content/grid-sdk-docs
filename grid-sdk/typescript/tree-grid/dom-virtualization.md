@@ -55,7 +55,7 @@ Row virtualization is ideal for datasets with many rows (10,000+) but manageable
  
 ## Viewport buffer configuration
  
-Buffer configuration defines how many extra rows the Tree Grid renders beyond the visible viewport. The [rowBuffer](https://ej2.syncfusion.com/documentation/api/treegrid/domVirtualizationSettings#rowbuffer) property controls this behavior. The default buffer value is `rowBuffer: 5`, which balances scroll smoothness against DOM size.
+Buffer configuration defines how many extra rows the Tree Grid renders beyond the visible viewport. The [rowBuffer](https://ej2.syncfusion.com/documentation/api/treegrid/domvirtualizationsettings#rowbuffer) property controls this behavior. The default buffer value is `rowBuffer: 5`, which balances scroll smoothness against DOM size.
  
  
  {% tabs %}
@@ -78,7 +78,7 @@ Row height configuration affects how virtualization performs. Different row heig
  
 ### Static row height
  
-The [rowHeight](https://ej2.syncfusion.com/documentation/api/treegrid#rowheight) property allows you to set a fixed height for all rows in the Tree Grid. This performs virtualization calculations instantly without measurement overhead, ideal for large datasets since all rows have equal height.
+The [rowHeight](https://ej2.syncfusion.com/documentation/api/treegrid/#rowheight) property allows you to set a fixed height for all rows in the Tree Grid. This performs virtualization calculations instantly without measurement overhead, ideal for large datasets since all rows have equal height.
  
 ### Dynamic row height with lazy height calculation
  
@@ -86,7 +86,7 @@ DOM virtualization also supports variable row heights through automatic height m
  
 #### Automatic row height measurement
  
-Enable [autoRowHeight](https://ej2.syncfusion.com/documentation/api/treegrid/domVirtualizationSettings#autorowheight) to have the Tree Grid automatically measure each visible row's height after rendering. This is useful when using column templates or text wrap features that result in varying row heights.
+Enable [autoRowHeight](https://ej2.syncfusion.com/documentation/api/treegrid/domvirtualizationsettings#autorowheight) to have the Tree Grid automatically measure each visible row's height after rendering. This is useful when using column templates or text wrap features that result in varying row heights.
  
 **Scenarios with lazy height calculation:**
  
@@ -103,7 +103,7 @@ These behaviors are inherent to lazy height calculation and occur because height
  
 #### Custom row height callback
  
-Use the [setRowHeight](https://ej2.syncfusion.com/documentation/api/treegrid#setrowheight) callback to programmatically define row heights based on row data. This approach provides control over row sizing logic without DOM measurement overhead.
+Use the [setRowHeight](https://ej2.syncfusion.com/documentation/api/treegrid/#setrowheight) callback to programmatically define row heights based on row data. This approach provides control over row sizing logic without DOM measurement overhead.
  
 ```javascript
 var treeGrid = new ej.treegrid.TreeGrid({
@@ -118,7 +118,7 @@ treeGrid.appendTo('#TreeGrid');
  
 ## Limit maximum rendered rows
  
-The [maxPoolSize](https://ej2.syncfusion.com/documentation/api/treegrid/domVirtualizationSettings#maxpoolsize) property sets a hard cap on the maximum number of DOM rows rendered at any time, preventing performance issues from excessive DOM nodes. The default value is `500`.
+The [maxPoolSize](https://ej2.syncfusion.com/documentation/api/treegrid/domvirtualizationsettings#maxpoolsize) property sets a hard cap on the maximum number of DOM rows rendered at any time, preventing performance issues from excessive DOM nodes. The default value is `500`.
  
 When `maxPoolSize: 500` (default), the Tree Grid automatically limits DOM rendering to 500 rows maximum. If `rowBuffer` is set, calculated buffer rows are capped at 500.
  
@@ -130,7 +130,7 @@ Configuration options:
  
 ## Scroll event throttling
  
-The [scrollThrottle](https://ej2.syncfusion.com/documentation/api/treegrid/domVirtualizationSettings#scrollthrottle) property controls the debounce delay for scroll events in milliseconds, reducing re-render frequency during fast scrolling. The default value is `0` (synchronous, no throttle).
+The [scrollThrottle](https://ej2.syncfusion.com/documentation/api/treegrid/domvirtualizationsettings#scrollthrottle) property controls the debounce delay for scroll events in milliseconds, reducing re-render frequency during fast scrolling. The default value is `0` (synchronous, no throttle).
  
 When `scrollThrottle: 0` (default), DOM virtualization uses synchronous scroll handling for immediate responsiveness, ideal for local data on modern devices.
  
@@ -144,15 +144,15 @@ Configuration options:
  
 ## Virtual scroll mode
  
-Virtual scroll mode seamlessly enables server-side data loading for handling massive datasets by calculating row positions mathematically and loading only visible data from the server. Set [enableVirtualization](https://ej2.syncfusion.com/documentation/api/treegrid#enablevirtualization) to `true` when working with datasets exceeding browser DOM height limits or implementing server-side pagination.
+Virtual scroll mode seamlessly enables server-side data loading for handling massive datasets by calculating row positions mathematically and loading only visible data from the server. Set [enableVirtualization](https://ej2.syncfusion.com/documentation/api/treegrid/#enablevirtualization) to `true` when working with datasets exceeding browser DOM height limits or implementing server-side pagination.
  
 ### Configuration
  
-Virtual scroll mode calculates all row positions mathematically without rendering rows initially. Set [enableVirtualization](https://ej2.syncfusion.com/documentation/api/treegrid#enablevirtualization) to `true` to enable server-side data loading for massive datasets.
+Virtual scroll mode calculates all row positions mathematically without rendering rows initially. Set [enableVirtualization](https://ej2.syncfusion.com/documentation/api/treegrid/#enablevirtualization) to `true` to enable server-side data loading for massive datasets.
  
 #### Request size configuration
  
-Request size configuration controls the batch size of requests (rows fetched per scroll request) using [pageSettings.pageSize](https://ej2.syncfusion.com/documentation/api/treegrid/pageSettings#pagesize).
+Request size configuration controls the batch size of requests (rows fetched per scroll request) using [pageSettings.pageSize](https://ej2.syncfusion.com/documentation/api/treegrid/pagesettings#pagesize).
  
 Configuration guidance:
  
@@ -171,7 +171,7 @@ This section describes recommended patterns for achieving robust server-side vir
  
 ## Detail template support
  
-DOM virtualization supports detail templates with proper height configuration. You must specify the [detailTemplateHeight](https://ej2.syncfusion.com/documentation/api/treegrid#detailtemplateheight) property in pixels to ensure correct virtual height calculations.
+DOM virtualization supports detail templates with proper height configuration. You must specify the [detailTemplateHeight](https://ej2.syncfusion.com/documentation/api/treegrid/#detailtemplateheight) property in pixels to ensure correct virtual height calculations.
  
 The `detailTemplateHeight` property is required when using detail templates with DOM virtualization because the Tree Grid needs to know the height of detail rows to calculate scroll positions and determine which rows to render in the viewport.
  
@@ -196,7 +196,7 @@ When datasets exceed these browser limits, virtualization alone is insufficient.
  
 Massive row count handling is a core DOM virtualization capability. The Tree Grid uses row offset calculations to map logical row positions to physical screen positions, enabling support for 100,000+ rows while remaining within browser DOM height constraints.
  
-Configuration approach: Enable DOM row virtualization with minimal buffer size using the [rowBuffer](https://ej2.syncfusion.com/documentation/api/treegrid/domVirtualizationSettings#rowbuffer) property to reduce DOM node count while maintaining smooth scrolling performance.
+Configuration approach: Enable DOM row virtualization with minimal buffer size using the [rowBuffer](https://ej2.syncfusion.com/documentation/api/treegrid/domvirtualizationsettings#rowbuffer) property to reduce DOM node count while maintaining smooth scrolling performance.
  
 ### Constraints with massive datasets
  
@@ -229,7 +229,7 @@ This section provides solutions to common issues encountered when using DOM virt
  
 **Cause**: Buffer size configured too small for current scroll pattern.
  
-**Solution**: Increase [rowBuffer](https://ej2.syncfusion.com/documentation/api/treegrid/domVirtualizationSettings#rowbuffer) property to 8-10 rows.
+**Solution**: Increase [rowBuffer](https://ej2.syncfusion.com/documentation/api/treegrid/domvirtualizationsettings#rowbuffer) property to 8-10 rows.
  
 ### Tree Grid freezes or becomes unresponsive
  
@@ -237,7 +237,7 @@ This section provides solutions to common issues encountered when using DOM virt
  
 **Cause**: Too many DOM nodes being rendered due to buffer being too large.
  
-**Solution**: For datasets exceeding 100,000 rows, reduce [rowBuffer](https://ej2.syncfusion.com/documentation/api/treegrid/domVirtualizationSettings#rowbuffer) property to 2-3.
+**Solution**: For datasets exceeding 100,000 rows, reduce [rowBuffer](https://ej2.syncfusion.com/documentation/api/treegrid/domvirtualizationsettings#rowbuffer) property to 2-3.
  
 ### Scrollbar position appears incorrect
  
@@ -245,7 +245,7 @@ This section provides solutions to common issues encountered when using DOM virt
  
 **Cause**: Row heights are inconsistent or dynamic height calculations conflict with virtualization.
  
-**Solution**: Use consistent row heights with fixed [rowHeight](https://ej2.syncfusion.com/documentation/api/treegrid#rowheight) property or implement [setRowHeight](https://ej2.syncfusion.com/documentation/api/treegrid#setrowheight) callback that returns consistent values based on row data.
+**Solution**: Use consistent row heights with fixed [rowHeight](https://ej2.syncfusion.com/documentation/api/treegrid/#rowheight) property or implement [setRowHeight](https://ej2.syncfusion.com/documentation/api/treegrid/#setrowheight) callback that returns consistent values based on row data.
  
 ### Memory usage increases during extended scrolling
  
@@ -253,7 +253,7 @@ This section provides solutions to common issues encountered when using DOM virt
  
 **Cause**: Buffer size too large.
  
-**Solution**: Reduce [rowBuffer](https://ej2.syncfusion.com/documentation/api/treegrid/domVirtualizationSettings#rowbuffer) property to 2-3 for very large datasets.
+**Solution**: Reduce [rowBuffer](https://ej2.syncfusion.com/documentation/api/treegrid/domvirtualizationsettings#rowbuffer) property to 2-3 for very large datasets.
  
 ### Data misalignment after sorting or filtering
  
@@ -261,4 +261,4 @@ This section provides solutions to common issues encountered when using DOM virt
  
 **Cause**: Virtualization state not synchronized with data changes.
  
-**Solution**: Force Tree Grid re-render by calling the [refresh](https://ej2.syncfusion.com/documentation/api/treegrid#refresh) method when data changes.
+**Solution**: Force Tree Grid re-render by calling the [refresh](https://ej2.syncfusion.com/documentation/api/treegrid/#refresh) method when data changes.

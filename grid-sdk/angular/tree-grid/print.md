@@ -10,7 +10,7 @@ domainurl: https://help.syncfusion.com/grid-sdk
 
 # Print in Angular TreeGrid component
 
-To print the TreeGrid, call the [`print`](https://ej2.syncfusion.com/angular/documentation/api/treegrid#print) method of the TreeGrid instance. The print option can also be added to the [`toolbar`](https://ej2.syncfusion.com/angular/documentation/api/treegrid#toolbar) by including the `print` toolbar item.
+To print the TreeGrid, call the [`print`](https://ej2.syncfusion.com/angular/documentation/api/treegrid/#print) method of the TreeGrid instance. The print option can also be added to the [`toolbar`](https://ej2.syncfusion.com/angular/documentation/api/treegrid/#toolbar) by including the `print` toolbar item.
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
@@ -29,12 +29,12 @@ Certain print options, such as layout, paper size, and page margins, are control
 
 * [`Chrome`](https://support.google.com/chrome/answer/1069693?hl=en&visit_id=1-636335333734668335-3165046395&rd=1)
 * [`Firefox`](https://support.mozilla.org/en-US/kb/how-print-web-pages-firefox)
-* [`Safari`](http://www.mintprintables.com/print-tips/adjust-margins-osx/)
-* [`Internet Explorer`](http://www.helpteaching.com/help/print/index.htm)
+* [`Safari`](https://mintprintables.com/print-tips/adjust-margins-osx/)
+* [`Internet Explorer`](https://www.helpteaching.com/help/print/index.htm)
 
 ## Print using an external button
 
-To print the TreeGrid with an external button, invoke the [`print`](https://ej2.syncfusion.com/angular/documentation/api/treegrid#print) method programmatically.
+To print the TreeGrid with an external button, invoke the [`print`](https://ej2.syncfusion.com/angular/documentation/api/treegrid/#print) method programmatically.
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
@@ -49,7 +49,7 @@ To print the TreeGrid with an external button, invoke the [`print`](https://ej2.
 
 ## Print the visible page
 
-By default, TreeGrid prints all pages. To print only the current page, set the [`printMode`](https://ej2.syncfusion.com/angular/documentation/api/treegrid#printmode) property to `CurrentPage`.
+By default, TreeGrid prints all pages. To print only the current page, set the [`printMode`](https://ej2.syncfusion.com/angular/documentation/api/treegrid/#printmode) property to `CurrentPage`.
 
 {% tabs %}
 {% highlight ts tabtitle="app.component.ts" %}
@@ -74,7 +74,7 @@ To display more columns, adjust the scale option in the print setup panel accord
 
 ## Show or hide columns while printing
 
-You can control column visibility during printing by handling the [`toolbarClick`](https://ej2.syncfusion.com/angular/documentation/api/treegrid#toolbarclick) and [`printComplete`](https://ej2.syncfusion.com/angular/documentation/api/treegrid#printcomplete) events. 
+You can control column visibility during printing by handling the [`toolbarClick`](https://ej2.syncfusion.com/angular/documentation/api/treegrid/#toolbarclick) and [`printComplete`](https://ej2.syncfusion.com/angular/documentation/api/treegrid/#printcomplete) events. 
 
 In the `toolbarClick` event, based on `args.item.text` as `Print`. We can show or hide columns by setting `column.visible` property to `true` or `false` respectively.
 

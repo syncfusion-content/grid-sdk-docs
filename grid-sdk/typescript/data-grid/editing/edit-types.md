@@ -14,7 +14,7 @@ The TypeScript Grid control in Syncfusion<sup style="font-size:70%">&reg;</sup> 
 
 ## Default cell edit type editor
 
-The Syncfusion<sup style="font-size:70%">&reg;</sup> Grid provides pre-built default editors that enhance data editing and input handling within the grid. These default editors are designed to simplify the process of defining the editor control for specific columns based on the data type of the column within the grid. To configure default editors for grid columns, leverage the [editType](https://ej2.syncfusion.com/documentation/api/grid/editType) property.
+The Syncfusion<sup style="font-size:70%">&reg;</sup> Grid provides pre-built default editors that enhance data editing and input handling within the grid. These default editors are designed to simplify the process of defining the editor control for specific columns based on the data type of the column within the grid. To configure default editors for grid columns, leverage the [editType](https://ej2.syncfusion.com/documentation/api/grid/edittype) property.
 
 The available default edit types are as follows:
 
@@ -24,8 +24,8 @@ Control|Edit Type value |Description
 [NumericTextBox](https://ej2.syncfusion.com/documentation/numerictextbox/getting-started)|numericedit	| The `numericedit` type renders a NumericTextBox control for integers,double,float ,short ,byte ,long ,long double and decimal data types columns.
 [DropDownList](https://ej2.syncfusion.com/documentation/drop-down-list/getting-started)|dropdownedit	| The `dropdownedit` type renders a DropdownList control for string data type columns.
 [Checkbox](https://ej2.syncfusion.com/documentation/check-box/getting-started)|booleanedit	| The `booleanedit` type renders a CheckBox control for boolean data type columns.
-[DatePicker](https://ej2.syncfusion.com/documentation/datepicker/getting-started)|datepickeredit	|The `datepickeredit` type renders a DatePicker control for date data type columns.
-[DateTimePicker](https://ej2.syncfusion.com/documentation/datetimepicker/getting-started)|datetimepickeredit	| The `datetimepickeredit` type renders a DateTimePicker control for date time data type columns.
+[DatePicker](https://help.syncfusion.com/scheduler-sdk/typescript/date-picker/getting-started)|datepickeredit	|The `datepickeredit` type renders a DatePicker control for date data type columns.
+[DateTimePicker](https://help.syncfusion.com/scheduler-sdk/typescript/datetime-picker/getting-started)|datetimepickeredit	| The `datetimepickeredit` type renders a DateTimePicker control for date time data type columns.
 
 The following example demonstrates how to define the `editType` for grid columns:
 
@@ -46,7 +46,7 @@ You can customize the default TextBox control in Grid edit form using its proper
 
 control|Edit Type |Description|Example Customized edit params
 -----|---|-----|-----|
-[TextBox](https://ej2.syncfusion.com/documentation/textbox/getting-started) |stringedit| The `stringedit` type renders a TextBox control for string data type columns. To customize the `TextBox` control, refer to the [TextBox API documentation](https://ej2.syncfusion.com/documentation/api/textbox) for detailed information on available properties | params: { showClearButton : true}
+[TextBox](https://ej2.syncfusion.com/documentation/textbox/getting-started) |stringedit| The `stringedit` type renders a TextBox control for string data type columns. To customize the `TextBox` control, refer to the [TextBox API documentation](https://ej2.syncfusion.com/documentation/api/textbox/) for detailed information on available properties | params: { showClearButton : true}
 
 The following sample code demonstrates the customization applied to TextBox control of **CustomerID** Grid column:
 
@@ -69,7 +69,7 @@ You can customize the `NumericTextBox` control in Grid edit form using its prope
 
 control| Edit Type |Description |Example Customized edit params
 -----|-----|-----|----|
-[NumericTextBox](https://ej2.syncfusion.com/documentation/numerictextbox/getting-started)|numericedit| The `numericedit` type renders a NumericTextBox control for integers, double, float, short, byte, long, long double and decimal data types columns. To customize the **NumericTextBox** control, refer to the [NumericTextBox API documentation](https://ej2.syncfusion.com/documentation/api/numerictextbox) for detailed information on available properties. | params: { decimals: 2, value: 5 }
+[NumericTextBox](https://ej2.syncfusion.com/documentation/numerictextbox/getting-started)|numericedit| The `numericedit` type renders a NumericTextBox control for integers, double, float, short, byte, long, long double and decimal data types columns. To customize the **NumericTextBox** control, refer to the [NumericTextBox API documentation](https://ej2.syncfusion.com/documentation/api/numerictextbox/) for detailed information on available properties. | params: { decimals: 2, value: 5 }
 
 The following sample code demonstrates the customization applied to NumericTextBox control of **Freight** Grid column:
 
@@ -88,7 +88,7 @@ The following sample code demonstrates the customization applied to NumericTextB
 
 ### Restrict to type decimal points in a NumericTextBox while editing the numeric column
 
-By default, the `NumericTextBox` control allows entering decimal values with up to two decimal places when editing a numeric column. However, there might be cases where you want to restrict input to whole numbers only, without any decimal points. In such scenarios, you can make use of the [validateDecimalOnType](https://ej2.syncfusion.com/documentation/api/numerictextbox#validatedecimalontype) and [decimals](https://ej2.syncfusion.com/documentation/api/numerictextbox#decimals) properties provided by Syncfusion's<sup style="font-size:70%">&reg;</sup> `NumericTextBox` control.
+By default, the `NumericTextBox` control allows entering decimal values with up to two decimal places when editing a numeric column. However, there might be cases where you want to restrict input to whole numbers only, without any decimal points. In such scenarios, you can make use of the [validateDecimalOnType](https://ej2.syncfusion.com/documentation/api/numerictextbox/#validatedecimalontype) and [decimals](https://ej2.syncfusion.com/documentation/api/numerictextbox/#decimals) properties provided by Syncfusion's<sup style="font-size:70%">&reg;</sup> `NumericTextBox` control.
 
 The `validateDecimalOnType` property is used to control whether decimal points are allowed during input in the NumericTextBox. By default, it is set to **false**, allowing decimal points to be entered. However, when set to **true**, decimal points will be restricted, and only whole numbers can be entered.
 
@@ -115,7 +115,7 @@ You can customize the `DropDownList` control in Grid edit form using its propert
 
 Control|Edit Type |Description| Example Customized edit params
 -----|-----|-----|----|
-[DropDownList](https://ej2.syncfusion.com/documentation/drop-down-list/getting-started)|DropDownEdit|  The `dropdownedit` type renders a DropDownList control for string data type columns. To customize the DropDownList control, refer to the [DropDownList API documentation](https://ej2.syncfusion.com/documentation/api/drop-down-list) for detailed information on available properties.  | params: { value: ‘Germany’ }
+[DropDownList](https://ej2.syncfusion.com/documentation/drop-down-list/getting-started)|DropDownEdit|  The `dropdownedit` type renders a DropDownList control for string data type columns. To customize the DropDownList control, refer to the [DropDownList API documentation](https://ej2.syncfusion.com/documentation/api/drop-down-list/) for detailed information on available properties.  | params: { value: ‘Germany’ }
 
 The following sample code demonstrates the customization applied to DropDownList control  of **ShipCity** Grid column:
 
@@ -138,7 +138,7 @@ In Syncfusion's<sup style="font-size:70%">&reg;</sup> Grid control, you have an 
 
 To achieve this, you can utilize the [columns->edit->params](https://ej2.syncfusion.com/documentation/api/grid/column#edit) property. This property allows you to define the edit params for the column within the grid.
 
-When setting a new data source using the edit params, you need to specify a new [query](https://ej2.syncfusion.com/documentation/api/drop-down-list#query)  property for the DropDownList. The `query` property allows you to define custom queries for data retrieval and filtering.
+When setting a new data source using the edit params, you need to specify a new [query](https://ej2.syncfusion.com/documentation/api/drop-down-list/#query)  property for the DropDownList. The `query` property allows you to define custom queries for data retrieval and filtering.
 
 In the below demo, DropDownList is rendered with custom data source for the **ShipCountry** column.
 
@@ -159,7 +159,7 @@ In the below demo, DropDownList is rendered with custom data source for the **Sh
 
 The Syncfusion<sup style="font-size:70%">&reg;</sup> Grid control provides filtering for the DropDownList within the edit form. This feature allows to select options from a predefined list and easily search for specific items using the built-in filtering feature.  
 
-To enable filtering, set the [allowFiltering](https://ej2.syncfusion.com/documentation/api/drop-down-list#allowfiltering) property to **true** within the edit params. This will enable the filtering feature in the DropDownList.
+To enable filtering, set the [allowFiltering](https://ej2.syncfusion.com/documentation/api/drop-down-list/#allowfiltering) property to **true** within the edit params. This will enable the filtering feature in the DropDownList.
 
 In the following demo, filtering is enabled for the **ShipCountry** column.
 
@@ -180,7 +180,7 @@ In the following demo, filtering is enabled for the **ShipCountry** column.
 
 You can open the dropdown edit popup with a single click by focusing the dropdown element. This feature allows you to quickly access and interact with the dropdown options without the need for an additional click.
 
-To achieve this, you can utilize the [showPopup](https://ej2.syncfusion.com/documentation/api/drop-down-list#showpopup) method provided by the EJ2 DropDownList control. This method can be invoked within the [actionComplete](https://ej2.syncfusion.com/documentation/api/grid#actioncomplete) event of the Grid, which triggers when an action, such as editing, is completed. By calling the `showPopup` method in this event, you can open the popup for the dropdown edit.
+To achieve this, you can utilize the [showPopup](https://ej2.syncfusion.com/documentation/api/drop-down-list/#showpopup) method provided by the EJ2 DropDownList control. This method can be invoked within the [actionComplete](https://ej2.syncfusion.com/documentation/api/grid/#actioncomplete) event of the Grid, which triggers when an action, such as editing, is completed. By calling the `showPopup` method in this event, you can open the popup for the dropdown edit.
 
 To ensure that the dropdown column is the clicked edit target, you need to set a global flag variable in the **mouseup** event along with `load` event. This flag variable will be used to determine if the clicked element corresponds to the dropdown column.
 
@@ -205,7 +205,7 @@ You can customize the CheckBox control in Grid edit form using its property. Thi
 
 Control| Edit Type |Description |Example Customized edit params
 -----|-----|-----|----|
-[CheckBox](https://ej2.syncfusion.com/documentation/check-box/getting-started)| booleanedit | The `booleanedit` type renders a **CheckBox** control for boolean data type. To customize the CheckBox control, refer to the [CheckBox API documentation](https://ej2.syncfusion.com/documentation/api/check-box) for detailed information on available properties. | params: { checked: true}
+[CheckBox](https://ej2.syncfusion.com/documentation/check-box/getting-started)| booleanedit | The `booleanedit` type renders a **CheckBox** control for boolean data type. To customize the CheckBox control, refer to the [CheckBox API documentation](https://ej2.syncfusion.com/documentation/api/check-box/) for detailed information on available properties. | params: { checked: true}
 
 The following sample code demonstrates the customization applied to CheckBox control of **Verified** Grid column:
 
@@ -228,7 +228,7 @@ You can customize the DatePicker control in Grid edit form using its property. T
 
 control| Edit Type |Description|Example Customized edit params
 -----|-----|-----|----|
-[DatePicker](https://ej2.syncfusion.com/documentation/datepicker/getting-started)| datepickeredit | The `datepickeredit` type renders a **DatePicker** control for date data type columns. To customize the DatePicker control, refer to the [DatePicker API documentation](https://ej2.syncfusion.com/documentation/api/datepicker) for detailed information on available properties. | params: { format:'dd.MM.yyyy' }
+[DatePicker](https://help.syncfusion.com/scheduler-sdk/typescript/date-picker/getting-started)| datepickeredit | The `datepickeredit` type renders a **DatePicker** control for date data type columns. To customize the DatePicker control, refer to the [DatePicker API documentation](https://ej2.syncfusion.com/documentation/api/datepicker/) for detailed information on available properties. | params: { format:'dd.MM.yyyy' }
  
 The following sample code demonstrates the customization applied to DatePicker control of **OrderDate** Grid column:
 
@@ -247,7 +247,7 @@ The following sample code demonstrates the customization applied to DatePicker c
 
 ### Disable the date value prior to the selected date value in DatePicker control
 
-The Syncfusion<sup style="font-size:70%">&reg;</sup> Grid allows configuring the [DatePicker](https://ej2.syncfusion.com/documentation/datepicker/getting-started) control to dynamically set a minimum date for selection. This feature ensures that users can select dates only from a specified minimum date onward, based on the context of each row's data. This functionality is particularly useful in maintaining data accuracy by preventing users from selecting invalid or illogical dates.
+The Syncfusion<sup style="font-size:70%">&reg;</sup> Grid allows configuring the [DatePicker](https://help.syncfusion.com/scheduler-sdk/typescript/date-picker/getting-started) control to dynamically set a minimum date for selection. This feature ensures that users can select dates only from a specified minimum date onward, based on the context of each row's data. This functionality is particularly useful in maintaining data accuracy by preventing users from selecting invalid or illogical dates.
 
 The following example demonstrates how to configure the `DatePicker` control within the grid using the **edit** parameters of a column. This setup dynamically restricts the selection of dates in the DatePicker's calendar based on the data in the current row.
 
@@ -270,7 +270,7 @@ You can customize the DateTimePicker control in Grid edit form using its propert
 
 control|Edit Type |Description |Example Customized edit params
 -----|-----|-----|----|
-[DateTimePicker](https://ej2.syncfusion.com/documentation/datetimepicker/getting-started)| datetimepickeredit | The `datetimepickeredit` type renders a **DateTimePicker** control for date time data type columns. You can customize the DateTimePicker control, refer to the [DateTimePicker API documentation](https://ej2.syncfusion.com/documentation/api/datetimepicker) for detailed information on available properties. | params: { value: new Date() }
+[DateTimePicker](https://help.syncfusion.com/scheduler-sdk/typescript/datetime-picker/getting-started)| datetimepickeredit | The `datetimepickeredit` type renders a **DateTimePicker** control for date time data type columns. You can customize the DateTimePicker control, refer to the [DateTimePicker API documentation](https://ej2.syncfusion.com/documentation/api/datetimepicker/) for detailed information on available properties. | params: { value: new Date() }
  
 The following sample code demonstrates the customization applied to DateTimePicker control of **OrderDate** Grid column:
 
@@ -330,7 +330,7 @@ To render a textArea in the edit form, you need to define a cell edit template f
 
 > When using a text area, please use **Shift+Enter** to move to the next line. By default, pressing **Enter** will trigger a record update while you are in edit mode.
 
-The following example demonstrates how to render a textArea control in the **ShipAddress** column of the Syncfusion<sup style="font-size:70%">&reg;</sup> Grid. The [valueAccessor](https://ej2.syncfusion.com/documentation/api/grid/valueAccessor) property is utilized to split the text into multiple lines within the grid column:
+The following example demonstrates how to render a textArea control in the **ShipAddress** column of the Syncfusion<sup style="font-size:70%">&reg;</sup> Grid. The [valueAccessor](https://ej2.syncfusion.com/documentation/api/grid/valueaccessor) property is utilized to split the text into multiple lines within the grid column:
 
 
  {% tabs %}
@@ -349,7 +349,7 @@ The following example demonstrates how to render a textArea control in the **Shi
 
 While editing a particular row in normal or dialog edit mode, pressing the **ENTER** key will save the changes made in the specific cell or edit form. Similarly, pressing the **ENTER** key while performing editing with the multiline textbox will save the changes.  However, in a multiline textbox, it is often desired that pressing the **ENTER** key adds a new line break in the text content, rather than triggering the save action.
 
-To achieve this behavior, you can utilize the `stopPropagation` method along with the [focus](https://ej2.syncfusion.com/documentation/api/textbox/textBoxModel#focus) event of the textBox control. This prevents the default behavior of the **ENTER** key, allowing you to manually handle the newline behavior.
+To achieve this behavior, you can utilize the `stopPropagation` method along with the [focus](https://ej2.syncfusion.com/documentation/api/textbox/textboxmodel#focus) event of the textBox control. This prevents the default behavior of the **ENTER** key, allowing you to manually handle the newline behavior.
 
 The following example demonstrates how to prevent the enter key functionality in multiline textbox during editing by utilizing the `focus` event:
 
@@ -414,7 +414,7 @@ The Syncfusion<sup style="font-size:70%">&reg;</sup> Grid allows you to render i
 
 To render a DropDownList in the edit form, you need to define a cell edit template for the column using [edit](https://ej2.syncfusion.com/documentation/api/grid/column#edit) property. The **edit** property specifies the cell edit template that used  as an editor for a particular column.
 
-To display an image in the DropDownList editor control, you can utilize the [itemTemplate](https://ej2.syncfusion.com/documentation/api/drop-down-list#itemtemplate) property. This property allows you to customize the content of each item in the dropdown list.
+To display an image in the DropDownList editor control, you can utilize the [itemTemplate](https://ej2.syncfusion.com/documentation/api/drop-down-list/#itemtemplate) property. This property allows you to customize the content of each item in the dropdown list.
 
 The following example demonstrates how to render images in the DropDownList editor control using the `itemTemplate` within the **EmployeeName** column of the Syncfusion<sup style="font-size:70%">&reg;</sup> Grid. 
 
@@ -437,7 +437,7 @@ The Syncfusion<sup style="font-size:70%">&reg;</sup> Grid allows you to render a
 
 To render a DropDownList in the edit form, you need to define a cell edit template for the column using [edit](https://ej2.syncfusion.com/documentation/api/grid/column#edit) property. The **edit** property specifies the cell edit template that used  as an editor for a particular column.
 
-The DropDownList has been provided with several options to customize each list item, group title, selected value, header, and footer element. By default, list items can be rendered as a single column in the DropDownList control. Instead of this, multiple columns can be rendered. This can be achieved by using the [headerTemplate](https://ej2.syncfusion.com/documentation/api/drop-down-list#headertemplate) and [itemTemplate](https://ej2.syncfusion.com/documentation/api/drop-down-list#itemtemplate) properties of the DropDownList control.
+The DropDownList has been provided with several options to customize each list item, group title, selected value, header, and footer element. By default, list items can be rendered as a single column in the DropDownList control. Instead of this, multiple columns can be rendered. This can be achieved by using the [headerTemplate](https://ej2.syncfusion.com/documentation/api/drop-down-list/#headertemplate) and [itemTemplate](https://ej2.syncfusion.com/documentation/api/drop-down-list/#itemtemplate) properties of the DropDownList control.
 
 The following example demonstrates how to render a DropDownList control with multiple columns within in the **ShipCountry** column.
 
@@ -523,7 +523,7 @@ The Syncfusion<sup style="font-size:70%">&reg;</sup> Grid allows you to render t
 
 To render RichTextEditor control in edit form,you need to define a cell edit template for the column using [edit](https://ej2.syncfusion.com/documentation/api/grid/column#edit) property. The **edit** property specifies the cell edit template that used  as an editor for a particular column.
 
-Additionally, you need set the [allowTextWrap](https://ej2.syncfusion.com/documentation/api/grid#allowtextwrap) property of the corresponding grid column to **true**. By enabling this property, the rich text editor control will automatically adjust its width and wrap the text content to fit within the boundaries of the column.
+Additionally, you need set the [allowTextWrap](https://ej2.syncfusion.com/documentation/api/grid/#allowtextwrap) property of the corresponding grid column to **true**. By enabling this property, the rich text editor control will automatically adjust its width and wrap the text content to fit within the boundaries of the column.
 
 The following example demonstrates how to render a RichTextEditor control in the **ShipAddress** column of the Syncfusion<sup style="font-size:70%">&reg;</sup> Grid.
 

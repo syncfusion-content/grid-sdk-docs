@@ -36,8 +36,8 @@ The ASP.NET MVC Data Grid integrates with modern application architectures, supp
 - **[Custom API binding](./data-binding/remote-data#binding-observable-data-using-async-pipe)** - Connect the Data Grid to external APIs and data services with full control over request handling, response parsing, and data operations.
 
 - **ORM integration** - Seamless integration with popular Object-Relational Mapping frameworks eliminates custom data mapping code and enables LINQ-based queries.
-    - **[Entity Framework](./connecting-to-orm/entityframework)** - Integrate with Entity Framework and EF Core-based applications.
-    - **[Dapper](./connecting-to-orm/dapper)** - Connect to applications that use lightweight SQL-based data access.
+    - **[Entity Framework](./connecting-to-database/entity-framework)** - Integrate with Entity Framework and EF Core-based applications.
+    - **[Dapper](./connecting-to-database/dapper)** - Connect to applications that use lightweight SQL-based data access.
 
 **Database compatibility**
 
@@ -48,7 +48,7 @@ The Data Grid integrates with major relational databases to provide seamless dat
 | **[Microsoft SQL Server](./connecting-to-database/microsoft-sql-server)** | ADO.NET and Entity Framework integration | Enterprise applications, complex queries |
 | **[MySQL Server](./connecting-to-database/mysql-server)** | Cross-platform connectivity | Web applications, open-source stacks |
 | **[PostgreSQL](./connecting-to-database/postgresql-server)** | Advanced relational features | Large-scale applications, complex data structures |
-| **[SQLite](./connecting-to-database/sqlite-server)** | Embedded database | Desktop apps, mobile apps, local storage |
+| **[SQLite](./connecting-to-database/sqlite)** | Embedded database | Desktop apps, mobile apps, local storage |
 
 **API and service integration**
 
@@ -57,8 +57,8 @@ API and service integration enables the Data Grid to connect seamlessly with Gra
 | Integration approach | Best suited for | Key benefit |
 |-----------------------|------------------|-------------|
 | **[RESTful APIs](./connecting-to-adaptors/url-adaptor)** | Web applications and CRUD-based services | Standard HTTP-based data access |
-| **[OData](./connecting-to-adaptors/odatav4-adaptor)** | Queryable enterprise data services | Standardized query and data operations |
-| **[GraphQL](./connecting-to-adaptors/graphql-adaptor)** | Applications requiring flexible data queries | Declarative, field-specific data retrieval |
+| **OData** | Queryable enterprise data services | Standardized query and data operations |
+| **GraphQL** | Applications requiring flexible data queries | Declarative, field-specific data retrieval |
 | **[Custom APIs](./data-binding/remote-data)** | Connect applications with external APIs or services | Complete control over server-side data operations and request handling |
 
 ## Data operations
@@ -90,7 +90,7 @@ Multiple editing modes support different workflow scenarios:
 | **[In-line editing](./editing/in-line-editing)** | Edit records directly within grid rows | Simple updates and streamlined workflows | Minimal context switching and faster editing |
 | **[Dialog editing](./editing/dialog-editing)** | Edit records in a dedicated dialog form | Multi-field data entry | Structured form-based editing with additional space |
 | **[Batch editing](./editing/batch-editing)** | Make multiple changes before saving them together | High-volume editing | Efficient commits with fewer server requests |
-| **[Cell editing](./editing/cell-editing)** | Edit individual cells within the grid | Frequent data entry, precision-focused editing | Precise cell-level editing and rapid data updates |
+| **[Cell editing](./editing/edit)** | Edit individual cells within the grid | Frequent data entry, precision-focused editing | Precise cell-level editing and rapid data updates |
 
 **Data validation**
 
@@ -160,8 +160,8 @@ The ASP.NET MVC Data Grid provides comprehensive export and reporting capabiliti
 The ASP.NET MVC Data Grid includes sophisticated capabilities designed for complex enterprise data scenarios. These advanced features enable developers to build powerful, scalable data management solutions that handle demanding business requirements.
   
 - **[Master-detail grids](./hierarchy-grid)** - Implement master-detail relationships to display complex parent-child data structures.  
-- **[Row spanning](./row-spanning)** - Extend cells vertically across rows to create specialized layouts.  
-- **[Detail templates](./detail-template)** - Add expandable row sections for drill-down exploration and richer data views.
+- **[Row spanning](./row/row-spanning)** - Extend cells vertically across rows to create specialized layouts.  
+- **[Detail templates](./row/detail-template)** - Add expandable row sections for drill-down exploration and richer data views.
 - **[Foreign key columns](./columns/foreign-key-column)** - Automatically look up related data to show meaningful relationships.  
 - **[Global/Local formatting](./global-local)** - Apply consistent or column-specific formatting for professional presentation of values.
 - **[State persistence](./state-management)** - Saves and restores grid configurations such as sorting, filtering, grouping, paging, and column settings across sessions.
@@ -189,12 +189,12 @@ Match the ASP.NET MVC Data Grid to the application's visual design using [built-
 ## Quick links
 
 **Getting started:**
-- [ASP.NET MVC Data Grid Guide](./getting-started)
+- [ASP.NET MVC Data Grid Guide](./getting-started-mvc)
 
 **Popular features:**
 - [Filtering](./filtering/filtering) 
 - [Sorting](./sorting)
-- [Editing and CRUD](./editing)
+- [Editing and CRUD](./editing/edit)
 - [Export and reporting](./excel-export/excel-exporting)
 - [Data validation](./editing/validation)
 
