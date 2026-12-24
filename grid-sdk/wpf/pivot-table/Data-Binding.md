@@ -12,7 +12,7 @@ appliesto: UI Component Suite, Grid SDK
 
 ## Binding the Pivot Grid to a list
 
-The [WPF Pivot Grid](https://www.syncfusion.com/wpf-controls/pivot-grid) allows binding a list based collection as its item source. Refer to this topic [Binding a data source to the control](https://help.syncfusion.com/wpf/pivot-grid/pivotgrid-getting-started#binding-a-datasource-to-pivotgridcontrol) to learn more.
+The [WPF Pivot Grid](https://www.syncfusion.com/wpf-controls/pivot-grid) allows binding a list based collection as its item source. Refer to this topic [Binding a data source to the control](https://help.syncfusion.com/grid-sdk/wpf/pivot-table/pivotgrid-getting-started#binding-a-data-source-to-pivot-grid-control) to learn more.
 
 ## Binding the Pivot Grid to a data table
 
