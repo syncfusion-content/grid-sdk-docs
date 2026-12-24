@@ -1,7 +1,7 @@
 ---
 layout: post
-title: JavaScript Grid DuckDB Integration | Syncfusion
-description: Learn how to integrate JavaScript Data Grid with DuckDB-Wasm and Parquet data using SQL for paging, sorting, filtering, searching, and CRUD operations.
+title: TypeScript Grid DuckDB Integration | Syncfusion
+description: Learn how to integrate TypeScript Data Grid with DuckDB-Wasm and Parquet data using SQL for paging, sorting, filtering, searching, and CRUD operations.
 control: grid
 keywords: customdatabinding, datastatechange, duckdb, duckdb-wasm, parquet, remotedata
 platform: grid-sdk
@@ -9,11 +9,11 @@ documentation: ug
 domainurl: https://help.syncfusion.com/grid-sdk
 ---
 
-# DuckDB Integration in JavaScript Data Grid
+# DuckDB Integration in TypeScript Data Grid
 
-The JavaScript Data Grid supports integration with DuckDB-Wasm through custom data binding. DuckDB-Wasm executes SQL queries directly in the browser, allowing applications to process Parquet data without a separate database server.
+The TypeScript Data Grid supports integration with DuckDB-Wasm through custom data binding. DuckDB-Wasm executes SQL queries directly in the browser, allowing applications to process Parquet data without a separate database server.
 
-This guide demonstrates how to integrate DuckDB-Wasm with the JavaScript Data Grid to perform paging, sorting, filtering, searching, and CRUD operations using a retail sales dataset.
+This guide demonstrates how to integrate DuckDB-Wasm with the TypeScript Data Grid to perform paging, sorting, filtering, searching, and CRUD operations using a retail sales dataset.
 
 **What is DuckDB?**
 
@@ -25,7 +25,7 @@ This guide demonstrates how to integrate DuckDB-Wasm with the JavaScript Data Gr
 
 DuckDB-Wasm supports querying CSV and Parquet files without requiring a separate database server.
 
-In this example, the application registers a Parquet file with DuckDB-Wasm and creates an editable DuckDB table from the dataset. The JavaScript Data Grid uses custom data binding to request records, execute SQL operations, and display the returned results.
+In this example, the application registers a Parquet file with DuckDB-Wasm and creates an editable DuckDB table from the dataset. The TypeScript Data Grid uses custom data binding to request records, execute SQL operations, and display the returned results.
 
 **Key benefits of DuckDB-Wasm:**
 
@@ -41,16 +41,18 @@ Ensure the following software and packages are installed before proceeding:
 
 | Software/Package | Version | Purpose |
 | ------------------ | -------- | --------- |
-| JavaScript | ES modules | Browser application code |
-| Syncfusion EJ2 JavaScript | CDN | Data Grid and theme assets |
-| @duckdb/duckdb-wasm | 1.33.1-dev57.0 (CDN) | DuckDB engine for the browser |
+| Node.js | 18.x or later | Webpack development runtime |
+| TypeScript | 5.x or later | Application source language |
+| @syncfusion/ej2-grids | 36.1.31 or later | TypeScript Data Grid component |
+| @syncfusion/ej2-material3-theme | 36.1.30 or later | Material 3 theme for the grid |
+| @duckdb/duckdb-wasm | 1.33.1-dev57.0 | DuckDB engine for the browser |
 
 ## Key topics
 
 | # | Topics | Link |
 |---|---------|-------|
 | 1 | Setting up DuckDB-Wasm, the retail sales Parquet file, and the editable table | [View](#setting-up-the-duckdb-environment) |
-| 2 | Integrating the JavaScript Data Grid with DuckDB using custom data binding | [View](#integrating-syncfusion-javascript-data-grid) |
+| 2 | Integrating the TypeScript Data Grid with DuckDB using custom data binding | [View](#integrating-syncfusion-typescript-data-grid) |
 | 3 | Implementing data operations including paging, sorting, filtering, and searching | [View](#step-3-implement-paging-feature) |
 | 4 | Performing Add, Edit, and Delete operations on the DuckDB table | [View](#step-7-perform-crud-operations) |
 | 5 | Running and testing the application | [View](#running-the-application) |
@@ -58,55 +60,35 @@ Ensure the following software and packages are installed before proceeding:
 
 ## Setting up the DuckDB environment
 
-The sample uses a plain JavaScript application with CDN references for the Syncfusion EJ2 Grid and DuckDB-Wasm. The application runs in the browser using a local HTTP server without requiring npm packages or a build tool.
+First, create the TypeScript application, initialize DuckDB-Wasm, and load the retail sales data into an editable table.
 
-### Step 1: Create the JavaScript project
+### Step 1: Create the TypeScript project
 
-Create a folder named **grid_duckdb** and open it in Visual Studio Code.
+Create a TypeScript application using the Syncfusion EJ2 Webpack Quickstart template by running the following commands in a terminal:
 
-Create the following files inside the project folder:
+```bash
+git clone https://github.com/SyncfusionExamples/ej2-quickstart-webpack- grid_duckdb
+cd grid_duckdb
+```
 
-- **index.html** - Defines the HTML structure and loads the required CDN resources.
-- **index.js** - Initializes the JavaScript Data Grid and handles grid operations.
+### Step 2: Install the required packages
 
-The application loads the Syncfusion EJ2 JavaScript Grid and Material 3 theme through CDN references in **index.html**. DuckDB-Wasm is loaded as an ES module from the jsDelivr CDN.
+Install the Syncfusion<sup style="font-size:70%">&reg;</sup> TypeScript Data Grid, Material 3 theme, and DuckDB-Wasm packages using the following command:
 
-Add the following code to **index.html**:
+```bash
+npm install
+npm install @syncfusion/ej2-grids --save
+npm install @syncfusion/ej2-material3-theme --save
+npm install @duckdb/duckdb-wasm --save
+```
 
-{% tabs %}
-{% highlight html tabtitle="index.html" %}
-{% raw %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JavaScript Grid DuckDB Integration</title>
-    <!-- Syncfusion Material 3 theme -->
-    <link
-        href="https://cdn.syncfusion.com/ej2/36.1.28/material3.css"
-        rel="stylesheet"
-    />
-    <!-- Syncfusion EJ2 Grid -->
-    <script src="https://cdn.syncfusion.com/ej2/36.1.28/dist/ej2.min.js">
-    </script>
-    <!-- DuckDB-Wasm CDN -->
-    <script type="importmap">
-    {
-        "imports": {
-            "@duckdb/duckdb-wasm": "https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.33.1-dev57.0/+esm"
-        }
-    }
-    </script>
-</head>
-<body>
-    <div id="Grid"></div>
-    <script type="module" src="./index.js"></script>
-</body>
-</html>
-{% endraw %}
-{% endhighlight %}
-{% endtabs %}
+After installing the required packages, import the Material 3 grid theme in the **src/styles/styles.css** file to apply styling to the Data Grid component.
+
+```css
+@import "@syncfusion/ej2-material3-theme/styles/grid/index.css";
+```
+
+The Material 3 theme is used in this example. For additional theme customization options, refer to the [Syncfusion Components Appearance](https://ej2.syncfusion.com/documentation/appearance/theme-studio) documentation.
 
 ### Step 3: Initialize DuckDB-Wasm
 
@@ -116,16 +98,18 @@ The database instance is initialized once and reused for subsequent queries.
 
 **Instructions:**
 
-1. Create a **duckdb.js** file in the project root, alongside **index.html** and **index.js**.
+1. Create a **duckdb.ts** file inside the **src/app** folder.
 2. Add the following code to initialize DuckDB-Wasm and execute SQL queries.
 
-```js
+```ts
 import * as duckdb from '@duckdb/duckdb-wasm';
+import retailSalesParquetUrl from '../resources/retail_sales.parquet';
 
-let databasePromise;
+let databasePromise: Promise<duckdb.AsyncDuckDB> | undefined;
 
-async function createDatabase() {
-    // Select a compatible DuckDB-Wasm CDN bundle
+async function createDatabase(): Promise<duckdb.AsyncDuckDB> {
+
+    // Select a compatible DuckDB-Wasm CDN bundle.
     const bundle = await duckdb.selectBundle(
         duckdb.getJsDelivrBundles()
     );
@@ -145,7 +129,7 @@ async function createDatabase() {
     );
 
     // Start the Web Worker.
-    let worker;
+    let worker: Worker;
 
     try {
         worker = new Worker(workerUrl);
@@ -173,6 +157,7 @@ async function createDatabase() {
         // Stop the worker if initialization fails.
         worker.terminate();
         throw error;
+
     } finally {
         // Release the temporary Blob URL.
         URL.revokeObjectURL(workerUrl);
@@ -180,7 +165,8 @@ async function createDatabase() {
 }
 
 // Reuse the initialized database.
-export function getDatabase() {
+export function getDatabase(): Promise<duckdb.AsyncDuckDB> {
+
     if (!databasePromise) {
         databasePromise = createDatabase().catch((error) => {
             databasePromise = undefined;
@@ -192,8 +178,8 @@ export function getDatabase() {
 }
 
 // Execute SQL queries.
-export async function executeQuery(sql) {
-    
+export async function executeQuery(sql: string) {
+
     const database = await getDatabase();
 
     const connection = await database.connect();
@@ -240,11 +226,11 @@ The following code generates 10,000 synthetic records in a DuckDB table named `r
 
 **Instructions:**
 
-1. Create a new **retailData.js** file in the root folder.
+1. Create a new **retailData.ts** file in the **src/app** folder.
 2. Add the following code inside this file:
 
-```js
-import { getDatabase } from './duckdb.js';
+```ts
+import { getDatabase } from './duckdb';
 
 export async function createRetailSalesDatabase() {
     const database = await getDatabase();
@@ -491,40 +477,44 @@ export async function exportRetailSalesParquet() {
 }
 ```
 
-To generate and download the Parquet file, temporarily replace the contents of **index.html** and **index.js** with the following HTML and JavaScript.
+To generate and download the Parquet file, temporarily replace the grid markup in **src/index.html** with a button and status element, then use the following TypeScript in **src/app/app.ts**.
 
 {% tabs %}
 {% highlight html tabtitle="index.html" %}
 {% raw %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    ...
+    <title>Essential JS 2</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <meta name="description" content="Essential JS 2" />
+    <meta name="author" content="Syncfusion" />
+    <link rel="shortcut icon" href="resources/favicon.ico" />
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet" />
 </head>
+
 <body>
     <h2>Retail Sales Dataset Generator</h2>
     <button id="generateData" type="button">Generate Retail Sales Dataset</button>
     <p id="status" role="status"></p>
     <div id="Grid"></div>
-    <script type="module" src="./index.js"></script>
 </body>
 </html>
 {% endraw %}
 {% endhighlight %}
-{% highlight js tabtitle="index.js" %}
+{% highlight ts tabtitle="app.ts" %}
 {% raw %}
-import {
-    createRetailSalesDatabase,
-    exportRetailSalesParquet
-} from './retailData.js';
+import { createRetailSalesDatabase, exportRetailSalesParquet } from './retailData';
 
-const generateButton = document.querySelector('#generateData');
-const status = document.querySelector('#status');
+const generateButton = document.querySelector<HTMLButtonElement>('#generateData');
+const status = document.querySelector<HTMLParagraphElement>('#status');
+if (!generateButton || !status) throw new Error('Dataset generator elements were not found.');
 
 generateButton.addEventListener('click', async () => {
     generateButton.disabled = true;
     status.textContent = 'Generating retail sales data...';
-
     try {
         await createRetailSalesDatabase();
         await exportRetailSalesParquet();
@@ -540,20 +530,23 @@ generateButton.addEventListener('click', async () => {
 {% endhighlight %}
 {% endtabs %}
 
-Run the application and click **Generate Retail Sales Dataset** to download the `retail_sales.parquet` file.
+Run the application using `npm start` and click **Generate Retail Sales Dataset** to download the `retail_sales.parquet` file.
 
-Move the downloaded file to the project root beside **index.html**. The temporary dataset-generation code in **index.html** and **index.js** will be replaced with the grid implementation in the following steps.
+Move the downloaded file to the **src/resources** folder. The temporary `app.ts` implementation is replaced with the grid configuration in the following steps.
 
 ### Step 5: Register the Parquet file and initialize the DuckDB table
 
 Register the `retail_sales.parquet` file with DuckDB-Wasm and create an editable `retail_sales` table using the `read_parquet` function. The Data Grid uses this table to retrieve and modify records without changing the original Parquet file.
 
-Add the following code to the **duckdb.js** file:
+Add the following code to the **src/app/duckdb.ts** file:
 
-```js
-let retailTablePromise;
+```ts
+import retailSalesParquetUrl from '../resources/retail_sales.parquet';
+...
+...
+let retailTablePromise: Promise<void> | undefined;
 
-export async function initializeRetailSalesTable() {
+export async function initializeRetailSalesTable(): Promise<void> {
     if (retailTablePromise) {
         return retailTablePromise;
     }
@@ -563,7 +556,7 @@ export async function initializeRetailSalesTable() {
 
         await database.registerFileURL(
             'retail_sales.parquet',
-            new URL('/retail_sales.parquet', document.baseURI).href,
+            new URL(retailSalesParquetUrl, document.baseURI).href,
             duckdb.DuckDBDataProtocol.HTTP,
             false
         );
@@ -595,8 +588,13 @@ export async function initializeRetailSalesTable() {
     return retailTablePromise;
 }
 
+export type RetailSalesQuery = {
+    skip?: number;
+    take?: number;
+};
+
 export async function getRetailSalesData(
-    query = {}
+    query: RetailSalesQuery = {}
 ) {
     await initializeRetailSalesTable();
 
@@ -634,21 +632,30 @@ export async function getRetailSalesData(
 
 The `retail_sales` table is initialized once and reused for subsequent grid operations. Changes made through CRUD operations are stored in browser memory and are lost when the application reloads.
 
-## Integrating Syncfusion JavaScript Data Grid
+## Integrating Syncfusion TypeScript Data Grid
 
-The JavaScript Data Grid uses custom data binding to display DuckDB-Wasm records and handle paging, sorting, filtering, searching, and CRUD operations.
+The TypeScript Data Grid uses custom data binding to display DuckDB-Wasm records and handle paging, sorting, filtering, searching, and CRUD operations.
 
-### Step 1: Configure the JavaScript Data Grid
+### Step 1: Configure the TypeScript Data Grid
 
-Replace the temporary dataset-generation code in **index.js** with the following JavaScript Data Grid configuration.
+Replace the temporary dataset-generation code in **src/app/app.ts** with the following Typescript Data Grid configuration.
 
 {% tabs %}
-{% highlight js tabtitle="index.js" %}
+{% highlight ts tabtitle="app.ts" %}
 {% raw %}
-import { getRetailSalesData } from './duckdb.js';
+import { Grid } from '@syncfusion/ej2-grids';
+import { getRetailSalesData } from './duckdb';
 
-const grid = new ej.grids.Grid({
-    dataSource: { result: [], count: 0 },
+type RetailGridData = {
+    result: Record<string, unknown>[];
+    count: number;
+};
+
+const grid = new Grid({
+    dataSource: {
+        result: [],
+        count: 0
+    } as RetailGridData,
     height: 450,
     columns: [
         {
@@ -665,9 +672,9 @@ const grid = new ej.grids.Grid({
             headerText: 'Customer Name',
             width: 140,
             validationRules: { required: true }
-        }
+        },
         // Add the remaining columns as needed.
-    ],
+    ]
 });
 
 grid.appendTo('#Grid');
@@ -675,16 +682,18 @@ grid.appendTo('#Grid');
 async function loadData(
     skip = 0,
     take = 20
-) {
+): Promise<void> {
     const data = await getRetailSalesData({
         skip,
         take
     });
 
-    grid.dataSource = { ...data };
+    grid.dataSource = {
+        ...data,
+    };
 }
 
-void loadData(0, 20).catch((error) => {
+void loadData(0, 20).catch((error: unknown) => {
     console.error('DuckDB query failed:', error);
 });
 {% endraw %}
@@ -698,7 +707,6 @@ void loadData(0, 20).catch((error) => {
 </head>
 <body>
     <div id="Grid"></div>
-    <script type="module" src="./index.js"></script>
 </body>
 </html>
 {% endraw %}
@@ -707,7 +715,7 @@ void loadData(0, 20).catch((error) => {
 
 ### Step 2: Custom data binding
 
-Custom data binding allows the JavaScript Data Grid to display records retrieved from DuckDB-Wasm. The [dataStateChange](https://ej2.syncfusion.com/javascript/documentation/api/grid/index-default#datastatechange) event handles paging, sorting, filtering, and searching by passing the grid's current state to DuckDB.
+Custom data binding allows the TypeScript Data Grid to display records retrieved from DuckDB-Wasm. The [dataStateChange](https://ej2.syncfusion.com/documentation/api/grid/index-default#datastatechange) event handles paging, sorting, filtering, and searching by passing the grid's current state to DuckDB.
 
 DuckDB processes the request and returns the matching records and total count as `{ result, count }`.
 
@@ -717,20 +725,28 @@ Paging retrieves records from DuckDB-Wasm using SQL `LIMIT` and `OFFSET` clauses
 
 **Instructions:**
 
-1. Enable paging using the [allowPaging](https://ej2.syncfusion.com/javascript/documentation/api/grid/index-default#allowpaging) property, configure `pageSettings`, and inject the `Page` module in **index.js**.
-2. Add the `getRetailSalesData` function to **duckdb.js** to retrieve paged records and the total count.
+1. Enable paging using the [allowPaging](https://ej2.syncfusion.com/documentation/api/grid/index-default#allowpaging) property, configure `pageSettings`, and inject the `Page` service in **src/app/app.ts**.
+2. Add the `getRetailSalesData` function to **src/app/duckdb.ts** to retrieve paged records and the total count.
 
 {% tabs %}
-{% highlight js tabtitle="index.js" %}
+{% highlight ts tabtitle="app.ts" %}
 {% raw %}
-import { getRetailSalesData } from './duckdb.js';
+import { Grid, Page } from '@syncfusion/ej2-grids';
+import type { DataStateChangeEventArgs } from '@syncfusion/ej2-grids/src/grid/base/interface';
+import { getRetailSalesData } from './duckdb';
 
-const { Grid, Page } = ej.grids;
+type RetailGridData = {
+    result: Record<string, unknown>[];
+    count: number;
+};
 
 Grid.Inject(Page);
 
 const grid = new Grid({
-    dataSource: { result: [], count: 0 },
+    dataSource: {
+        result: [],
+        count: 0
+    } as RetailGridData,
     allowPaging: true,
     pageSettings: { pageSize: 20 },
     height: 450,
@@ -752,7 +768,7 @@ const grid = new Grid({
         },
         // Add the remaining columns as needed.
     ],
-    dataStateChange: handleDataStateChange
+    dataStateChange: handleDataStateChange,
 });
 
 grid.appendTo('#Grid');
@@ -760,42 +776,60 @@ grid.appendTo('#Grid');
 async function loadData(
     skip = 0,
     take = 20
-) {
+): Promise<void> {
     const data = await getRetailSalesData({
         skip,
         take
     });
 
-    grid.dataSource = { ...data };
+    grid.dataSource = {
+        ...data,
+    };
 }
 
-function handleDataStateChange(state) {
+function handleDataStateChange(state: DataStateChangeEventArgs): void {
     const skip = state.skip ?? 0;
     const take = state.take ?? 20;
 
-    void loadData(skip, take, sorted, filters, searches)
-        .catch((error) => {
+    void loadData(skip, take)
+        .catch((error: unknown) => {
             console.error('DuckDB query failed:', error);
         });
 }
 
-
-void loadData(0, 20).catch((error) => {
+void loadData(0, 20).catch((error: unknown) => {
     console.error('DuckDB query failed:', error);
 });
 {% endraw %}
 {% endhighlight %}
-{% highlight js tabtitle="duckdb.js" %}
+{% highlight ts tabtitle="duckdb.ts" %}
 {% raw %}
 
 // Existing duckDB code
 ...
 ...
-export async function getRetailSalesData(query = {}) {
+export type RetailSalesQuery = {
+    skip?: number;
+    take?: number;
+};
+
+export async function getRetailSalesData(
+    query: RetailSalesQuery = {}
+) {
     await initializeRetailSalesTable();
-    const { skip = 0, take = 20 } = query;
-    const safeSkip = Number.isFinite(skip) ? Math.max(0, Math.floor(skip)) : 0;
-    const safeTake = Number.isFinite(take) ? Math.min(100, Math.max(1, Math.floor(take))) : 20;
+
+    const {
+        skip = 0,
+        take = 20,
+    } = query;
+
+    const safeSkip = Number.isFinite(skip)
+        ? Math.max(0, Math.floor(skip))
+        : 0;
+
+    const safeTake = Number.isFinite(take)
+        ? Math.min(100, Math.max(1, Math.floor(take)))
+        : 20;
 
     const records = await executeQuery(`
     SELECT *
@@ -824,26 +858,35 @@ Sorting uses the `sorted` values from the `dataStateChange` event to generate an
 
 **Instructions:**
 
-1. Enable sorting using the [allowSorting](https://ej2.syncfusion.com/javascript/documentation/api/grid/index-default#allowsorting) property and inject the `Sort` module in **index.js**.
-2. Update the `getRetailSalesData` function in **duckdb.js** to apply the sorting conditions to the SQL query.
+1. Enable sorting using the [allowSorting](https://ej2.syncfusion.com/documentation/api/grid/index-default#allowsorting) property and inject the `Sort` service in **src/app/app.ts**.
+2. Update the `getRetailSalesData` function in **src/app/duckdb.ts** to apply the sorting conditions to the SQL query.
 
 {% tabs %}
-{% highlight js tabtitle="index.js" %}
+{% highlight ts tabtitle="app.ts" %}
 {% raw %}
 import {
-    getRetailSalesData,
-} from './duckdb.js';
-
-const {
     Grid,
     Page,
-    Sort,
-} = ej.grids;
+    Sort
+} from '@syncfusion/ej2-grids';
+import type { DataStateChangeEventArgs } from '@syncfusion/ej2-grids/src/grid/base/interface';
+import {
+    getRetailSalesData,
+    type GridSort,
+} from './duckdb';
+
+type RetailGridData = {
+    result: Record<string, unknown>[];
+    count: number;
+};
 
 Grid.Inject(Page, Sort);
 
 const grid = new Grid({
-    dataSource: { result: [], count: 0 },
+    dataSource: {
+        result: [],
+        count: 0
+    } as RetailGridData,
     allowPaging: true,
     allowSorting: true,
     pageSettings: { pageSize: 20 },
@@ -866,7 +909,7 @@ const grid = new Grid({
         },
         // Add the remaining columns as needed.
     ],
-    dataStateChange: handleDataStateChange
+    dataStateChange: handleDataStateChange,
 });
 
 grid.appendTo('#Grid');
@@ -874,40 +917,54 @@ grid.appendTo('#Grid');
 async function loadData(
     skip = 0,
     take = 20,
-    sorted = []
-) {
+    sorted: GridSort[] = [],
+): Promise<void> {
     const data = await getRetailSalesData({
         skip,
         take,
         sorted
     });
 
-    grid.dataSource = { ...data };
+    grid.dataSource = {
+        ...data,
+    };
 }
 
-function handleDataStateChange(state) {
+function handleDataStateChange(state: DataStateChangeEventArgs): void {
     const skip = state.skip ?? 0;
     const take = state.take ?? 20;
-    const sorted = state.sorted ?? []
+    const sorted = (state.sorted ?? []) as GridSort[];
 
     void loadData(skip, take, sorted)
-        .catch((error) => {
+        .catch((error: unknown) => {
             console.error('DuckDB query failed:', error);
         });
 }
 
-void loadData(0, 20).catch((error) => {
+void loadData(0, 20).catch((error: unknown) => {
     console.error('DuckDB query failed:', error);
 });
 {% endraw %}
 {% endhighlight %}
-{% highlight js tabtitle="duckdb.js" %}
+{% highlight ts tabtitle="duckdb.ts" %}
 {% raw %}
+
 // Existing duckDB code
 ...
 ...
+export type RetailSalesQuery = {
+    skip?: number;
+    take?: number;
+    sorted?: GridSort[];
+};
+
+export type GridSort = {
+    name?: string;
+    direction?: string;
+};
+
 export async function getRetailSalesData(
-    query = {}
+    query: RetailSalesQuery = {}
 ) {
     await initializeRetailSalesTable();
 
@@ -944,9 +1001,11 @@ export async function getRetailSalesData(
         'PaymentMethod',
         'OrderStatus'
     ]);
-const requestedSorts = sorted
+
+    const requestedSorts = sorted
     .filter(
-        (sort) => Boolean(sort.name)
+        (sort): sort is GridSort & { name: string } =>
+            Boolean(sort.name)
     )
     .reverse();
 
@@ -1012,26 +1071,35 @@ Filtering uses the `where` conditions from the `dataStateChange` event to genera
 
 **Instructions:**
 
-1. Enable filtering using the [allowFiltering](https://ej2.syncfusion.com/javascript/documentation/api/grid/index-default#allowfiltering) property and inject the `Filter` module in **index.js**.
-2. Update the `getRetailSalesData` function in **duckdb.js** to apply the filtering conditions to the SQL query.
+1. Enable filtering using the [allowFiltering](https://ej2.syncfusion.com/documentation/api/grid/index-default#allowfiltering) property and inject the `Filter` service in **src/app/app.ts**.
+2. Update the `getRetailSalesData` function in **src/app/duckdb.ts** to apply the filtering conditions to the SQL query.
 
 {% tabs %}
-{% highlight js tabtitle="index.js" %}
+{% highlight ts tabtitle="app.ts" %}
 {% raw %}
 import {
-    getRetailSalesData,
-} from './duckdb.js';
-
-const {
+    Filter,
     Grid,
     Page,
-    Filter,
-} = ej.grids;
+} from '@syncfusion/ej2-grids';
+import type { DataStateChangeEventArgs } from '@syncfusion/ej2-grids/src/grid/base/interface';
+import {
+    getRetailSalesData,
+    type GridFilter
+} from './duckdb';
+
+type RetailGridData = {
+    result: Record<string, unknown>[];
+    count: number;
+};
 
 Grid.Inject(Page, Filter);
 
 const grid = new Grid({
-    dataSource: { result: [], count: 0 },
+    dataSource: {
+        result: [],
+        count: 0
+    } as RetailGridData,
     allowPaging: true,
     allowFiltering: true,
     pageSettings: { pageSize: 20 },
@@ -1054,7 +1122,7 @@ const grid = new Grid({
         },
         // Add the remaining columns as needed.
     ],
-    dataStateChange: handleDataStateChange
+    dataStateChange: handleDataStateChange,
 });
 
 grid.appendTo('#Grid');
@@ -1062,39 +1130,58 @@ grid.appendTo('#Grid');
 async function loadData(
     skip = 0,
     take = 20,
-    filters = []
-) {
+    filters: GridFilter[] = []
+): Promise<void> {
     const data = await getRetailSalesData({
         skip,
         take,
-        filters
+        filters,
     });
 
-    grid.dataSource = { ...data };
+    grid.dataSource = {
+        ...data,
+    };
 }
 
-function handleDataStateChange(state) {
+function handleDataStateChange(state: DataStateChangeEventArgs): void {
     const skip = state.skip ?? 0;
     const take = state.take ?? 20;
-    const filters = state.where ?? [];
+    const filters = (state.where ?? []) as GridFilter[];
 
     void loadData(skip, take, filters)
-        .catch((error) => {
+        .catch((error: unknown) => {
             console.error('DuckDB query failed:', error);
         });
 }
 
-void loadData(0, 20).catch((error) => {
+void loadData(0, 20).catch((error: unknown) => {
     console.error('DuckDB query failed:', error);
 });
 {% endraw %}
 {% endhighlight %}
-{% highlight js tabtitle="duckdb.js" %}
+{% highlight ts tabtitle="duckdb.ts" %}
 {% raw %}
+
 // Existing duckDB code
 ...
 ...
-function toSqlValue(value, field) {
+export type RetailSalesQuery = {
+    skip?: number;
+    take?: number;
+    filters?: GridFilter[];
+};
+
+export type GridFilter = {
+    field?: string;
+    operator?: string;
+    value?: unknown;
+    predicate?: string;
+    condition?: string;
+    isComplex?: boolean;
+    predicates?: GridFilter[];
+};
+
+function toSqlValue(value: unknown, field?: string): string {
     if (value === null || value === undefined) {
         return 'NULL';
     }
@@ -1142,14 +1229,14 @@ function toSqlValue(value, field) {
 }
 
 function buildFilterCondition(
-    filters,
-    allowedColumns
-) {
+    filters: GridFilter[],
+    allowedColumns: Set<string>
+): string {
     if (!filters.length) {
         return '';
     }
 
-    const buildCondition = (filter) => {
+    const buildCondition = (filter: GridFilter): string => {
         if (filter.isComplex && filter.predicates?.length) {
             const conditions = filter.predicates
                 .map(buildCondition)
@@ -1263,7 +1350,7 @@ function buildFilterCondition(
 }
 
 export async function getRetailSalesData(
-    query = {}
+    query: RetailSalesQuery = {}
 ) {
     await initializeRetailSalesTable();
 
@@ -1350,27 +1437,36 @@ Searching uses the `search` values from the `dataStateChange` event to generate 
 
 **Instructions:**
 
-1. Enable searching by adding the `Search` item to the `toolbar` property and injecting the `Search` and `Toolbar` modules in **index.js**.
-2. Update the `getRetailSalesData` function in **duckdb.js** to apply the search conditions to the SQL query.
+1. Enable searching by adding the `Search` item to the `toolbar` property and injecting the `Search` and `Toolbar` services in **src/app/app.ts**.
+2. Update the `getRetailSalesData` function in **src/app/duckdb.ts** to apply the search conditions to the SQL query.
 
 {% tabs %}
-{% highlight js tabtitle="index.js" %}
+{% highlight ts tabtitle="app.ts" %}
 {% raw %}
 import {
-    getRetailSalesData,
-} from './duckdb.js';
-
-const {
     Grid,
     Page,
-    Toolbar,
-    Search
-} = ej.grids;
+    Search,
+    Toolbar
+} from '@syncfusion/ej2-grids';
+import type { DataStateChangeEventArgs } from '@syncfusion/ej2-grids/src/grid/base/interface';
+import {
+    getRetailSalesData,
+    type GridSearch
+} from './duckdb';
+
+type RetailGridData = {
+    result: Record<string, unknown>[];
+    count: number;
+};
 
 Grid.Inject(Page, Toolbar, Search);
 
 const grid = new Grid({
-    dataSource: { result: [], count: 0 },
+    dataSource: {
+        result: [],
+        count: 0,
+    } as RetailGridData,
     allowPaging: true,
     toolbar: ['Search'],
     pageSettings: { pageSize: 20 },
@@ -1393,7 +1489,7 @@ const grid = new Grid({
         },
         // Add the remaining columns as needed.
     ],
-    dataStateChange: handleDataStateChange
+    dataStateChange: handleDataStateChange,
 });
 
 grid.appendTo('#Grid');
@@ -1401,39 +1497,55 @@ grid.appendTo('#Grid');
 async function loadData(
     skip = 0,
     take = 20,
-    searches = []
-) {
+    searches: GridSearch[] = []
+): Promise<void> {
     const data = await getRetailSalesData({
         skip,
         take,
         searches
     });
 
-    grid.dataSource = { ...data };
+    grid.dataSource = {
+        ...data,
+    };
 }
 
-function handleDataStateChange(state) {
+function handleDataStateChange(state: DataStateChangeEventArgs): void {
     const skip = state.skip ?? 0;
     const take = state.take ?? 20;
-    const searches = state.search ?? [];
+    const searches = (state.search ?? []) as GridSearch[];
 
     void loadData(skip, take, searches)
-        .catch((error) => {
+        .catch((error: unknown) => {
             console.error('DuckDB query failed:', error);
         });
 }
 
-void loadData(0, 20).catch((error) => {
+void loadData(0, 20).catch((error: unknown) => {
     console.error('DuckDB query failed:', error);
 });
 {% endraw %}
 {% endhighlight %}
-{% highlight js tabtitle="duckdb.js" %}
+{% highlight ts tabtitle="duckdb.ts" %}
 {% raw %}
+
 // Existing duckDB code
 ...
 ...
-function toSqlValue(value, field) {
+export type RetailSalesQuery = {
+    skip?: number;
+    take?: number;
+    searches?: GridSearch[];
+};
+
+export type GridSearch = {
+    fields?: string[];
+    key?: string;
+    operator?: string;
+    ignoreCase?: boolean;
+};
+
+function toSqlValue(value: unknown, field?: string): string {
     if (value === null || value === undefined) {
         return 'NULL';
     }
@@ -1479,10 +1591,11 @@ function toSqlValue(value, field) {
 
     return `'${String(value).replaceAll("'", "''")}'`;
 }
+
 function buildSearchCondition(
-    searches,
-    allowedColumns
-) {
+    searches: GridSearch[],
+    allowedColumns: Set<string>
+): string {
     if (!searches.length) {
         return '';
     }
@@ -1529,8 +1642,9 @@ function buildSearchCondition(
 
     return searchConditions.join(' AND ');
 }
+
 export async function getRetailSalesData(
-    query = {}
+    query: RetailSalesQuery = {}
 ) {
     await initializeRetailSalesTable();
 
@@ -1612,42 +1726,63 @@ export async function getRetailSalesData(
 
 ### Step 7: Perform CRUD operations
 
-CRUD operations allow adding, editing, and deleting records in DuckDB-Wasm using SQL `INSERT`, `UPDATE`, and `DELETE` statements. The [dataSourceChanged](https://ej2.syncfusion.com/javascript/documentation/api/grid/index-default#datasourcechanged) event handles these operations and refreshes the grid after saving changes.
+CRUD operations allow adding, editing, and deleting records in DuckDB-Wasm using SQL `INSERT`, `UPDATE`, and `DELETE` statements. The [dataSourceChanged](https://ej2.syncfusion.com/documentation/api/grid/index-default#datasourcechanged) event handles these operations and refreshes the grid after saving changes.
 
 **Instructions:**
 
-1. Enable CRUD operations using the `editSettings` property, add the `Add`, `Edit`, `Delete`, `Update`, and `Cancel` toolbar items, and inject the `Edit` and `Toolbar` modules in **index.js**.
-2. Add the `addRetailRecord`, `updateRetailRecord`, and `deleteRetailRecord` functions to **duckdb.js** to perform the corresponding SQL operations.
+1. Enable CRUD operations using the `editSettings` property, add the `Add`, `Edit`, `Delete`, `Update`, and `Cancel` toolbar items, and inject the `Edit` and `Toolbar` services in **src/app/app.ts**.
+2. Add the `addRetailRecord`, `updateRetailRecord`, and `deleteRetailRecord` functions to **src/app/duckdb.ts** to perform the corresponding SQL operations.
 
 {% tabs %}
-{% highlight js tabtitle="index.js" %}
+{% highlight ts tabtitle="app.ts" %}
 {% raw %}
+import {
+    Edit,
+    Grid,
+    Page,
+    Toolbar
+} from '@syncfusion/ej2-grids';
+import type {
+    DataSourceChangedEventArgs,
+    DataStateChangeEventArgs
+} from '@syncfusion/ej2-grids/src/grid/base/interface';
 import {
     addRetailRecord,
     deleteRetailRecord,
     getRetailSalesData,
     saveRetailBatchChanges,
-    updateRetailRecord
-} from './duckdb.js';
+    updateRetailRecord,
+    type RetailBatchChanges,
+    type RetailRecord
+} from './duckdb';
 
-const {
-    Grid,
-    Page,
-    Toolbar,
-    Edit
-} = ej.grids;
+type RetailGridData = {
+    result: Record<string, unknown>[];
+    count: number;
+};
+
+type GridDataSourceChangedEventArgs = DataSourceChangedEventArgs & {
+    action?: string;
+    changes?: RetailBatchChanges;
+    promise?: Promise<unknown>;
+    endEdit?: () => void;
+    cancelEdit?: () => void;
+};
+
+let pendingBatchSave: Promise<void> | null = null;
 
 Grid.Inject(Page, Toolbar, Edit);
 
-let pendingBatchSave = null;
-
 const grid = new Grid({
-    dataSource: { result: [], count: 0 },
+    dataSource: {
+        result: [],
+        count: 0
+    } as RetailGridData,
     allowPaging: true,
     editSettings: {
         allowAdding: true,
         allowEditing: true,
-        allowDeleting: true
+        allowDeleting: true,
     },
     toolbar: ['Add', 'Edit', 'Delete', 'Update', 'Cancel'],
     pageSettings: { pageSize: 20 },
@@ -1668,7 +1803,7 @@ const grid = new Grid({
             width: 140,
             validationRules: { required: true }
         },
-        // Add the remaining columns as needed.
+        // Add the remaining columns as needed
     ],
     dataStateChange: handleDataStateChange,
     dataSourceChanged: handleDataSourceChanged
@@ -1679,27 +1814,31 @@ grid.appendTo('#Grid');
 async function loadData(
     skip = 0,
     take = 20
-) {
+): Promise<void> {
     const data = await getRetailSalesData({
         skip,
         take
     });
 
-    grid.dataSource = { ...data };
+    grid.dataSource = {
+        ...data
+    };
 }
 
-function handleDataStateChange(state) {
+function handleDataStateChange(state: DataStateChangeEventArgs): void {
     const skip = state.skip ?? 0;
     const take = state.take ?? 20;
 
     void loadData(skip, take)
-        .catch((error) => {
+        .catch((error: unknown) => {
             console.error('DuckDB query failed:', error);
         });
 }
 
-function handleDataSourceChanged(event) {
-    const state = event;
+function handleDataSourceChanged(event: DataSourceChangedEventArgs): void {
+    const state = event as GridDataSourceChangedEventArgs & {
+        state?: DataStateChangeEventArgs;
+    };
 
     if (state.requestType === 'batchsave') {
         if (state.changes) {
@@ -1708,7 +1847,7 @@ function handleDataSourceChanged(event) {
 
             void savePromise
                 .then(() => state.endEdit?.())
-                .catch((error) => {
+                .catch((error: unknown) => {
                     console.error('DuckDB batch save failed:', error);
                     state.cancelEdit?.();
                 })
@@ -1730,10 +1869,9 @@ function handleDataSourceChanged(event) {
         void (async () => {
             try {
                 await pendingBatchSave;
-
                 await loadData(
-                    state.state.skip ?? 0,
-                    state.state.take ?? 20
+                    state.state?.skip ?? 0,
+                    state.state?.take ?? 20
                 );
 
                 state.endEdit?.();
@@ -1748,7 +1886,7 @@ function handleDataSourceChanged(event) {
     if (state.requestType === 'save' && state.action === 'add') {
         void (async () => {
             try {
-                const record = state.data;
+                const record = state.data as RetailRecord;
                 const newRecord = {
                     ...record,
                     TotalAmount:
@@ -1770,8 +1908,8 @@ function handleDataSourceChanged(event) {
         void (async () => {
             try {
                 const records = Array.isArray(state.data)
-                    ? state.data
-                    : [state.data];
+                    ? state.data as RetailRecord[]
+                    : [state.data as RetailRecord];
 
                 await Promise.all(records.map((record) =>
                     deleteRetailRecord(Number(record.TransactionID))
@@ -1789,7 +1927,7 @@ function handleDataSourceChanged(event) {
     if (state.requestType === 'save' && state.action === 'edit') {
         void (async () => {
             try {
-                await updateRetailRecord(state.data);
+                await updateRetailRecord(state.data as RetailRecord);
                 state.endEdit?.();
             } catch (error) {
                 console.error('DuckDB update failed:', error);
@@ -1799,19 +1937,24 @@ function handleDataSourceChanged(event) {
     }
 }
 
-void loadData(0, 20).catch((error) => {
+void loadData(0, 20).catch((error: unknown) => {
     console.error('DuckDB query failed:', error);
 });
 {% endraw %}
 {% endhighlight %}
-{% highlight js tabtitle="duckdb.js" %}
+{% highlight ts tabtitle="duckdb.ts" %}
 {% raw %}
+
 // Existing duckDB code
 ...
 ...
+export type RetailSalesQuery = {
+    skip?: number;
+    take?: number;
+};
 
 export async function getRetailSalesData(
-    query = {}
+    query: RetailSalesQuery = {}
 ) {
     await initializeRetailSalesTable();
 
@@ -1862,7 +2005,26 @@ export async function getRetailSalesData(
     };
 }
 
-function formatRetailDateForSql(value) {
+export type RetailRecord = {
+    State: any;
+    Country: any;
+    CustomerName: any;
+    CustomerID: any;
+    TransactionID: number;
+    OrderDate: string | number | Date;
+    StoreID: number;
+    StoreLocation: string;
+    ProductID: number;
+    ProductName: string;
+    Category: string;
+    Quantity: number;
+    UnitPrice: number;
+    TotalAmount: number;
+    PaymentMethod: string;
+    OrderStatus: string;
+};
+
+function formatRetailDateForSql(value: RetailRecord['OrderDate']): string {
     if (typeof value === 'string') {
         const dateOnlyMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
 
@@ -1902,8 +2064,8 @@ function formatRetailDateForSql(value) {
 }
 
 export async function addRetailRecord(
-    record
-){
+    record: RetailRecord
+): Promise<void> {
     await initializeRetailSalesTable();
 
     const database = await getDatabase();
@@ -1967,8 +2129,8 @@ export async function addRetailRecord(
 
 
 export async function updateRetailRecord(
-    record
-) {
+    record: RetailRecord
+): Promise<void> {
     await initializeRetailSalesTable();
 
     const database = await getDatabase();
@@ -2014,8 +2176,8 @@ export async function updateRetailRecord(
 }
 
 export async function deleteRetailRecord(
-    transactionId
-) {
+    transactionId: number
+): Promise<void> {
     await initializeRetailSalesTable();
 
     const database = await getDatabase();
@@ -2037,10 +2199,15 @@ export async function deleteRetailRecord(
     }
 }
 
+export type RetailBatchChanges = {
+    addedRecords: RetailRecord[];
+    changedRecords: RetailRecord[];
+    deletedRecords: RetailRecord[];
+};
 
 export async function saveRetailBatchChanges(
-    changes
-) {
+    changes: RetailBatchChanges
+): Promise<void> {
     await initializeRetailSalesTable();
 
     const database = await getDatabase();
@@ -2052,7 +2219,6 @@ export async function saveRetailBatchChanges(
         await connection.query('BEGIN TRANSACTION');
         transactionStarted = true;
 
-        // DELETE
         for (const record of changes.deletedRecords) {
             const statement = await connection.prepare(`
                 DELETE FROM retail_sales
@@ -2066,7 +2232,6 @@ export async function saveRetailBatchChanges(
             }
         }
 
-        // UPDATE
         for (const record of changes.changedRecords) {
             const statement = await connection.prepare(`
                 UPDATE retail_sales
@@ -2113,7 +2278,6 @@ export async function saveRetailBatchChanges(
             }
         }
 
-        // INSERT
         for (const record of changes.addedRecords) {
             const statement = await connection.prepare(`
                 INSERT INTO retail_sales (
@@ -2195,68 +2359,84 @@ To perform multiple CRUD operations together, set `editSettings.mode` to `Batch`
 
 ### Step 8: Complete Data Grid implementation
 
-The following code combines paging, sorting, filtering, searching, and CRUD operations using DuckDB-Wasm. Update **index.js** and **duckdb.js** with the complete implementation.
+The following code combines paging, sorting, filtering, searching, and CRUD operations using DuckDB-Wasm. Update **src/app/app.ts** and **src/app/duckdb.ts** with the complete implementation.
 
 {% tabs %}
 {% highlight html tabtitle="index.html" %}
 {% raw %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JavaScript Grid DuckDB Integration</title>
-    <!-- Syncfusion Material 3 theme -->
-    <link
-        href="https://cdn.syncfusion.com/ej2/36.1.28/material3.css"
-        rel="stylesheet"
-    />
-    <!-- Syncfusion EJ2 Grid -->
-    <script src="https://cdn.syncfusion.com/ej2/36.1.28/dist/ej2.min.js"></script>
-    <!-- DuckDB-Wasm CDN -->
-    <script type="importmap">
-    {
-        "imports": {
-            "@duckdb/duckdb-wasm": "https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.33.1-dev57.0/+esm"
-        }
-    }
-    </script>
+    <title>Essential JS 2</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <meta name="description" content="Essential JS 2" />
+    <meta name="author" content="Syncfusion" />
+    <link rel="shortcut icon" href="resources/favicon.ico" />
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet" />
 </head>
 
 <body>
     <div id="Grid"></div>
-    <script type="module" src="./index.js"></script>
 </body>
+
 </html>
 {% endraw %}
 {% endhighlight %}
-{% highlight js tabtitle="index.js" %}
+{% highlight ts tabtitle="app.ts" %}
 {% raw %}
+import {
+    Edit,
+    Filter,
+    Grid,
+    Page,
+    Search,
+    Sort,
+    Toolbar
+} from '@syncfusion/ej2-grids';
+import type {
+    DataSourceChangedEventArgs,
+    DataStateChangeEventArgs
+} from '@syncfusion/ej2-grids/src/grid/base/interface';
 import {
     addRetailRecord,
     deleteRetailRecord,
     getRetailSalesData,
     saveRetailBatchChanges,
-    updateRetailRecord
-} from './duckdb.js';
+    updateRetailRecord,
+    type GridFilter,
+    type GridSearch,
+    type GridSort,
+    type RetailBatchChanges,
+    type RetailRecord
+} from './duckdb';
 
-const {
-    Grid,
-    Page,
-    Sort,
-    Filter,
-    Toolbar,
-    Edit,
-    Search
-} = ej.grids;
+type RetailGridData = {
+    result: Record<string, unknown>[];
+    count: number;
+    revision: number;
+};
+
+type GridDataSourceChangedEventArgs = DataSourceChangedEventArgs & {
+    action?: string;
+    changes?: RetailBatchChanges;
+    promise?: Promise<unknown>;
+    endEdit?: () => void;
+    cancelEdit?: () => void;
+};
+
+let dataRevision = 0;
+let pendingBatchSave: Promise<void> | null = null;
 
 Grid.Inject(Page, Sort, Filter, Toolbar, Edit, Search);
 
-let dataRevision = 0;
-let pendingBatchSave = null;
-
 const grid = new Grid({
-    dataSource: { result: [], count: 0, revision: 0 },
+    dataSource: {
+        result: [],
+        count: 0,
+        revision: 0
+    } as RetailGridData,
     allowPaging: true,
     allowSorting: true,
     allowFiltering: true,
@@ -2356,10 +2536,10 @@ grid.appendTo('#Grid');
 async function loadData(
     skip = 0,
     take = 20,
-    sorted = [],
-    filters = [],
-    searches = []
-) {
+    sorted: GridSort[] = [],
+    filters: GridFilter[] = [],
+    searches: GridSearch[] = []
+): Promise<void> {
     const data = await getRetailSalesData({
         skip,
         take,
@@ -2368,25 +2548,29 @@ async function loadData(
         searches
     });
 
-    // A new revision also settles requests whose results match the current page.
-    grid.dataSource = { ...data, revision: ++dataRevision };
+    grid.dataSource = {
+        ...data,
+        revision: ++dataRevision
+    };
 }
 
-function handleDataStateChange(state) {
+function handleDataStateChange(state: DataStateChangeEventArgs): void {
     const skip = state.skip ?? 0;
     const take = state.take ?? 20;
-    const sorted = state.sorted ?? [];
-    const filters = state.where ?? [];
-    const searches = state.search ?? [];
+    const sorted = (state.sorted ?? []) as GridSort[];
+    const filters = (state.where ?? []) as GridFilter[];
+    const searches = (state.search ?? []) as GridSearch[];
 
     void loadData(skip, take, sorted, filters, searches)
-        .catch((error) => {
+        .catch((error: unknown) => {
             console.error('DuckDB query failed:', error);
         });
 }
 
-function handleDataSourceChanged(event) {
-    const state = event;
+function handleDataSourceChanged(event: DataSourceChangedEventArgs): void {
+    const state = event as GridDataSourceChangedEventArgs & {
+        state?: DataStateChangeEventArgs;
+    };
 
     if (state.requestType === 'batchsave') {
         if (state.changes) {
@@ -2395,7 +2579,7 @@ function handleDataSourceChanged(event) {
 
             void savePromise
                 .then(() => state.endEdit?.())
-                .catch((error) => {
+                .catch((error: unknown) => {
                     console.error('DuckDB batch save failed:', error);
                     state.cancelEdit?.();
                 })
@@ -2417,13 +2601,12 @@ function handleDataSourceChanged(event) {
         void (async () => {
             try {
                 await pendingBatchSave;
-
                 await loadData(
-                    state.state.skip ?? 0,
-                    state.state.take ?? 20,
-                    state.state.sorted ?? [],
-                    state.state.where ?? [],
-                    state.state.search ?? []
+                    state.state?.skip ?? 0,
+                    state.state?.take ?? 20,
+                    (state.state?.sorted ?? []) as GridSort[],
+                    (state.state?.where ?? []) as GridFilter[],
+                    (state.state?.search ?? []) as GridSearch[]
                 );
 
                 state.endEdit?.();
@@ -2438,7 +2621,7 @@ function handleDataSourceChanged(event) {
     if (state.requestType === 'save' && state.action === 'add') {
         void (async () => {
             try {
-                const record = state.data;
+                const record = state.data as RetailRecord;
                 const newRecord = {
                     ...record,
                     TotalAmount:
@@ -2460,8 +2643,8 @@ function handleDataSourceChanged(event) {
         void (async () => {
             try {
                 const records = Array.isArray(state.data)
-                    ? state.data
-                    : [state.data];
+                    ? state.data as RetailRecord[]
+                    : [state.data as RetailRecord];
 
                 await Promise.all(records.map((record) =>
                     deleteRetailRecord(Number(record.TransactionID))
@@ -2479,7 +2662,7 @@ function handleDataSourceChanged(event) {
     if (state.requestType === 'save' && state.action === 'edit') {
         void (async () => {
             try {
-                await updateRetailRecord(state.data);
+                await updateRetailRecord(state.data as RetailRecord);
                 state.endEdit?.();
             } catch (error) {
                 console.error('DuckDB update failed:', error);
@@ -2489,18 +2672,20 @@ function handleDataSourceChanged(event) {
     }
 }
 
-void loadData(0, 20).catch((error) => {
+void loadData(0, 20).catch((error: unknown) => {
     console.error('DuckDB query failed:', error);
 });
 {% endraw %}
 {% endhighlight %}
-{% highlight js tabtitle="duckdb.js" %}
+{% highlight ts tabtitle="duckdb.ts" %}
 {% raw %}
+
 import * as duckdb from '@duckdb/duckdb-wasm';
+import retailSalesParquetUrl from '../resources/retail_sales.parquet';
 
-let databasePromise;
+let databasePromise: Promise<duckdb.AsyncDuckDB> | undefined;
 
-async function createDatabase() {
+async function createDatabase(): Promise<duckdb.AsyncDuckDB> {
 
     // Step 1: Select a compatible DuckDB-Wasm CDN bundle.
     const bundle = await duckdb.selectBundle(
@@ -2522,7 +2707,7 @@ async function createDatabase() {
     );
 
     // Step 3: Start the Web Worker.
-    let worker;
+    let worker: Worker;
 
     try {
         worker = new Worker(workerUrl);
@@ -2558,7 +2743,7 @@ async function createDatabase() {
 }
 
 // Step 6: Reuse the initialized database.
-export function getDatabase() {
+export function getDatabase(): Promise<duckdb.AsyncDuckDB> {
 
     if (!databasePromise) {
         databasePromise = createDatabase().catch((error) => {
@@ -2571,7 +2756,7 @@ export function getDatabase() {
 }
 
 // Step 7: Execute SQL queries.
-export async function executeQuery(sql) {
+export async function executeQuery(sql: string) {
 
     const database = await getDatabase();
 
@@ -2587,9 +2772,9 @@ export async function executeQuery(sql) {
     }
 }
 
-let retailTablePromise
+let retailTablePromise: Promise<void> | undefined;
 
-export async function initializeRetailSalesTable() {
+export async function initializeRetailSalesTable(): Promise<void> {
     if (retailTablePromise) {
         return retailTablePromise;
     }
@@ -2599,7 +2784,7 @@ export async function initializeRetailSalesTable() {
 
         await database.registerFileURL(
             'retail_sales.parquet',
-            new URL('/retail_sales.parquet', document.baseURI).href,
+            new URL(retailSalesParquetUrl, document.baseURI).href,
             duckdb.DuckDBDataProtocol.HTTP,
             false
         );
@@ -2631,7 +2816,30 @@ export async function initializeRetailSalesTable() {
     return retailTablePromise;
 }
 
-function toSqlValue(value, field) {
+export type GridFilter = {
+    field?: string;
+    operator?: string;
+    value?: unknown;
+    predicate?: string;
+    condition?: string;
+    isComplex?: boolean;
+    predicates?: GridFilter[];
+};
+
+export type GridSort = {
+    name?: string;
+    direction?: string;
+};
+
+export type RetailSalesQuery = {
+    skip?: number;
+    take?: number;
+    sorted?: GridSort[];
+    filters?: GridFilter[];
+    searches?: GridSearch[];
+};
+
+function toSqlValue(value: unknown, field?: string): string {
     if (value === null || value === undefined) {
         return 'NULL';
     }
@@ -2679,14 +2887,14 @@ function toSqlValue(value, field) {
 }
 
 function buildFilterCondition(
-    filters,
-    allowedColumns
-) {
+    filters: GridFilter[],
+    allowedColumns: Set<string>
+): string {
     if (!filters.length) {
         return '';
     }
 
-    const buildCondition = (filter) => {
+    const buildCondition = (filter: GridFilter): string => {
         if (filter.isComplex && filter.predicates?.length) {
             const conditions = filter.predicates
                 .map(buildCondition)
@@ -2799,10 +3007,17 @@ function buildFilterCondition(
     return condition;
 }
 
+export type GridSearch = {
+    fields?: string[];
+    key?: string;
+    operator?: string;
+    ignoreCase?: boolean;
+};
+
 function buildSearchCondition(
-    searches,
-    allowedColumns
-) {
+    searches: GridSearch[],
+    allowedColumns: Set<string>
+): string {
     if (!searches.length) {
         return '';
     }
@@ -2852,7 +3067,7 @@ function buildSearchCondition(
 
 
 export async function getRetailSalesData(
-    query = {}
+    query: RetailSalesQuery = {}
 ) {
     await initializeRetailSalesTable();
 
@@ -2901,7 +3116,8 @@ export async function getRetailSalesData(
 
     const requestedSorts = sorted
     .filter(
-        (sort) => Boolean(sort.name)
+        (sort): sort is GridSort & { name: string } =>
+            Boolean(sort.name)
     )
     .reverse();
 
@@ -2978,7 +3194,26 @@ export async function getRetailSalesData(
 
 // CRUD
 
-function formatRetailDateForSql(value) {
+export type RetailRecord = {
+    State: any;
+    Country: any;
+    CustomerName: any;
+    CustomerID: any;
+    TransactionID: number;
+    OrderDate: string | number | Date;
+    StoreID: number;
+    StoreLocation: string;
+    ProductID: number;
+    ProductName: string;
+    Category: string;
+    Quantity: number;
+    UnitPrice: number;
+    TotalAmount: number;
+    PaymentMethod: string;
+    OrderStatus: string;
+};
+
+function formatRetailDateForSql(value: RetailRecord['OrderDate']): string {
     if (typeof value === 'string') {
         const dateOnlyMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
 
@@ -3018,8 +3253,8 @@ function formatRetailDateForSql(value) {
 }
 
 export async function addRetailRecord(
-    record
-){
+    record: RetailRecord
+): Promise<void> {
     await initializeRetailSalesTable();
 
     const database = await getDatabase();
@@ -3082,8 +3317,8 @@ export async function addRetailRecord(
 }
 
 export async function updateRetailRecord(
-    record
-) {
+    record: RetailRecord
+): Promise<void> {
     await initializeRetailSalesTable();
 
     const database = await getDatabase();
@@ -3136,8 +3371,8 @@ export async function updateRetailRecord(
 }
 
 export async function deleteRetailRecord(
-    transactionId
-) {
+    transactionId: number
+): Promise<void> {
     await initializeRetailSalesTable();
 
     const database = await getDatabase();
@@ -3159,10 +3394,17 @@ export async function deleteRetailRecord(
     }
 }
 
+export type RetailBatchChanges = {
+    addedRecords: RetailRecord[];
+    changedRecords: RetailRecord[];
+    deletedRecords: RetailRecord[];
+};
+
+
 
 export async function saveRetailBatchChanges(
-    changes
-) {
+    changes: RetailBatchChanges
+): Promise<void> {
     await initializeRetailSalesTable();
 
     const database = await getDatabase();
@@ -3308,15 +3550,99 @@ export async function saveRetailBatchChanges(
 }
 {% endraw %}
 {% endhighlight %}
+{% highlight ts tabtitle="assets.d.ts" %}
+{% raw %}
+declare module '*.parquet' {
+    const assetUrl: string;
+    export default assetUrl;
+}
+{% endraw %}
+{% endhighlight %}
+{% highlight js tabtitle="webpack.config.js" %}
+{% raw %}
+const HtmlWebpackPlugin = require("html-webpack-plugin");
+const MiniCssExtractPlugin = require("mini-css-extract-plugin");
+const path = require('path');
+
+module.exports = {
+    entry: ['./src/app/app.ts', './src/styles/styles.css'],
+    module: {
+        rules: [
+            {
+                test: /\.ts?$/,
+                loader: 'esbuild-loader',
+                options: {
+                    loader: 'ts',
+                    target: 'es2016'
+                },
+                exclude: /node_modules/,
+            },
+            {
+                test: /\.css$/,
+                use: [ MiniCssExtractPlugin.loader, "css-loader" ]
+            },
+            {
+                test: /\.parquet$/,
+                type: 'asset/resource',
+                generator: {
+                    filename: 'resources/[name][ext]'
+                }
+            },
+        ],
+    },
+    resolve: {
+        extensions: ['.ts', '.js'],
+    },
+    output: {
+        filename: 'bundle.js',
+        path: path.resolve(__dirname, 'dist'),
+    },
+    plugins: [
+        new HtmlWebpackPlugin({
+            template: 'src/index.html'
+        }),
+        new MiniCssExtractPlugin({
+            filename: "bundle.css"
+        })
+    ],
+    devServer: {
+        static: {
+            directory: path.join(__dirname, "dist"),
+        },
+        compress: true,
+        port: 4000,
+        open: true,
+        hot: true,
+        historyApiFallback: true
+    },
+};
+{% endraw %}
+{% endhighlight %}
 {% endtabs %}
 
 ## Running the application
 
 Follow these steps to run and verify the DuckDB-Wasm integration.
 
-**Step 1: Run the application:**
+**Step 1: Install the dependencies:**
 
-Open `index.html` using Live Server in Visual Studio Code. The JavaScript Data Grid displays the retail sales data from DuckDB-Wasm.
+Run the following command in the project directory:
+
+```bash
+npm install
+```
+
+**Step 2: Start the application:**
+
+Run the following command to start the Webpack development server:
+
+```bash
+npm start
+```
+
+**Step 3: Open the application:**
+
+Open the local URL displayed in the terminal to view the TypeScript Data Grid.
 
 **Step 4: Verify the grid operations**
 
@@ -3332,9 +3658,9 @@ Open `index.html` using Live Server in Visual Studio Code. The JavaScript Data G
 
 ## Complete sample repository
 
-A complete, working sample implementation is available in the [GitHub repository](https://github.com/SyncfusionExamples/ej2-react-grid-samples/tree/master/connecting-to-database/syncfusion-react-grid-duckDB).
+A complete, working sample implementation is available in the [GitHub repository](https://github.com/SyncfusionExamples/connecting-databases-typescript-grid/tree/master/syncfusion-typescript-grid-DuckBD).
 
-The application now provides a complete retail sales workflow using the JavaScript Data Grid with browser-based DuckDB processing of Parquet data.
+The application now provides a complete retail sales workflow using the TypeScript Data Grid with browser-based DuckDB processing of Parquet data.
 
 ## See also
 
