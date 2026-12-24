@@ -462,17 +462,9 @@ For more about the pager’s roles and attributes, see [Accessibility in the Bla
             <td>Announces updates to the number of matching records.</td>
         </tr>
         <tr>
-            <td rowspan="3"><code>.e-filter-popup</code></td>
-            <td><code>role="status"</code></td>
+            <td><code>.e-filter-popup</code></td>
+            <td><code>role="status"</code>, <code>aria-live="polite"</code>, <code>aria-atomic="true"</code></td>
             <td>Announces the number of matching filter values to screen readers.</td>
-        </tr>
-        <tr>
-            <td><code>aria-live="polite"</code></td>
-            <td>Announces changes to the filter values.</td>
-        </tr>
-        <tr>
-            <td><code>aria-atomic="true"</code></td>
-            <td>Makes screen readers announce the whole status message, not only the changed part.</td>
         </tr>
     </tbody>
 </table>
