@@ -12,13 +12,13 @@ appliesto: UI Component Suite, Grid SDK
 
 This section explains about various row types in [WPF Data Grid](https://www.syncfusion.com/wpf-controls/datagrid).
 
-[StackedHeaderRow](https://help.syncfusion.com/wpf/datagrid/columns#stacked-headers)
+[StackedHeaderRow](https://help.syncfusion.com/grid-sdk/wpf/data-grid/stacked-headers)
 
-[AddNewRow](https://help.syncfusion.com/wpf/datagrid/data-manipulation#built-in-addnewrow)
+[AddNewRow](https://help.syncfusion.com/grid-sdk/wpf/data-grid/data-manipulation#add-new-rows)
 
-[SummaryRow](https://help.syncfusion.com/wpf/datagrid/summaries)
+[SummaryRow](https://help.syncfusion.com/grid-sdk/wpf/data-grid/summaries)
 
-[UnboundRow](https://help.syncfusion.com/wpf/datagrid/unbound-rows)
+[UnboundRow](https://help.syncfusion.com/grid-sdk/wpf/data-grid/unbound-rows)
 
 ## Row Header
 
@@ -40,9 +40,9 @@ dataGrid.ShowRowHeader = true;
 
 See also.
 
-[Show RowIndex in RowHeader](https://help.syncfusion.com/wpf/datagrid/styles-and-templates#styling-rowheader)
+[Show RowIndex in RowHeader](https://help.syncfusion.com/grid-sdk/wpf/data-grid/styles-and-templates#styling-rowheader)
 
-[Customizing RowHeader based on record](https://help.syncfusion.com/wpf/datagrid/conditional-styling#row-header)
+[Customizing RowHeader based on record](https://help.syncfusion.com/grid-sdk/wpf/data-grid/conditional-styling#row-header-style)
 
 ### Row indicators and its description
 

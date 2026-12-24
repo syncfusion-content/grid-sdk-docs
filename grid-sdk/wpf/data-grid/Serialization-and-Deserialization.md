@@ -327,7 +327,7 @@ The Data Grid allows you to customize the serialization and deserialization oper
 
 By default, the unknown(custom) column types are serialized as `GridTextColumn` type. If you want to serialize the custom column, you have to add custom column type into predefined types. 
 
-In the below code snippet, DatePickerColumn is created . For more information about creating custom column refer [here](https://help.syncfusion.com/wpf/datagrid/column-types#custom-column-support).
+In the below code snippet, DatePickerColumn is created . For more information about creating custom column refer [here](https://help.syncfusion.com/grid-sdk/wpf/data-grid/column-types#custom-column-support).
 
 {% tabs %}
 {% highlight c# %}

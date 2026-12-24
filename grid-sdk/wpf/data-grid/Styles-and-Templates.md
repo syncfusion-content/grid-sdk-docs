@@ -1110,7 +1110,7 @@ The appearance of [DetailsViewDataGrid](https://help.syncfusion.com/cr/wpf/Syncf
 
 ## Styling Filter popup
 
-[Refer here for filter popup styling](https://help.syncfusion.com/wpf/datagrid/filtering#appearance-customization)
+[Refer here for filter popup styling](https://help.syncfusion.com/grid-sdk/wpf/data-grid/filtering#appearance-customization)
  
 ## Styling Sort icon
 

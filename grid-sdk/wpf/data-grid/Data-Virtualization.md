@@ -379,4 +379,4 @@ You can download the sample from [here](https://www.syncfusion.com/downloads/sup
 
 ## Paging
 
-The Data Grid supports loading a paged data source using the [SfDataPager](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Controls.DataPager.SfDataPager.html). You can use paging in the control by going through the [Paging](https://help.syncfusion.com/wpf/datagrid/paging) section.
+The Data Grid supports loading a paged data source using the [SfDataPager](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Controls.DataPager.SfDataPager.html). You can use paging in the control by going through the [Paging](https://help.syncfusion.com/grid-sdk/wpf/data-grid/paging) section.

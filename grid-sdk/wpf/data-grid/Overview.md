@@ -200,7 +200,7 @@ Rich set of features in the Data Grid over `GridDataControl`.
 <td>AutoRowHeight</td>
 <td>
 SfDataGrid enables fitting the height of the row based on its content on demand for all columns or certain columns 
-by using {{ '[AutoRowHeight](https://help.syncfusion.com/wpf/datagrid/row-height-customization#autorowheight)' | markdownify }}.
+by using {{ '[AutoRowHeight](https://help.syncfusion.com/grid-sdk/wpf/data-grid/row-height-customization#fit-the-row-height-based-on-its-content)' | markdownify }}.
 </td>
 </tr>
 <tr>
@@ -208,7 +208,7 @@ by using {{ '[AutoRowHeight](https://help.syncfusion.com/wpf/datagrid/row-height
 CellTemplate Support for all columns
 </td>
 <td>
-SfDataGrid provides support for {{ '[CellTemplate](https://help.syncfusion.com/wpf/datagrid/columns#celltemplate)' | markdownify }}. It is used to customize columns in display mode that present cells with DataTemplate.
+SfDataGrid provides support for {{ '[CellTemplate](https://help.syncfusion.com/grid-sdk/wpf/data-grid/column-types#column-celltemplate)' | markdownify }}. It is used to customize columns in display mode that present cells with DataTemplate.
 </td>
 </tr>
 <tr>
@@ -217,7 +217,7 @@ IEditableObjectSupport
 </td>
 <td>
 SfDataGrid supports to roll back the changes when you press <kbd>Esc</kbd> Key by implementing IEditableObject interface. 
-For more information about IEditableObject refer {{ '[IEditableObject](https://help.syncfusion.com/wpf/datagrid/editing)' | markdownify }}.
+For more information about IEditableObject refer {{ '[IEditableObject](https://help.syncfusion.com/grid-sdk/wpf/data-grid/editing)' | markdownify }}.
 </td>
 </tr>
 <tr>
@@ -225,7 +225,7 @@ For more information about IEditableObject refer {{ '[IEditableObject](https://h
 Incremental Loading
 </td>
 <td>
-{{ '[IncrementalLoading](https://help.syncfusion.com/wpf/datagrid/data-virtualization#incremental-loading)' | markdownify }} allows you to load a subset of data to
+{{ '[IncrementalLoading](https://help.syncfusion.com/grid-sdk/wpf/data-grid/data-virtualization#incremental-loading)' | markdownify }} allows you to load a subset of data to
 the Data Grid sequentially. It provides support for fast and fluid scrolling and loading a huge set of data.
 </td>
 </tr>
@@ -235,7 +235,7 @@ Printing
 </td>
 <td>
 The Printing feature in the Data Grid is more flexible and customizable. It also provides a good performance when
-compared to GridDataControl.For more information about CustomPrinting, click {{ '[here](https://help.syncfusion.com/wpf/datagrid/printing)' | markdownify }}.The PrintManager of the Data Grid is designed to support different orientations, sizes, margins etc.
+compared to GridDataControl.For more information about CustomPrinting, click {{ '[here](https://help.syncfusion.com/grid-sdk/wpf/data-grid/printing)' | markdownify }}.The PrintManager of the Data Grid is designed to support different orientations, sizes, margins etc.
 </td>
 </tr>
 <tr>
@@ -246,7 +246,7 @@ Exporting To Excel
 The Data Grid control provides support to Export data to Excel and returns an ExcelEngine that contains the exported
 workbook. Data Grid Exporting is faster than GridDataControl. It exports the content only to the excel sheet. It
 takes very less time to export the huge amounts of data. To know more about exporting in the Data Grid, 
-click {{ '[here](https://help.syncfusion.com/wpf/datagrid/export-to-excel)' | markdownify }}.
+click {{ '[here](https://help.syncfusion.com/grid-sdk/wpf/data-grid/export-to-excel)' | markdownify }}.
 </td>
 </tr>
 <tr>
@@ -256,7 +256,7 @@ Exporting To PDF
 <td>
 The Data Grid control provides support for exporting the data into a PDF file. You can decide what are the contents
 is need to export in PDF file. You can export Grouping, Filtering, Summaries and DetailsView, StackedHeaders in to
-PDF file.To get more information about {{ '[ExportToPdf](https://help.syncfusion.com/wpf/datagrid/export-to-pdf)' | markdownify }}.
+PDF file.To get more information about {{ '[ExportToPdf](https://help.syncfusion.com/grid-sdk/wpf/data-grid/export-to-pdf)' | markdownify }}.
 </td>
 </tr>
 <tr>
@@ -266,7 +266,7 @@ FilterPopupPerformance
 <td>
 When you have a large amount of data, it takes time to load the Filter popup. Though, you are having lots of data, 
 you can get better performance while loading Filter popup, by setting CanGenerateUniqueItems to False. To know more 
-about FilterPopupPerformance, click {{ '[here](https://help.syncfusion.com/wpf/datagrid/performance#filter-popup-performance)' | markdownify }}.
+about FilterPopupPerformance, click {{ '[here](https://help.syncfusion.com/grid-sdk/wpf/data-grid/performance#improving-ui-filter-loading-time)' | markdownify }}.
 </td>
 </tr>
 <tr>
@@ -274,7 +274,7 @@ about FilterPopupPerformance, click {{ '[here](https://help.syncfusion.com/wpf/d
 DataVirtualization
 </td>
 <td>
-{{ '[DataVirtualization](https://help.syncfusion.com/wpf/datagrid/data-virtualization)' | markdownify }} is a term that achieves Virtualization
+{{ '[DataVirtualization](https://help.syncfusion.com/grid-sdk/wpf/data-grid/data-virtualization)' | markdownify }} is a term that achieves Virtualization
 for the actual data objects that are bound to the Data Grid. For small collection of basic data objects, the memory consumption is not significant. However for large collections, the memory consumption becomes very significant.
 </td>
 </tr>

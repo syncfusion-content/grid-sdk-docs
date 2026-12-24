@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Helpers in WPF Data Grid | Syncfusion®
-description: Helpers in Data Grid provides helper classes and methods to customize grid behavior, access grid elements, and simplify development tasks.
+description: Helpers in WPF Data Grid provides helper classes and methods to customize grid behavior, access grid elements, and simplify development tasks.
 platform: grid-sdk
 control: Data Grid
 documentation: ug

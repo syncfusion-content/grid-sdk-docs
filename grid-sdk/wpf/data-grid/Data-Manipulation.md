@@ -10,7 +10,7 @@ appliesto: UI Component Suite, Grid SDK
 
 # CRUD Operations in WPF Data Grid
 
-The [WPF Data Grid](https://www.syncfusion.com/wpf-controls/datagrid) listens and responds to the CRUD operations such as add, delete and data update (property change) at runtime. Also, it supports [editing](https://help.syncfusion.com/wpf/datagrid/editing), [add new row](https://help.syncfusion.com/wpf/datagrid/data-manipulation#built-in-addnewrow), [delete row](https://help.syncfusion.com/wpf/datagrid/data-manipulation#deletion) by pressing <kbd>Delete</kbd> key.
+The [WPF Data Grid](https://www.syncfusion.com/wpf-controls/datagrid) listens and responds to the CRUD operations such as add, delete and data update (property change) at runtime. Also, it supports [editing](https://help.syncfusion.com/grid-sdk/wpf/data-grid/editing), [add new row](https://help.syncfusion.com/grid-sdk/wpf/data-grid/data-manipulation#add-new-rows), [delete row](https://help.syncfusion.com/grid-sdk/wpf/data-grid/data-manipulation#delete-row) by pressing <kbd>Delete</kbd> key.
 
 ## Managing data updates
 
@@ -446,7 +446,7 @@ if (this.dataGrid.View.IsAddingNew)
 
 ### Validating AddNewRow
 
-You can validate the data in AddNewRow like other data rows through [built-in validation](https://help.syncfusion.com/wpf/datagrid/data-validation#built-in-validations) or [custom validation](https://help.syncfusion.com/wpf/datagrid/data-validation#custom-validation-through-events). Here, AddNewRow is validated using [RowValidating](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_RowValidating) event by setting `RowValidatingEventArgs.IsValid` to `false` which doesn’t allow users to commit the AddNewRow until the validation gets succeeded.  
+You can validate the data in AddNewRow like other data rows through [built-in validation](https://help.syncfusion.com/grid-sdk/wpf/data-grid/data-validation#built-in-validations) or [custom validation](https://help.syncfusion.com/grid-sdk/wpf/data-grid/data-validation#custom-validation-through-events). Here, AddNewRow is validated using [RowValidating](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_RowValidating) event by setting `RowValidatingEventArgs.IsValid` to `false` which doesn’t allow users to commit the AddNewRow until the validation gets succeeded.  
 
 {% tabs %}
 {% highlight c# %}
@@ -475,7 +475,7 @@ Similarly, you can validate the cells in AddNewRow by using the [CurrentCellVali
 
 ### Customizing AddNewRow text using default resource file
 
-The Data Grid enables you to customize the watermark text of AddNewRow by changing the value of AddNewRowText in Resource Designer. For more information, you can refer to the [Editing default culture resource](https://help.syncfusion.com/wpf/datagrid/localization#editing-default-culture-resource) section.
+The Data Grid enables you to customize the watermark text of AddNewRow by changing the value of AddNewRowText in Resource Designer. For more information, you can refer to the [Editing default culture resource](https://help.syncfusion.com/grid-sdk/wpf/data-grid/localization#editing-default-culture-resource) section.
 
 To customize the AddNewRowText, add the default `Syncfusion.SfDataGrid.WPF.resx` file in **Resources** folder and then customize the value of AddNewRowText. Refer [here](https://help.syncfusion.com/windowsforms/sfdatagrid/localization) to learn more about localization. 
 

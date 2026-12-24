@@ -33,7 +33,7 @@ this.sfDataGrid.ScrollMode = ScrollMode.Async;
 
 ### Data virtualization for loading
 
-You can load the large amount of data in less time using built-in [Data Virtualization](https://help.syncfusion.com/wpf/datagrid/data-virtualization).
+You can load the large amount of data in less time using built-in [Data Virtualization](https://help.syncfusion.com/grid-sdk/wpf/data-grid/data-virtualization).
 
 ### Improving loading and scrolling when using conditional styling
 
@@ -43,7 +43,7 @@ You can style the cell and row conditionally in below three ways,
 2. Using Data triggers
 3. Using Style selectors
 
-Conditional styling using a converter provides better performance compared to the Data Trigger approach and the Style selector approach. You can refer to the [Styles and Template](https://help.syncfusion.com/wpf/datagrid/styles-and-templates) section for more information.
+Conditional styling using a converter provides better performance compared to the Data Trigger approach and the Style selector approach. You can refer to the [Styles and Template](https://help.syncfusion.com/grid-sdk/wpf/data-grid/styles-and-templates) section for more information.
 
 ### Improving loading and scrolling performance using LightWeightTemplate
 
@@ -213,4 +213,4 @@ The Data Grid allows you to open the filter popup in less time by setting the [C
 
 ## Improving performance while adding multiple FilterPredicates to the column in loop
 
-For more details, refer the [Filtering](https://help.syncfusion.com/wpf/datagrid/filtering#improving-performance-while-adding-multiple-filterpredicates-to-the-column-in-loop) section.
+For more details, refer the [Filtering](https://help.syncfusion.com/grid-sdk/wpf/data-grid/filtering#improving-performance-while-adding-multiple-filterpredicates-to-the-column-in-loop) section.

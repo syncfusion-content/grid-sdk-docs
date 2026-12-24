@@ -197,17 +197,17 @@ N> The control creates different types of views derived from `ICollectionViewAdv
 <tr>
 <td>TableSummaryRows</td>
 <td>ObservableCollection&lt;ISummaryRow&gt;</td>
-<td>Maintains the TableSummaryRows collection information. To know more about TableSummaries {{ '[Refer here](https://help.syncfusion.com/wpf/datagrid/summaries)' | markdownify }} </td>
+<td>Maintains the TableSummaryRows collection information. To know more about TableSummaries {{ '[Refer here](https://help.syncfusion.com/grid-sdk/wpf/data-grid/summaries)' | markdownify }} </td>
 </tr>
 <tr>
 <td>SummaryRows</td>
 <td>ObservableCollection&lt;ISummaryRow&gt;</td>
-<td>Maintains the SummaryRows collection information. To know more about summaries {{ '[Refer here](https://help.syncfusion.com/wpf/datagrid/summaries)' | markdownify }} </td>
+<td>Maintains the SummaryRows collection information. To know more about summaries {{ '[Refer here](https://help.syncfusion.com/grid-sdk/wpf/data-grid/summaries)' | markdownify }} </td>
 </tr>
 <tr>
 <td>CaptionSummaryRows</td>
 <td>ISummaryRow</td>
-<td>Maintains the CaptionSummaryRow information.To know more about CaptionSummaries {{ '[Refer here](https://help.syncfusion.com/wpf/datagrid/summaries)' | markdownify }}</td>
+<td>Maintains the CaptionSummaryRow information.To know more about CaptionSummaries {{ '[Refer here](https://help.syncfusion.com/grid-sdk/wpf/data-grid/summaries)' | markdownify }}</td>
 </tr>
 </table>
 

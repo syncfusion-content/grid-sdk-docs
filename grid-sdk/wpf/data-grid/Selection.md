@@ -124,7 +124,7 @@ N> When the [SelectionMode](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xam
 
 ## CheckBox column selection
 
-The Data Grid allows you to select or deselect rows by interacting with the check box in a column. All the rows in a datagrid can be selected by interacting with an intuitive check box in the column header. Refer to [GridCheckBoxSelectorColumn](https://help.syncfusion.com/wpf/datagrid/column-types#gridcheckboxselectorcolumn) documentation for more information.
+The Data Grid allows you to select or deselect rows by interacting with the check box in a column. All the rows in a datagrid can be selected by interacting with an intuitive check box in the column header. Refer to [GridCheckBoxSelectorColumn](https://help.syncfusion.com/grid-sdk/wpf/data-grid/column-types#gridcheckboxselectorcolumn) documentation for more information.
 
 ## Excel Like Selection
 The Data Grid provides built‑in support for **Excel‑Like Selection**, which can be enabled by setting the [EnableExcelLikeSelection](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_EnableExcelLikeSelection) property to true.
@@ -223,7 +223,7 @@ When Row header is clicked, all cells in that row are selected, and the row and 
 N> The `SelectionFrame` is displayed only when [ShowSelectionFrame](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_ShowSelectionFrame) is enabled. Otherwise, when clicking on the row and column headers, the cells are selected, but the border is shown only around the current cell.
 
 ### Limitations
-* Excel‑like selection is not supported when using any SelectionUnit or SelectionMode values other than the [mentioned](https://help.syncfusion.com/wpf/datagrid/selection#excel-like-selection) settings.
+* Excel‑like selection is not supported when using any SelectionUnit or SelectionMode values other than the [mentioned](https://help.syncfusion.com/grid-sdk/wpf/data-grid/selection#excel-like-selection) settings.
 * When grouping is enabled, clicking a column header does not select all cells in that column.
 * When selecting a Summary Rows, the corresponding row and column headers are not highlighted.
 * When performing drag or shift selection after grouping is applied, the selection border is rendered only if the selected cells belong to data rows.
@@ -533,7 +533,7 @@ private void FirstDetailsViewGrid_SelectionChanged(object sender, Syncfusion.UI.
 
 N> You can get the `SelectedIndex` and `SelectedItems` also in `SelectionChanged` event.
 
-You can refer [here](https://help.syncfusion.com/wpf/datagrid/master-details-view#handling-events-for-detailsviewdatagrid) to wire the events for `ViewDefinition.DataGrid` based on `AutoPopulateRelations` for different levels.
+You can refer [here](https://help.syncfusion.com/grid-sdk/wpf/data-grid/master-details-view#handling-events-for-detailsviewdatagrid) to wire the events for `ViewDefinition.DataGrid` based on `AutoPopulateRelations` for different levels.
 
 ### Get the CurrentItem of DetailsViewDataGrid
 
@@ -577,7 +577,7 @@ private void FirstDetailsViewGrid_SelectionChanged(object sender, Syncfusion.UI.
 {% endhighlight %}
 {% endtabs %}
 
-You can refer [here](https://help.syncfusion.com/wpf/datagrid/master-details-view#handling-events-for-detailsviewdatagrid) to wire the events from `ViewDefinition.DataGrid` based on `AutoPopulateRelations` for different levels.
+You can refer [here](https://help.syncfusion.com/grid-sdk/wpf/data-grid/master-details-view#handling-events-for-detailsviewdatagrid) to wire the events from `ViewDefinition.DataGrid` based on `AutoPopulateRelations` for different levels.
 
 ### Get CurrentCell of DetailsViewDataGrid
 
@@ -619,7 +619,7 @@ void FirstLevelNestedGrid_CurrentCellBeginEdit(object sender, CurrentCellBeginEd
 {% endhighlight %}
 {% endtabs %}
 
-You can refer [here](https://help.syncfusion.com/wpf/datagrid/master-details-view#handling-events-for-detailsviewdatagrid) to wire the events from the [ViewDefinition.DataGrid](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridViewDefinition.html#Syncfusion_UI_Xaml_Grid_GridViewDefinition_DataGrid) based on `AutoPopulateRelations` for different levels.
+You can refer [here](https://help.syncfusion.com/grid-sdk/wpf/data-grid/master-details-view#handling-events-for-detailsviewdatagrid) to wire the events from the [ViewDefinition.DataGrid](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridViewDefinition.html#Syncfusion_UI_Xaml_Grid_GridViewDefinition_DataGrid) based on `AutoPopulateRelations` for different levels.
 
 ### Programmatic Selection in DetailsViewDataGrid
 
@@ -1166,7 +1166,7 @@ When the [SelectionMode](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.G
 
 ### Customizing mouse and keyboard behaviors
 
-You can customize mouse and keyboard behaviors by overriding the selection controller. You can refer the section [Customizing Selection Behaviors](https://help.syncfusion.com/wpf/datagrid/selection#customizing-selection-behaviors) to override the selection controller.
+You can customize mouse and keyboard behaviors by overriding the selection controller. You can refer the section [Customizing Selection Behaviors](https://help.syncfusion.com/grid-sdk/wpf/data-grid/selection#customizing-selection-behaviors) to override the selection controller.
 
 ## Events Processed on Selection
 
