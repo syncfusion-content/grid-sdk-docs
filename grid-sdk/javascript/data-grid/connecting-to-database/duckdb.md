@@ -3332,7 +3332,7 @@ Open `index.html` using Live Server in Visual Studio Code. The JavaScript Data G
 
 ## Complete sample repository
 
-A complete, working sample implementation is available in the [GitHub repository](https://github.com/SyncfusionExamples/ej2-react-grid-samples/tree/master/connecting-to-database/syncfusion-react-grid-duckDB).
+A complete, working sample implementation is available in the [GitHub repository](https://github.com/SyncfusionExamples/connecting-databases-javascript-grid/tree/master/syncfusion-javascript-grid-duckDB).
 
 The application now provides a complete retail sales workflow using the JavaScript Data Grid with browser-based DuckDB processing of Parquet data.
 
