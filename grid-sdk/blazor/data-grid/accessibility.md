@@ -60,13 +60,9 @@ The tables below list each element by its selector, the attribute it uses, and i
     </thead>
     <tbody>
         <tr>
-            <td rowspan="2"><code>.e-grid</code></td>
+            <td><code>.e-grid</code></td>
             <td><code>role="grid"</code></td>
             <td>Identifies the element as a grid container.</td>
-        </tr>
-        <tr>
-            <td><code>aria-label</code></td>
-            <td>Set an accessible name on the grid with the <code>aria-label</code> attribute. The Grid does not set one.</td>
         </tr>
         <tr>
             <td><code>.e-gridheader .e-table</code></td>
