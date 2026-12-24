@@ -921,16 +921,6 @@ For detailed information about Pivot Table's built-in editing feature and their 
 - **Real-time Updates**: After each CRUD operation, the Pivot Table automatically refreshes to show the updated data from the database.
 - **Confirmation**: The editing pop-up confirms successful operations, and you can see the results immediately.
 
-## PostgreSQL integration with the server-side pivot engine
-
-The React Pivot Table supports server-side processing of data retrieved from a PostgreSQL database using the server-side pivot engine. Retrieve the required records using Npgsql and provide them to the pivot engine as a supported collection or DataTable.
-
-The server-side pivot engine performs aggregation, grouping, sorting, and filtering on the server and returns the processed results to the Pivot Table.
-
-> **Note:** This is an alternative to the setup described above. To use it, set `mode: 'Server'` and the service URL in `dataSourceSettings`.
-
-Refer to the [Server-side pivot engine](https://help.syncfusion.com/grid-sdk/react/pivot-table/server-side-pivot-engine) documentation for configuration details.
-
 ## Best Practices for PostgreSQL Data Management
 
 ### 1. Security
