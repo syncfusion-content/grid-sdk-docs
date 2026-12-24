@@ -259,7 +259,7 @@ For more about the pager’s roles and attributes, see [Accessibility in the Bla
             <td>Indicates a data cell within the grid.</td>
         </tr>
         <tr>
-            <td rowspan="3"><code>.e-filterbar input[role="searchbox"]</code></td>
+            <td rowspan="3"><code>.e-filterbar input</code></td>
             <td><code>role="searchbox"</code></td>
             <td>Identifies the column filter input as a search box for entering filter values.</td>
         </tr>
@@ -280,15 +280,6 @@ For more about the pager’s roles and attributes, see [Accessibility in the Bla
             <td><code>.e-filter-popup .e-checkbox-wrapper input</code></td>
             <td><code>aria-labelledby</code></td>
             <td>Provides accessible names for elements like checkboxes in filters or dialogs.</td>
-        </tr>
-        <tr>
-            <td rowspan="2"><code>.e-filter-popup .validation-message</code></td>
-            <td><code>role="alert"</code></td>
-            <td>Announces the validation message when it appears.</td>
-        </tr>
-        <tr>
-            <td><code>aria-live="polite"</code></td>
-            <td>Announces changes to the validation message.</td>
         </tr>
     </tbody>
 </table>
@@ -441,30 +432,6 @@ For more about the pager’s roles and attributes, see [Accessibility in the Bla
     </tbody>
 </table>
 
-### Live regions
-
-<table>
-    <thead>
-        <tr>
-            <th>Selector</th>
-            <th>Attribute</th>
-            <th>Purpose</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><code>.e-find-counter</code></td>
-            <td><code>aria-live="polite"</code></td>
-            <td>Announces updates to the number of matching records.</td>
-        </tr>
-        <tr>
-            <td><code>.e-filter-popup</code></td>
-            <td><code>role="status"</code>, <code>aria-live="polite"</code>, <code>aria-atomic="true"</code></td>
-            <td>Announces the number of matching filter values to screen readers.</td>
-        </tr>
-    </tbody>
-</table>
-
 ### Clipboard
 
 <table>
@@ -488,7 +455,7 @@ The Blazor Data Grid uses a two-table structure for header and content. ARIA rol
 
 Accessibility checker tools may report the following known issues:
 
-* **aria-required-children:** Appears when rendering the Blazor Data Grid without certain features or when toolbar and grouping are enabled. Ensure required child roles are present and suppress false positives if the structure is intentional.
+* **aria-required-children:** Appears when rendering the Blazor DataGrid without certain features or when toolbar and grouping are enabled. The Grid also includes an ARIA live region by default to support screen reader announcements for operations such as filtering, searching, adding, and deleting records, which triggers this warning. Ensure the required child roles are present and suppress false positives if the structure is intentional.
 * **color-contrast:** Can occur when the search item is enabled in the toolbar. Adjust theme variables or apply custom CSS to meet WCAG 2.2 AA contrast requirements.
 * **Invalid explicit ARIA roles on <tr>, <th>, <td>:** These warnings result from applying roles like row, columnheader, and gridcell to support assistive technologies. Confirm that navigation remains functional and document exceptions for audits.
 * **Role inheritance conflicts (role="button" with rowgroup descendants):** May appear when toolbar cells contain buttons. Maintain DOM hierarchy and verify focus order manually.
