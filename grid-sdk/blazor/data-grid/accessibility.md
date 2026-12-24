@@ -46,34 +46,461 @@ Supported guidelines include:
 
 The Blazor DataGrid implements the [WAI-ARIA grid pattern](https://www.w3.org/WAI/ARIA/apg/patterns/grid/) to support accessibility requirements. This ensures compatibility with assistive technologies such as screen readers, including **JAWS** and **NVDA**. WAI-ARIA (Web Accessibility Initiative – Accessible Rich Internet Applications) attributes define roles, states, and properties that make the Blazor DataGrid accessible to individuals with disabilities.
 
-| Attribute | Purpose |
-|-----------|---------|
-| `role=grid` | Identifies the element as a grid container. |
-| `role=row` | Defines a row containing cells within the grid. |
-| `role=rowgroup` | Groups multiple rows, such as in grouped or hierarchical grids. |
-| `role=columnheader` | Specifies a header cell providing column information. |
-| `role=gridcell` | Indicates a data cell within the grid. |
-| `role=button` | Represents interactive elements that function as buttons. |
-| `role=search` | Identifies search regions, such as in the toolbar. |
-| `role=presentation` | Hides elements from assistive technologies when not relevant. |
-| `role=navigation` | Defines pager elements for page navigation. |
-| `aria-colindex` | Specifies the column index relative to the total number of columns. |
-| `aria-rowindex` | Specifies the row index relative to the total number of rows. |
-| `aria-rowspan` | Indicates the number of rows spanned by a cell. |
-| `aria-colspan` | Indicates the number of columns spanned by a cell. |
-| `aria-selected` | Indicates the selection state of rows or cells. |
-| `aria-expanded` | Shows whether expand/collapse icons are expanded in hierarchical or grouped grids. |
-| `aria-sort` | Indicates sorting order (ascending or descending) for columns. |
-| `aria-owns` | Defines relationships between elements for visual or functional context. |
-| `aria-hidden` | Hides elements from assistive technologies. |
-| `aria-labelledby` | Provides accessible names for elements like checkboxes in filters or dialogs. |
-| `aria-describedby` | Describes features enabled in a header cell when it receives focus. |
+The tables below list each element by its selector, the attribute it uses, and its purpose.
+
+### Grid and cells
+
+<table>
+    <thead>
+        <tr>
+            <th>Selector</th>
+            <th>Attribute</th>
+            <th>Purpose</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan="2"><code>.e-grid</code></td>
+            <td><code>role="grid"</code></td>
+            <td>Identifies the element as a grid container.</td>
+        </tr>
+        <tr>
+            <td><code>aria-label</code></td>
+            <td>Set an accessible name on the grid with the <code>aria-label</code> attribute. The Grid does not set one.</td>
+        </tr>
+        <tr>
+            <td><code>.e-gridheader .e-table</code></td>
+            <td><code>role="presentation"</code></td>
+            <td>Hides elements from assistive technologies when not relevant.</td>
+        </tr>
+        <tr>
+            <td><code>.e-gridheader thead</code></td>
+            <td><code>role="rowgroup"</code></td>
+            <td>Groups multiple rows, such as in grouped or hierarchical grids.</td>
+        </tr>
+        <tr>
+            <td><code>.e-gridheader tr</code></td>
+            <td><code>role="row"</code></td>
+            <td>Defines a row containing cells within the grid.</td>
+        </tr>
+        <tr>
+            <td rowspan="3"><code>.e-gridheader .e-headercell</code></td>
+            <td><code>role="columnheader"</code></td>
+            <td>Specifies a header cell providing column information.</td>
+        </tr>
+        <tr>
+            <td><code>aria-colindex</code></td>
+            <td>Specifies the column index relative to the total number of columns.</td>
+        </tr>
+        <tr>
+            <td><code>aria-sort</code></td>
+            <td>Indicates sorting order (ascending or descending) for columns.</td>
+        </tr>
+        <tr>
+            <td><code>.e-content .e-table</code></td>
+            <td><code>role="presentation"</code></td>
+            <td>Hides elements from assistive technologies when not relevant.</td>
+        </tr>
+        <tr>
+            <td><code>.e-content tbody</code></td>
+            <td><code>role="rowgroup"</code></td>
+            <td>Groups multiple rows, such as in grouped or hierarchical grids.</td>
+        </tr>
+        <tr>
+            <td rowspan="2"><code>.e-content tr.e-row</code></td>
+            <td><code>role="row"</code></td>
+            <td>Defines a row containing cells within the grid.</td>
+        </tr>
+        <tr>
+            <td><code>aria-rowindex</code></td>
+            <td>Specifies the row index relative to the total number of rows.</td>
+        </tr>
+        <tr>
+            <td rowspan="4"><code>.e-content .e-rowcell</code></td>
+            <td><code>role="gridcell"</code></td>
+            <td>Indicates a data cell within the grid.</td>
+        </tr>
+        <tr>
+            <td><code>aria-colindex</code></td>
+            <td>Gives the column index of a data cell.</td>
+        </tr>
+        <tr>
+            <td><code>aria-colspan</code></td>
+            <td>Indicates the number of columns spanned by a cell.</td>
+        </tr>
+        <tr>
+            <td><code>aria-rowspan</code></td>
+            <td>Indicates the number of rows spanned by a cell.</td>
+        </tr>
+    </tbody>
+</table>
+
+### Toolbar
+
+<table>
+    <thead>
+        <tr>
+            <th>Selector</th>
+            <th>Attribute</th>
+            <th>Purpose</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan="2"><code>.e-toolbar .e-searchinput</code></td>
+            <td><code>role="searchbox"</code></td>
+            <td>Identifies search regions, such as in the toolbar.</td>
+        </tr>
+        <tr>
+            <td><code>aria-label</code></td>
+            <td>Provides an accessible name for the search box.</td>
+        </tr>
+        <tr>
+            <td rowspan="2"><code>.e-toolbar .e-clear-icon</code></td>
+            <td><code>role="button"</code></td>
+            <td>Represents interactive elements that function as buttons.</td>
+        </tr>
+        <tr>
+            <td><code>aria-label</code></td>
+            <td>Provides an accessible name for the clear-search button.</td>
+        </tr>
+        <tr>
+            <td><code>.e-toolbar [aria-disabled]</code></td>
+            <td><code>aria-disabled</code></td>
+            <td>Shows whether the toolbar command is disabled.</td>
+        </tr>
+    </tbody>
+</table>
+
+### Find
+
+<table>
+    <thead>
+        <tr>
+            <th>Selector</th>
+            <th>Attribute</th>
+            <th>Purpose</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan="2"><code>.e-find-input-container</code></td>
+            <td><code>role="group"</code></td>
+            <td>Groups the Find box and its buttons.</td>
+        </tr>
+        <tr>
+            <td><code>aria-label</code></td>
+            <td>Provides an accessible name for the Find controls.</td>
+        </tr>
+        <tr>
+            <td rowspan="3"><code>.e-find-input</code></td>
+            <td><code>role="searchbox"</code></td>
+            <td>Identifies search regions, such as in the toolbar.</td>
+        </tr>
+        <tr>
+            <td><code>aria-label</code></td>
+            <td>Provides an accessible name for the Find box.</td>
+        </tr>
+        <tr>
+            <td><code>aria-controls</code></td>
+            <td>Identifies the Grid that the Find box controls.</td>
+        </tr>
+        <tr>
+            <td><code>.e-find-clear-btn</code></td>
+            <td><code>aria-label</code></td>
+            <td>Provides an accessible name for the clear-Find button.</td>
+        </tr>
+        <tr>
+            <td><code>.e-find-prev-btn</code></td>
+            <td><code>aria-label</code></td>
+            <td>Provides an accessible name for the previous-match button.</td>
+        </tr>
+        <tr>
+            <td><code>.e-find-next-btn</code></td>
+            <td><code>aria-label</code></td>
+            <td>Provides an accessible name for the next-match button.</td>
+        </tr>
+        <tr>
+            <td><code>.e-find-clear-btn .e-icons</code></td>
+            <td><code>aria-hidden="true"</code></td>
+            <td>Hides elements from assistive technologies.</td>
+        </tr>
+        <tr>
+            <td><code>.e-find-nav-btn .e-icons</code></td>
+            <td><code>aria-hidden="true"</code></td>
+            <td>Hides elements from assistive technologies.</td>
+        </tr>
+    </tbody>
+</table>
+
+### Paging
+
+| Selector | Attribute | Purpose |
+|----------|-----------|---------|
+| `.e-gridpager` | `role="navigation"` | Defines pager elements for page navigation. |
+
+For more about the pager’s roles and attributes, see [Accessibility in the Blazor Pager component](https://blazor.syncfusion.com/documentation/pager/accessibility#wai-aria).
+
+### Filtering
+
+<table>
+    <thead>
+        <tr>
+            <th>Selector</th>
+            <th>Attribute</th>
+            <th>Purpose</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>.e-filterbar</code></td>
+            <td><code>role="row"</code></td>
+            <td>Defines a row containing cells within the grid.</td>
+        </tr>
+        <tr>
+            <td><code>.e-filterbar .e-filterbarcell</code></td>
+            <td><code>role="gridcell"</code></td>
+            <td>Indicates a data cell within the grid.</td>
+        </tr>
+        <tr>
+            <td rowspan="3"><code>.e-filterbar input[role="searchbox"]</code></td>
+            <td><code>role="searchbox"</code></td>
+            <td>Identifies the column filter input as a search box for entering filter values.</td>
+        </tr>
+        <tr>
+            <td><code>aria-label</code></td>
+            <td>Provides an accessible name for the filter input.</td>
+        </tr>
+        <tr>
+            <td><code>aria-disabled</code></td>
+            <td>Shows whether the filter input is available.</td>
+        </tr>
+        <tr>
+            <td><code>.e-filter-popup .e-searchinput</code></td>
+            <td><code>aria-label</code></td>
+            <td>Provides an accessible name for the filter menu search box.</td>
+        </tr>
+        <tr>
+            <td><code>.e-filter-popup .e-checkbox-wrapper input</code></td>
+            <td><code>aria-labelledby</code></td>
+            <td>Provides accessible names for elements like checkboxes in filters or dialogs.</td>
+        </tr>
+        <tr>
+            <td rowspan="2"><code>.e-filter-popup .validation-message</code></td>
+            <td><code>role="alert"</code></td>
+            <td>Announces the validation message when it appears.</td>
+        </tr>
+        <tr>
+            <td><code>aria-live="polite"</code></td>
+            <td>Announces changes to the validation message.</td>
+        </tr>
+    </tbody>
+</table>
+
+### Selection
+
+| Selector | Attribute | Purpose |
+|----------|-----------|---------|
+| `.e-gridchkbox .e-checkselect` | `aria-label` | Provides an accessible name for the row selection checkbox. |
+| `.e-headerchkcelldiv .e-checkselectall` | `aria-label` | Provides an accessible name for the select-all checkbox. |
+| `.e-content .e-row[aria-selected]` | `aria-selected` | Indicates the selection state of rows or cells. |
+| `.e-content .e-rowcell[aria-selected]` | `aria-selected` | Indicates the selection state of rows or cells. |
+
+### Grouping
+
+| Selector | Attribute | Purpose |
+|----------|-----------|---------|
+| `.e-groupheadercell [role="button"]` | `role="button"` | Represents interactive elements that function as buttons. |
+| `.e-groupcaption` | `aria-label` | Gives the group caption an accessible name: the caption text and the localized group-caption label. |
+| `.e-recordplusexpand`, `.e-recordpluscollapse` | `aria-expanded` | Shows whether a group row is expanded. |
+
+### Aggregates
+
+<table>
+    <thead>
+        <tr>
+            <th>Selector</th>
+            <th>Attribute</th>
+            <th>Purpose</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>.e-gridfooter .e-table</code></td>
+            <td><code>role="presentation"</code></td>
+            <td>Hides elements from assistive technologies when not relevant.</td>
+        </tr>
+        <tr>
+            <td><code>.e-gridfooter tfoot</code></td>
+            <td><code>role="rowgroup"</code></td>
+            <td>Groups multiple rows, such as in grouped or hierarchical grids.</td>
+        </tr>
+        <tr>
+            <td><code>.e-gridfooter .e-summaryrow</code></td>
+            <td><code>role="row"</code></td>
+            <td>Defines a row containing cells within the grid.</td>
+        </tr>
+        <tr>
+            <td><code>.e-gridfooter .e-summarycell</code></td>
+            <td><code>role="gridcell"</code></td>
+            <td>Indicates a data cell within the grid.</td>
+        </tr>
+        <tr>
+            <td rowspan="2"><code>.e-content .e-summarycell</code></td>
+            <td><code>role="gridcell"</code></td>
+            <td>Indicates a data cell within the grid.</td>
+        </tr>
+        <tr>
+            <td><code>aria-label</code></td>
+            <td>Provides an accessible name for group aggregate summary cells.</td>
+        </tr>
+    </tbody>
+</table>
+
+### Detail rows
+
+<table>
+    <thead>
+        <tr>
+            <th>Selector</th>
+            <th>Attribute</th>
+            <th>Purpose</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan="3"><code>.e-detailrowexpand</code>, <code>.e-detailrowcollapse</code></td>
+            <td><code>role="button"</code></td>
+            <td>Represents interactive elements that function as buttons.</td>
+        </tr>
+        <tr>
+            <td><code>aria-label</code></td>
+            <td>Provides an accessible name that shows whether the detail row expands or collapses.</td>
+        </tr>
+        <tr>
+            <td><code>aria-expanded</code></td>
+            <td>Shows whether the detail row is expanded.</td>
+        </tr>
+    </tbody>
+</table>
+
+### Column chooser
+
+<table>
+    <thead>
+        <tr>
+            <th>Selector</th>
+            <th>Attribute</th>
+            <th>Purpose</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan="2"><code>.e-ccsearch</code></td>
+            <td><code>aria-labelledby</code></td>
+            <td>Gives the column chooser search box its accessible name from its label.</td>
+        </tr>
+        <tr>
+            <td><code>aria-label</code></td>
+            <td>Provides an accessible name for the chooser search box in the adaptive layout.</td>
+        </tr>
+        <tr>
+            <td><code>.e-cc-chbox</code></td>
+            <td><code>aria-labelledby</code></td>
+            <td>Gives the column chooser checkbox its accessible name from its column label.</td>
+        </tr>
+    </tbody>
+</table>
+
+### Tooltips
+
+<table>
+    <thead>
+        <tr>
+            <th>Selector</th>
+            <th>Attribute</th>
+            <th>Purpose</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan="2"><code>.e-tooltip-wrap</code></td>
+            <td><code>role="tooltip"</code></td>
+            <td>Identifies the element as tooltip content.</td>
+        </tr>
+        <tr>
+            <td><code>aria-hidden="false"</code></td>
+            <td>Makes the shown tooltip available to assistive technologies.</td>
+        </tr>
+        <tr>
+            <td><code>.e-headercell[aria-describedby]</code></td>
+            <td><code>aria-describedby</code></td>
+            <td>Provides additional descriptive information about the header cell for accessibility.</td>
+        </tr>
+        <tr>
+            <td><code>.e-rowcell[aria-describedby]</code></td>
+            <td><code>aria-describedby</code></td>
+            <td>Provides additional descriptive information about the data cell for accessibility.</td>
+        </tr>
+    </tbody>
+</table>
+
+### Live regions
+
+<table>
+    <thead>
+        <tr>
+            <th>Selector</th>
+            <th>Attribute</th>
+            <th>Purpose</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>.e-find-counter</code></td>
+            <td><code>aria-live="polite"</code></td>
+            <td>Announces updates to the number of matching records.</td>
+        </tr>
+        <tr>
+            <td rowspan="3"><code>.e-filter-popup</code></td>
+            <td><code>role="status"</code></td>
+            <td>Announces the number of matching filter values to screen readers.</td>
+        </tr>
+        <tr>
+            <td><code>aria-live="polite"</code></td>
+            <td>Announces changes to the filter values.</td>
+        </tr>
+        <tr>
+            <td><code>aria-atomic="true"</code></td>
+            <td>Makes screen readers announce the whole status message, not only the changed part.</td>
+        </tr>
+    </tbody>
+</table>
+
+### Clipboard
+
+<table>
+    <thead>
+        <tr>
+            <th>Selector</th>
+            <th>Attribute</th>
+            <th>Purpose</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>.e-clipboard</code></td>
+            <td><code>aria-hidden="true"</code></td>
+            <td>Hides elements from assistive technologies.</td>
+        </tr>
+    </tbody>
+</table>
 
 The Blazor Data Grid uses a two-table structure for header and content. ARIA roles and attributes are applied to parent and child elements to enhance screen reader support. This structure may trigger warnings in automated accessibility tools, but it does not affect how screen readers interpret the content.
 
 Accessibility checker tools may report the following known issues:
 
-* **aria-required-children:** Appears when rendering the Blazor DataGrid without certain features or when toolbar and grouping are enabled. The Grid also includes an ARIA live region by default to support screen reader announcements for operations such as filtering, searching, adding, and deleting records, which triggers this warning. Ensure the required child roles are present and suppress false positives when the structure is intentional.
+* **aria-required-children:** Appears when rendering the Blazor Data Grid without certain features or when toolbar and grouping are enabled. Ensure required child roles are present and suppress false positives if the structure is intentional.
 * **color-contrast:** Can occur when the search item is enabled in the toolbar. Adjust theme variables or apply custom CSS to meet WCAG 2.2 AA contrast requirements.
 * **Invalid explicit ARIA roles on <tr>, <th>, <td>:** These warnings result from applying roles like row, columnheader, and gridcell to support assistive technologies. Confirm that navigation remains functional and document exceptions for audits.
 * **Role inheritance conflicts (role="button" with rowgroup descendants):** May appear when toolbar cells contain buttons. Maintain DOM hierarchy and verify focus order manually.
@@ -89,7 +516,11 @@ To improve accessibility, apply page landmarks, assign unique labels to search r
 
 The Blazor Data Grid supports keyboard navigation based on the ARIA grid [keyboard interaction](https://www.w3.org/WAI/ARIA/apg/patterns/grid/#keyboard-interaction) guidelines. This enables efficient navigation for scenarios involving keyboard input or assistive technologies.
 
-The supported keyboard shortcuts are listed below.
+The image below shows the main navigation areas of the Blazor DataGrid:
+
+![Blazor DataGrid navigation areas: group area, toolbar, grid header, group caption, grid content, grid footer, and pager](images/blazor-datagrid-keyboard-navigation-areas.png)
+
+The supported keyboard shortcuts are listed below. To try them in a live sample, see the [keyboard navigation demo](https://blazor.syncfusion.com/demos/datagrid/keyboard-navigation?theme=fluent2).
 
 <b>Pager</b>
 
@@ -546,6 +977,12 @@ public class OrderData
 }
 {% endhighlight %}
 {% endtabs %}
+
+## Dragging Movements
+
+WCAG 2.2 Success Criterion 2.5.7, [“Dragging Movements”](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements), requires a single-pointer alternative for functionality that uses dragging, unless dragging is essential.
+
+In the Blazor DataGrid, users can group or ungroup columns through the [Column Menu](https://help.syncfusion.com/grid-sdk/blazor/data-grid/column-menu) instead of dragging headers. For column reordering, applications can provide a single-pointer-operable button or custom menu command that invokes a Grid API, allowing users to reorder columns without dragging. See [Reorder columns via programmatically](https://help.syncfusion.com/grid-sdk/blazor/data-grid/column-reorder#reorder-columns-via-programmatically) for details.
 
 ## Ensuring accessibility
 
