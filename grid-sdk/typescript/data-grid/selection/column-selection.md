@@ -12,7 +12,7 @@ domainurl: https://help.syncfusion.com/grid-sdk
 
 Column selection in grid control allows you to select one or more columns using mouse interactions or arrow keys. This feature is useful when you want to highlight, manipulate, or perform actions on specific columns within the Grid.
 
-To enable column selection in the Grid, you need to set the [selectionSettings->allowColumnSelection](https://ej2.syncfusion.com/documentation/api/grid/selectionSettings#allowcolumnselection) property to **true**. 
+To enable column selection in the Grid, you need to set the [selectionSettings->allowColumnSelection](https://ej2.syncfusion.com/documentation/api/grid/selectionsettings#allowcolumnselection) property to **true**. 
 
 Here's an example of how to enable column selection using `allowColumnSelection` property in the Grid control:
 
@@ -33,7 +33,7 @@ Here's an example of how to enable column selection using `allowColumnSelection`
 
 The TypeScript Grid allows you to select a single column within the Grid. This feature is particularly useful when you want to focus on specific columns or perform actions on the data within a particular column.
 
-To enable single column selection, set the [selectionSettings->allowColumnSelection](https://ej2.syncfusion.com/documentation/api/grid/selectionSettings#allowcolumnselection) property to **true**. This property enables column selection and set the [selectionSettings->type](https://ej2.syncfusion.com/documentation/api/grid/selectionSettings#type) property to **Single**. This configuration allows you to select a single column at a time within the grid.
+To enable single column selection, set the [selectionSettings->allowColumnSelection](https://ej2.syncfusion.com/documentation/api/grid/selectionsettings#allowcolumnselection) property to **true**. This property enables column selection and set the [selectionSettings->type](https://ej2.syncfusion.com/documentation/api/grid/selectionsettings#type) property to **Single**. This configuration allows you to select a single column at a time within the grid.
 
 Here's an example of how to enable single column selection using `allowColumnSelection` and `type` property :
 
@@ -54,7 +54,7 @@ Here's an example of how to enable single column selection using `allowColumnSel
 
 The TypeScript Grid allows you to select multiple columns within the Grid. This feature is particularly useful when you need to focus on or perform actions on several columns simultaneously.
 
-To enable multiple column selection, set the [selectionSettings->allowColumnSelection](https://ej2.syncfusion.com/documentation/api/grid/selectionSettings#allowcolumnselection) property to **true**. This property enables column selection and set the [selectionSettings->type](https://ej2.syncfusion.com/documentation/api/grid/selectionSettings#type) property to **Multiple**. This configuration allows you to select a multiple column at a time within the grid.
+To enable multiple column selection, set the [selectionSettings->allowColumnSelection](https://ej2.syncfusion.com/documentation/api/grid/selectionsettings#allowcolumnselection) property to **true**. This property enables column selection and set the [selectionSettings->type](https://ej2.syncfusion.com/documentation/api/grid/selectionsettings#type) property to **Multiple**. This configuration allows you to select a multiple column at a time within the grid.
 
 Here's an example of how to enable multiple column selection using `allowColumnSelection` and `type` property :
 
@@ -81,7 +81,7 @@ The TypeScript grid allows you to select a single column within the Grid. This f
 
 To achieve single column selection, you can use the [selectColumn](https://ej2.syncfusion.com/documentation/api/grid/selection#selectcolumn) method. This method selects the column by passing the column index as a parameter.
 
-> Column selection requires the [selectionSettings->allowColumnSelection](https://ej2.syncfusion.com/documentation/api/grid/selectionSettings#allowcolumnselection) property to **true** and [type](https://ej2.syncfusion.com/documentation/api/grid/selectionSettings#type) should be **Single**.
+> Column selection requires the [selectionSettings->allowColumnSelection](https://ej2.syncfusion.com/documentation/api/grid/selectionsettings#allowcolumnselection) property to **true** and [type](https://ej2.syncfusion.com/documentation/api/grid/selectionsettings#type) should be **Single**.
 
 The following example, demonstrates how to select a single column within the Grid by obtaining the selected column index through a textbox control and passing these column index as argument to the `selectColumn` method. When the button event is triggered by clicking the **Select Column** button, a single column is selected within the Grid:
 
@@ -104,7 +104,7 @@ The TypeScript Grid allows you to select multiple columns within the Grid. This 
 
 To achieve multiple column selection, you can use the [selectColumns](https://ej2.syncfusion.com/documentation/api/grid/selection#selectcolumns) method. This method selects the columns by passing an array of column indexes as a parameter.
 
-> Column selection requires the [selectionSettings->allowColumnSelection](https://ej2.syncfusion.com/documentation/api/grid/selectionSettings#allowcolumnselection) property to **true** and [type](https://ej2.syncfusion.com/documentation/api/grid/selectionSettings#type) should be **Multiple**.
+> Column selection requires the [selectionSettings->allowColumnSelection](https://ej2.syncfusion.com/documentation/api/grid/selectionsettings#allowcolumnselection) property to **true** and [type](https://ej2.syncfusion.com/documentation/api/grid/selectionsettings#type) should be **Multiple**.
 
 The following example demonstrates how to select multiple columns in the Grid by calling the `selectColumns` method within the button click event and passing an array of column indexes as arguments.
 
@@ -167,7 +167,7 @@ The following example demonstrates how to select a column with an existing colum
 
 Clearing column selection programmatically in the Grid control is a useful feature when you want to remove any existing column selections. To achieve this, you can use the [clearColumnSelection](https://ej2.syncfusion.com/documentation/api/grid/selection#clearcolumnselection) method.
 
->The `clearColumnSelection` method is applicable when the selection [type](https://ej2.syncfusion.com/documentation/api/grid/selectionSettings#type) is set to **Multiple** or **Single**.
+>The `clearColumnSelection` method is applicable when the selection [type](https://ej2.syncfusion.com/documentation/api/grid/selectionsettings#type) is set to **Multiple** or **Single**.
 
 In the following example, it demonstrates how to clear column selection by calling the `clearColumnSelection` method in the button click event.
 
@@ -188,13 +188,13 @@ In the following example, it demonstrates how to clear column selection by calli
 
 The Grid provides several events related to column selection that allow you to respond to and customize the behavior of column selection. Here are the available column selection events:
 
-[columnSelecting](https://ej2.syncfusion.com/documentation/api/grid#columnselecting): This event is triggered before any column selection occurs. It provides an opportunity to implement custom logic or validation before a column is selected, allowing you to control the selection process.
+[columnSelecting](https://ej2.syncfusion.com/documentation/api/grid/#columnselecting): This event is triggered before any column selection occurs. It provides an opportunity to implement custom logic or validation before a column is selected, allowing you to control the selection process.
 
-[columnSelected](https://ej2.syncfusion.com/documentation/api/grid#columnselected): This event is triggered after a column is successfully selected. You can use this event to perform actions or updates when a column is selected.
+[columnSelected](https://ej2.syncfusion.com/documentation/api/grid/#columnselected): This event is triggered after a column is successfully selected. You can use this event to perform actions or updates when a column is selected.
 
-[columnDeselecting](https://ej2.syncfusion.com/documentation/api/grid#columndeselecting): This event is triggered just before a selected column is deselected. It allows you to perform custom logic or validation to decide whether the column should be deselected or not.
+[columnDeselecting](https://ej2.syncfusion.com/documentation/api/grid/#columndeselecting): This event is triggered just before a selected column is deselected. It allows you to perform custom logic or validation to decide whether the column should be deselected or not.
 
-[columnDeselected](https://ej2.syncfusion.com/documentation/api/grid#columndeselected): This event is triggered when a particular selected column is deselected. You can use this event to perform actions or validations when a column is no longer selected.
+[columnDeselected](https://ej2.syncfusion.com/documentation/api/grid/#columndeselected): This event is triggered when a particular selected column is deselected. You can use this event to perform actions or validations when a column is no longer selected.
 
 In the following example, column selection is canceled when the value of `field` is equal to **CustomerID** within the `columnSelecting` event. The **headerCell** background color changes to green when the `columnSelected` event is triggered, and it changes to red when the `columnDeselecting` event is triggered. Furthermore, column selection is canceled when the value of `field` is equal to **CustomerID** within the `columnDeselected` event is triggered. A notification message is displayed to indicate which event was triggered whenever a column is selected.
 
