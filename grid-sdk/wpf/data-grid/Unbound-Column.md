@@ -248,7 +248,7 @@ void dataGrid_QueryUnboundColumnValue(object sender, GridUnboundColumnEventsArgs
 {% endhighlight %}
 {% endtabs %}
 
-![Populating data with Unbound Column in WPF SfDataGrid](Unbound-Column_images/wpf-datagrid-populating-data.png)
+![Populating data with Unbound Column](Unbound-Column_images/wpf-datagrid-populating-data.png)
 
 ## Refreshing the unbound column at runtime
 
@@ -369,11 +369,11 @@ public class UnboundCellStyleConverter : IValueConverter
 
 ![Customizing Unbound Column Style in WPF DataGrid](Unbound-Column_images/wpf-datagrid-unbound-column-style.png)
 
-You can refer the [Styling](https://help.syncfusion.com/wpf/datagrid/column-types#styling-gridcolumn) section of `GridColumn` for more information.
+You can refer the [Styling](https://help.syncfusion.com/grid-sdk/wpf/data-grid/column-types#column-styling) section of `GridColumn` for more information.
 
 ## Customize the Unbound column behavior
 
-SfDataGrid allows you to customize the operations like key navigation and UI related interactions by overriding the corresponding renderer associated with the unbound column.  
+The Data Grid allows you to customize the operations like key navigation and UI related interactions by overriding the corresponding renderer associated with the unbound column.  
 Below table lists the available cell types for unbound column.
 
 <table>
@@ -442,12 +442,12 @@ public class GridUnBoundCellTextBoxRendererExt : GridUnBoundCellTextBoxRenderer
 {% endhighlight %}
 {% endtabs %}
 
-![Customizing Unbound Column behavior in WPF SfDataGrid](Unbound-Column_images/wpf-datagrid-unbound-column-behavior.png)
+![Customizing Unbound Column behavior](Unbound-Column_images/wpf-datagrid-unbound-column-behavior.png)
 
 ### Custom Renderer
 
-You can change the renderer of unbound column by removing the predefined cell type value from [CellRenderers](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_CellRenderers) collection and add the newly derived renderer from [GridVirtualizingCellRenderer](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.Cells.GridVirtualizingCellRenderer%602.html). Refer the [Create the renderer for existing column section](https://help.syncfusion.com/wpf/datagrid/column-types#create-the-renderer-of-existing-column) for more information to create the custom renderer in columns section.
+You can change the renderer of unbound column by removing the predefined cell type value from [CellRenderers](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.SfDataGrid.html#Syncfusion_UI_Xaml_Grid_SfDataGrid_CellRenderers) collection and add the newly derived renderer from [GridVirtualizingCellRenderer](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.Cells.GridVirtualizingCellRenderer%602.html). Refer the [Create the renderer for existing column section](https://help.syncfusion.com/grid-sdk/wpf/data-grid/column-types#create-the-renderer-of-existing-column) for more information to create the custom renderer in columns section.
 
 ## Templating unbound column
 
-You can load any WPF control in the display mode for `GridUnBoundColumn` by setting [GridColumn.CellTemplate](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridColumnBase.html#Syncfusion_UI_Xaml_Grid_GridColumnBase_CellTemplate) property. In edit mode, corresponding editor will be loaded based on column type. You can refer the [CellTemplate](https://help.syncfusion.com/wpf/datagrid/column-types#celltemplate-in-gridcolumn) section of `GridColumn` and [GridTemplateColumn](https://help.syncfusion.com/wpf/datagrid/column-types#gridtemplatecolumn) for more information.
+You can load any WPF control in the display mode for `GridUnBoundColumn` by setting [GridColumn.CellTemplate](https://help.syncfusion.com/cr/wpf/Syncfusion.UI.Xaml.Grid.GridColumnBase.html#Syncfusion_UI_Xaml_Grid_GridColumnBase_CellTemplate) property. In edit mode, corresponding editor will be loaded based on column type. You can refer the [CellTemplate](https://help.syncfusion.com/grid-sdk/wpf/data-grid/column-types#column-celltemplate) section of `GridColumn` and [GridTemplateColumn](https://help.syncfusion.com/grid-sdk/wpf/data-grid/column-types#gridtemplatecolumn) for more information.
