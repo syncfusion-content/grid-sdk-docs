@@ -2,9 +2,10 @@
 layout: post
 title: Paging in Windows Forms Data Grid | Syncfusion®
 description: Paging in Data Grid supports data pagination, page navigation, and efficient viewing of large datasets through organized page-wise records.
-platform: windowsforms
+platform: grid-sdk
 control: Data Grid
 documentation: ug
+appliesto: UI Component Suite, Grid SDK
 ---
 
 # Paging in Windows Forms Data Grid

@@ -2,9 +2,10 @@
 layout: post
 title: Summaries in Windows Forms Data Grid | Syncfusion®
 description: Summaries in Data Grid support table and group summaries, custom calculations, and data aggregation for meaningful insights and analysis.
-platform: windowsforms
+platform: grid-sdk
 control: Data Grid
 documentation: ug
+appliesto: UI Component Suite, Grid SDK
 ---
 
 # Summaries in Windows Forms Data Grid

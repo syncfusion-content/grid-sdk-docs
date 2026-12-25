@@ -2,9 +2,10 @@
 layout: post
 title: Styles in Windows Forms Data Grid | Syncfusion®
 description: Styles in Data Grid support customizing grid appearance, cell and row styles, themes, and visual elements for enhanced user experience.
-platform: windowsforms
+platform: grid-sdk
 control: Data Grid
 documentation: ug
+appliesto: UI Component Suite, Grid SDK
 ---
 
 # Styles in Windows Forms Data Grid

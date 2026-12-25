@@ -2,9 +2,10 @@
 layout: post
 title: Editing in Windows Forms Data Grid | Syncfusion®
 description: Editing in Data Grid supports cell and record editing, customizable edit modes, event-based validation, and programmatic data updates.
-platform: windowsforms
+platform: grid-sdk
 control: Data Grid
 documentation: ug
+appliesto: UI Component Suite, Grid SDK
 ---
 
 # Editing in Windows Forms Data Grid

@@ -2,9 +2,10 @@
 layout: post
 title: Preview Rows in Windows Forms Data Grid | Syncfusion®
 description: Preview rows in Data Grid display additional record details within rows, offering customizable layouts and enhanced data visibility.
-platform: windowsforms
+platform: grid-sdk
 control: Data Grid
 documentation: ug
+appliesto: UI Component Suite, Grid SDK
 ---
 
 # Preview Rows in Windows Forms Data Grid

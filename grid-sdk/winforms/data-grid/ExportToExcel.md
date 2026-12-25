@@ -2,9 +2,10 @@
 layout: post
 title: Export To Excel in Windows Forms Data Grid | Syncfusion®
 description: Export To Excel in Data Grid supports exporting records with customization options, formatting, and styles for efficient spreadsheet generation.
-platform: windowsforms
+platform: grid-sdk
 control: Data Grid
 documentation: ug
+appliesto: UI Component Suite, Grid SDK
 ---
 
 # Export To Excel in Windows Forms Data Grid

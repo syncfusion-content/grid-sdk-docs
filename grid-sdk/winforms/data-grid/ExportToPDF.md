@@ -2,9 +2,10 @@
 layout: post
 title: Export To PDF in Windows Forms Data Grid | Syncfusion®
 description: Export To PDF in Data Grid supports exporting records with customization options, formatting, styles, and layout settings for PDF documents.
-platform: windowsforms
+platform: grid-sdk
 control: Data Grid
 documentation: ug
+appliesto: UI Component Suite, Grid SDK
 ---
 
 # Export To PDF in Windows Forms Data Grid

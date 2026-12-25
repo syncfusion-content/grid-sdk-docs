@@ -2,9 +2,10 @@
 layout: post
 title: Selection in Windows Forms Data Grid | Syncfusion®
 description: Selection in Data Grid supports row, cell, and multiple selection modes with customizable behaviors for efficient data interaction and navigation.
-platform: windowsforms
+platform: grid-sdk
 control: Data Grid
 documentation: ug
+appliesto: UI Component Suite, Grid SDK
 ---
 
 # Selection in Windows Forms Data Grid

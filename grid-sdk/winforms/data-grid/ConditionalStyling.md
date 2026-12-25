@@ -2,9 +2,10 @@
 layout: post
 title: Conditional Styling in Windows Forms Data Grid | Syncfusion®
 description: Conditional styling in Data Grid customizes cell and row appearance based on specific conditions, improving data visualization and readability.
-platform: windowsforms
+platform: grid-sdk
 control: Data Grid
 documentation: ug
+appliesto: UI Component Suite, Grid SDK
 ---
 
 # Conditional Styling in Windows Forms Data Grid

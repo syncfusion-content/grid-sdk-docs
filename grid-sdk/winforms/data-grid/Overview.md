@@ -3,9 +3,10 @@ layout: post
 title: About Syncfusion® Windows Forms Data Grid Control| Syncfusion®
 canonical_url: "https://www.syncfusion.com/winforms-ui-controls/datagrid"
 description: Learn about the overview of Syncfusion® Essential Studio Windows Forms Data Grid Control, its features and more details.
-platform: windowsforms
+platform: grid-sdk
 control: Data Grid
 documentation: ug
+appliesto: UI Component Suite, Grid SDK
 ---
 
 # About Syncfusion® Windows Forms Data Grid Control

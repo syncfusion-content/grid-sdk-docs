@@ -2,9 +2,10 @@
 layout: post
 title: Serialization in Windows Forms Data Grid | Syncfusion®
 description: Serialization in Data Grid supports saving and restoring grid settings, layouts, and configurations through serialization and deserialization.
-platform: windowsforms
+platform: grid-sdk
 control: Data Grid
 documentation: ug
+appliesto: UI Component Suite, Grid SDK
 ---
 
 # Serialization and Deserialization in Windows Forms Data Grid

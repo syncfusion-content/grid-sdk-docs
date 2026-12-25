@@ -2,9 +2,10 @@
 layout: post
 title: Columns in Windows Forms Data Grid | Syncfusion®
 description: Columns in Data Grid support auto-generation, customization, resizing, drag-and-drop, stacked headers, and sizing for flexible data display.
-platform: windowsforms
+platform: grid-sdk
 control: Data Grid
 documentation: ug
+appliesto: UI Component Suite, Grid SDK
 ---
 
 # Columns in Windows Forms Data Grid

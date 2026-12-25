@@ -2,9 +2,10 @@
 layout: post
 title: Column Types in Windows Forms Data Grid | Syncfusion®
 description: Column types in Data Grid support displaying and editing text, numeric, date, checkbox, image, hyperlink, and other data formats.
-platform: windowsforms
+platform: grid-sdk
 control: Data Grid
 documentation: ug
+appliesto: UI Component Suite, Grid SDK
 ---
 
 # Column Types in Windows Forms Data Grid
