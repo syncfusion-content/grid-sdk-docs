@@ -183,7 +183,7 @@ End Sub
 
 ### Styling Alternate Rows
 
-The appearance of the alternating rows in  Data Grid can be customized by using the [SfDataGrid.QueryRowStyle](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html) event.
+The appearance of the alternating rows in the Data Grid can be customized by using the [SfDataGrid.QueryRowStyle](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html) event.
 
 {% tabs %}
 {% highlight c# %}
@@ -221,7 +221,7 @@ End Sub
 
 ### Cell
 
-The appearance of the caption summary cells in Data Grid can be customized conditionally based on the summary values by handling the [SfDataGrid.DrawCell](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html) event.
+The appearance of the caption summary cells in the Data Grid can be customized conditionally based on the summary values by handling the [SfDataGrid.DrawCell](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html) event.
 
 {% tabs %}
 {% highlight c# %}
@@ -261,7 +261,7 @@ End Sub
 
 ### Row
 
-The appearance of the caption summary row in Data Grid can be customized conditionally based on the summary values by handling the [SfDataGrid.DrawCell](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html) event.
+The appearance of the caption summary row in the Data Grid can be customized conditionally based on the summary values by handling the [SfDataGrid.DrawCell](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html) event.
 
 
 {% tabs %}
@@ -304,7 +304,7 @@ End Sub
 
 ### Cell
 
-The appearance of the group summary cells in Data Grid can be customized conditionally by handling the [SfDataGrid.DrawCell](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html) event.
+The appearance of the group summary cells in the Data Grid can be customized conditionally by handling the [SfDataGrid.DrawCell](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html) event.
 
 {% tabs %}
 {% highlight c# %}
@@ -335,7 +335,7 @@ End Sub
 
 ### Row
 
-The appearance of the group summary row in Data Grid can be customized conditionally by handling the [SfDataGrid.DrawCell](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html) event.
+The appearance of the group summary row in the Data Grid can be customized conditionally by handling the [SfDataGrid.DrawCell](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html) event.
 
 {% tabs %}
 {% highlight c# %}
@@ -375,7 +375,7 @@ End Sub
 
 ### Cell
 
-The appearance of the table summary cells in Data Grid can be customized conditionally by handling the [SfDataGrid.DrawCell](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html) event.
+The appearance of the table summary cells in the Data Grid can be customized conditionally by handling the [SfDataGrid.DrawCell](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html) event.
 
 {% tabs %}
 {% highlight c# %}
@@ -407,7 +407,7 @@ End Sub
 
 ### Row
 
-The appearance of the table summary row in Data Grid can be customized conditionally by handling the [SfDataGrid.DrawCell](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html) event.
+The appearance of the table summary row in the Data Grid can be customized conditionally by handling the [SfDataGrid.DrawCell](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html) event.
 
 {% tabs %}
 {% highlight c# %}
@@ -445,7 +445,7 @@ End Sub
 
 ## Stacked Header
 
-The appearance of the stacked headers in Data Grid can be customized conditionally by overriding the [GridStackedHeaderCellRenderer](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Renderers.GridStackedHeaderCellRenderer.html) class.
+The appearance of the stacked headers in the Data Grid can be customized conditionally by overriding the [GridStackedHeaderCellRenderer](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Renderers.GridStackedHeaderCellRenderer.html) class.
 
 {% tabs %}
 {% highlight c# %}
@@ -491,7 +491,7 @@ End Class
 
 ## Row Header
 
-The appearance of the row headers in Data Grid can be customized conditionally by handling the [SfDataGrid.DrawCell](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html) event.
+The appearance of the row headers in the Data Grid can be customized conditionally by handling the [SfDataGrid.DrawCell](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html) event.
 
 {% tabs %}
 {% highlight c# %}
@@ -529,7 +529,7 @@ End Sub
 
 ## Indent cell
 
-The appearance of indent cells in Data Grid can be customized conditionally by overriding the [GridIndentCellRenderer](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Renderers.GridIndentCellRenderer.html) class.
+The appearance of indent cells in the Data Grid can be customized conditionally by overriding the [GridIndentCellRenderer](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Renderers.GridIndentCellRenderer.html) class.
 
 {% tabs %}
 {% highlight c# %}
@@ -614,9 +614,8 @@ End Sub
 
 ## Highlighting the Newly Added Row 
 
-The newly added records in Data Grid can be highlighted by changing its Background or Foreground color. 
+The newly added records in the Data Grid can be highlighted by changing its Background or Foreground color. 
 For that add a new Boolean property in underling data source and set it as true for newly added records in [SfDataGrid.AddNewRowInitiating](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html) event.
-
 
 {% tabs %}
 {% highlight c# %}

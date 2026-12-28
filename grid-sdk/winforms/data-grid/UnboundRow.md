@@ -9,7 +9,7 @@ appliesto: UI Component Suite, Grid SDK
 ---
 
 # Unbound Rows in Windows Forms Data Grid
-[WinForms DataGrid](https://www.syncfusion.com/winforms-ui-controls/datagrid) allows to add **additional rows** at top and also bottom of the control which are **not bound with data object** from underlying data source. The unbound rows can add by using [SfDataGrid.UnboundRows](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.UnboundRows.html) collection property. the control allows to add any number of unbound rows. Unbound rows can be exported to excel and PDF.
+[WinForms DataGrid](https://www.syncfusion.com/winforms-ui-controls/datagrid) allows to add **additional rows** at top and also bottom of the control which are **not bound with data object** from underlying data source. The unbound rows can add by using [SfDataGrid.UnboundRows](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.UnboundRows.html) collection property. The control allows to add any number of unbound rows. Unbound rows can be exported to excel and PDF.
 {% tabs %}
 {% highlight c# %}
 this.sfDataGrid.UnboundRows.Add(new GridUnboundRow() { Position = VerticalPosition.Top });
@@ -256,7 +256,6 @@ sfDataGrid.Style.UnboundRowStyle.TextColor = Color.Red
 ## Customizing the Unbound Row's Behavior
 Data Grid allows to customize the operations like key navigation and UI related interactions by overriding the corresponding renderer associated with the unbound row cell. Each renderer have set of virtual methods for handling the behaviors. Creating new renderers also supported.
 The renderer of unbound row cell defined by [QueryUnboundRowInfoArgs.CellType](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Events.QueryUnboundRowInfoArgs.html#Syncfusion_WinForms_DataGrid_Events_QueryUnboundRowInfoArgs_CellType) property in the `QueryUnboundRowInfo` event. If the `QueryUnboundRowInfoArgs.CellType` not defined then the UnboundRowCell set as default cell type.
-
 
 ### Overriding Existing CellType
 Data Grid allows to customize the unbound row cell behavior by overriding existing renderer and replace the default one in [UnboundRowCellRenderers](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html#Syncfusion_WinForms_DataGrid_SfDataGrid_UnboundRowCellRenderers).

@@ -27,9 +27,8 @@ To localize the Data Grid based on `CurrentUICulture` using resource files, foll
 
 ![Adding new resource file through Add New Item wizard](Localization_images/Localization_img2.png)
 
-5) The culture name that indicates the name of language and country. 
+5) The culture name that indicates the name of language and country.
 6) Now, select `Add` option to add the resource file in **Resources** folder.
-
 
 ![Added resource file shown in solution explorer](Localization_images/Localization_img3.png) 
 

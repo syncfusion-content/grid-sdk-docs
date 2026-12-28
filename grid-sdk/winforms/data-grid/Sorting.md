@@ -13,8 +13,6 @@ appliesto: UI Component Suite, Grid SDK
 The data can be sorted by clicking on the column headers that needs to be sorted or it can be performed programmatically. Once sorting is applied, the grid will display a sort icon in the respective column headers showing the sort direction.
 The sorting can be performed by touching or clicking the column header. This can be enabled by setting [SfDataGrid.AllowSorting](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html#Syncfusion_WinForms_DataGrid_SfDataGrid_AllowSorting) property to `true`.
 
-
-
 {% tabs %}
 {% highlight c# %}
 this.sfDataGrid1.AllowSorting = true;
@@ -37,7 +35,6 @@ Me.sfDataGrid1.Columns("CustomerID").AllowSorting = False
 
 N>The `GridColumn.AllowSorting` takes higher priority than `SfDataGrid.AllowSorting` property.
 End users can sort the column by clicking column header cell. Once the columns get sorted, the sort indicator will be displayed on the right side of the column header.
-
 
 ![UI Sorting](Sorting_images/Sorting_Image1.png)
 
@@ -122,7 +119,6 @@ Me.sfDataGrid1.SortClickAction = SortClickAction.DoubleClick
 By default, the data is sorted in ascending or descending order when clicking column header. The data can be rearranged to its initial order from descending on clicking the column header by setting the [SfDataGrid.AllowTriStateSorting](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html#Syncfusion_WinForms_DataGrid_SfDataGrid_AllowTriStateSorting) property to `true`.
 Following are the sequence of sorting orders when clicking column header,
 
-
 * Sorts the data in ascending order
 * Sorts the data in descending order
 * Clears the sorting and records displayed in its initial order
@@ -181,8 +177,6 @@ Me.sfDataGrid1.Columns(0).HeaderStyle.SortIcon = Global.GettingStarted.Propertie
 Data Grid allows to sort the columns based on the custom logic. The custom sorting can be applied by adding the `SortComparer` instance to [SfDataGrid.SortComparers](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html#Syncfusion_WinForms_DataGrid_SfDataGrid_SortComparers).
 You can implement [ISortDirection](https://help.syncfusion.com/cr/wpf/Syncfusion.Data.ISortDirection.html) interface in comparer to get the sort direction. So you can apply different custom logics for ascending and descending.
 Follow the below steps to add custom comparer to sort using custom logic,
-
-
 
 ### Defining Custom Comparer
 In the below code snippet, ProductName column is compared based on its string length, instead of default string comparison.
@@ -362,8 +356,6 @@ End Sub
 `SfDataGrid` sorts the records in UI and maintains in its internal CollectionView and it will not change the order of data in underlying collection.
 You can get sorted data from `SfDataGrid.View.Records` when groups is not in place and [SfDataGrid.View.TopLevelGroup.DisplayElements](https://help.syncfusion.com/cr/windowsforms/Syncfusion.Data.TopLevelGroup.html#Syncfusion_Data_TopLevelGroup_DisplayElements) when grouping in place.
 If you want to sort the underlying collection when sorting takes place, this can be achieved by handling [SfDataGrid.SortColumnsChanged](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html#Syncfusion_WinForms_DataGrid_SfDataGrid_SortColumnsChanged) event.
-
-
 
 {% tabs %}
 {% highlight c# %}

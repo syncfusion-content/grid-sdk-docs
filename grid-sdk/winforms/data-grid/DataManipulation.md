@@ -6,7 +6,6 @@ platform: grid-sdk
 control: Data Grid
 documentation: ug
 appliesto: UI Component Suite, Grid SDK
-
 ---
 
 # Data Manipulation in Windows Forms Data Grid
@@ -263,7 +262,6 @@ Updated
 Data Grid provides built-in row (called AddNewRow) to add new records to underlying collection. AddNewRow can be enabled by specifying the position where it should be displayed by setting [SfDataGrid.AddNewRowPosition](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html#Syncfusion_WinForms_DataGrid_SfDataGrid_AddNewRowPosition) property.
 When start editing in AddNewRow, the Data Grid control creates an instance for the underlying data object and adds it to underlying collection when editing completed.
 
-
 N> The underlying data object must be defined with default constructor. Otherwise, create instance of data object by handling [AddNewRowInitiating](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html) event.
 
 {% tabs %}
@@ -288,7 +286,7 @@ Data Grid allows to add the AddNewRow at either top or fixed top or bottom or fi
 {% endtabs %}
 ![showing addnewrow at bottom](DataManipulation_images/AddNewRow_img2.png)
 
-Data Grid allows to check whether the specified row index is AddNewRow index, by using [SfDataGrid.IsAddNewRowIndex](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.DataGridIndexResolver.html#Syncfusion_WinForms_DataGrid_DataGridIndexResolver_IsAddNewRowIndex_Syncfusion_WinForms_DataGrid_SfDataGrid_System_Int32_)  helper method.
+Data Grid allows to check whether the specified row index is AddNewRow index, by using [SfDataGrid.IsAddNewRowIndex](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.DataGridIndexResolver.html#Syncfusion_WinForms_DataGrid_DataGridIndexResolver_IsAddNewRowIndex_Syncfusion_WinForms_DataGrid_SfDataGrid_System_Int32_) helper method.
 {% tabs %}
 {% highlight c# %}
 sfDataGrid.IsAddNewRowIndex(1);

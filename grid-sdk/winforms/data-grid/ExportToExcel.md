@@ -12,7 +12,6 @@ appliesto: UI Component Suite, Grid SDK
 [WinForms DataGrid](https://www.syncfusion.com/winforms-ui-controls/datagrid) provides support to export data to excel. It also provides support for grouping, filtering, sorting, paging, unbound rows and stacked headers while exporting.
 The following assemblies needs to be added for exporting to excel.
 
-
 * [Syncfusion.SfDataGridConverter.WinForms](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGridConverter.html)
 * [Syncfusion.XlsIO.Base](https://help.syncfusion.com/cr/windowsforms/Syncfusion.XlsIO.ExcelBaseFormat.html)
 
@@ -950,7 +949,7 @@ workBook.SaveAs("Sample.xlsx")
 
 ![displays applied colors in specific range to exported excel](ExportToExcel_images/ExportToExcel_img9.jpeg)
 
-### Exporting Multiple Data Grid to Single Excel Sheet
+### Exporting Multiple Data Grids to Single Excel Sheet
 The multiple grids can also be exported to the same worksheet by using the `UsedRange.CopyTo` method.
 {% tabs %}
 {% highlight c# %}

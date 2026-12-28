@@ -737,7 +737,6 @@ When the [SelectionMode](https://help.syncfusion.com/cr/windowsforms/Syncfusion.
 The selection can be enabled/disabled when the mouse button is in pressed state by setting the [AllowSelectionOnMouseDown](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html#Syncfusion_WinForms_DataGrid_SfDataGrid_AllowSelectionOnMouseDown) property.
 When a row is clicked along with Shift key, all the rows between the pressed cell to the current cell will be selected, if the [SelectionMode](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html#Syncfusion_WinForms_DataGrid_SfDataGrid_SelectionMode) is set to `Extended`.
 
-
 ## Customization Using Events
 
 ### Cancel CurrentCell Moving 

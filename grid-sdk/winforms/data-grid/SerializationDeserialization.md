@@ -73,7 +73,7 @@ End Using
 
 ### Serialize Grouping
 
-By default, Data Grid allows to serialize the grouping operation. The grouping serialization can be disabled by setting the [SerializationOptions.SerializeGrouping ](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.SerializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_SerializationOptions_SerializeGrouping)to false.
+By default, Data Grid allows to serialize the grouping operation. The grouping serialization can be disabled by setting the [SerializationOptions.SerializeGrouping](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.SerializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_SerializationOptions_SerializeGrouping)to false.
 
 {% tabs %}
 {% highlight c# %}
@@ -95,7 +95,7 @@ End Using
 
 ### Serialize Filtering
 
-By default, Data Grid allows to serialize the filtering operation. The filtering serialization can be disabled by setting the [SerializationOptions.SerializeFiltering ](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.SerializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_SerializationOptions_SerializeFiltering)to false.
+By default, Data Grid allows to serialize the filtering operation. The filtering serialization can be disabled by setting the [SerializationOptions.SerializeFiltering](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.SerializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_SerializationOptions_SerializeFiltering)to false.
 
 {% tabs %}
 {% highlight c# %}
@@ -117,7 +117,7 @@ End Using
 
 ### Serialize Columns
 
-By default, Data Grid allows to serialize the column manipulation operation. The column manipulation serialization can be disabled by setting the [SerializationOptions.SerializeColumn ](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.SerializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_SerializationOptions_SerializeColumns)to false.
+By default, Data Grid allows to serialize the column manipulation operation. The column manipulation serialization can be disabled by setting the [SerializationOptions.SerializeColumn](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.SerializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_SerializationOptions_SerializeColumns)to false.
 {% tabs %}
 {% highlight c# %}
 using (var file = File.Create("DataGrid.xml"))
@@ -138,7 +138,7 @@ End Using
 
 ### Serialize Summaries
 
-By default, Data Grid allows to serialize the caption summary, group summary and table summary settings in the control. The caption summary, group summary and table summary settings serialization can be disabled by setting the [SerializationOptions.SerializeCaptionSummaries](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.SerializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_SerializationOptions_SerializeCaptionSummaries), [SerializationOptions.SerializeTableSummaries ](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.SerializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_SerializationOptions_SerializeTableSummaries) and  [SerializationOptions.SerializeGroupSummaries ](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.SerializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_SerializationOptions_SerializeGroupSummaries)to false.
+By default, Data Grid allows to serialize the caption summary, group summary and table summary settings in the control. The caption summary, group summary and table summary settings serialization can be disabled by setting the [SerializationOptions.SerializeCaptionSummaries](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.SerializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_SerializationOptions_SerializeCaptionSummaries), [SerializationOptions.SerializeTableSummaries](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.SerializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_SerializationOptions_SerializeTableSummaries) and [SerializationOptions.SerializeGroupSummaries](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.SerializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_SerializationOptions_SerializeGroupSummaries) to false.
 
 {% tabs %}
 {% highlight c# %}
@@ -164,7 +164,7 @@ End Using
 
 ### Serialize Stacked Headers
 
-By default, Data Grid allows to serialize the stacked headers operation. The stacked headers serialization can be disabled by setting the [SerializationOptions.SerializeStackedHeaders ](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.SerializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_SerializationOptions_SerializeStackedHeaders)to false.
+By default, Data Grid allows to serialize the stacked headers operation. The stacked headers serialization can be disabled by setting the [SerializationOptions.SerializeStackedHeaders](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.SerializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_SerializationOptions_SerializeStackedHeaders) to false.
 
 {% tabs %}
 {% highlight c# %}
@@ -186,7 +186,7 @@ End Using
 
 ### Serialize Unbound Row
 
-By default, Data Grid allows to serialize the unbound rows settings. The unbound rows serialization can be disabled by setting the [SerializationOptions.SerializeUnboundRows ](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.SerializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_SerializationOptions_SerializeUnboundRows)to false.
+By default, Data Grid allows to serialize the unbound rows settings. The unbound rows serialization can be disabled by setting the [SerializationOptions.SerializeUnboundRows](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.SerializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_SerializationOptions_SerializeUnboundRows) to false.
 {% tabs %}
 {% highlight c# %}
 using (var file = File.Create("DataGrid.xml"))
@@ -207,7 +207,7 @@ End Using
 
 ### Serialize Style
 
-By default, Data Grid allows to serialize the style settings. The style serialization can be disabled by setting the [SerializationOptions.SerializeStyle ](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.SerializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_SerializationOptions_SerializeStyle)to false.
+By default, Data Grid allows to serialize the style settings. The style serialization can be disabled by setting the [SerializationOptions.SerializeStyle](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.SerializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_SerializationOptions_SerializeStyle) to false.
 {% tabs %}
 {% highlight c# %}
 using (var file = File.Create("DataGrid.xml"))
@@ -265,7 +265,7 @@ Deserialization operation can be customized by passing [DeserializationOptions]
 
 ### Deserialize Sorting
 
-By default, Data Grid allows to deserialize the sorting operation. The sorting deserialization can be disabled by setting the DeserializationOptions.DeserializeSorting to false.
+By default, Data Grid allows to deserialize the sorting operation. The sorting deserialization can be disabled by setting the `DeserializationOptions.DeserializeSorting` to false.
 
 {% tabs %}
 {% highlight c# %}
@@ -350,7 +350,7 @@ End Using
 {% endtabs %}
 ### Deserialize Summaries
 
-By default, Data Grid allows to deserialize the caption summary, group summary and table summary settings in the control. The caption summary, group summary and table summary settings deserialization can be disabled by setting the [DeserializationOptions.DeserializeCaptionSummary](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.DeserializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_DeserializationOptions_DeserializeCaptionSummary), [DeserializationOptions.DeserializeTableSummaries ](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.DeserializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_DeserializationOptions_DeserializeTableSummaries) and  [DeserializationOptions.DeserializeGroupSummaries ](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.DeserializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_DeserializationOptions_DeserializeGroupSummaries)to false.
+By default, Data Grid allows to deserialize the caption summary, group summary and table summary settings in the control. The caption summary, group summary and table summary settings deserialization can be disabled by setting the [DeserializationOptions.DeserializeCaptionSummary](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.DeserializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_DeserializationOptions_DeserializeCaptionSummary), [DeserializationOptions.DeserializeTableSummaries](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.DeserializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_DeserializationOptions_DeserializeTableSummaries) and  [DeserializationOptions.DeserializeGroupSummaries](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.DeserializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_DeserializationOptions_DeserializeGroupSummaries) to false.
 
 {% tabs %}
 {% highlight c# %}
@@ -376,7 +376,7 @@ End Using
 
 ### Deserialize Stacked Headers
 
-By default, Data Grid allows to deserialize the stacked headers operation. The stacked headers deserialization can be disabled by setting the [DeserializationOptions.DeserializeStackedHeaders ](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.DeserializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_DeserializationOptions_DeserializeStackedHeaders)to false.
+By default, Data Grid allows to deserialize the stacked headers operation. The stacked headers deserialization can be disabled by setting the [DeserializationOptions.DeserializeStackedHeaders](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.DeserializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_DeserializationOptions_DeserializeStackedHeaders) to false.
 
 {% tabs %}
 {% highlight c# %}
@@ -398,7 +398,7 @@ End Using
 
 ### Deserialize Unbound Row
 
-By default, Data Grid allows to deserialize the unbound rows settings. The unbound rows deserialization can be disabled by setting the [DeserializationOptions.DeserializeUnboundRows ](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.DeserializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_DeserializationOptions_DeserializeUnboundRows)to false.
+By default, Data Grid allows to deserialize the unbound rows settings. The unbound rows deserialization can be disabled by setting the [DeserializationOptions.DeserializeUnboundRows](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.DeserializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_DeserializationOptions_DeserializeUnboundRows) to false.
 {% tabs %}
 {% highlight c# %}
 using (var file = File.Open("DataGrid.xml", FileMode.Open))
@@ -419,7 +419,7 @@ End Using
 
 ### Deserialize Style
 
-By default, Data Grid allows to deserialize the style settings. The style deserialization can be disabled by setting the [DeserializationOptions.DeserializeStyle ](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.DeserializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_DeserializationOptions_DeserializeStyle)to false.
+By default, Data Grid allows to deserialize the style settings. The style deserialization can be disabled by setting the [DeserializationOptions.DeserializeStyle](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Serialization.DeserializationOptions.html#Syncfusion_WinForms_DataGrid_Serialization_DeserializationOptions_DeserializeStyle) to false.
 {% tabs %}
 {% highlight c# %}
 using (var file = File.Open("DataGrid.xml", FileMode.Open))

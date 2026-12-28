@@ -9,7 +9,7 @@ appliesto: UI Component Suite, Grid SDK
 ---
 
 # Summaries in Windows Forms Data Grid
-[WinForms DataGrid](https://www.syncfusion.com/winforms-ui-controls/datagrid) provides support to display the concise information about the data objects using summaries. the control provides below three different types of summary rows.
+[WinForms DataGrid](https://www.syncfusion.com/winforms-ui-controls/datagrid) provides support to display the concise information about the data objects using summaries. The control provides below three different types of summary rows.
 
 * **Table Summary** – Used to display summary information of table either at top or bottom of Data Grid.
 * **Group Summary** – Used to display summary information of data objects in each group.
@@ -21,7 +21,6 @@ Summary rows are represented by using [GridSummaryRow](https://help.syncfusion.c
 
 ## Aggregate Types
 The summary aggregate types can be specified by using [GridSummaryColumn.SummaryType](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.GridSummaryColumn.html#Syncfusion_WinForms_DataGrid_GridSummaryColumn_SummaryType) property and use the built-in function in [GridSummaryColumn.Format](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.GridSummaryColumn.html#Syncfusion_WinForms_DataGrid_GridSummaryColumn_Format). The following are the list of predefined aggregate types and its built-in functions.
-
 
 <table>
 <tr>
@@ -720,7 +719,6 @@ Me.sfDataGrid1.CellRenderers.Add("GroupSummary", New CustomGridGroupSummaryRende
 ## Caption Summary
 Data Grid provides built-in support for caption summary. The caption summary value calculated based on the records in a group and the summary information will be displayed in the caption of group. Below screen shot shows the built-in caption summary of Group.
 
-
 ![showing group caption summary](SfDataGrid_Summaries_UG_images/summaries11.png)
 
 ### Formatting Built-in Caption Summary
@@ -1110,7 +1108,6 @@ Me.sfDataGrid1.TableSummaryRows.Add(tableSummaryRow1)
 
 The summary value can be formatted by setting the appropriate format after the aggregate function followed by colon(:) in [GridSummaryColumn.Format](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.GridSummaryColumn.html#Syncfusion_WinForms_DataGrid_GridSummaryColumn_Format) property. In the below code snippet `UnitPrice` column summary is formatted using `c` format specifier. Refer [here](https://learn.microsoft.com/en-us/dotnet/standard/base-types/standard-numeric-format-strings) to know about how to set different format.
 
-
 {% tabs %}
 {% highlight c# %}
 // Creates the GridSummaryColumn.
@@ -1233,7 +1230,6 @@ Me.sfDataGrid1.TableSummaryRows.Add(tableSummaryRow1)
 Data Grid calculates the summaries for all records by default. You can calculate the summaries for selected records by using the [SfDataGrid.SummaryCalculationUnit](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html#Syncfusion_WinForms_DataGrid_SfDataGrid_SummaryCalculationUnit) or [GridSummaryRow.CalculationUnit](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.GridSummaryRow.html#Syncfusion_WinForms_DataGrid_GridSummaryRow_CalculationUnit) property.
 This is applicable for all type of summary rows such as table, caption and group summary.
 
-
 In the below code snippet, the summaries for selected records are calculated for the top positioned `TableSummaryRow` and the summaries for all records are calculated for the bottom positioned `TableSummaryRow`.
 
 {% tabs %}
@@ -1322,7 +1318,6 @@ N> The `GridSummaryRow.CalculationUnit` takes higher priority than the `SfDataGr
 ## Custom Summaries
 Data Grid allows to implement own aggregate functions, when the built-in aggregate functions don’t meet the requirement.
 The summary values can be calculated based on custom logic using [GridSummaryColumn.CustomAggregate](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.GridSummaryColumn.html#Syncfusion_WinForms_DataGrid_GridSummaryColumn_CustomAggregate) property.
-
 
 ### Implementing Custom Aggregate
 

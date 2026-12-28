@@ -207,19 +207,15 @@ ComboBox and MultiSelectComboBox Editor
 <tr>
 <td>
 When the integer, double, short, decimal, byte or long are bound to the GridColumn, the Numeric editor type is loaded in FilterRowCell.
-
 </td>
 <td>
 When the string value is bounded to the GridColumn or the items is dynamic, then TextBox editor type is loaded in FilterRowCell.
-
 </td>
 <td>
 When the DateTime type is bounded to the GridColumn, then DateTime editor is loaded in FilterRowCell.
-
 </td>
 <td>
-When the Boolean type is bounded to the GridColumn , then CheckBoxEditor is loaded in FilterRowCell
-
+When the Boolean type is bounded to the GridColumn, then CheckBoxEditor is loaded in FilterRowCell
 </td>
 <td>
 If you need ComboBox and MultiSelectComboBox, you have to set the FilterRowEditorType as ComboBox and MultiSelectComboBox respectively.
@@ -379,7 +375,6 @@ Me.sfDataGrid1.Style.FilterRowStyle.Font = New GridFontInfo(New Font("Segoe UI",
 ## Customizing FilterRow CellRenderer
 Data Grid allows to customize the filter row renderer behavior by overriding the corresponding renderer associated with the filter row cell. Each renderer have a set of virtual methods for handling the filter row behaviors. It also provides the support to create a new renderers instead of overriding the existing renderer.
 The default TextBox editor behavior can be customized by overriding [FilterRowTextBoxCellRenderer](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.RowFilter.FilterRowTextBoxCellRenderer.html) class and add the custom renderer to [FilterRowCellRenderers](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html#Syncfusion_WinForms_DataGrid_SfDataGrid_FilterRowCellRenderers) collection.
-
 
 {% tabs %}
 {% highlight c# %}

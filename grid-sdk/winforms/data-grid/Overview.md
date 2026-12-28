@@ -14,7 +14,6 @@ appliesto: UI Component Suite, Grid SDK
 The [Windows Forms DataGrid](https://www.syncfusion.com/winforms-ui-controls/datagrid) control is used to display collection of data in rows and columns. The Data Grid control includes editing and data shaping features (Sorting, grouping, filtering and etc) that allows the end users to easily manage the data.
 Following are the key features of Data Grid control
 
-
 * Data binding – Supports to bind different types of data sources.
 * Selection – Support for row selection.
 * Editing – Interactive support to edit with different column types.
@@ -244,7 +243,7 @@ Windows Forms Data Grid control provides extensive support to customize the styl
 Exporting to Excel
 </td>
 <td>
-Windows Forms Data Grid control provides support to Export data to Excel and returns an ExcelEngine that contains the exported workbook. the control Exporting is faster than GridGroupingControl. It takes very less time to export the huge amounts of data. To know more about exporting the control to Excel, refer {{'[here](https://help.syncfusion.com/windowsforms/datagrid/exporttoexcel)'| markdownify }}.
+Windows Forms Data Grid control provides support to Export data to Excel and returns an ExcelEngine that contains the exported workbook. The control Exporting is faster than GridGroupingControl. It takes very less time to export the huge amounts of data. To know more about exporting the control to Excel, refer {{'[here](https://help.syncfusion.com/windowsforms/datagrid/exporttoexcel)'| markdownify }}.
 
 </td>
 </tr>

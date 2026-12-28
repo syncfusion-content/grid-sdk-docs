@@ -1228,7 +1228,7 @@ End Class
 
 #### Auto generating relations
 
-The Data Grid will automatically generate relations and inner relations for the `IEnumerable` property types in the data object. This can be enabled by setting the control.AutoGenerateRelations to true.
+The Data Grid will automatically generate relations and inner relations for the `IEnumerable` property types in the data object. This can be enabled by setting the `SfDataGrid.AutoGenerateRelations` to true.
 
 Bind the created collection in the previous step to the [SfDataGrid.DataSource](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html#Syncfusion_WinForms_DataGrid_SfDataGrid_DataSource) and set the [SfDataGrid.AutoGenerateRelations](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html#Syncfusion_WinForms_DataGrid_SfDataGrid_AutoGenerateRelations) to `true`.
 
@@ -1252,7 +1252,7 @@ Here, the relation is created from OrderDetails collection property.
 
 You can define the relation of Master-Details view manually by using the [SfDataGird.DetailsViewDefinitions](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html#Syncfusion_WinForms_DataGrid_SfDataGrid_DetailsViewDefinitions) when the [SfDataGrid.AutoGenerateRelations](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html#Syncfusion_WinForms_DataGrid_SfDataGrid_AutoGenerateRelations) is false.
 
-To define the Master-Details view relations, create GridViewDefinition and set the name of IEnumerable type property (from data object) to GridViewDefinition.RelationalColumn. Then, add the GridViewDefinition to the Data Grid.DetailsViewDefinitions.
+To define the Master-Details view relations, create GridViewDefinition and set the name of IEnumerable type property (from data object) to GridViewDefinition.RelationalColumn. Then, add the GridViewDefinition to the `SfDataGrid.DetailsViewDefinitions`.
 
 {% tabs %}
 {% highlight c# %}
@@ -1391,7 +1391,7 @@ Here, Master-Details view relation is auto generated based on the Supplier_Produ
 
 You can define the Master-Details view relation manually by using the [SfDataGird.DetailsViewDefinitions](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html#Syncfusion_WinForms_DataGrid_SfDataGrid_DetailsViewDefinitions) collection when the [SfDataGrid.AutoGenerateRelations](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html#Syncfusion_WinForms_DataGrid_SfDataGrid_AutoGenerateRelations) is false.
 
-To define the Master-Details View relations, create GridViewDefinition and set the relation name as Supplier_Product to GridViewDefinition.RelationalColumn. Then, the GridViewDefinition is added to the Data Grid.DetailsViewDefinitions collection of the parent the control.
+To define the Master-Details View relations, create GridViewDefinition and set the relation name as Supplier_Product to GridViewDefinition.RelationalColumn. Then, the GridViewDefinition is added to the `SfDataGrid.DetailsViewDefinitions` collection of the parent the control.
 
 {% tabs %}
 {% highlight c# %}
@@ -1422,7 +1422,7 @@ sfDataGrid.DetailsViewDefinition.Add(gridViewDefinition)
 
 ## Populating Master-Details view through events
 
-You can load the `DataSource` for [DetailsViewDataGrid](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.DetailsViewDataGrid.html) asynchronously by handling the [SfDataGrid.DetailsViewExpanding](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html#Syncfusion_WinForms_DataGrid_SfDataGrid_DetailsViewExpanding) event. You can set the DataSource on-demand when expanding the record through [DetailsViewExpandingEventArgs.DetailsViewDataSource](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Events.DetailsViewExpandingEventArgs.html#Syncfusion_WinForms_DataGrid_Events_DetailsViewExpandingEventArgs_DetailsViewDataSource) property in the Data Grid.DetailsViewExpanding` event handler.
+You can load the `DataSource` for [DetailsViewDataGrid](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.DetailsViewDataGrid.html) asynchronously by handling the [SfDataGrid.DetailsViewExpanding](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html#Syncfusion_WinForms_DataGrid_SfDataGrid_DetailsViewExpanding) event. You can set the DataSource on-demand when expanding the record through [DetailsViewExpandingEventArgs.DetailsViewDataSource](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Events.DetailsViewExpandingEventArgs.html#Syncfusion_WinForms_DataGrid_Events_DetailsViewExpandingEventArgs_DetailsViewDataSource) property in the `SfDataGrid.DetailsViewExpanding` event handler.
 
 {% tabs %}
 {% highlight c# %}
@@ -1694,7 +1694,7 @@ sfDataGrid.DetailsViewDefinitions.Add(firstLevelGridViewDefinition)
 {% endhighlight %}
 {% endtabs %}
 
-When the relation is auto generated, you can set the properties and wire the GridViewDefinition.DataGrid.AutoGeneratingColumn` event in the Data Grid.AutoGeneratingRelations event handler.
+When the relation is auto generated, you can set the properties and wire the GridViewDefinition.DataGrid.AutoGeneratingColumn` event in the `SfDataGrid.AutoGeneratingRelations` event handler.
 
 {% tabs %}
 {% highlight c# %}
@@ -1762,7 +1762,7 @@ sfDataGrid.DetailsViewDefinitions.Add(firstLevelGridViewDefinition)
 {% endhighlight %}
 {% endtabs %}
 
-When the relation is auto generated, you can define the GridViewDefinition.DataGrid columns manually through the Data Grid.AutoGeneratingRelations event handler.
+When the relation is auto generated, you can define the GridViewDefinition.DataGrid columns manually through the `SfDataGrid.AutoGeneratingRelations` event handler.
 
 {% tabs %}
 {% highlight c# %}
@@ -2383,7 +2383,7 @@ You can refer to [here](#_Handling_events_for "") to know the handling events of
 
 ### Getting the parent Data Grid
 
-You can get the immediate parent Data Grid of the corresponding `DetailsViewDataGrid` through the GetParentDataGrid method of the control.NotifyListener.
+You can get the immediate parent Data Grid of the corresponding `DetailsViewDataGrid` through the GetParentDataGrid method of the `SfDataGrid.NotifyListener`.
 
 {% tabs %}
 {% highlight c# %}

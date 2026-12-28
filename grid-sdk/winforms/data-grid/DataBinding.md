@@ -110,8 +110,6 @@ All the data operations (sorting, grouping, filtering and etc.) are supported wh
 This event receives two arguments namely sender that handles Data Grid and [DataSourceChangedEventArgs](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Events.DataSourceChangedEventArgs.html) as objects.
 The `DataSourceChangedEventArgs` object contains the following properties:
 
-
-
 * [OldValue](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Events.DataSourceChangedEventArgs.html#Syncfusion_WinForms_DataGrid_Events_DataSourceChangedEventArgs_OldValue) - Gets the value of old data source
 * [NewValue](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Events.DataSourceChangedEventArgs.html#Syncfusion_WinForms_DataGrid_Events_DataSourceChangedEventArgs_NewValue)  - Get the value of new data source
 * [OldView](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Events.DataSourceChangedEventArgs.html#Syncfusion_WinForms_DataGrid_Events_DataSourceChangedEventArgs_OldView) – Gets the old view of the data grid.

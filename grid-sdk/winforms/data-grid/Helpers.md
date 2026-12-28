@@ -22,63 +22,48 @@ appliesto: UI Component Suite, Grid SDK
 <tr>
 <th>
 ProtoType</th><th> Description</th></tr>
-
 <tr>
 <td>
 ResolveToRecordIndex(int rowIndex)</td><td> Resolves Record index from the RowIndex. When RowIndex does not find any records it returns -1. RecordIndex denotes the index of Record in <code>Data Grid.View.Records</code></td></tr>
-
 <tr>
 <td>
 ResolveToRowIndex(int recordIndex)</td><td> Resolves RowIndex from the record index associated with <code>Data Grid.View.Records</code>. When record index is lesser than 0 it returns the -1.</td></tr>
-
 <tr>
 <td>
 ResolveToRowIndex(object recordItem)</td><td> Resolves row index from the record associated with <code>Data Grid.View.Records</code>. When the given record is not available in the collection it returns -1.</td></tr>
-
 <tr>
 <td>
 ResolveStartIndexOfGroup(Group group)</td><td> Resolves the start index of group in Data Grid associated with <code>the control.View.TopLevelGroup</code>. When there is no group in the control it returns -1.</td></tr>
-
 <tr>
 <td>
 ResolveToGridVisibleColumnIndex(int visibleColumnIndex)</td><td> Resolves the GridColumn index from the visible column index. It excludes the <code>RowHeader</code> and <code>IndentColumn</code>.</td></tr>
-
 <tr>
 <td>
 ResolveStartIndexBasedOnPosition()</td><td> Resolves the start index based on position. It includes the <code>stacked header</code> also. By default it returns 0.</td></tr>
-
 <tr>
 <td>
 ResolveToScrollColumnIndex(int gridColumnIndex)</td><td> Resolves column index from the Grid column index associated with <code>Data Grid.Columns</code>. It includes the <code>IndentColumn</code> and <code>RowHeader</code> also.</td></tr>
-
 <tr>
 <td>
 ResolveToStartColumnIndex()</td><td> Returns start column index of the VisibleColumn. </td></tr>
-
 <tr>
 <td>
 GetDetailsViewDataGridRowIndex(DetailsViewDataGrid detailsViewDataGrid)</td><td> Returns the RowIndex of DetailsViewGrid. You can pass the <code>DetailsViewDataGrid</code> as argument. When the DetailsView is not found it returns the -1.</td></tr>
-
 <tr>
 <td>
 GetTableSummaryCount(VerticalPosition position)</td><td> Returns the TableSummary count from <code>VerticalPosition.Position</code>. </td></tr>
-
 <tr>
 <td>
 GetHeaderIndex()</td><td> Returns the header row index.</td></tr>
-
 <tr>
 <td>
 IsAddNewIndex(int rowIndex)</td><td> Decides whether the given row index is <code>AddNewRow</code> index or not.</td></tr>
-
 <tr>
 <td>
 IsTableSummaryIndex(int rowIndex)</td><td> Decides whether the given row index is <code>TableSummary</code> index or not.</td></tr>
-
 <tr>
 <td>
 IsFilterRowIndex(int rowIndex)</td><td> Decides whether the given row index is <code>FilterRow</code> index or not.</td></tr>
-
 </table>
 
 ## ResolveToRecordIndex(int rowIndex)

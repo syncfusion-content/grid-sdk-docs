@@ -145,7 +145,6 @@ End Sub
 The redundant data of adjacent cells in a row or a column can be merged by using the [QueryCoveredRange](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html) event.
 In the following code, the `GetRange` method returns the range of a cell based on the adjacent cells content.
 
-
 {% tabs %}
 {% highlight c# %}
 /// <summary>

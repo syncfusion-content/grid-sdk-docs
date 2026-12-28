@@ -47,8 +47,6 @@ The data can be grouped by an unlimited number of columns. To group more than on
 Each group is identified by its CaptionSummaryRows and it is used to organize the data into a hierarchical tree structure based on identical values of that column. The underlying records in each caption summary row can be expanded or collapsed by clicking its group caption.
 Each `CaptionSummaryRow` carries information about a particular group like group name, number of items (records) in the group, etc. Refer the `Caption Summaries` section, for more information about `CaptionSummaryRow`.
 
-
-
 ## Programmatic Grouping
 
 ### Adding Groups
@@ -103,7 +101,6 @@ Me.sfDataGrid1.GroupColumnDescriptions.Clear()
 
 The group caption text can be formatted using the [SfDataGrid.GroupCaptionTextFormat](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html#Syncfusion_WinForms_DataGrid_SfDataGrid_GroupCaptionTextFormat) property. The default group caption format is `{ColumnName}: {Key} - {ItemsCount} Items`.
 
-
 * ColumnName - Displays the name of the column currently grouped.
 * Key - Displays the key value of group.
 * ItemsCount - Displays the number of items in group.
@@ -126,8 +123,6 @@ Me.sfDataGrid1.GroupCaptionTextFormat = "{Key} : {ItemsCount}"
 
 By default, the records in each group can be viewed by expanding its group caption.
 The end-user can expand or collapse the groups programmatically at runtime.
-
-
 
 ### Expand Groups while Grouping
 
@@ -288,7 +283,6 @@ Me.sfDataGrid1.Style.GroupDropAreaItemStyle.BackColor = Color.LightSkyBlue
 Data Grid allows to group the data based on custom logic when the built-in grouping functionality doesn’t meet your requirement.
 To perform custom grouping on a particular column, specify the custom logic through [GroupColumnDescription.KeySelector](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.GroupColumnDescription.html#Syncfusion_WinForms_DataGrid_GroupColumnDescription_KeySelector) property and the column name to [GroupColumnDescription.ColumnName](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.GroupColumnDescription.html#Syncfusion_WinForms_DataGrid_GroupColumnDescription_ColumnName) property.
 For an example, the Date column is grouped based on the week basis in the following example.
-
 
 {% tabs %}
 {% highlight c# %}

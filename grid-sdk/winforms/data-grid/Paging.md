@@ -678,14 +678,12 @@ End Sub
 
 ![Pagecount of datapager changed at runtime after filtering](Paging_images/Paging2.png)
 
-Here, records are filtered based on the textbox text in clicking event of Filter button. Initially PageCount is 5 and it is changed as 1 once the records are filtered. 
+Here, records are filtered based on the textbox text in clicking event of Filter button. Initially PageCount is 5 and it is changed as 1 once the records are filtered.
 You can refer the [sample](https://github.com/SyncfusionExamples/how-to-change-the-PageCount-at-runtime-when-data-loaded-on-demand-is-filtered-in-winforms-datapager) from here.
-
 
 ### Sorting complete collection
 You can sort the complete collection with on-demand paging by using [SfDataGrid.SortColumnsChanging](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html#Syncfusion_WinForms_DataGrid_SfDataGrid_SortColumnsChanging) event.
 In this event, you can sort the complete underlying collection instead of sorting current page alone by resetting the caches.
-
 
 {% tabs %}
 {% highlight c# %}
@@ -835,14 +833,10 @@ Enum Value</th><th> Description</th></tr>
 <td>
 Horizontal</td><td> This is the default enum value for Orientation. Arranges all the navigation buttons and numeric buttons horizontally. {{'![Buttons arranged horizontally in datapager](Paging_images/Paging6.png)'|markdownify}}
 
-
-
 </td></tr>
 <tr>
 <td>
 Vertical</td><td> Arranges all the navigation buttons and numeric buttons vertically. {{'![Buttons arrange vertically in datapager](Paging_images/Paging7.png)'|markdownify}}
-
-
 
 </td></tr>
 </table>

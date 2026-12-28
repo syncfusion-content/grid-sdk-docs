@@ -21,7 +21,6 @@ The programmatic filtering can be applied to the Data Grid by using the followin
 The view filtering can be applied by setting the [SfDataGrid.View.Filter](https://help.syncfusion.com/cr/windowsforms/Syncfusion.Data.CollectionViewAdv.html#Syncfusion_Data_CollectionViewAdv_Filter) delegate. Once the Filter delegate is set for the view, call the[RefreshFilter](https://help.syncfusion.com/cr/windowsforms/Syncfusion.Data.ICollectionViewAdv.html#Syncfusion_Data_ICollectionViewAdv_RefreshFilter_System_Boolean_) method to refresh the view.
 Here, `FilterRecords` delegate is assigned to `SfDataGrid.View.Filter` predicate to filter `CustomerID` column. After that, `SfDataGrid.View.RefreshFilter` method is called to refresh the records. If the record satisfies the filter conditions, `true` will be returned. Else `false` is returned.
 
-
 {% tabs %}
 {% highlight c# %}
 public bool FilterRecords(object o)
@@ -174,7 +173,6 @@ Next record
 The WinForms Data Grid provides excel like filtering UI and also advanced filter UI to filter the data easily. UI filtering can be enabled by setting [SfDataGrid.AllowFiltering](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html#Syncfusion_WinForms_DataGrid_SfDataGrid_AllowFiltering) property to `true`. This allows to open the filter UI by clicking on the filter icon in column header to filter the records.
 The filtering can be enabled or disabled for the particular column by setting [GridColumn.AllowFiltering](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.GridColumnBase.html#Syncfusion_WinForms_DataGrid_GridColumnBase_AllowFiltering) property.
 
-
 {% tabs %}
 {% highlight c# %}
 // Enable the UI filtering for the SfDataGrid.
@@ -291,7 +289,6 @@ End Sub
 The Checkbox filtering is like the Excel like filter popup. Which shows the checked list box of the unique items with the search textbox.
 The items which are in the checked state will be visible in the view other items will be filtered out of the view.
 
-
 {% tabs %}
 {% highlight c# %}
 // Sets the CheckBox filter mode for the SfDataGrid.
@@ -352,7 +349,6 @@ N>If there is no null values exist in the column, the `(Blanks)` option will not
 By default, the filtering is applied based on the actual value of the column. This can be changed to filter based on the display text by setting the [FilterMode](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.GridColumnBase.html#Syncfusion_WinForms_DataGrid_GridColumnBase_FilterMode) value as `ColumnFilter.DisplayText`.
 In the below screenshot, first and second records have same display value for OrderDate column but both have different actual value (E.g. 29/06/2018 12:00:00 AM and 29/06/2018 6:30:00 PM).
 
-
 ![Filtering Based on Display Text](Filtering_images/Filtering_img7.png)
 
 By default, based on the actual value only filter will be applied. So it will consider both values as different. And while opening filter popup, both values will be displayed like below.
@@ -370,7 +366,6 @@ After filtering, both records having the same OrderDate display value will be di
 ## Advanced Filtering
 Advanced filter UI provides multiple filter options to filter the data easily. Filter menu options are loaded based on advanced filter type by automatically detecting the underlying data type.
 Below are the built-in filter types supported.
-
 
 * **Text Filters** – Loads various menu options to filter the display text effectively.
 * **Number Filters** – Loads various menu options to filter the numeric data.
@@ -391,7 +386,6 @@ Date Filter
 <tr>
 <td>
 When the string value is bounded to the GridColumn or the items source is dynamic, then `TextFilter` are loaded in advanced filter.
-
 </td>
 <td>
 When integer, double, short, decimal, byte or long are bound to the GridColumn then `Number Filters` are loaded in advanced filter.

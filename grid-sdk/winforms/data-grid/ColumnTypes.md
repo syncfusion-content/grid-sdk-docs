@@ -679,12 +679,10 @@ Sets the custom pattern for date and time value.
 [GridDateTimeColumn](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.GridDateTimeColumn.html) provides support to restrict or allow null value in columns based on [AllowNull](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.GridDateTimeColumn.html#Syncfusion_WinForms_DataGrid_GridDateTimeColumn_AllowNull) property. Instead of displaying null values, any default date time value can be displayed by using[NullValue](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.GridDateTimeColumn.html#Syncfusion_WinForms_DataGrid_GridDateTimeColumn_NullValue) property.
 The `NullValue` property won’t work, when the `AllowNull` property is false.
 
-
 ### Auto Increment
 
 [GridDateTimeColumn](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.GridDateTimeColumn.html) allows end-user to increment or decrement the value when `MouseWheel`  by setting the [AllowValueChangeOnMouseWheel](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.GridDateTimeColumn.html#Syncfusion_WinForms_DataGrid_GridDateTimeColumn_AllowValueChangeOnMouseWheel) property to true.
 The value can also be changed by pressing up and down arrow keys when the [InterceptArrowKeys](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.GridDateTimeColumn.html#Syncfusion_WinForms_DataGrid_GridDateTimeColumn_InterceptArrowKeys) property is true.
-
 
 ### Setting Date Time Value Range
 
@@ -917,7 +915,6 @@ The Data Grid triggers the [CellComboBoxSelectionChanged](https://help.syncfusio
 Drop-down of the combo-box column can be shown on single click by using the custom combo-box renderer. 
 In the following code, the `GridComboBoxCellRendererExt` is created to call the `ShowDropDown` method to open the drop-down on the initialization.
 Replace the default renderer with created renderer in the Data Grid.CellRenderers collection.
-
 
 {% tabs %}
 {% highlight c# %}
@@ -1325,7 +1322,7 @@ End Sub
 
 ## GridImageColumn
 
-[GridImageColumn](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.GridImageColumn.html) provides support to display columns data as Image. 
+[GridImageColumn](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.GridImageColumn.html) provides support to display columns data as Image.
 `GridImageColumn` can be created and images can be added to it as given below.
 
 {% tabs %}
@@ -1828,7 +1825,7 @@ End Sub
 
 ## GridMultiSelectComboBoxColumn
 
-[GridMultiSelectComboBoxColumn](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.GridMultiSelectComboBoxColumn.html)  is derived from the GridColumn that hosts SfComboBox as an edit element. Data source to the combo box can be set using the [GridMultiSelectComboBoxColumn.DataSource](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.GridMultiSelectComboBoxColumn.html#Syncfusion_WinForms_DataGrid_GridMultiSelectComboBoxColumn_DataSource) property. 
+[GridMultiSelectComboBoxColumn](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.GridMultiSelectComboBoxColumn.html)  is derived from the GridColumn that hosts SfComboBox as an edit element. Data source to the combo box can be set using the [GridMultiSelectComboBoxColumn.DataSource](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.GridMultiSelectComboBoxColumn.html#Syncfusion_WinForms_DataGrid_GridMultiSelectComboBoxColumn_DataSource) property.
 By default, GridMultiSelectComboBoxColumn displays values using the [MappingName](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.GridColumnBase.html#Syncfusion_WinForms_DataGrid_GridColumnBase_MappingName) property. You can set [DisplayMember](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.GridComboBoxColumn.html#Syncfusion_WinForms_DataGrid_GridComboBoxColumn_DisplayMember) that denotes the string to be displayed in the cell (to serve as visual representation of object). You can set [ValueMember](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.GridComboBoxColumn.html#Syncfusion_WinForms_DataGrid_GridComboBoxColumn_ValueMember) that denotes string from the object data source that acts as a value for that cell to get the SelectedValue from the SelectedItem.
 
 {% tabs %}
@@ -1877,7 +1874,6 @@ Different data sources can be loaded to each row of [GridMultiSelectComboBoxColu
 #### Implementing IDataSourceSelector
 
 `DataSourceSelector` needs to implement [IDataSourceSelector](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.GridMultiSelectComboBoxColumn.html#Syncfusion_WinForms_DataGrid_GridMultiSelectComboBoxColumn_IDataSourceSelector) interface to implement the GetDataSource method that receives the following parameters: •	Record – Data object associated with row. •	DataSource – Data context of data grid.
-
 
 In the following code, DataSource of the `ShipCity` column is returned based on the`ShipCountry` column value using the record and the data context of Data Grid passed to the `GetDataSource` method.
 
@@ -1989,7 +1985,6 @@ You can display the data along with separators specifying date, time and decimal
 For example, if you want to display the user data in date time format say 'mm/dd/yy', the mask character should be '##/##/##’.
 If you want to display the date time as ‘mm-dd-yy’, change the `GridMaskColumn.DateSeparator` property from ‘/’ to ‘-‘.
 
-
 <table>
 <tr>
 <th>
@@ -1998,19 +1993,16 @@ Separators</th>
 <tr>
 <td>
 DateSeparator</td><td> Specifies the character to use when a date separator position is specified. The default separator is '/'.
-
 </td>
 </tr>
 <tr>
 <td>
 DecimalSeparator</td><td> Specifies the character to use when a decimal separator position is specified. The default separator is '.'.
-
 </td>
 </tr>
 <tr>
 <td>
 TimeSeparator</td><td> Specifies the character to use when a time separator position is specified. The default separator is ':'.
-
 </td>
 </tr>
 </table>
@@ -2030,7 +2022,7 @@ sfDataGrid.Columns.Add(New GridMaskColumn() With {.MappingName = "ShippingTime",
 
 ## GridCheckBoxSelectorColumn
 
-`Data Grid` allows you to select or deselect individual rows through CheckBox using [GridCheckBoxSelectorColumn](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.GridCheckBoxSelectorColumn.html), which is not bound with data object from underlying data source, and it can be added like normal columns. The selector column supports row selection alone, and selection in selector column works based on the [SelectionMode](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html#Syncfusion_WinForms_DataGrid_SfDataGrid_SelectionMode).
+Data Grid allows you to select or deselect individual rows through CheckBox using [GridCheckBoxSelectorColumn](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.GridCheckBoxSelectorColumn.html), which is not bound with data object from underlying data source, and it can be added like normal columns. The selector column supports row selection alone, and selection in selector column works based on the [SelectionMode](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html#Syncfusion_WinForms_DataGrid_SfDataGrid_SelectionMode).
 
 {% tabs %}
 {% highlight c# %}
@@ -2137,7 +2129,6 @@ Data Grid allows to create own column by overriding predefined column type and t
 New column type can be created by overriding the predefined column types in Data Grid.
 In the below code snippet, `GridCurrencyColumn` column created from `GridNumericColumn`.
 
-
 {% tabs %}
 {% highlight c# %}
 public class GridCurrencyColumn : GridNumericColumn
@@ -2215,7 +2206,6 @@ Me.sfDataGrid1.Columns.Add(New GridCurrencyColumn() With {.MappingName = "UnitPr
 
 Data Grid allows to customize the column related operations like key navigation and UI related interactions by overriding the corresponding renderer associated with the column. Each column has its own renderer with set of virtual methods for handling the column level operations. 
 Below table lists the available cell types for columns and its renderers.
-
 
 <table>
 <tr>

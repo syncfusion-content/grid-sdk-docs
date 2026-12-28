@@ -11,7 +11,6 @@ appliesto: UI Component Suite, Grid SDK
 # Export To PDF in Windows Forms Data Grid
 [WinForms DataGrid](https://www.syncfusion.com/winforms-ui-controls/datagrid) provides support to export data to PDF file. It also provides support for grouping, filtering, sorting, unbound rows and stacked headers while exporting. The following assemblies needs to be added for exporting to PDF file.
 
-
 * [Syncfusion.SfDataGridConverter.WinForms](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGridConverter.html)
 * [Syncfusion.Pdf.Base](https://help.syncfusion.com/cr/windowsforms)
 
@@ -244,7 +243,6 @@ document.Save("Sample.pdf")
 ## Setting Header and Footer
 Data Grid provides a way to display additional content at the top (Header) or bottom (Footer) of the page while exporting to PDF. This can be achieved by setting [HeaderFooterExporting](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGridConverter.PdfExportingOptions.html) event in [PdfExportingOptions](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGridConverter.PdfExportingOptions.html).
 Setting [PdfPageTemplateElement](https://help.syncfusion.com/cr/windowsforms/Syncfusion.Pdf.PdfPageTemplateElement.html) to `PdfDocumentTemplate.Top` loads the content at top of the page and setting the `PdfDocumentTemplate.Bottom` loads the content at bottom of the page.
-
 
 {% tabs %}
 {% highlight c# %}

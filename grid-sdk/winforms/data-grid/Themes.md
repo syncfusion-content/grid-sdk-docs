@@ -41,9 +41,6 @@ Syncfusion.Office2016Theme.WinForms
 </td>
 <td>
 Office2016Colorful<br> Office2016White<br> Office2016DarkGray<br> Office2016Black
-
-
-
 </td>
 </tr>
 <tr>
