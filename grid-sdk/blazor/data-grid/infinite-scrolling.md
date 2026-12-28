@@ -266,6 +266,113 @@ public class TaskDetails
 
 {% previewsample "https://blazorplayground.syncfusion.com/embed/hZreNsUXVSieZxOY?appbar=false&editor=false&result=true&errorlist=false&theme=bootstrap5" %}
 
+## Infinite scrolling with unknown record count
+
+Infinite scrolling typically uses the total record count to determine how many data blocks are available. When the server does not return a total record count, the Blazor Data Grid continues requesting blocks as the user scrolls until the data source indicates that no more records are available.
+
+To enable this behavior, set the `EnableUnboundedScrolling` property of [GridInfiniteScrollSettings](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.Grids.GridInfiniteScrollSettings.html) to **true**. This is useful when working with data services that do not provide a total record count.
+
+This example demonstrates infinite scrolling with an unknown record count using a custom adaptor.
+
+{% tabs %}
+{% highlight razor tabtitle="Index.razor" %}
+
+@using Syncfusion.Blazor
+@using Syncfusion.Blazor.Grids
+@using Syncfusion.Blazor.Data
+
+<SfGrid TValue="OrderData" Height="500px" EnableInfiniteScrolling="true" AllowFiltering="true" AllowSorting="true">
+    <SfDataManager AdaptorInstance="@typeof(CustomAdaptor)" Adaptor="Adaptors.CustomAdaptor">
+    </SfDataManager>
+    <GridPageSettings PageSize="50"></GridPageSettings>
+    <GridInfiniteScrollSettings EnableUnboundedScrolling="true"></GridInfiniteScrollSettings>
+
+    <GridColumns>
+        <GridColumn Field="@nameof(OrderData.OrderID)" HeaderText="Order ID" Width="140" TextAlign="TextAlign.Right"> </GridColumn>
+        <GridColumn Field="@nameof(OrderData.CustomerID)" HeaderText="Customer ID" Width="140"> </GridColumn>
+        <GridColumn Field="@nameof(OrderData.EmployeeID)" HeaderText="Employee ID" Width="120" TextAlign="TextAlign.Right"></GridColumn>
+        <GridColumn Field="@nameof(OrderData.ShipCountry)" HeaderText="Ship Country" Width="150"></GridColumn>
+    </GridColumns>
+
+</SfGrid>
+
+@code {
+    public class CustomAdaptor : DataAdaptor
+    {
+        public override object Read(DataManagerRequest dm, string key = null)
+        {
+            IEnumerable<OrderData> dataSource = OrderData.GetAllRecords();
+
+            if (dm.Search?.Count > 0)
+            {
+                dataSource = DataOperations.PerformSearching(dataSource, dm.Search);
+            }
+
+            if (dm.Sorted?.Count > 0)
+            {
+                dataSource = DataOperations.PerformSorting(dataSource, dm.Sorted);
+            }
+
+            if (dm.Where?.Count > 0)
+            {
+                dataSource = DataOperations.PerformFiltering(
+                    dataSource,
+                    dm.Where,
+                    dm.Where[0].Operator);
+            }
+
+            if (dm.Skip > 0)
+            {
+                dataSource = DataOperations.PerformSkip(dataSource, dm.Skip);
+            }
+
+            // Fetch one extra record to determine whether more records exist.
+            var dataWithExtra = dataSource.Take(dm.Take + 1).ToList();
+            bool hasMoreRecords = dataWithExtra.Count > dm.Take;
+
+            if (hasMoreRecords)
+            {
+                dataWithExtra.RemoveAt(dataWithExtra.Count - 1);
+            }
+
+            return new UnboundedDataResult
+            {
+                Result = dataWithExtra,
+                HasMoreRecords = hasMoreRecords
+            };
+        }
+    }
+
+    public class UnboundedDataResult : DataResult
+    {
+        public bool HasMoreRecords { get; set; }
+    }
+
+    public class OrderData
+    {
+        public static List<OrderData> GetAllRecords()
+        {
+            return Enumerable.Range(1, 1000)
+                .Select(index => new OrderData
+                {
+                    OrderID = 10000 + index,
+                    CustomerID = "Customer " + (index % 10),
+                    EmployeeID = index % 20 + 1,
+                    ShipCountry = index % 2 == 0 ? "USA" : "UK"
+                })
+                .ToList();
+        }
+
+        public int OrderID { get; set; }
+        public string CustomerID { get; set; }
+        public int EmployeeID { get; set; }
+        public string ShipCountry { get; set; }
+    }
+}
+
+{% endhighlight %}
+{% endtabs %}
+
 ## Limitations
 
 * Due to browser element height limitations, the maximum number of records the Blazor Grid can load is constrained by browser capabilities.
