@@ -10,7 +10,7 @@ domainurl: https://help.syncfusion.com/grid-sdk
 
 # Use Wizard-Like Dialog Editing in JavaScript TreeGrid
 
-Wizard helps you create intuitive step-by-step forms to fill. You can achieve the wizard like editing by using the dialog template feature. It support your own editing template by defining [`editSettings.mode`](https://ej2.syncfusion.com/javascript/documentation/api/treegrid/editSettings#mode) as **Dialog** and [`editSetting.template`](https://ej2.syncfusion.com/javascript/documentation/api/treegrid/editSettings#template) as SCRIPT element ID or HTML string which holds the template.
+Wizard helps you create intuitive step-by-step forms to fill. You can achieve the wizard like editing by using the dialog template feature. It support your own editing template by defining [`editSettings.mode`](https://ej2.syncfusion.com/javascript/documentation/api/treegrid/editsettings#mode) as **Dialog** and [`editSetting.template`](https://ej2.syncfusion.com/javascript/documentation/api/treegrid/editsettings#template) as SCRIPT element ID or HTML string which holds the template.
 
 The following example demonstrate the wizard like editing in the Tree Grid with the obtrusive Validation.
 

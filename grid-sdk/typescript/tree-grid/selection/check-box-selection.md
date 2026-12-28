@@ -28,12 +28,12 @@ To render the checkbox in each treegrid row, you need to use checkbox column wit
 
 
 > * By default, selection is allowed by clicking a treegrid row or checkbox in that row. To allow selection only through checkbox, you can set the
-[`selectionSettings.checkboxOnly`](https://ej2.syncfusion.com/documentation/api/treegrid/selectionSettingsModel#checkboxonly) property to true.
-> * Selection can be persisted in all the operations using the [`selectionSettings.persistSelection`](https://ej2.syncfusion.com/documentation/api/treegrid/selectionSettingsModel#persistselection) property. For persisting selection on the treegrid, any one of the columns should be defined as a primary key using the [`columns.isPrimaryKey`](https://ej2.syncfusion.com/documentation/api/treegrid/column#isprimarykey) property.
+[`selectionSettings.checkboxOnly`](https://ej2.syncfusion.com/documentation/api/treegrid/selectionsettingsmodel#checkboxonly) property to true.
+> * Selection can be persisted in all the operations using the [`selectionSettings.persistSelection`](https://ej2.syncfusion.com/documentation/api/treegrid/selectionsettingsmodel#persistselection) property. For persisting selection on the treegrid, any one of the columns should be defined as a primary key using the [`columns.isPrimaryKey`](https://ej2.syncfusion.com/documentation/api/treegrid/column#isprimarykey) property.
 
 ## Checkbox selection mode
 
-In checkbox selection, selection can also be done by clicking on rows. This selection provides two types of checkbox selection mode which can be set by using the following API [`selectionSettings.checkboxMode`](https://ej2.syncfusion.com/documentation/api/treegrid/selectionSettingsModel#checkboxmode). The modes are:
+In checkbox selection, selection can also be done by clicking on rows. This selection provides two types of checkbox selection mode which can be set by using the following API [`selectionSettings.checkboxMode`](https://ej2.syncfusion.com/documentation/api/treegrid/selectionsettingsmodel#checkboxmode). The modes are:
 
 * `Default`: This is the default value of the `checkboxMode`. In this mode, user can select multiple rows by clicking rows one by one.
 * `ResetOnRowClick`: In `ResetOnRowClick` mode, when user clicks on a row it will reset previously selected row. Also you can perform multiple-selection in this mode by press and hold **CTRL** key and click the desired rows. To select range of rows, press and hold the **SHIFT** key and click the rows.
@@ -55,7 +55,7 @@ In checkbox selection, selection can also be done by clicking on rows. This sele
 
 ## Conditional row selection
 
-The TreeGrid supports conditional row selection through the [isRowSelectable](https://ej2.syncfusion.com/documentation/api/treegrid#isRowSelectable) callback. This allows selection to be controlled by custom business logic, ensuring that only rows meeting specific conditions can be selected. The callback receives each row’s data and returns "true" to allow selection or "false" to prevent it.
+The TreeGrid supports conditional row selection through the [isRowSelectable](https://ej2.syncfusion.com/documentation/api/treegrid/#isRowSelectable) callback. This allows selection to be controlled by custom business logic, ensuring that only rows meeting specific conditions can be selected. The callback receives each row’s data and returns "true" to allow selection or "false" to prevent it.
 
 Local data: The callback runs once when the TreeGrid initializes and evaluates all records because the full dataset is already available on the client.
 

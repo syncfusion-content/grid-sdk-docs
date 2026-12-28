@@ -14,21 +14,21 @@ The available TreeGrid modules are:
 
 | Feature | Module | Description |
 |---------|--------|-------------|
-| [`Page`](../treegrid/paging) | `Page` | This module is used for the paging feature. |
-| [`Sort`](../treegrid/sorting) | `Sort` | This module is used for the sorting feature.|
-| [`Filter`](../treegrid/filtering) | `Filter` | This module is used for the filtering feature.|
-| [`Edit`](../treegrid/editing) | `Edit` | This module is used for the editing feature.|
-| [`Aggregate`](../treegrid/aggregates) | `Aggregate` | This module is used for the aggregate feature.|
-| [`ColumnChooser`](../treegrid/columns/column-chooser) | `ColumnChooser` | This module is used for the column chooser feature.|
-| [`ColumnMenu`](../treegrid/columns/column-menu) | `ColumnMenu` | This module is used for the column menu feature.|
-| [`CommandColumn`](../treegrid/editing/command-column-editing) | `CommandColumn` | This module is used for the command column feature.|
-| [`ContextMenu`](../treegrid/context-menu) | `ContextMenu` | This module is used for the context menu feature.|
-| [`Resize`](../treegrid/columns/column-resizing) | `Resize` | This module is used for the resize feature.|
-| [`Reorder`](../treegrid/columns/column-reorder) | `Reorder` | This module is used for the reorder feature.|
-| [`Print`](../treegrid/print) | `Print` | This module is used for the print feature and this is a default injected module.|
-| [`Toolbar`](../treegrid/tool-bar) | `Toolbar` | This module is used for the toolbar feature.|
-| [`ExcelExport`](../treegrid/excel-export) | `ExcelExport` | This module is used for the Excel export feature.|
-| [`PdfExport`](../treegrid/pdf-export) | `PdfExport` | This module is used for the PDF export feature.|
+| [`Page`](./paging) | `Page` | This module is used for the paging feature. |
+| [`Sort`](./sorting) | `Sort` | This module is used for the sorting feature.|
+| [`Filter`](./filtering/filtering) | `Filter` | This module is used for the filtering feature.|
+| [`Edit`](./editing/edit) | `Edit` | This module is used for the editing feature.|
+| [`Aggregate`](./aggregates/aggregates) | `Aggregate` | This module is used for the aggregate feature.|
+| [`ColumnChooser`](./columns/column-chooser) | `ColumnChooser` | This module is used for the column chooser feature.|
+| [`ColumnMenu`](./columns/column-menu) | `ColumnMenu` | This module is used for the column menu feature.|
+| [`CommandColumn`](./editing/command-column-editing) | `CommandColumn` | This module is used for the command column feature.|
+| [`ContextMenu`](./context-menu) | `ContextMenu` | This module is used for the context menu feature.|
+| [`Resize`](./columns/column-resizing) | `Resize` | This module is used for the resize feature.|
+| [`Reorder`](./columns/column-reorder) | `Reorder` | This module is used for the reorder feature.|
+| [`Print`](./print) | `Print` | This module is used for the print feature and this is a default injected module.|
+| [`Toolbar`](./tool-bar/tool-bar) | `Toolbar` | This module is used for the toolbar feature.|
+| [`ExcelExport`](./excel-export/excel-export) | `ExcelExport` | This module is used for the Excel export feature.|
+| [`PdfExport`](./pdf-export/pdf-export) | `PdfExport` | This module is used for the PDF export feature.|
 
 ## Enabling basic features
 

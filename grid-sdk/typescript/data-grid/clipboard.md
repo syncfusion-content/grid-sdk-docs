@@ -67,7 +67,7 @@ The AutoFill feature in the TypeScript Grid allows you to copy the data of selec
 
 4. Release the mouse to complete the autofill action, and the data from the source cells will be copied and pasted into the target cells.
 
-This feature is enabled by defining [enableAutoFill](https://ej2.syncfusion.com/documentation/api/grid#enableautofill) property as **true**. 
+This feature is enabled by defining [enableAutoFill](https://ej2.syncfusion.com/documentation/api/grid/#enableautofill) property as **true**. 
 
 The following example demonstrates, how to enable autofill feature in the grid.
 
@@ -84,7 +84,7 @@ The following example demonstrates, how to enable autofill feature in the grid.
 {% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/typescript/grid/grid-cs2" %}
 
 
-> * If [enableAutoFill](https://ej2.syncfusion.com/documentation/api/grid#enableautofill) is set to **true**, then the autofill icon will be displayed on cell selection to copy cells.
+> * If [enableAutoFill](https://ej2.syncfusion.com/documentation/api/grid/#enableautofill) is set to **true**, then the autofill icon will be displayed on cell selection to copy cells.
 > * It requires the selection `mode` to be **Cell**,  `cellSelectionMode` to be **Box** and also `editMode` to be **Batch** .
 
 ### Limitations

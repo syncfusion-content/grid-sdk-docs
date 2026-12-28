@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Customize number date and time values in Javascript | Syncfusion
+title: Customize number date and time values in TypeScript | Syncfusion
 description: Learn here all about Customize number date and time values in Syncfusion TypeScript Pivot Table component of Syncfusion Essential JS 2 and more.
 platform: grid-sdk
 control: Customize number date and time values 
@@ -8,7 +8,7 @@ documentation: ug
 domainurl: ##DomainURL##
 ---
 
-# Customize number, date, and time values in JavaScript Pivot Table
+# Customize number, date, and time values in TypeScript Pivot Table
 
 You can format the number, date, and time values for each field using the [`formatSettings`](https://ej2.syncfusion.com/documentation/api/pivotview/dataSourceSettings#formatsettings) option under [`dataSourceSettings`](https://ej2.syncfusion.com/documentation/api/pivotview/dataSourceSettings). This configuration is applied during component initialization to ensure consistent data presentation across the pivot table.
 

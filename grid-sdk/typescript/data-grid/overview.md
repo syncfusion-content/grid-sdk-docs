@@ -37,8 +37,8 @@ The TypeScript Data Grid integrates with modern application architectures, suppo
 - **[Custom API binding](./data-binding/remote-data)** - Connect the Data Grid to external APIs and data services with full control over request handling, response parsing, and data operations.
 
 - **ORM integration** - Seamless integration with popular Object-Relational Mapping frameworks eliminates custom data mapping code and enables LINQ-based queries.
-    - **[Entity Framework](./connecting-to-orm/entityframework)** - Integrate with Entity Framework and EF Core-based applications.
-    - **[Dapper](./connecting-to-orm/dapper)** - Connect to applications that use lightweight SQL-based data access.
+    - **[Entity Framework](./connecting-to-database/entity-framework)** - Integrate with Entity Framework and EF Core-based applications.
+    - **[Dapper](./connecting-to-database/dapper)** - Connect to applications that use lightweight SQL-based data access.
 
 **Database compatibility**
 
@@ -161,8 +161,8 @@ The TypeScript Data Grid provides comprehensive export and reporting capabilitie
 The TypeScript Data Grid includes sophisticated capabilities designed for complex enterprise data scenarios. These advanced features enable developers to build powerful, scalable data management solutions that handle demanding business requirements.
   
 - **[Master-detail grids](./hierarchy-grid)** - Implement master-detail relationships to display complex parent-child data structures.  
-- **[Row spanning](./row-spanning)** - Extend cells vertically across rows to create specialized layouts.  
-- **[Detail templates](./detail-template)** - Add expandable row sections for drill-down exploration and richer data views.
+- **[Row spanning](./row/row-spanning)** - Extend cells vertically across rows to create specialized layouts.  
+- **[Detail templates](./row/detail-template)** - Add expandable row sections for drill-down exploration and richer data views.
 - **[Foreign key columns](./columns/foreign-key-column)** - Automatically look up related data to show meaningful relationships.  
 - **[Global/Local formatting](./global-local)** - Apply consistent or column-specific formatting for professional presentation of values.
 - **[State persistence](./state-management)** - Saves and restores grid configurations such as sorting, filtering, grouping, paging, and column settings across sessions.
@@ -195,7 +195,7 @@ Match the TypeScript Data Grid to the application's visual design using [built-i
 **Popular features:**
 - [Filtering](./filtering/filtering) 
 - [Sorting](./sorting)
-- [Editing and CRUD](./editing)
+- [Editing and CRUD](./editing/edit)
 - [Export and reporting](./excel-export/excel-exporting)
 - [Data validation](./editing/validation)
 

@@ -40,8 +40,8 @@ Here is an example of how to specify column types in a grid using the types ment
 {% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/typescript/grid/column-type-cs1" %}
 
 
->* If the [type](https://ej2.syncfusion.com/documentation/api/grid/column#type) is not defined, then it will be determined from the first record of the [dataSource](https://ej2.syncfusion.com/documentation/api/grid#datasource).
->* Incase if the first record of the [dataSource](https://ej2.syncfusion.com/documentation/api/grid#datasource) is null/blank value for a column then it is necessary to define the [type](https://ej2.syncfusion.com/documentation/api/grid/column#type) for that column. This is because the grid uses the column type to determine which filter dialog to display for that column
+>* If the [type](https://ej2.syncfusion.com/documentation/api/grid/column#type) is not defined, then it will be determined from the first record of the [dataSource](https://ej2.syncfusion.com/documentation/api/grid/#datasource).
+>* Incase if the first record of the [dataSource](https://ej2.syncfusion.com/documentation/api/grid/#datasource) is null/blank value for a column then it is necessary to define the [type](https://ej2.syncfusion.com/documentation/api/grid/column#type) for that column. This is because the grid uses the column type to determine which filter dialog to display for that column
 
 ### Difference between boolean type and checkbox type column 
 
@@ -50,11 +50,11 @@ Here is an example of how to specify column types in a grid using the types ment
 3. When the grid column `type` is a **checkbox**, the selection type of the grid `selectionSettings` will be multiple. This is the default behavior.
 4. If you have more than one column with the column type as a **checkbox**, the grid will automatically enable the other column's checkbox when selecting one column checkbox.
 
-> To learn more about how to render boolean values as checkboxes in a Syncfusion<sup style="font-size:70%">&reg;</sup> GridColumn, please refer to the [Render Boolean Values as Checkbox](../../grid/columns/columns#render-boolean-value-as-checkbox) section.
+> To learn more about how to render boolean values as checkboxes in a Syncfusion<sup style="font-size:70%">&reg;</sup> GridColumn, please refer to the [Render Boolean Values as Checkbox](./columns#render-boolean-value-as-checkbox) section.
 
 ## Column width
 
-To adjust the column width in a Grid, you can use the [width](https://ej2.syncfusion.com/documentation/api/grid#width) property within the [columns](https://ej2.syncfusion.com/documentation/api/grid#columns) property of the Grid configuration. This property enables you to define the column width in pixels or as a percentage. You can set the width to a specific value, like **100** for 100 pixels, or as a percentage value, such as **25%** for 25% of the available width.
+To adjust the column width in a Grid, you can use the [width](https://ej2.syncfusion.com/documentation/api/grid/#width) property within the [columns](https://ej2.syncfusion.com/documentation/api/grid/#columns) property of the Grid configuration. This property enables you to define the column width in pixels or as a percentage. You can set the width to a specific value, like **100** for 100 pixels, or as a percentage value, such as **25%** for 25% of the available width.
 
 1. Grid column width is calculated based on the sum of column widths. For example, a grid container with 4 columns and a width of 800 pixels will have columns with a default width of 200 pixels each.
 2. If you specify widths for some columns but not others, the Grid will distribute the available width equally among the columns without explicit widths. For example, if you have 3 columns with widths of 100px, 200px, and no width specified for the third column, the third column will occupy the remaining width after accounting for the first two columns.
@@ -188,7 +188,7 @@ Format | Formatted value
 
 ### Format the date column based on localization 
 
-You can also format the date column based on the localization settings of the user's browser. You can use the [format](https://ej2.syncfusion.com/documentation/api/grid/column#format) property of the Grid columns along with the [locale](https://ej2.syncfusion.com/documentation/api/grid#locale) property to specify the desired date format based on the locale.
+You can also format the date column based on the localization settings of the user's browser. You can use the [format](https://ej2.syncfusion.com/documentation/api/grid/column#format) property of the Grid columns along with the [locale](https://ej2.syncfusion.com/documentation/api/grid/#locale) property to specify the desired date format based on the locale.
 
 In this example, the format property specifies the date format as "**yyyy-MMM-dd**", and the locale property specifies the locale as **"es-AR"** for Spanish (Argentina).
 
@@ -273,7 +273,7 @@ Here is an example of using the `textAlign` property to align the text of a Grid
 
 ## Render boolean value as checkbox
 
-The Grid control allows you to render boolean values as checkboxes in columns. This can be achieved by using the [displayAsCheckBox](https://ej2.syncfusion.com/documentation/api/grid/column#displayascheckbox) property, which is available in the [columns](https://ej2.syncfusion.com/documentation/api/grid#columns). This property is useful when you have a boolean column in your Grid and you want to display the values as checkboxes instead of the default text representation of **true** or **false**.
+The Grid control allows you to render boolean values as checkboxes in columns. This can be achieved by using the [displayAsCheckBox](https://ej2.syncfusion.com/documentation/api/grid/column#displayascheckbox) property, which is available in the [columns](https://ej2.syncfusion.com/documentation/api/grid/#columns). This property is useful when you have a boolean column in your Grid and you want to display the values as checkboxes instead of the default text representation of **true** or **false**.
 
 To enable the rendering of boolean values as checkboxes, you need to set the `displayAsCheckBox` property of the `columns` to **true**.
 
@@ -295,7 +295,7 @@ To enable the rendering of boolean values as checkboxes, you need to set the `di
 
 ## How to prevent checkbox in the blank row
 
-To prevent the checkbox in the blank row of the Grid, even if the [displayAsCheckBox](https://ej2.syncfusion.com/documentation/api/grid/column#displayascheckbox) property is set to true for that column, you can use the [rowDataBound](https://ej2.syncfusion.com/documentation/api/grid#rowdatabound) event and check for empty or null values in the row data. If all the values in the row are empty or null, you can set the inner HTML of the corresponding cell to an empty string to hide the checkbox.
+To prevent the checkbox in the blank row of the Grid, even if the [displayAsCheckBox](https://ej2.syncfusion.com/documentation/api/grid/column#displayascheckbox) property is set to true for that column, you can use the [rowDataBound](https://ej2.syncfusion.com/documentation/api/grid/#rowdatabound) event and check for empty or null values in the row data. If all the values in the row are empty or null, you can set the inner HTML of the corresponding cell to an empty string to hide the checkbox.
 
 Here is an example of how you can prevent a checkbox from being displayed in a blank row in a Grid:
 
@@ -314,11 +314,11 @@ Here is an example of how you can prevent a checkbox from being displayed in a b
 
 ## AutoFit columns
 
-The Grid has a feature that allows to automatically adjust column widths based on the maximum content width of each column when you double-click on the resizer symbol located in a specific column header. This feature ensures that all data in the grid rows is displayed without wrapping. To use this feature, you need to inject the **Resize** module in the grid and enable the resizer symbol in the column header by setting the [allowResizing](https://ej2.syncfusion.com/documentation/api/grid#allowresizing) property to true in the grid.
+The Grid has a feature that allows to automatically adjust column widths based on the maximum content width of each column when you double-click on the resizer symbol located in a specific column header. This feature ensures that all data in the grid rows is displayed without wrapping. To use this feature, you need to inject the **Resize** module in the grid and enable the resizer symbol in the column header by setting the [allowResizing](https://ej2.syncfusion.com/documentation/api/grid/#allowresizing) property to true in the grid.
 
 ### Resizing a column to fit its content using autoFitColumns method
 
-The [autoFitColumns](https://ej2.syncfusion.com/documentation/api/grid#autofitcolumns) method resizes the column to fit the widest cell's content without wrapping. You can autofit specific columns at initial rendering by invoking the `autoFitColumns` method in [dataBound](https://ej2.syncfusion.com/documentation/api/grid#databound) event.
+The [autoFitColumns](https://ej2.syncfusion.com/documentation/api/grid/#autofitcolumns) method resizes the column to fit the widest cell's content without wrapping. You can autofit specific columns at initial rendering by invoking the `autoFitColumns` method in [dataBound](https://ej2.syncfusion.com/documentation/api/grid/#databound) event.
 
 To use `autoFitColumns` method, inject the **Resize** module in the grid.
 
@@ -341,7 +341,7 @@ To use `autoFitColumns` method, inject the **Resize** module in the grid.
 
 The Autofit feature is utilized to display columns in a grid based on the defined width specified in the columns declaration. If the total width of the columns is less than the width of the grid, this means that white space will be displayed in the grid instead of the columns auto-adjusting to fill the entire grid width.
 
-You can enable this feature by setting the [autoFit](https://ej2.syncfusion.com/documentation/api/grid#autofit) property set to **true**. This feature ensures that the column width is rendered only as defined in the Grid column definition.
+You can enable this feature by setting the [autoFit](https://ej2.syncfusion.com/documentation/api/grid/#autofit) property set to **true**. This feature ensures that the column width is rendered only as defined in the Grid column definition.
 
 
  {% tabs %}
@@ -360,7 +360,7 @@ You can enable this feature by setting the [autoFit](https://ej2.syncfusion.com/
 
 ### AutoFit columns when changing column visibility using column chooser
 
-In Syncfusion<sup style="font-size:70%">&reg;</sup> Grid, you can auto-fit columns when the column visibility is changed using the column chooser. This can be achieved by calling the [autoFitColumns](https://ej2.syncfusion.com/documentation/api/grid#autofitcolumns) method in the [actionComplete](https://ej2.syncfusion.com/documentation/api/grid#actioncomplete) event. By using the **requestType** property in the event arguments, you can differentiate between different actions, and then call the `autoFitColumns` method when the request type is **columnState**.
+In Syncfusion<sup style="font-size:70%">&reg;</sup> Grid, you can auto-fit columns when the column visibility is changed using the column chooser. This can be achieved by calling the [autoFitColumns](https://ej2.syncfusion.com/documentation/api/grid/#autofitcolumns) method in the [actionComplete](https://ej2.syncfusion.com/documentation/api/grid/#actioncomplete) event. By using the **requestType** property in the event arguments, you can differentiate between different actions, and then call the `autoFitColumns` method when the request type is **columnState**.
 
 Here's an example code snippet in TypeScript that demonstrates how to auto fit columns when changing column visibility using column chooser:
 
@@ -379,7 +379,7 @@ Here's an example code snippet in TypeScript that demonstrates how to auto fit c
 
 ### AutoFit columns with specific rows
 
-To adjust the column widths of a specific range of rows based on their content, you can use the [autoFitColumns](https://ej2.syncfusion.com/documentation/api/grid#autofitcolumns) method by simply passing the second and third parameters (optional) as the start and end index for the column you want to fit. You can autofit specific columns at initial rendering by invoking the `autoFitColumns` method in [dataBound](https://ej2.syncfusion.com/documentation/api/grid#databound) event.
+To adjust the column widths of a specific range of rows based on their content, you can use the [autoFitColumns](https://ej2.syncfusion.com/documentation/api/grid/#autofitcolumns) method by simply passing the second and third parameters (optional) as the start and end index for the column you want to fit. You can autofit specific columns at initial rendering by invoking the `autoFitColumns` method in [dataBound](https://ej2.syncfusion.com/documentation/api/grid/#databound) event.
 
 This feature will calculate the appropriate width based on the maximum content width of the specified range of rows or the header text width. Subsequently, the maximum width of the content of the specified rows or header text will be applied to the entire column of the grid.
 
@@ -428,7 +428,7 @@ The Syncfusion<sup style="font-size:70%">&reg;</sup> Grid control allows you to 
 You can show or hide columns in the TypeScript Grid using the [visible](https://ej2.syncfusion.com/documentation/api/grid/column#visible) property of each column. By setting the `visible` property to **true** or **false**, you can control whether the column should be visible or hidden in the grid. Here's an example of how to show or hide a column in the TypeScript Grid using the visible property:
 
 
-In the following example, the [EJ2 Toggle Switch Button](https://ej2.syncfusion.com/documentation/switch/getting-started) component is added to enable and disable the `visible` property. When the switch is toggled, the [change](https://ej2.syncfusion.com/documentation/api/switch#change) event is triggered and the `visible` property of the **ShipCity** column is updated accordingly. The [refreshColumns](https://ej2.syncfusion.com/documentation/api/grid#refreshcolumns) method is called to refresh the grid and display the updated content. 
+In the following example, the [EJ2 Toggle Switch Button](https://ej2.syncfusion.com/documentation/switch/getting-started) component is added to enable and disable the `visible` property. When the switch is toggled, the [change](https://ej2.syncfusion.com/documentation/api/switch/#change) event is triggered and the `visible` property of the **ShipCity** column is updated accordingly. The [refreshColumns](https://ej2.syncfusion.com/documentation/api/grid/#refreshcolumns) method is called to refresh the grid and display the updated content. 
  
 
 
@@ -450,7 +450,7 @@ In the following example, the [EJ2 Toggle Switch Button](https://ej2.syncfusion.
 
 ### Using methods
 
-You can also show or hide columns in the TypeScript Grid using the [showColumns](https://ej2.syncfusion.com/documentation/api/grid#showcolumns) and [hideColumns](https://ej2.syncfusion.com/documentation/api/grid#hidecolumns) methods of the grid control. These methods allow you to show or hide columns based on either the `headerText` or the `field` of the column.
+You can also show or hide columns in the TypeScript Grid using the [showColumns](https://ej2.syncfusion.com/documentation/api/grid/#showcolumns) and [hideColumns](https://ej2.syncfusion.com/documentation/api/grid/#hidecolumns) methods of the grid control. These methods allow you to show or hide columns based on either the `headerText` or the `field` of the column.
 
 **Based on header text**
 
@@ -494,13 +494,13 @@ Here's an example of how to show or hide a column based on the field in the Type
 
 You can control various actions such as filtering, grouping, sorting, resizing, reordering, editing, and searching for specific columns in the JavaScript DataGrid using the following properties:
 
-* [allowEditing](https://ej2.syncfusion.com/documentation/api/grid/columnModel#allowediting): Enables or disables editing for a column.
-* [allowFiltering](https://ej2.syncfusion.com/documentation/api/grid/columnModel#allowfiltering): Enables or disables filtering for a column.
-* [allowGrouping](https://ej2.syncfusion.com/documentation/api/grid/columnModel#allowgrouping): Enables or disables grouping for a column.
-* [allowSorting](https://ej2.syncfusion.com/documentation/api/grid/columnModel#allowsorting): Enables or disables sorting for a column.
-* [allowReordering](https://ej2.syncfusion.com/documentation/api/grid/columnModel#allowreordering): Enables or disables reordering for a column.
-* [allowResizing](https://ej2.syncfusion.com/documentation/api/grid/columnModel#allowresizing): Enables or disables resizing for a column
-* [allowSearching](https://ej2.syncfusion.com/documentation/api/grid/columnModel#allowsearching): Enables or disables searching for a column
+* [allowEditing](https://ej2.syncfusion.com/documentation/api/grid/columnmodel#allowediting): Enables or disables editing for a column.
+* [allowFiltering](https://ej2.syncfusion.com/documentation/api/grid/columnmodel#allowfiltering): Enables or disables filtering for a column.
+* [allowGrouping](https://ej2.syncfusion.com/documentation/api/grid/columnmodel#allowgrouping): Enables or disables grouping for a column.
+* [allowSorting](https://ej2.syncfusion.com/documentation/api/grid/columnmodel#allowsorting): Enables or disables sorting for a column.
+* [allowReordering](https://ej2.syncfusion.com/documentation/api/grid/columnmodel#allowreordering): Enables or disables reordering for a column.
+* [allowResizing](https://ej2.syncfusion.com/documentation/api/grid/columnmodel#allowresizing): Enables or disables resizing for a column
+* [allowSearching](https://ej2.syncfusion.com/documentation/api/grid/columnmodel#allowsearching): Enables or disables searching for a column
 
 Here is an example code that demonstrates how to control grid actions for specific columns:
 
@@ -521,7 +521,7 @@ Here is an example code that demonstrates how to control grid actions for specif
 
 Customizing the grid column styles allows you to modify the appearance of columns in the Grid control to meet your design requirements. You can customize the font, background color, and other styles of the columns. To customize the columns styles in the grid, you can use grid event, css, property or method support.
 
-For more information check on this [documentation](../../grid/cell#customize-cell-styles).
+For more information check on this [documentation](../cell#customize-cell-styles).
 
 ## Manipulating columns
 
@@ -531,7 +531,7 @@ The Syncfusion<sup style="font-size:70%">&reg;</sup> Grid for TypeScript provide
 
 To access columns in the Syncfusion<sup style="font-size:70%">&reg;</sup> Grid, you can use the following methods in the grid.
 
-* **[getColumns](https://ej2.syncfusion.com/documentation/api/grid#getcolumns)**:
+* **[getColumns](https://ej2.syncfusion.com/documentation/api/grid/#getcolumns)**:
 
 This method returns the array of columns defined in the grid.
 
@@ -539,7 +539,7 @@ This method returns the array of columns defined in the grid.
 let columns = grid.getColumns();
 ```
 
-* **[getColumnByField](https://ej2.syncfusion.com/documentation/api/grid#getcolumnbyfield)**:
+* **[getColumnByField](https://ej2.syncfusion.com/documentation/api/grid/#getcolumnbyfield)**:
 
 This method returns the column object that matches the specified field name.
 
@@ -547,7 +547,7 @@ This method returns the column object that matches the specified field name.
 let column = grid.getColumnByField('ProductName');
 ```
 
-* **[getColumnByUid](https://ej2.syncfusion.com/documentation/api/grid#getcolumnbyuid)**:
+* **[getColumnByUid](https://ej2.syncfusion.com/documentation/api/grid/#getcolumnbyuid)**:
 
 This method returns the column object that matches the specified UID.
 
@@ -555,7 +555,7 @@ This method returns the column object that matches the specified UID.
 let column = grid.getColumnByUid();
 ```
 
-* **[getVisibleColumns](https://ej2.syncfusion.com/documentation/api/grid#getvisiblecolumns)**:
+* **[getVisibleColumns](https://ej2.syncfusion.com/documentation/api/grid/#getvisiblecolumns)**:
 
 This method returns the array of visible columns.
 
@@ -563,7 +563,7 @@ This method returns the array of visible columns.
 let visibleColumns = grid.getVisibleColumns();
 ```
 
-* **[getForeignKeyColumns](https://ej2.syncfusion.com/documentation/api/grid#getforeignkeycolumns)**:
+* **[getForeignKeyColumns](https://ej2.syncfusion.com/documentation/api/grid/#getforeignkeycolumns)**:
 
 This method returns the array of foreignkey columns.
 
@@ -571,7 +571,7 @@ This method returns the array of foreignkey columns.
 let foreignKeyColumns = grid.getForeignKeyColumns();
 ```
 
-* **[getColumnFieldNames](https://ej2.syncfusion.com/documentation/api/grid#getcolumnfieldnames)**
+* **[getColumnFieldNames](https://ej2.syncfusion.com/documentation/api/grid/#getcolumnfieldnames)**
 
 This method returns an array of field names of all the columns in the Grid.
 
@@ -583,7 +583,7 @@ let fieldNames = grid.getColumnFieldNames()
 
 ### Updating column definitions
 
-You can update the column definitions in the Grid using the [columns](https://ej2.syncfusion.com/documentation/api/grid/column) property. You can modify the properties of the column objects in the columns array to update the columns dynamically. For example, you can change the headerText, width, visible, and other properties of a column to update its appearance and behavior in the grid and then call the [refreshColumns](https://ej2.syncfusion.com/documentation/api/grid#refreshcolumns) method to apply the changes to the grid.
+You can update the column definitions in the Grid using the [columns](https://ej2.syncfusion.com/documentation/api/grid/column) property. You can modify the properties of the column objects in the columns array to update the columns dynamically. For example, you can change the headerText, width, visible, and other properties of a column to update its appearance and behavior in the grid and then call the [refreshColumns](https://ej2.syncfusion.com/documentation/api/grid/#refreshcolumns) method to apply the changes to the grid.
 
 
  {% tabs %}
@@ -621,7 +621,7 @@ Here's an example of how you can add and remove a column from the grid:
 
 ### How to refresh columns
 
-You can use the [refreshColumns](https://ej2.syncfusion.com/documentation/api/grid#refreshcolumns) method of the Syncfusion<sup style="font-size:70%">&reg;</sup> Grid to refresh the columns in the grid. This method can be used when you need to update the grid columns dynamically based on user actions or data changes.
+You can use the [refreshColumns](https://ej2.syncfusion.com/documentation/api/grid/#refreshcolumns) method of the Syncfusion<sup style="font-size:70%">&reg;</sup> Grid to refresh the columns in the grid. This method can be used when you need to update the grid columns dynamically based on user actions or data changes.
 
 ```ts
 grid.refreshColumns();
@@ -648,10 +648,10 @@ In this example, we have a Grid that displays data with three columns: **Order I
 
 ## See Also
 
-* [Group Column by Format](../grouping#group-by-format)
+* [Group Column by Format](../grouping/grouping#group-by-format)
 * [How to set complex column as Foreignkey column](./column-rendering#how-to-set-complex-column-as-foreign-key-column)
 * [Complex Data Binding with list of Array Of Objects](./column-rendering#complex-data-binding-with-list-of-array-of-objects)
-* [Compare columns effortlessly using column pinning feature in Grid](https://www.syncfusion.com/blogs/post/compare-columns-effortlessly-using-column-pinning-data-grid.aspx)
+* [Compare columns effortlessly using column pinning feature in Grid](https://www.syncfusion.com/blogs/post/compare-columns-effortlessly-using-column-pinning-data-grid)
 * [How to edit the column in Grid using the uploader control](https://support.syncfusion.com/kb/article/11098/how-to-edit-the-column-in-grid-using-the-uploader-control)
 * [How to add the aggregate option functionalities in the column menu's feature](https://support.syncfusion.com/kb/article/11095/how-to-add-the-aggregate-option-functionalities-in-the-column-menus-feature)
 * [How to render tooltip with custom content on Grid columns](https://support.syncfusion.com/kb/article/10599/how-to-render-tooltip-with-custom-content-on-grid-columns)

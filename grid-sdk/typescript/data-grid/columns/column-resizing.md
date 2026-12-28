@@ -10,7 +10,7 @@ domainurl: https://help.syncfusion.com/grid-sdk
 
 # Column resizing in TypeScript Grid control
 
-Grid control provides an intuitive user interface for resizing columns to fit their content. This feature allows users to easily adjust the width of the columns to improve readability and aesthetics of the data presented. To enable column resizing, set the [allowResizing](https://ej2.syncfusion.com/documentation/api/grid#allowresizing) property of the grid to **true**.
+Grid control provides an intuitive user interface for resizing columns to fit their content. This feature allows users to easily adjust the width of the columns to improve readability and aesthetics of the data presented. To enable column resizing, set the [allowResizing](https://ej2.syncfusion.com/documentation/api/grid/#allowresizing) property of the grid to **true**.
 
 Once column resizing is enabled, columns width can be resized by clicking and dragging at the right edge of the column header. While dragging the column, the width of the respective column will be resized immediately.
 
@@ -77,7 +77,7 @@ You can disable resizing for a particular column by setting the [allowResizing](
 {% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/typescript/grid/row-template-prevent" %}
 
 
-> You can also prevent resizing by setting `args.cancel` to **true** in the [resizeStart](https://ej2.syncfusion.com/documentation/api/grid#resizestart) event.
+> You can also prevent resizing by setting `args.cancel` to **true** in the [resizeStart](https://ej2.syncfusion.com/documentation/api/grid/#resizestart) event.
 
 ## Resize stacked header column
 
@@ -100,13 +100,13 @@ In this below code, we have disabled resize for **Ship City** column.
 
 ## Resizing modes
 
-The Syncfusion<sup style="font-size:70%">&reg;</sup> Grid control provides a [ResizeSettingsModel](https://ej2.syncfusion.com/documentation/api/grid/resizeSettingsModel#resizesettingsmodel) interface for configuring the resizing behavior of grid columns. The interface includes a property named [mode](https://ej2.syncfusion.com/documentation/api/grid/resizeSettings#mode) which is of the type [ResizeMode](https://ej2.syncfusion.com/documentation/api/grid/resizeMode). The `ResizeMode` is an enum that determines the available resizing modes for the grid columns. There are two resizing modes available for grid columns in Grid:
+The Syncfusion<sup style="font-size:70%">&reg;</sup> Grid control provides a [ResizeSettingsModel](https://ej2.syncfusion.com/documentation/api/grid/resizesettingsmodel#resizesettingsmodel) interface for configuring the resizing behavior of grid columns. The interface includes a property named [mode](https://ej2.syncfusion.com/documentation/api/grid/resizesettings#mode) which is of the type [ResizeMode](https://ej2.syncfusion.com/documentation/api/grid/resizemode). The `ResizeMode` is an enum that determines the available resizing modes for the grid columns. There are two resizing modes available for grid columns in Grid:
 
 1. `Normal Mode`: This mode does not adjust the columns to fit the remaining space. When the sum of column width is less than the grid's width, empty space will be present to the right of the last column. When the sum of column width is greater than the grid's width, columns will overflow, and a horizontal scrollbar will appear.
 
 2. `Auto Mode`: This mode automatically resizes the columns to fill the remaining space. When the sum of column width is less than the grid's width, the columns will be automatically expanded to fill the empty space. Conversely, when the sum of column width is greater than the grid's width, the columns will be automatically contracted to fit within the available space.
 
-The following example demonstrates how to set the [resizeSettings->mode](https://ej2.syncfusion.com/documentation/api/grid/resizeSettingsModel#mode) property to **Normal** and **Auto** on changing the dropdown value using the [change](https://ej2.syncfusion.com/documentation/api/drop-down-list#change) event of the DropDownList control.
+The following example demonstrates how to set the [resizeSettings->mode](https://ej2.syncfusion.com/documentation/api/grid/resizesettingsmodel#mode) property to **Normal** and **Auto** on changing the dropdown value using the [change](https://ej2.syncfusion.com/documentation/api/drop-down-list/#change) event of the DropDownList control.
 
 
  {% tabs %}
@@ -121,7 +121,7 @@ The following example demonstrates how to set the [resizeSettings->mode](https:/
 {% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/typescript/grid/row-template-resizing" %}
 
 
-> When the [autoFit](https://ej2.syncfusion.com/documentation/api/grid#autofit) property is set to **true**, the Grid will automatically adjust its column width based on the content inside them. In `normal` resize mode, if the `autoFit` property is set to **true**, the Grid will maintain any empty space that is left over after resizing the columns. However, in `auto` resize mode, the Grid will ignore any empty space.
+> When the [autoFit](https://ej2.syncfusion.com/documentation/api/grid/#autofit) property is set to **true**, the Grid will automatically adjust its column width based on the content inside them. In `normal` resize mode, if the `autoFit` property is set to **true**, the Grid will maintain any empty space that is left over after resizing the columns. However, in `auto` resize mode, the Grid will ignore any empty space.
 
 ## Touch interaction
 
@@ -163,9 +163,9 @@ When a resize handle receives focus:
 
 ## Resizing column externally
 
-Grid provides the ability to resize columns using an external button click. This can be achieved by changing the [width](https://ej2.syncfusion.com/documentation/api/grid/column#width) property of the column and refreshing the grid using the [refreshColumns](https://ej2.syncfusion.com/documentation/api/grid#refreshcolumns) method in the external button click function.
+Grid provides the ability to resize columns using an external button click. This can be achieved by changing the [width](https://ej2.syncfusion.com/documentation/api/grid/column#width) property of the column and refreshing the grid using the [refreshColumns](https://ej2.syncfusion.com/documentation/api/grid/#refreshcolumns) method in the external button click function.
 
-The following example demonstrates how to resize the columns in a grid. This is done by using the [change](https://ej2.syncfusion.com/documentation/api/drop-down-list#change) event of the DropDownList control by changing the [width](https://ej2.syncfusion.com/documentation/api/grid/column#width) property of the selected column. This is accomplished using the  [getColumnByField](https://ej2.syncfusion.com/documentation/api/grid#getcolumnbyfield) on external button click. Then, the [refreshColumns](../..api/grid#refreshcolumns) method is called on the grid control to update the displayed columns based on user interaction.
+The following example demonstrates how to resize the columns in a grid. This is done by using the [change](https://ej2.syncfusion.com/documentation/api/drop-down-list/#change) event of the DropDownList control by changing the [width](https://ej2.syncfusion.com/documentation/api/grid/column#width) property of the selected column. This is accomplished using the  [getColumnByField](https://ej2.syncfusion.com/documentation/api/grid/#getcolumnbyfield) on external button click. Then, the [refreshColumns](https://ej2.syncfusion.com/documentation/api/grid/#refreshcolumns) method is called on the grid control to update the displayed columns based on user interaction.
 
 
  {% tabs %}
@@ -180,19 +180,19 @@ The following example demonstrates how to resize the columns in a grid. This is 
 {% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/typescript/grid/row-template-cs12" %}
 
 
->  The [refreshColumns](https://ej2.syncfusion.com/documentation/api/grid#refreshcolumns) method is used to refresh the grid after the column widths are updated. Column resizing externally is useful when you want to provide a custom interface to the user for resizing columns.
+>  The [refreshColumns](https://ej2.syncfusion.com/documentation/api/grid/#refreshcolumns) method is used to refresh the grid after the column widths are updated. Column resizing externally is useful when you want to provide a custom interface to the user for resizing columns.
 
 ## Resizing events
 
 During the resizing action, the grid control triggers the below three events.
 
-1.The [resizeStart](https://ej2.syncfusion.com/documentation/api/grid#resizestart) event triggers when column resize starts. This event can be used to perform actions when the user begins to resize a column. 
+1.The [resizeStart](https://ej2.syncfusion.com/documentation/api/grid/#resizestart) event triggers when column resize starts. This event can be used to perform actions when the user begins to resize a column. 
 
-2.The [resizing](https://ej2.syncfusion.com/documentation/api/grid#resizing) event triggers when column header element is dragged (moved) continuously. This event is useful when you want to perform certain actions during the column resize process.
+2.The [resizing](https://ej2.syncfusion.com/documentation/api/grid/#resizing) event triggers when column header element is dragged (moved) continuously. This event is useful when you want to perform certain actions during the column resize process.
 
-3.The [resizeStop](https://ej2.syncfusion.com/documentation/api/grid#resizestop) event triggers when column resize ends. This event can be used to perform actions after the column is resized.
+3.The [resizeStop](https://ej2.syncfusion.com/documentation/api/grid/#resizestop) event triggers when column resize ends. This event can be used to perform actions after the column is resized.
 
-The following is an example of using the resizing events, the [resizeStart](https://ej2.syncfusion.com/documentation/api/grid#resizestart) event is used to cancel the resizing of the **OrderID** column. The [resizeStop](https://ej2.syncfusion.com/documentation/api/grid#resizestop) event is used to apply custom CSS attributes to the resized column.
+The following is an example of using the resizing events, the [resizeStart](https://ej2.syncfusion.com/documentation/api/grid/#resizestart) event is used to cancel the resizing of the **OrderID** column. The [resizeStop](https://ej2.syncfusion.com/documentation/api/grid/#resizestop) event is used to apply custom CSS attributes to the resized column.
 
 
  {% tabs %}
@@ -207,4 +207,4 @@ The following is an example of using the resizing events, the [resizeStart](http
 {% previewsample "https://help.syncfusion.com/code-snippet/grid-sdk/typescript/grid/row-template-cs13" %}
 
 
->The ResizeArgs object passed to the events contains information such as the current column width, new column width, column index, and the original event. The [resizing](https://ej2.syncfusion.com/documentation/api/grid#resizing) event is triggered multiple times during a single resize operation, so be careful when performing heavy operations in this event.
+>The ResizeArgs object passed to the events contains information such as the current column width, new column width, column index, and the original event. The [resizing](https://ej2.syncfusion.com/documentation/api/grid/#resizing) event is triggered multiple times during a single resize operation, so be careful when performing heavy operations in this event.
