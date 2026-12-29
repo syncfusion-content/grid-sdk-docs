@@ -689,7 +689,7 @@ Paging retrieves records from DuckDB-Wasm using SQL `LIMIT` and `OFFSET` clauses
 2. Add the `getRetailSalesData` function to **src/duckdb.ts** to retrieve paged records and the total count.
 
 {% tabs %}
-{% highlight vue tabtitle="App.vue" %}
+{% highlight html tabtitle="App.vue" %}
 {% raw %}
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
@@ -840,7 +840,7 @@ Sorting uses the `sorted` values from the `dataStateChange` event to generate an
 2. Update the `getRetailSalesData` function in **src/duckdb.ts** to apply the sorting conditions to the SQL query.
 
 {% tabs %}
-{% highlight vue tabtitle="App.vue" %}
+{% highlight html tabtitle="App.vue" %}
 {% raw %}
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
@@ -1070,7 +1070,7 @@ Filtering uses the `where` conditions from the `dataStateChange` event to genera
 2. Update the `getRetailSalesData` function in **src/duckdb.ts** to apply the filtering conditions to the SQL query.
 
 {% tabs %}
-{% highlight vue tabtitle="App.vue" %}
+{% highlight html tabtitle="App.vue" %}
 {% raw %}
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
@@ -1453,7 +1453,7 @@ Searching uses the `search` values from the `dataStateChange` event to generate 
 2. Update the `getRetailSalesData` function in **src/duckdb.ts** to apply the search conditions to the SQL query.
 
 {% tabs %}
-{% highlight vue tabtitle="App.vue" %}
+{% highlight html tabtitle="App.vue" %}
 {% raw %}
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
@@ -1765,7 +1765,7 @@ CRUD operations allow adding, editing, and deleting records in DuckDB-Wasm using
 2. Add the `addRetailRecord`, `updateRetailRecord`, and `deleteRetailRecord` functions to **src/duckdb.ts** to perform the corresponding SQL operations.
 
 {% tabs %}
-{% highlight vue tabtitle="App.vue" %}
+{% highlight html tabtitle="App.vue" %}
 {% raw %}
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
@@ -2405,7 +2405,7 @@ To perform multiple CRUD operations together, set `editSettings.mode` to `Batch`
 The following code combines paging, sorting, filtering, searching, and CRUD operations using DuckDB-Wasm. Update **src/App.vue** and **src/duckdb.ts** with the complete implementation.
 
 {% tabs %}
-{% highlight vue tabtitle="App.vue" %}
+{% highlight html tabtitle="App.vue" %}
 {% raw %}
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
