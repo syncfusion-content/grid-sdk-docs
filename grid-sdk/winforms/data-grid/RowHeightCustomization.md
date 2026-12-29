@@ -74,7 +74,7 @@ End Sub
 ![Height for the Specific Row](RowHeightCustomization_images/RowHeightCustomization_img2.jpeg)
 
 ## Fit Row Height based on its Content
-The row height can be fit based on its content in [QueryRowHeight](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html) event using [GetAutoRowHeight](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.AutoSizeController.html#Syncfusion_WinForms_DataGrid_AutoSizeController_GetAutoRowHeight_System_Int32_Syncfusion_WinForms_DataGrid_RowAutoFitOptions_System_Int32__) method. This improves the readability of the content and it does not affect the loading performance of the [WinForms DataGrid](https://www.syncfusion.com/winforms-ui-controls/datagrid) (SfDataGrid) as the `QueryRowHeight` event triggered for rows in on-demand.
+The row height can be fit based on its content in [QueryRowHeight](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.SfDataGrid.html) event using [GetAutoRowHeight](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.AutoSizeController.html#Syncfusion_WinForms_DataGrid_AutoSizeController_GetAutoRowHeight_System_Int32_Syncfusion_WinForms_DataGrid_RowAutoFitOptions_System_Int32__) method. This improves the readability of the content and it does not affect the loading performance of the [WinForms Data Grid](https://www.syncfusion.com/winforms-ui-controls/datagrid) as the `QueryRowHeight` event triggered for rows in on-demand.
 `GetAutoRowHeight` method returns true when the row height is calculated for record & header rows and returns false for other rows. Calculated height based on content set to the out parameter and you can assign the calculated height to the Height property of[QueryRowHeightEventArgs](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.Events.QueryRowHeightEventArgs.html).
 
 {% tabs %}
@@ -373,7 +373,7 @@ End Sub
 
 ## Change default record row height
 
-The height for the record rows can be set within the `QueryRowHeight` event. SfDataGrid doesn’t have any method to check for the default record row. It can be done by checking whether the record corresponding to the row index is a `RecordEntry` or not.
+The height for the record rows can be set within the `QueryRowHeight` event. Data Grid doesn’t have any method to check for the default record row. It can be done by checking whether the record corresponding to the row index is a `RecordEntry` or not.
 
 {% tabs %}
 {% highlight c# %}
@@ -432,13 +432,13 @@ End Function
 {% endhighlight %}
 {% endtabs %}
 
-![Change default record row height without grouping ](RowHeightCustomization_images/RowHeightCustomization_img7.png)
+![Change default record row height without grouping](RowHeightCustomization_images/RowHeightCustomization_img7.png)
 
 ![Change default record row height with grouping](RowHeightCustomization_images/RowHeightCustomization_img8.png)
 
 ## Change add new row height
 
-The height of the add new row can be set by using [SfDataGrid.IsAddNewRowIndex](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.DataGridIndexResolver.html#Syncfusion_WinForms_DataGrid_DataGridIndexResolver_IsAddNewRowIndex_Syncfusion_WinForms_DataGrid_SfDataGrid_System_Int32_) method within the `QueryRowHeight` event.  
+The height of the add new row can be set by using [SfDataGrid.IsAddNewRowIndex](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.DataGridIndexResolver.html#Syncfusion_WinForms_DataGrid_DataGridIndexResolver_IsAddNewRowIndex_Syncfusion_WinForms_DataGrid_SfDataGrid_System_Int32_) method within the `QueryRowHeight` event.
 
 {% tabs %}
 {% highlight c# %}
@@ -471,7 +471,7 @@ End Sub
 
 ## Change filter row height
 
-The height of the filter row can be set by using [SfDataGrid.IsFilterRowIndex](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.DataGridIndexResolver.html#Syncfusion_WinForms_DataGrid_DataGridIndexResolver_IsFilterRowIndex_Syncfusion_WinForms_DataGrid_SfDataGrid_System_Int32_) method within the `QueryRowHeight` event.  
+The height of the filter row can be set by using [SfDataGrid.IsFilterRowIndex](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.DataGrid.DataGridIndexResolver.html#Syncfusion_WinForms_DataGrid_DataGridIndexResolver_IsFilterRowIndex_Syncfusion_WinForms_DataGrid_SfDataGrid_System_Int32_) method within the `QueryRowHeight` event.
 
 {% tabs %}
 {% highlight c# %}
@@ -502,7 +502,7 @@ End Sub
 
 ## Change caption summary row height
 
-The height of the caption summary rows can be set within the `QueryRowHeight` event. SfDataGrid doesn’t have any method to check for the caption summary row. It can be done by checking whether the record corresponding to the row is a `Group` or not.
+The height of the caption summary rows can be set within the `QueryRowHeight` event. Data Grid doesn’t have any method to check for the caption summary row. It can be done by checking whether the record corresponding to the row is a `Group` or not.
 
 {% tabs %}
 {% highlight c# %}
@@ -554,7 +554,7 @@ End Function
 
 ## Change group summary row height
 
-The height of the group summary rows can be set within the `QueryRowHeight` event. SfDataGrid doesn’t have any method to check for the group summary row. It can be done by checking whether the record corresponding to the row index is a `SummaryRecordEntry`or not.  
+The height of the group summary rows can be set within the `QueryRowHeight` event. Data Grid doesn’t have any method to check for the group summary row. It can be done by checking whether the record corresponding to the row index is a `SummaryRecordEntry`or not.
 
 {% tabs %}
 {% highlight c# %}
