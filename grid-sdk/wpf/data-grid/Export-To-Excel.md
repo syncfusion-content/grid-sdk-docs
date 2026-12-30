@@ -239,7 +239,7 @@ if (sfd.ShowDialog() == true)
 
 ## Opening exported excel without saving
 
-You can open the exported workbook without saving by using [SfSpreadsheet](https://help.syncfusion.com/wpf/spreadsheet/overview) control.
+You can open the exported workbook without saving by using [SfSpreadsheet](https://help.syncfusion.com/document-processing/excel/spreadsheet/wpf/getting-started) control.
 
 {% tabs %}
 {% highlight c# %}
