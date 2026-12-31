@@ -131,6 +131,89 @@ namespace TreeGridComponent.Data {
 
 N> The aggregate values must be accessed inside the template using their corresponding `AggregateType`.
 
+## Child summary
+
+Child summary rows display aggregate values for the child records of each parent row. Each child summary row appears in the parent row footer, directly below that parent's child records.
+
+To enable child summary rows, set `ShowChildSummary="true"` on [TreeGridAggregate](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.TreeGrid.TreeGridAggregate.html#Syncfusion_Blazor_TreeGrid_TreeGridAggregate_ShowChildSummary). The `ShowChildSummary` property belongs to `TreeGridAggregate` and defaults to `false`.
+
+The [TreeGridAggregateColumn](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.TreeGrid.TreeGridAggregateColumn.html) definitions and their [FooterTemplate](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.TreeGrid.TreeGridAggregateColumn.html#Syncfusion_Blazor_TreeGrid_TreeGridAggregateColumn_FooterTemplate) provide the summary values for both the Tree Grid's overall footer aggregate and the child summary rows:
+
+* **Footer aggregate**: Calculates and displays the overall summary across rows in the Tree Grid footer at the bottom of the component.
+* **Child summary**: Calculates and displays the summary for each parent record's child rows in that parent row's footer.
+
+{% tabs %}
+
+{% highlight razor %}\n
+@using TreeGridComponent.Data;
+@using Syncfusion.Blazor.TreeGrid;
+
+<SfTreeGrid DataSource="@TreeGridData" IdMapping="TaskId" ParentIdMapping="ParentId" TreeColumnIndex="1">
+    <TreeGridAggregates>
+        <TreeGridAggregate ShowChildSummary="true">
+            <TreeGridAggregateColumns>
+                <TreeGridAggregateColumn Field="Duration" Type="Syncfusion.Blazor.Grids.AggregateType.Sum">
+                    <FooterTemplate>
+                        @{
+                            var sumvalue = (context as Syncfusion.Blazor.Grids.AggregateTemplateContext);
+                            <div>
+                                <p>Sum: @sumvalue.Sum</p>
+                            </div>
+                        }
+                    </FooterTemplate>
+                </TreeGridAggregateColumn>
+            </TreeGridAggregateColumns>
+        </TreeGridAggregate>
+    </TreeGridAggregates>
+    <TreeGridColumns>
+        <TreeGridColumn Field="TaskId" HeaderText="Task ID" Width="80" TextAlign="Syncfusion.Blazor.Grids.TextAlign.Right"></TreeGridColumn>
+        <TreeGridColumn Field="TaskName" HeaderText="Task Name" Width="120"></TreeGridColumn>
+        <TreeGridColumn Field="Duration" HeaderText="Duration" Width="100" TextAlign="Syncfusion.Blazor.Grids.TextAlign.Right"></TreeGridColumn>
+        <TreeGridColumn Field="Progress" HeaderText="Progress" Width="100" TextAlign="Syncfusion.Blazor.Grids.TextAlign.Right"></TreeGridColumn>
+    </TreeGridColumns>
+</SfTreeGrid>
+
+@code {
+    public List<TreeData> TreeGridData { get; set; }
+
+    protected override void OnInitialized()
+    {
+        this.TreeGridData = TreeData.GetSelfDataSource().ToList();
+    }
+}
+
+{% endhighlight %}
+
+{% highlight c# %}
+
+namespace TreeGridComponent.Data
+{
+    public class TreeData
+    {
+        public int TaskId { get; set; }
+        public string TaskName { get; set; }
+        public int? Duration { get; set; }
+        public int? Progress { get; set; }
+        public int? ParentId { get; set; }
+
+        public static List<TreeData> GetSelfDataSource()
+        {
+            List<TreeData> TreeDataCollection = new List<TreeData>();
+            TreeDataCollection.Add(new TreeData() { TaskId = 1, TaskName = "Parent Task 1", Duration = 10, Progress = 70, ParentId = null });
+            TreeDataCollection.Add(new TreeData() { TaskId = 2, TaskName = "Child Task 1", Duration = 4, Progress = 80, ParentId = 1 });
+            TreeDataCollection.Add(new TreeData() { TaskId = 3, TaskName = "Child Task 2", Duration = 5, Progress = 65, ParentId = 1 });
+            TreeDataCollection.Add(new TreeData() { TaskId = 4, TaskName = "Parent Task 2", Duration = 8, Progress = 75, ParentId = null });
+            TreeDataCollection.Add(new TreeData() { TaskId = 5, TaskName = "Child Task 3", Duration = 6, Progress = 77, ParentId = 4 });
+            TreeDataCollection.Add(new TreeData() { TaskId = 6, TaskName = "Child Task 4", Duration = 3, Progress = 60, ParentId = 4 });
+            return TreeDataCollection;
+        }
+    }
+}
+
+{% endhighlight %}
+
+{% endtabs %}
+
 ## How to format aggregate value
 
 The aggregate value result can be formatted by using the [Format](https://help.syncfusion.com/cr/blazor/Syncfusion.Blazor.TreeGrid.TreeGridAggregateColumn.html#Syncfusion_Blazor_TreeGrid_TreeGridAggregateColumn_Format) property.
