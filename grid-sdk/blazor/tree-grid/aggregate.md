@@ -144,7 +144,7 @@ The [TreeGridAggregateColumn](https://help.syncfusion.com/cr/blazor/Syncfusion.B
 
 {% tabs %}
 
-{% highlight razor %}\n
+{% highlight razor %}
 @using TreeGridComponent.Data;
 @using Syncfusion.Blazor.TreeGrid;
 
